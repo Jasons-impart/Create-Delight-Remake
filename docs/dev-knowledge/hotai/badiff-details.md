@@ -30,7 +30,7 @@
 <!-- HOTAI_STATUS:BEGIN -->
 > 本区块由 `scripts/update-hotai-docs.ps1` 生成。修改 `hotai/**/*.badiff` 后运行该脚本；人工解释写在区块外。
 
-当前扫描到 59 个 `.badiff`；静态 JAR 命中 55 个，静态未命中但已由当前启动日志确认动态创建 3 个，尚未由当前启动日志确认 1 个。
+当前扫描到 60 个 `.badiff`；静态 JAR 命中 56 个，静态未命中但已由当前启动日志确认动态创建 3 个，尚未由当前启动日志确认 1 个。
 
 | 模组/领域 | 补丁文件 | 目标 class | 静态 JAR / 运行时状态 |
 |---|---|---|---|
@@ -40,6 +40,7 @@
 | ExtendedAE Plus | `hotai/com/extendedae_plus/content/wireless/LabeledWirelessTransceiverBlockEntity.badiff` | `com/extendedae_plus/content/wireless/LabeledWirelessTransceiverBlockEntity` | 静态命中 `extendedae_plus-1.5.5.jar` |
 | Create Liquid Fuel | `hotai/com/forsteri/createliquidfuel/core/BurnerStomachHandler.badiff` | `com/forsteri/createliquidfuel/core/BurnerStomachHandler` | 静态命中 `createliquidfuel-2.1.1-1.20.1.jar` |
 | Create Liquid Fuel | `hotai/com/forsteri/createliquidfuel/mixin/MixinBlazeBurnerTileEntity.badiff` | `com/forsteri/createliquidfuel/mixin/MixinBlazeBurnerTileEntity` | 静态命中 `createliquidfuel-2.1.1-1.20.1.jar` |
+| Alex's Mobs | `hotai/com/github/alexthe666/alexsmobs/entity/EntityBaldEagle.badiff` | `com/github/alexthe666/alexsmobs/entity/EntityBaldEagle` | 静态命中 `alexsmobs-1.22.9.jar` |
 | Alex's Mobs | `hotai/com/github/alexthe666/alexsmobs/entity/EntityWarpedToad.badiff` | `com/github/alexthe666/alexsmobs/entity/EntityWarpedToad` | 静态命中 `alexsmobs-1.22.9.jar` |
 | Ice and Fire | `hotai/com/github/alexthe666/iceandfire/block/BlockElementalFlower.badiff` | `com/github/alexthe666/iceandfire/block/BlockElementalFlower` | 静态命中 `iceandfire-2.1.13-1.20.1-beta-5.jar` |
 | IAF Dragon Fix | `hotai/com/iafdragonfix/structure/DragonDenPiece.badiff` | `com/iafdragonfix/structure/DragonDenPiece` | 静态命中 `iafdragonfix-2.0.0.jar` |
@@ -51,8 +52,8 @@
 | Refurbished Furniture | `hotai/com/mrcrayfish/furniture/refurbished/blockentity/ProcessingContainerBlockEntity.badiff` | `com/mrcrayfish/furniture/refurbished/blockentity/ProcessingContainerBlockEntity` | 静态命中 `refurbished_furniture-forge-1.20.1-1.0.20.jar` |
 | Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/ConnectorType.badiff` | `com/mrh0/createaddition/blocks/connector/ConnectorType` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
 | Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock` | 运行时已确认动态创建（静态 JAR 无此 class） |
-| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity$1.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity$1` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
 | Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity` | 运行时已确认动态创建（静态 JAR 无此 class） |
+| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity$1.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity$1` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
 | Create Addition | `hotai/com/mrh0/createaddition/energy/IWireNode.badiff` | `com/mrh0/createaddition/energy/IWireNode` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
 | Create Addition | `hotai/com/mrh0/createaddition/energy/network/EnergyNetwork.badiff` | `com/mrh0/createaddition/energy/network/EnergyNetwork` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
 | Create Addition | `hotai/com/mrh0/createaddition/energy/WireConnectResult.badiff` | `com/mrh0/createaddition/energy/WireConnectResult` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
@@ -73,8 +74,8 @@
 | Create | `hotai/com/simibubi/create/foundation/block/connected/CTSpriteShifter.badiff` | `com/simibubi/create/foundation/block/connected/CTSpriteShifter` | 静态命中 `create-1.20.1-6.0.8.jar` |
 | TACZ | `hotai/com/tacz/guns/init/ModCreativeTabs.badiff` | `com/tacz/guns/init/ModCreativeTabs` | 静态命中 `tacz-1.20.1-1.1.8-hotfix.jar` |
 | Neapolitan | `hotai/com/teamabnormals/neapolitan/core/Neapolitan.badiff` | `com/teamabnormals/neapolitan/core/Neapolitan` | 静态命中 `neapolitan-1.20.1-5.1.0.jar` |
-| Unknown | `hotai/com/teamtea/eclipticseasons/common/core/snow/WeatherStatusKeeper.badiff` | `com/teamtea/eclipticseasons/common/core/snow/WeatherStatusKeeper` | 静态命中 `Ecliptic-Seasons-1.20.1-forge-0.15.5-all.jar` |
-| FluidLogistics | `hotai/com/yision/fluidlogistics/content/processing/copperBasin/CopperBasinBlockEntity.badiff` | `com/yision/fluidlogistics/content/processing/copperBasin/CopperBasinBlockEntity` | 静态命中 `fluidlogistics-1.3.3-mc1.20.1.jar` |
+| Unknown | `hotai/com/teamtea/eclipticseasons/common/core/snow/WeatherStatusKeeper.badiff` | `com/teamtea/eclipticseasons/common/core/snow/WeatherStatusKeeper` | 静态命中 `EclipticSeasons-1.20.1-forge-0.13.8.1-all.jar` |
+| FluidLogistics | `hotai/com/yision/fluidlogistics/content/processing/copperBasin/CopperBasinBlockEntity.badiff` | `com/yision/fluidlogistics/content/processing/copperBasin/CopperBasinBlockEntity` | 静态命中 `fluidlogistics-1.2.7.jar` |
 | Quality Food | `hotai/de/cadentem/quality_food/capability/BlockData.badiff` | `de/cadentem/quality_food/capability/BlockData` | 静态命中 `quality_food-1.20.1-2.4.3-all.jar` |
 | Quality Food | `hotai/de/cadentem/quality_food/capability/LevelData.badiff` | `de/cadentem/quality_food/capability/LevelData` | 静态命中 `quality_food-1.20.1-2.4.3-all.jar` |
 | Quality Food | `hotai/de/cadentem/quality_food/mixin/BlockMixin.badiff` | `de/cadentem/quality_food/mixin/BlockMixin` | 静态命中 `quality_food-1.20.1-2.4.3-all.jar` |
@@ -611,6 +612,18 @@ MMT 原 class 针对 Tetra 6.9 的局部变量名 `multiplier`，返回 `1000d`�
 | `com/iafdragonfix/structure/DragonDenPiece.badiff` | 首次转换启动已确认 | `generateCave(...)` 仅在龙种为 `ICE_CAVE` 时创建 `#createdelight:blocks_ice_dragon_caves` 群系标签，并在实际地下中心的 X/Z 各偏移 `-16/0/16` 组成的 3×3 点阵读取群系；任一点命中标签就提前返回。配套标签包含 `northstar:europan_subsurface_ocean` 与 `alexscaves:abyssal_chasm`。首次错误补丁由 `BadiffCli diff` 生成 `BadiffFileDiff`，与 Hotai 使用 `DefaultSerialization` 读取的 `MemoryDiff` 格式不兼容，触发 `Not all bytes consumed from byte[]`；现有文件由 Hotai 官方 `.class` 转存流程生成。 | 木卫二地下冰龙穴仍可在冰原和山脊区域生成，但不会以地下海或渊海陷窟为中心、也不会跨入其近邻 16 格范围；火星冰龙穴及所有地表龙巢不受影响。首次转换启动已记录 `Patched class` 并成功进入木卫二；已游戏内验证第二次启动 badiff 重放与新生成区块结构分布。 |
 
 ## Alex's Mobs 补丁
+
+### release-v050x 白头海雕猎鹰飞行强加载
+
+目标：`com/github/alexthe666/alexsmobs/entity/EntityBaldEagle.badiff`，绑定 Alex's Mobs `1.22.9`（`alexsmobs-1.22.9.jar`，CurseForge file 5698791）。`release-v050x` 冻结在 CDC `2.2.16j`，该修复在 `main` 由 CDC mixin 承担（[CDC #175](https://github.com/Jasons-impart/Create-Delight-Core/pull/175)），本补丁只服务维护线，不 bump CDC。
+
+原 `loadChunkOnServer` 对鹰周围 3×3 区块调用 `ServerLevel.setChunkForced(..., true)`（SRG `m_8602_`），没有任何 `false`；`chunkLoadCooldown` 只声明未使用。这与 `/forceload` 共用持久化集合，玩家操控猎鹰飞行时沿途区块会泄漏进存档。野生长大后游荡不会走这条路径。
+
+补丁在服务端读取海雕自身位置，以海雕 UUID 为键，每次刷新为当前 3×3 区块分别调用 `ServerChunkCache.addRegionTicket`（`m_8387_`），票类型为 `createdelight:bald_eagle`，半径参数 2，寿命 40 tick。客户端约每 10 tick 请求刷新。离开旧区块或换维时用 `removeRegionTicket`（`m_8438_`）撤销旧票。控制倒计时归零后在 `m_8119_()` 末尾释放，真正调用 `TamableAnimal.m_142687_` 前也会释放。保留受控或骑乘时拒绝移除的判断。补丁不调用 `setChunkForced(false)`，存档中的旧记录与玩家主动设置的强加载无法可靠区分。
+
+050x 离线验证使用 Hotai 1.0 对 ASM 归一化基线进行 `MemoryDiff` 应用、撤销和 `DiffTransformer` 重放，重放结果逐字节一致。全部 79 个方法通过 ASM `BasicVerifier`，整类通过 Java 17 `-Xverify:all` 加载检查，`m_8602_` 调用从 1 处降为 0。提取补丁方法验证了含负坐标与区块边界的 17,689 个位置，并在模拟环境验证双鹰隔离、跨区块与换维撤票、控制结束和拒绝或实际移除时的行为。
+
+后续回归时可在飞行前、结束后和重进存档后对比同一维度的 `/forceload query` 结果。若维护线切换到含 CDC #175 的载荷，应先移除此补丁。
 
 ### release-v050x 蟾蜍捕食极值伤害
 
