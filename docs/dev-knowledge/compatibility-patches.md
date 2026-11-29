@@ -2,6 +2,8 @@
 
 本台账记录外部模组自身缺陷，以及 CDR 与外部模组、多个外部模组之间因版本、API、数据或运行时行为差异产生的补丁。KubeJS、配置、hotai、CDC 和 mixin 都可以承载针对外部问题的 workaround，但实现目录和“修复 bug”本身不是准入理由；普通 CDR 内部逻辑修复不入账。
 
+在 `main` 上修改其他模组行为时，默认使用 CDC mixin 而非 Hotai；仅当 mixin 不可行时才用 Hotai，并须在本台账或对应 PR 中记录原因。详见 [branch-and-release.md](branch-and-release.md)。
+
 ## 分类原则
 
 | 改动目的 | 记录位置 | 说明 |
