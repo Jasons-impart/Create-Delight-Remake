@@ -979,10 +979,10 @@
     "name": "Hotai",
     "version": "1.0"
   },
-  "iafdragonfix-2.0.0.jar": {
+  "iafdragonfix-2.0.5.jar": {
     "modId": "iafdragonfix",
     "name": "IAF dragon fix",
-    "version": "2.0.0"
+    "version": "2.0.5"
   },
   "IAS-Forge-1.20.1-9.0.0.jar": {
     "modId": "ias-forge",
