@@ -1,13 +1,13 @@
 name = "IAF dragon fix"
-filename = "iafdragonfix-2.0.0.jar"
+filename = "iafdragonfix-2.0.5.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "2e6092a436b4e6c6920458e8e5458590196aeaca"
+hash = "2d97625284e8ef194c72c54878aaa73ec040fb9b"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8248445
+file-id = 8953161
 project-id = 1567863
