@@ -1,0 +1,29 @@
+
+[roost]
+	#Minimum blocks from world spawn
+	#Range: 0 ~ 100000
+	spawnDistance = 0
+	#Average chunks between attempts
+	#Range: 1 ~ 1000
+	spacing = 24
+	#Minimum chunks between dens
+	#Range: 1 ~ 1000
+	separation = 6
+	#0.0 - 1.0 chance per chunk
+	#Range: 0.0 ~ 1.0
+	frequency = 0.6
+
+[cave]
+	#Minimum blocks from world spawn
+	#Range: 0 ~ 100000
+	spawnDistance = 0
+	#Average chunks between attempts
+	#Range: 1 ~ 1000
+	spacing = 32
+	#Minimum chunks between dens
+	#Range: 1 ~ 1000
+	separation = 8
+	#0.0 - 1.0 chance per chunk
+	#Range: 0.0 ~ 1.0
+	frequency = 0.6
+
