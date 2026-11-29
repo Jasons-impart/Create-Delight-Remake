@@ -980,6 +980,23 @@
 			x: -3.5d
 			y: -1.5d
 		}
+		{
+			dependencies: ["372FB6DF1B0EF6F2"]
+			id: "77C980A0E136119A"
+			tasks: [{
+				id: "7B488A1A43C431BC"
+				item: {
+					Count: 1
+					id: "ia_steampunked:buzzard"
+					tag: {
+						Paint: "white"
+					}
+				}
+				type: "item"
+			}]
+			x: 1.0d
+			y: -1.5d
+		}
 	]
 	title: "&e来去自由！"
 }
