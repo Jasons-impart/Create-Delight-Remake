@@ -402,7 +402,7 @@
   "Create-Delight-Core-1.20.1-dev.jar": {
     "modId": "createdelightcore",
     "name": "Create Delight Core",
-    "version": "2.2.16v"
+    "version": "2.2.16zb"
   },
   "create-enchantment-industry-2.5.4b.jar": {
     "modId": "create-enchantment-industry",
@@ -979,10 +979,10 @@
     "name": "Hotai",
     "version": "1.0"
   },
-  "iafdragonfix-2.0.0.jar": {
+  "iafdragonfix-2.0.5.jar": {
     "modId": "iafdragonfix",
     "name": "IAF dragon fix",
-    "version": "2.0.0"
+    "version": "2.0.5"
   },
   "IAS-Forge-1.20.1-9.0.0.jar": {
     "modId": "ias-forge",
