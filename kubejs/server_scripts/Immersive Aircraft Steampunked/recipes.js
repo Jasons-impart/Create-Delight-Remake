@@ -40,7 +40,7 @@ ServerEvents.recipes(e => {
     const unfinishedBomb = "ia_steampunked:unfinished_bomb"
     create.sequenced_assembly("ia_steampunked:bomb", "supplementaries:bomb", [
         create.deploying(unfinishedBomb, [unfinishedBomb, "create:brass_sheet"]),
-        create.filling(unfinishedBomb, [unfinishedBomb, Fluid.of("supplementaries:lumisene", 200)]),
+        create.filling(unfinishedBomb, [unfinishedBomb, Fluid.of("supplementaries:lumisene", 250)]),
         create.deploying(unfinishedBomb, [unfinishedBomb, "create:brass_sheet"]),
         create.cutting(unfinishedBomb, unfinishedBomb)
     ])
