@@ -68,10 +68,14 @@ release skill / 脚本只有两类 GitHub Release：**正式**（非 prerelease�
 
 ## CDC mixin 与 Hotai
 
+在 `main`（及未冻结 CDC 的开发）上，**修改其他模组行为默认使用 CDC mixin，不要用 Hotai**。仅当 mixin 不可行时，才允许在 `main` 上新增 Hotai 补丁，并须在 [compatibility-patches.md](compatibility-patches.md) 或对应 PR 中写明原因。`main` 上已有的 Hotai 补丁视为遗留，不要求立刻迁移；日后触及该补丁时再评估改为 CDC mixin。
+
+已正式发布、CDC 已冻结的 `release-vxxxx` 不能 bump CDC / 合入依赖新 CDC 构建的 mixin，此时 Hotai 仍是可用的修复手段。
+
 | 手段 | `main` / 未冻结 CDC 的开发 | 已正式发布、处于持续维护且 CDC 已冻结的 `release-vxxxx` |
 |---|---|---|
-| 更新 CDC 并加入/修改 CDC mixin | 可以 | **不可以** |
-| Hotai（`.badiff` 等） | 可以 | **可以** |
+| 更新 CDC 并加入/修改 CDC mixin | **默认**（修改其他模组行为时优先） | **不可以** |
+| Hotai（`.badiff` 等） | 仅当 mixin 不可行；须在兼容台账或 PR 中记录原因 | **可以** |
 | 不依赖换 CDC jar 的修复 | 可以 | 可以（范围见持续维护） |
 
 判断「CDC 是否已冻结」：该小版本是否已有 **正式（非 prerelease）Release**。脚本亦以 prerelease 标记区分正式/测试，不以 tag 是否带 `-test` 单独推断。
@@ -88,6 +92,7 @@ release skill / 脚本只有两类 GitHub Release：**正式**（非 prerelease�
 ## 给代理与维护者的短约束
 
 - 知识库默认 PR 合入 **`main`**；勿默认镜像到 `release-v050x`，除非用户要求。
+- 在 `main` 上修改其他模组行为时，默认使用 CDC mixin，不要用 Hotai；仅当 mixin 不可行时例外，并在 `compatibility-patches.md` 或 PR 中记录原因。
 - 在 `release-vxxxx` 上修 bug 前确认是否需要新 CDC；若需要，改走 `main` / 下一小版本，或可行时用 Hotai。
 - 玩家侧临时缓解（如改用 Java 17）可写 FAQ / 反馈回复；本页是开发与发布策略，不替代玩家文档。
 - 对外描述阶段时用上表产品名称；对内跑发布脚本时只用「正式 / 测试」，不要发明「抢先预览」专用 ReleaseType。

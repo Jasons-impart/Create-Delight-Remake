@@ -7,6 +7,8 @@ description: 维护、分析、迁移或验证 Create-Delight Remake 的 `hotai/
 
 `hotai/` 是整合包侧二进制补丁目录；上游加载器项目名为 Hotai。专题事实统一写在 `docs/dev-knowledge/hotai/`，本 skill 只定义可重复的操作流程。
 
+在 `main` 上修改其他模组行为时，新增补丁默认使用 CDC mixin，而不是 Hotai。本 skill 主要用于 CDC 已冻结的 `release-vxxxx` 维护分支，或已确认 mixin 不可行、并已在兼容台账或 PR 中记录原因的情形。`main` 上已有的 Hotai 补丁视为遗留，触及后再评估迁移。详见 `docs/dev-knowledge/branch-and-release.md`。
+
 ## 文档职责
 
 | 位置 | 负责内容 |
