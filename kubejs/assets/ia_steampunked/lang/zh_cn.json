@@ -59,7 +59,7 @@
   "ia_steampunked.slot.steampunked_weapon": "武器（机枪炮塔或炸弹舱）",
   "ia_steampunked.slot.steampunked_upgrade": "升级",
   "ia_steampunked.tooltip.rear_bay.extra_seat": "新增一个座位，后座乘员担任炮手",
-  "ia_steampunked.tooltip.rear_bay.lava_tank": "燃料消耗 -50%",
+  "ia_steampunked.tooltip.rear_bay.lava_tank": "-50% 燃料消耗",
   "ia_steampunked.tooltip.rear_bay.storage_crate": "+16 格储物空间（装有物品时无法拆除）",
   "ia_steampunked.message.paint": "涂装：%s",
   "ia_steampunked.gui.crate_hint": "安装储物升级可增加储物空间",
