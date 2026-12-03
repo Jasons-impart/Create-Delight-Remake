@@ -293,7 +293,7 @@
 		{
 			dependencies: ["271924B430C340EC"]
 			description: [
-				"你可以直接使用&e空烈焰人燃烧室&r和&e爆弹椒&r制作&c烈焰人燃烧室&r。&n&l&c注意安全&r！&e烟药竹&r成熟之后&c会爆炸&r！"
+				"你可以直接使用&e空烈焰人燃烧室&r、&e爆弹椒&r、&e爆弹椒粉&r和&e熔岩&r制作&c烈焰人燃烧室&r。&n&l&c注意安全&r！&e烟药竹&r成熟之后&c会爆炸&r！"
 				""
 				"想持续拿到&e爆弹椒&r，请种植&e烟药竹&r，不要直接种&e爆弹椒&r。爆弹椒种下后会长成约三格高的灌木，只在顶端结椒；只有烟药竹会在茎上长出带叶子的爆弹椒。叶子长出后，对准叶子部分用&e剪刀&r收割即可。"
 				""
@@ -312,6 +312,11 @@
 				{
 					id: "3A690D04CC539C6F"
 					item: "mynethersdelight:powder_cannon"
+					type: "item"
+				}
+				{
+					id: "5FC3ACE3F8EA76CE"
+					item: "mynethersdelight:pepper_powder"
 					type: "item"
 				}
 			]

@@ -1,0 +1,13 @@
+name = "Immersive Aircraft -  Steampunked - Create styled steampunk plane"
+filename = "ia_steampunked-1.0.0-1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "bb77f0937b65b3a78df8bd07b037cefda419b2c7"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9278681
+project-id = 1757593

@@ -979,6 +979,11 @@
     "name": "Hotai",
     "version": "1.0"
   },
+  "ia_steampunked-1.0.0-1.20.1-forge.jar": {
+    "modId": "ia_steampunked",
+    "name": "Immersive Aircraft -  Steampunked - Create styled steampunk plane",
+    "version": "1.0.0-1.20.1-forge"
+  },
   "iafdragonfix-2.0.0.jar": {
     "modId": "iafdragonfix",
     "name": "IAF dragon fix",
@@ -1019,10 +1024,10 @@
     "name": "ImmediatelyFast",
     "version": "1.5.5+1.20.4"
   },
-  "immersive_aircraft-1.4.0+1.20.1-forge.jar": {
+  "immersive_aircraft-1.5.0+1.20.1-forge.jar": {
     "modId": "immersive_aircraft",
-    "name": "Immersive Aircraft [Fabric/Forge]",
-    "version": "1.4.0+1.20.1-forge"
+    "name": "Immersive Aircraft",
+    "version": "1.5.0+1.20.1-forge"
   },
   "immersive_paintings-0.6.11+1.20.1-forge.jar": {
     "modId": "immersive_paintings",
@@ -1653,6 +1658,11 @@
     "modId": "smsn-forge",
     "name": "Save My Shaky Network",
     "version": "1.4.3-1.20.1"
+  },
+  "snassets_particles-1.0.3.jar": {
+    "modId": "snassets_particles",
+    "name": "SnAssets Library - Particles",
+    "version": "1.0.3"
   },
   "sodiumextras-forge-1.0.7-1.20.1.jar": {
     "modId": "sodiumextras-forge",

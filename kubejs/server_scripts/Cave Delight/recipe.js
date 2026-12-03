@@ -1,5 +1,7 @@
 ServerEvents.recipes(e => {
     remove_recipes_id(e, [
+        "cavedelight:cooking/radgill_stew",
+        "cavedelight:cooking/toxic_soup",
         "cavedelight:cutting/tectonic_pie",
         "cavedelight:cutting/radgill",
         "cavedelight:cutting/radgill_using_deployer",
@@ -24,12 +26,41 @@ ServerEvents.recipes(e => {
     e.replaceInput({id: "cavedelight:slam_breakfast"}, "#cavedelight:slam", "cavedelight:cooked_slam_slice")
     e.replaceInput({id: "cavedelight:slam_burger"}, "#cavedelight:slam", "cavedelight:cooked_slam_slice")
     cutting(e, "cavedelight:tectonic_cheesecake", "4x cavedelight:slice_of_tectonic_cheesecake")
+    e.custom({
+        type: "farmersdelight:cooking",
+        ingredients: [
+            { item: "alexscaves:radgill" },
+            { item: "farmersdelight:tomato_sauce" },
+            { tag: "cdr:dusts/sulfur" },
+            { item: "farmersdelight:onion" },
+        ],
+        container: { item: "minecraft:bowl" },
+        cookingtime: 200,
+        experience: 1,
+        recipe_book_tab: "meals",
+        result: { item: "cavedelight:radgill_stew" },
+    }).id("createdelight:cooking/radgill_stew")
+    e.custom({
+        type: "farmersdelight:cooking",
+        ingredients: [
+            { item: "alexscaves:uranium_shard" },
+            { item: "minecraft:carrot" },
+            { item: "minecraft:beetroot" },
+            { tag: "cdr:dusts/sulfur" },
+            { item: "cavedelight:slam_slice" },
+        ],
+        container: { item: "minecraft:bowl" },
+        cookingtime: 200,
+        experience: 1,
+        recipe_book_tab: "meals",
+        result: { item: "cavedelight:toxic_soup" },
+    }).id("createdelight:cooking/toxic_soup")
     e.recipes.create.compacting(
         'cavedelight:nutrient_bar',
         [
             'bakeries:flour',
             Fluid.of("createdelight:soya_milk", 50),
-            'alexscaves:sulfur_dust'
+            '#cdr:dusts/sulfur'
         ]
     )
         .heated()

@@ -117,6 +117,10 @@ ServerEvents.tags("item", e => {
     ])
     // 硫磺粒重新加入硫粉 tag，供氧化硫加压配方使用（须在 removeAllTagsFrom 之后）
     e.add("forge:dusts/sulfur", "vintageimprovements:sulfur_chunk")
+    e.add("cdr:dusts/sulfur", [
+        "alexscaves:sulfur_dust",
+        "mynethersdelight:pepper_powder",
+    ])
 })
 
 ServerEvents.tags("fluid", e => {

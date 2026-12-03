@@ -945,7 +945,7 @@
 				item: "man_of_many_planes:economy_plane"
 				type: "item"
 			}]
-			x: 4.0d
+			x: 1.0d
 			y: -1.5d
 		}
 		{
@@ -979,6 +979,102 @@
 			]
 			x: -3.5d
 			y: -1.5d
+		}
+		{
+			dependencies: ["372FB6DF1B0EF6F2"]
+			id: "77C980A0E136119A"
+			tasks: [{
+				id: "7B488A1A43C431BC"
+				item: {
+					Count: 1
+					id: "ia_steampunked:buzzard"
+					tag: {
+						Paint: "white"
+					}
+				}
+				type: "item"
+			}]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["77C980A0E136119A"]
+			id: "2D470171484A61DB"
+			subtitle: "这是一会要用到的妙妙工具"
+			tasks: [{
+				id: "4C7A4723FF531154"
+				item: {
+					Count: 1
+					id: "itemfilters:or"
+					tag: {
+						RepairCost: 0
+						display: {
+							Name: "{\"text\":\"秃鹫的特色配件\"}"
+						}
+						items: [
+							{
+								Count: 1b
+								id: "ia_steampunked:gun_turret"
+							}
+							{
+								Count: 1b
+								id: "ia_steampunked:bomb_bay"
+							}
+							{
+								Count: 1b
+								id: "ia_steampunked:extra_seat"
+							}
+							{
+								Count: 1b
+								id: "ia_steampunked:extra_lava_tank"
+							}
+							{
+								Count: 1b
+								id: "ia_steampunked:storage_crate"
+							}
+							{
+								Count: 1b
+								id: "ia_steampunked:closed_cab"
+							}
+							{
+								Count: 1b
+								id: "ia_steampunked:spout_turbo"
+							}
+							{
+								Count: 1b
+								id: "ia_steampunked:pontoons"
+							}
+							{
+								Count: 1b
+								id: "ia_steampunked:dash_ornament_frogport"
+							}
+							{
+								Count: 1b
+								id: "ia_steampunked:dash_ornament_kiwi"
+							}
+							{
+								Count: 1b
+								id: "ia_steampunked:dash_ornament_snail"
+							}
+							{
+								Count: 1b
+								id: "ia_steampunked:dash_ornament_smart_observer"
+							}
+							{
+								Count: 1b
+								id: "ia_steampunked:cartridge"
+							}
+							{
+								Count: 1b
+								id: "ia_steampunked:bomb"
+							}
+						]
+					}
+				}
+				type: "item"
+			}]
+			x: 4.0d
+			y: -3.0d
 		}
 	]
 	title: "&e来去自由！"
