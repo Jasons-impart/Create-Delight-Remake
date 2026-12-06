@@ -34,7 +34,7 @@ ServerEvents.recipes(e => {
             "#createdelight:silverfish_meat",
             "#forge:crops/cabbage"
         ],
-        200, 1.0, "drinks"
+        200, 1.0, "drinks", "minecraft:glass_bottle"
     ).id("dungeonsdelight:monster_cooking/drinks/bloody_mary")
     e.recipes.dungeonsdelight.monster_cooking(
         "dungeonsdelight:silverfish_fried_rice",

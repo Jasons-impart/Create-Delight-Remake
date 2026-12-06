@@ -1,4 +1,48 @@
 ServerEvents.tags("item", e => {
+  const externalShakerBases = {
+    red: [
+      "fruitsdelight:bellini_cocktail",
+      "cosmopolitan:winter_glogg",
+      "farmers_spell:catacombs_wine",
+      "dungeonsdelight:bloody_mary",
+      "youkaishomecoming:kiku",
+      "youkaishomecoming:dassai",
+      "youkaishomecoming:scarlet_mist",
+    ],
+    light_purple: [
+      "ends_delight:chorus_fruit_wine",
+      "farmers_spell:amethyst_tequila",
+    ],
+    gold: [
+      "farmersdelight:apple_cider",
+      "youkaishomecoming:mead",
+      "youkaishomecoming:daiginjo",
+      "youkaishomecoming:tengu_tango",
+    ],
+    yellow: [
+      "farmers_spell:butterbeer",
+    ],
+    green: [
+      "youkaishomecoming:sparrow_sake",
+      "youkaishomecoming:wind_priestesses",
+    ],
+    blue: [
+      "youkaishomecoming:mio",
+      "farmers_spell:ice_venom_wine",
+      "dungeonsdelight:ghastly_spirits",
+    ],
+    white: [
+      "youkaishomecoming:hakutsuru",
+      "youkaishomecoming:kappa_village",
+      "youkaishomecoming:suigei",
+      "youkaishomecoming:full_moons_eve",
+    ],
+  }
+  Object.keys(externalShakerBases).forEach(color => {
+    const items = externalShakerBases[color].filter(id => Item.exists(id))
+    e.add("kaleidoscope_tavern:cocktail_ingredient_" + color, items)
+  })
+
   e.add("c:hidden_from_recipe_viewers", "kaleidoscope_tavern:vinegar")
   // 瓶酒和果汁桶不是食物，需要材料白名单才能承载并传递 QF 品质。
   e.add("quality_food:material_whitelist", [
