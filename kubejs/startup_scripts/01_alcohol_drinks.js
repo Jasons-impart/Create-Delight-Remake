@@ -1,4 +1,38 @@
 // priority: 1100
+// 基液、第三档伴随效果及无 CGT 时的回退酒液颜色来自森罗果酿 1.0.2。
+const fruitBrewUsesCgt = Platform.isLoaded("creategearsandtavern")
+global.CDKaleidoscopeFruitBrewDrinks = Platform.isLoaded("kaleidoscope_fruit_brew") ? [
+    ["apple_cider", 0xffe471, ["minecraft:absorption"], "kaleidoscope_fruit_brew:apple_juice"],
+    ["bayberry_wine", 0x841843, ["fruitsdelight:leaf_piercing"]],
+    ["blueberry_wine", 0x4f1e85, ["fruitsdelight:brightening", "minecraft:night_vision"]],
+    ["cranberry_wine", 0xdf5458, ["fruitsdelight:shrinking"]],
+    ["durian_wine", 0xdeae00, ["fruitsdelight:alienating", "fruitsdelight:suspicious_smell"]],
+    ["fig_wine", 0xf2ac38, ["fruitsdelight:digesting"]],
+    ["glowberry_wine", 0xf1be5d, ["minecraft:glowing"], "kaleidoscope_tavern:glow_berries_juice"],
+    ["hamimelon_wine", 0xffcd71, ["minecraft:health_boost"]],
+    ["hawberry_wine", 0xbf1d1d, ["fruitsdelight:appetizing"]],
+    ["kiwi_wine", 0x89d90d, ["fruitsdelight:cycling"]],
+    ["lemon_wine", 0xdba40e, ["minecraft:haste", "fruitsdelight:refreshing"]],
+    ["lychee_wine", 0xd192bc, ["minecraft:strength"]],
+    ["mango_wine", 0xff8200, ["minecraft:strength", "fruitsdelight:rage_aura"]],
+    ["mangosteen_wine", 0xc05375, ["fruitsdelight:sliding"]],
+    ["orange_wine", 0xf2ac52, ["minecraft:regeneration", "fruitsdelight:recovering"]],
+    ["peach_wine", 0xdd5e4b, ["fruitsdelight:heal_aura"]],
+    ["pear_wine", 0xd5d279, ["fruitsdelight:lozenge"]],
+    ["persimmon_wine", 0xe15f1e, ["fruitsdelight:astringent"]],
+    ["pineapple_wine", 0xd49600, ["minecraft:speed", "fruitsdelight:sweetening"]],
+    ["tequila", 0x5daf8d, ["minecraft:regeneration"], "kaleidoscope_fruit_brew:cactus_juice"]
+].map(entry => ({
+    item: "kaleidoscope_fruit_brew:" + entry[0],
+    fluid: fruitBrewUsesCgt ? null : "createdelight:kaleidoscope_fruit_brew_" + entry[0],
+    amount: 250,
+    container: "kaleidoscope_tavern:empty_bottle",
+    color: fruitBrewUsesCgt ? undefined : entry[1],
+    cgt: fruitBrewUsesCgt,
+    tavernEffects: entry[2],
+    juice: entry[3] || "kaleidoscope_fruit_brew:" + entry[0].replace(/_wine$/, "_juice")
+})) : []
+
 // 酒类统一清单：颜色取物品贴图中的酒体主色，可直接手动调整 color。
 // color 只用于本包新增的纯流体；已有原生流体保持原注册。
 global.CDAlcoholDrinks = [
@@ -69,7 +103,7 @@ global.CDAlcoholDrinks = [
             {"effect": "minecraft:haste", "duration": 900, "amplifier": 2}
         ]},
     {"item": "youkaishomecoming:scarlet_mist", "fluid": "youkaishomecoming:scarlet_mist", "amount": 250, "container": "minecraft:glass_bottle"}
-]
+].concat(global.CDKaleidoscopeFruitBrewDrinks)
 
 // 已移除获取方式的原生葡萄酒仅保留注册 ID，不再接入酒类适配。
 global.CDRemovedWineCups = [

@@ -1,0 +1,13 @@
+name = "Kaleidoscope Fruit Brew"
+filename = "kaleidoscope_fruit_brew_forge_1.20.1-1.0.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "faae8ba49d188237ac02858aa237d8e7f3efd7a6"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8381689
+project-id = 1529404

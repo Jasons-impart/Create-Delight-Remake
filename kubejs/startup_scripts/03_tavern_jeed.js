@@ -63,4 +63,9 @@ StartupEvents.postInit(() => {
                 .registerDrinkEffect("kaleidoscope_tavern:" + drink, sourceEffect, signatureBase)
         })
     })
+    global.CDKaleidoscopeFruitBrewDrinks.forEach(drink => {
+        drink.tavernEffects.forEach(effect => {
+            global.CDStartupJavaClasses.$TavernJeedRecipes.registerDrinkEffect(drink.item, effect, true)
+        })
+    })
 })

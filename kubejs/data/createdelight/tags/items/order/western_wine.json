@@ -184,6 +184,86 @@
     {
       "id": "irons_spellbooks:fire_ale",
       "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:apple_cider",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:bayberry_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:blueberry_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:cranberry_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:durian_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:fig_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:glowberry_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:hamimelon_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:hawberry_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:kiwi_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:lemon_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:lychee_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:mango_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:mangosteen_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:orange_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:peach_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:pear_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:persimmon_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:pineapple_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_fruit_brew:tequila",
+      "required": false
     }
   ]
 }
