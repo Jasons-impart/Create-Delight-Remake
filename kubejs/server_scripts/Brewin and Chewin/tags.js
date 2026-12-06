@@ -5,3 +5,7 @@ ServerEvents.tags("minecraft:block", e => {
         "#forge:ice_cream_block"
     ])
 })
+
+ServerEvents.tags("item", e => {
+    e.add("create:upright_on_belt", ["brewinandchewin:tankard"])
+})
