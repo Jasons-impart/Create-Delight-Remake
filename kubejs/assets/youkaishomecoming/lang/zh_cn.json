@@ -1,4 +1,6 @@
 {
+  "advancements.youkaishomecoming.advancements.main.passed_out.description": "喝下普通品质的酒，获得醉酒 IV",
+  "effect.youkaishomecoming.drunk.description": "普通、铁、金、钻品质的酒分别给予醉酒 IV、III、II、I。醉酒每级增加 1 点攻击伤害，等级越高，镜头摇晃和行走偏移越明显。续杯按较高等级及其时长结算，同级取较长时长。醉酒期间无法饮用清醒饮品。",
   "item.youkaishomecoming.onigili": "蔬菜饭团",
   "block.youkaishomecoming.wild_black_grape": "野生针叶林红葡萄",
   "item.youkaishomecoming.flesh_roll": "怪肉手握寿司",
