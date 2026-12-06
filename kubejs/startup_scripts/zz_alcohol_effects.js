@@ -8,7 +8,8 @@ ItemEvents.modification(event => {
         if (!Item.exists(drink.item)) return
         global.CDStartupJavaClasses.$AlcoholDrinks.registerFluid(drink.fluid)
         event.modify(drink.item, item => {
-            global.CDStartupJavaClasses.$AlcoholDrinks.registerDrink(drink.item, 2000, 0)
+            global.CDStartupJavaClasses.$AlcoholDrinks.registerDrink(
+                drink.item, global.CDStartupJavaClasses.$AlcoholDrinks.STANDARD_DURATION)
             if (drink.tooltipEffects) drink.tooltipEffects.forEach(effect => {
                 global.CDStartupJavaClasses.$AlcoholDrinks.registerTooltipEffect(
                     drink.item, effect.effect, effect.duration, effect.amplifier)

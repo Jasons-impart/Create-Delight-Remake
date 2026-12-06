@@ -1,14 +1,14 @@
 # 通用酒瓶流体能力与森罗酒桶自动化计划
 
-> Core 已合入 `1.20.1`（`f21e1e4`），整合包已同步子模块指针和 Packwiz 成品 JAR。
-> 2026-11-21 建立，2026-11-22 修订。
+> 2026-11-22 的 Core 改动已合入 `1.20.1`（`f21e1e4`），整合包已同步该版本的子模块指针和 Packwiz 成品 JAR。
+> 2026-11-21 建立，2026-11-22 修订，2026-12-05 更新验收状态。
 > 关联计划见[酿造分工与森罗酒馆适配](kaleidoscope-tavern-alcohol-integration-plan.md)。
 
 ## 目标与已确认事实
 
 KJS 显式登记固定瓶装酒与包内已有酒液的对应关系。CDC 在森罗酒桶初酿完成后，把已登记的外部成品存为对应流体，再通过 CGT 的现有接入点提供管道出料。管道和水龙头共用一个成品流体罐。固定酒瓶的标准流体能力复用同一份登记数据，可独立实施。
 
-以下事实已通过脚本、源码与本地 JAR 字节码核对，运行时验收待实施后进行。
+以下事实已通过脚本、源码与本地 JAR 字节码核对。运行时验收记录见[实施阶段和验收](#五实施阶段和验收)。
 
 - 森罗酒馆 `1.2.0` 将成品保存为物品份数并清空输入流体。CDC 当前延迟到初酿完成后才生成可取成品。
 - Create Gears and Tavern（CGT）`1.2.0` 的 `CGTKaleidoscopeBarrelFluids.getVisibleFluid()` 先查自己的饮品目录，再用 `DrinkFluidConversions.fromItem()` 转换。后者按 `drinkId` 从 `CGTFluids` 取 CGT 自己的流体。CGT 在 `FLUID_TYPES` 注册阶段生成对应流体并冻结目录，事后单加物品映射无法补齐流体注册。
@@ -68,12 +68,12 @@ global.CDAlcoholDrinks.forEach(drink => {
 - 空闲时使用原输入罐，初酿中隐藏成品。成品对外只排液，支持任意 mB 与精确 NBT/品质匹配。模拟只读，执行后保存并同步实际余量。
 - 部分抽取后的余量留在成品罐中。流体模式直接扣罐内实际 mB，覆盖 CGT 原有通过静态 `VIRTUAL_DRAIN_REMAINDER` 按 250 mB 逐瓶扣减的路径。
 
-### 水龙头、地面容器与置物台
+### 水龙头与地面容器
 
 - 保留当前批次的原成品单件模板和允许容器，龙头不需要全局反查“这个流体属于哪一瓶酒”。
-- 先验证容器、完整单份液量和接收容量，再原子提交扣液、耗容器和交付。失败不扣料、不掉落溢出物，末瓶品质在清理批次前写入。
+- 装瓶前检查容器和完整的单份酒液，装瓶时扣除一份酒液与一个容器。末瓶品质在清理批次前写入。
 - 成品保留原物品 ID、效果和必要 NBT；品质由当前酒液写入。外部酒不增加森罗 `BrewLevel`；原生酒保持原有瓶器、变体和可放置容器行为。
-- 覆盖原生开阀检查、`extractOneOutput`、放置容器、地面物品及 `TavernTapDepot`，全部使用统一出料服务，保留手动/红石开阀、堆叠空瓶及满缓冲恢复。
+- 原生开阀检查、放置容器和地面物品装瓶均读取同一成品罐。支持手动与红石开阀。
 - 残液不足一瓶时龙头暂停，管道仍可抽取。4,000 mB 抽走 100 mB 后再取 15 瓶，只剩 150 mB，低于第 16 瓶所需的 250 mB。
 
 ### 存档和显示
@@ -102,7 +102,7 @@ CDC 可读取第一节登记，为缺少适用原生能力的固定酒瓶提供�
 
 1. **固定酒液登记与批次选择**。实现 CDC 静态接口、startup facade、现有清单接入、容器校验以及 CGT 原生分支。
 2. **成品库存与存档**。实现初酿结束写入流体、陈酿、旧存档迁移、空库存判断和批次清理。
-3. **统一出料**。改接 CGT/Forge/Create 出液、全部龙头分支、置物台和显示。
+3. **统一出料**。改接 CGT/Forge/Create 出液、原生龙头装瓶和显示。
 4. **独立瓶能力**。复用同一登记实现固定满瓶 handler，验证标准排液、返瓶和品质。
 5. **回归与交付**。执行针对性 GameTest、Java 构建及 Mixin/refmap 检查。重启并确认加载新 JAR 后进行真实游戏验证。
 
@@ -115,7 +115,7 @@ CDC 可读取第一节登记，为缺少适用原生能力的固定酒瓶提供�
 | CGT 原生酒 | 原生酒沿用 `fromItem()` 的流体、变体和瓶器，可放置容器及现有品质行为正确 |
 | 四档品质 | 普通、铁、金、钻在桶内陈酿、管道运输和重新装瓶时一致，品质变化只应用于桶内剩余酒液 |
 | 不同单份量与小量抽液 | 用 100 mB、500 mB 等登记量验证总量与容量边界。验证连续小量抽液、超量请求、NBT 不匹配及堵塞 |
-| 混用出料 | 抽 100 mB、取 15 瓶后剩 150 mB，管道可继续抽余量。验证主/代理部件、允许面、手动/红石和满缓冲恢复 |
+| 混用出料 | 抽 100 mB、取 15 瓶后剩 150 mB，管道可继续抽余量。验证主/代理部件、允许面以及手动与红石开阀 |
 | 批次与存档 | 残液、初酿中、陈酿中、旧物品库存、重载和标签变化、区块卸载及重启时均可恢复正确库存和批次 |
 | 单一库存 | 流体模式无法再经旧输出槽、原生出瓶或 CGT 虚拟成品提取第二份库存；非流体模式可正常取物品 |
 | 独立瓶能力 | 旧瓶没有 `Fluid` NBT 仍报告满瓶。验证两种 drain、模拟、整瓶返容器、单件处理、实排后重复查询、品质传递与已有原生能力 |
@@ -124,12 +124,14 @@ CDC 可读取第一节登记，为缺少适用原生能力的固定酒瓶提供�
 
 2026-11-22 回归使用 Java 17。构建与 refmap 校验通过。补齐 RunicLib，使用 `-I src/test/humidity-regression.gradle` 启动 GameTest，并为旧 CGT JEI 用例复用已存在的空结构。80 项中 78 项通过，酒桶和固定瓶本轮用例均通过。剩余两项分别涉及妖怪归家原生产量断言和 JEI 客户端类在专用服的加载。
 
-整合包隔离专用服加载了哈希一致的重映射 JAR。六款生产配方初酿完成各产 4,000 mB，实际流体转移和 250 mB 整瓶返玻璃瓶均通过。苹果酒抽走 100 mB 后通过置物台取 15 瓶，再将剩余 150 mB 排空。紫颂果酒分别通过红石和玩家交互触发实际龙头。测试日志见 `tmp-opencode/tavern-shared-fluid/`，客户端 Jade 和液面实机复核待补。
+2026-11-22 整合包隔离专用服加载了哈希一致的重映射 JAR。六款生产配方初酿完成各产 4,000 mB，实际流体转移和 250 mB 整瓶返玻璃瓶均通过。当时的置物台方案验证了苹果酒抽走 100 mB 后取 15 瓶，再将剩余 150 mB 排空。紫颂果酒分别通过红石和玩家交互触发实际龙头。测试日志见 `tmp-opencode/tavern-shared-fluid/`。
+
+2026-12-05 用户确认客户端 JEI 配方、Jade 酒桶信息和桶内液面的实机验收已完成，也完成了移除森罗酒馆原生龙头置物台适配后的回归。整合包已同步包含这项移除的 Core `0078c9b` 子模块指针、Packwiz 分发 JAR 和哈希。
 
 ## 主要实现入口和维护边界
 
 - CDC 拟新增 `compat/alcohol/ItemFluidContainers`、`compat/kaleidoscopetavern/` 下的酒液选择、成品库存和统一出料服务、对应的 CGT 酒桶 Mixin，以及独立的固定满瓶 handler。
-- 既有 CDC：`TavernBarrelAccess`、`TavernBarrelBatch`、`TavernQuality`、`TavernTapDepot` 及对应 `BarrelQualityMixin`、`BarrelTapDepotMixin`、`DrinkFluidConversionsMixin`、`BarrelJadeMixin`；Java 注册入口按本模块 AGENTS 执行。
+- 既有 CDC 入口包括 `TavernBarrelAccess`、`TavernBarrelBatch`、`TavernQuality` 及对应 `BarrelQualityMixin`、`DrinkFluidConversionsMixin`、`BarrelJadeMixin`。Java 注册入口按本模块 AGENTS 执行。
 - KJS 在 `startup_scripts/00_java_classes.js` 增加 facade，并新增 startup 登记脚本复用 `01_alcohol_drinks.js`。`Alcohol/{production,recipes}.js` 继续配置酒桶生产与 Create 装排液。
 - CGT 或森罗酒馆升级时复核 Mixin 落点、输入罐与出料能力的路由、原生出料分支和清理时机。固定酒瓶能力随 Forge 的物品栈能力生命周期与 QFF 品质规则复核。
 - 当前实现见 [CDC 品质机制](../../CDC-mod-src/docs/dev-knowledge/quality-food.md#成品罐与固定酒瓶)。
