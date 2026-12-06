@@ -1,7 +1,7 @@
 # 酿造分工与森罗酒馆适配
 
-> 状态：酒类生产和酒桶出料已实现，六款外部酒的服务端回归通过。
-> 更新日期：2026-11-22。本文区分当前实现与后续规划。
+> 状态：酒类生产和酒桶出料已实现。六款外部酒的服务端回归通过，客户端实机验收已完成。
+> 更新日期：2026-12-05。本文区分当前实现与后续规划。
 
 ## 本轮生产归属
 
@@ -52,13 +52,11 @@
 
 主要入口：`kubejs/startup_scripts/{01_alcohol_drinks,02_alcohol_production,registry_fluid}.js`、`kubejs/server_scripts/Alcohol/`、`kubejs/server_scripts/Brewin and Chewin/recipe.js`；CDC 行为见[品质机制](../../CDC-mod-src/docs/dev-knowledge/quality-food.md)。
 
-## 龙头与置物台
+## 龙头取酒
 
-在 `kaleidoscope_tavern:tap` 正下方放置 `create:depot`，置物台上放当前配方要求的容器，再按原生方式开阀（手动或红石）。一次出酒消耗一个容器，产出一瓶对应酒；森罗原生酒使用原配方瓶器，六款外部酒使用玻璃瓶。
+森罗酒馆龙头沿用原生的手动与红石开阀，从放置的容器或掉在地上的容器物品装酒。一次出酒消耗一个容器，产出一瓶对应酒。森罗原生酒使用原配方瓶器，六款外部酒使用玻璃瓶。
 
-单个容器原位变成成品。堆叠容器保留余瓶，成品进入置物台加工缓冲，可由漏斗等提取；已有成品不阻止继续出酒，相同酒、品质及 NBT 的产物可叠加，也可使用空槽。仅当缓冲无法完整容纳下一瓶时暂停，释放一个兼容位置后即可继续，无需清空缓冲。初酿未完成、容器错误、出酒前容器被换走或缓冲堵塞时不消耗容器和酒。继续使用原生逐瓶出酒入口，保留品质、原效果和末瓶清理。
-
-实现位于 CDC `compat/kaleidoscopetavern/TavernTapDepot` 与 `mixin/kaleidoscopetavern/BarrelTapDepotMixin`；这是本轮明确追加的龙头适配，其他已取消的自动化规划仍不恢复。已补充单瓶、堆叠、错误容器、缓冲提取及阻塞、初酿禁取、品质、保存重进及原生地面容器回归用例；Java 17 构建与 refmap 校验通过，GameTest 仍在读取 Mixin 配置资源时启动失败，用例未执行。手动与红石开阀待游戏内验证，首轮日志位于 `tmp-opencode/tap-depot/`，连续缓冲修订日志位于 `tmp-opencode/tap-depot-buffer/`。
+2026-12-05 本地移除了 `kaleidoscope_tavern:tap` 对 `create:depot` 的适配，用户确认已完成回归。早期置物台适配的测试日志位于 `tmp-opencode/tap-depot/` 和 `tmp-opencode/tap-depot-buffer/`。见[出料方案验收](kaleidoscope-tavern-external-fluid-output-plan.md#五实施阶段和验收)。
 
 按 2026-11-22 修订方案，KJS 显式登记酒瓶与包内现有酒液，CDC 通过 CGT 酒桶的出液入口接入成品罐。管道按毫升排液，龙头按整瓶提取。固定酒瓶的 Forge 流体能力复用同一份登记。整合包已配套更新合入 `1.20.1` 的 Core。见[通用酒瓶流体能力与森罗酒桶自动化计划](kaleidoscope-tavern-external-fluid-output-plan.md)。
 
@@ -75,6 +73,6 @@
 ## 验证与交付
 
 - JS 语法、JSON、配方材料／容量／颜色与白名单静态检查通过；Java 17 `clean build` 及 Mixin refmap 校验通过，首轮日志放在 `tmp-opencode/tavern-production/`，显式配方与等待撤回修订的日志放在 `tmp-opencode/tavern-production-revision/`，均位于构建目录外。
-- 保留普通酵母原料满额产出与开关盖、外部酒批次存档、恶魂四倍材料／容器／品质、烈焰麦酒余物 GameTest，删除缺酵母等待断言；首轮迁移两次在 Mixin 启动时无法读取配置资源，尚未执行，不能记为通过。资源及 JAR 校验正常，具体诊断见 CDC 品质机制实现记录。
-- 2026-11-22 使用整合包隔离专用服验证了六款外部酒的投料、4,000 mB 成品、部分排液、整瓶能力和龙头；GameTest 覆盖旧批次迁移、品质、陈酿和余量存档。客户端 JEI、Jade 及液面实机复核待补，见[出料方案验收](kaleidoscope-tavern-external-fluid-output-plan.md#五实施阶段和验收)。
+- 保留普通酵母原料满额产出与开关盖、外部酒批次存档、恶魂四倍材料／容器／品质、烈焰麦酒余物 GameTest，删除缺酵母等待断言。首轮两次测试均因 Mixin 启动时无法读取配置资源而中止。资源及 JAR 校验正常，具体诊断见 CDC 品质机制实现记录。
+- 2026-11-22 使用整合包隔离专用服验证了六款外部酒的投料、4,000 mB 成品、部分排液、整瓶能力和龙头。GameTest 覆盖旧批次迁移、品质、陈酿和余量存档。客户端实机验收已完成，见[出料方案验收](kaleidoscope-tavern-external-fluid-output-plan.md#五实施阶段和验收)。
 - CDC 兼容、B&C 调整、七酒迁移、强化苹果酒退出沿用现有功能分支。Core 已合入 `1.20.1`，父仓在同一提交更新子模块指针、打包 JAR 和 Packwiz 哈希。
