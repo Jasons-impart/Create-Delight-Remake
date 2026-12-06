@@ -52,11 +52,15 @@ StartupEvents.postInit(() => {
         "sauvignon_blanc_dry_white", "sherry", "sunset_glow", "sweet_berry_wine",
         "vodka", "whiskey", "wine"
     ]
+    const hasUnifiedDrunk = Platform.isLoaded("youkaishomecoming")
     Object.keys(drinkEffects).forEach(drink => {
         const signatureBase = bottleDrinks.includes(drink)
         drinkEffects[drink].forEach(effect => {
+            const sourceEffect = hasUnifiedDrunk && drink !== "vinegar" && effect === "kaleidoscope_tavern:slightly_tipsy"
+                ? "youkaishomecoming:drunk"
+                : effect
             global.CDStartupJavaClasses.$TavernJeedRecipes
-                .registerDrinkEffect("kaleidoscope_tavern:" + drink, effect, signatureBase)
+                .registerDrinkEffect("kaleidoscope_tavern:" + drink, sourceEffect, signatureBase)
         })
     })
 })

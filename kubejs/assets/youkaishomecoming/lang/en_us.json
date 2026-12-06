@@ -1,4 +1,6 @@
 {
+  "advancements.youkaishomecoming.advancements.main.passed_out.description": "Drink a normal-quality alcoholic drink to gain Drunk IV",
+  "effect.youkaishomecoming.drunk.description": "Normal, Iron, Gold, and Diamond quality drinks grant Drunk IV, III, II, and I, respectively. Each level adds 1 attack damage. Higher levels cause stronger camera sway and sideways drift. When you drink again, the higher level determines both the level and duration. At the same level, the longer duration applies. You cannot have a sobering drink while drunk.",
   "advancements.youkaishomecoming.advancements.main.coffea.description": "Plant Coffea",
   "advancements.youkaishomecoming.advancements.main.coffea.title": "Needs Nutrition Coffea",
   "advancements.youkaishomecoming.advancements.main.redbean.description": "Plant Red Bean on Coarse Dirt",
