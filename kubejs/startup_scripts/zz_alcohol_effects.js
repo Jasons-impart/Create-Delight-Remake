@@ -1,12 +1,13 @@
 // priority: -100
-// CDC 统一完成饮用；FoodBuilder 只配置食品条目，避免原生与公共钩子重复叠加。
+// 森罗瓶酒在酒效入口结算，其他酒由 CDC 通用饮用钩子处理。
 ItemEvents.modification(event => {
     if (!Platform.isLoaded("youkaishomecoming")) return
 
 
     global.CDAlcoholDrinks.forEach(drink => {
-        if (!Item.exists(drink.item)) return
+        if (!Item.exists(drink.item) || drink.cgt) return
         global.CDStartupJavaClasses.$AlcoholDrinks.registerFluid(drink.fluid)
+        if (drink.tavernEffects) return
         event.modify(drink.item, item => {
             global.CDStartupJavaClasses.$AlcoholDrinks.registerDrink(
                 drink.item, global.CDStartupJavaClasses.$AlcoholDrinks.STANDARD_DURATION)
