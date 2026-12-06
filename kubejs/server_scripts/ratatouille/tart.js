@@ -1,11 +1,11 @@
 ServerEvents.recipes(e => {
-  const {vintageimprovements, create} = e.recipes
+  const {vintageimprovements, create, bakeries} = e.recipes
 
   remove_recipes_id(e, [
     "bakeries:raw_egg_tart",
     "bakeries:dough_crafting_table/egg_tart_shell"
   ])
-  e.recipes.bakeries.dough_crafting_table("bakeries:egg_tart_shell", "createdelight:puff_pastry", 3)
+  bakeries.dough_crafting_table("bakeries:egg_tart_shell", "createdelight:puff_pastry", 3)
     .id("createdelight:dough_crafting_table/egg_tart_shell")
   create.mixing(
     Fluid.of("createdelight:egg_tart_fluid", 1000),

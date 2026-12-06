@@ -7,15 +7,16 @@ ServerEvents.tags("item", e => {
 })
 ServerEvents.recipes(e => {
     //竹子制作纸张
+    const { create, vintageimprovements } = e.recipes
     e.replaceInput({id: "minecraft:paper"}, "minecraft:sugar_cane", 'minecraft:bamboo')
     //待发酵的纸浆
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createdelight:unfermented_paper_pulp", 1000), 
         [
             'minecraft:bamboo',
             Fluid.of("minecraft:water", 1000)
         ]).heated().id("createdelight:mixing/unfermented_paper_pulp")
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createdelight:unfermented_paper_pulp", 500),
         [
             "#forge:papers_raw_material",
@@ -45,7 +46,7 @@ ServerEvents.recipes(e => {
     //   })
     //     .id("createdelight:turning/paper_pulp")
     //未完成的纸
-    e.recipes.vintageimprovements.vacuumizing(
+    vintageimprovements.vacuumizing(
         [
             "createdelight:incomplete_paper",
             Fluid.of("minecraft:water", 50)
@@ -53,7 +54,7 @@ ServerEvents.recipes(e => {
         Fluid.of("createdelight:paper_pulp", 50)
     ).secondaryFluidOutput(0).heated().id("createdelight:vacuumizing/incomplete_paper")
     //纸
-    e.recipes.create.pressing(
+    create.pressing(
         "minecraft:paper",
         "createdelight:incomplete_paper"
     ).id("createdelight:pressing/paper")

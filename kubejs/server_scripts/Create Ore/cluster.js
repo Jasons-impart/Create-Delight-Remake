@@ -1,8 +1,9 @@
 ServerEvents.recipes((event) => {
+  const { createoreexcavation } = event.recipes
   event.remove({ mod: "createoreexcavation", type: "createoreexcavation:vein" })
   event.remove({ mod: "createoreexcavation", type: "createoreexcavation:drilling" })
   //主世界金属矿簇
-  event.recipes.createoreexcavation
+  createoreexcavation
     .vein(
       '{"text": "主世界金属矿簇"}',
       "createdelight:overworld_metal_ore_cluster",
@@ -12,7 +13,7 @@ ServerEvents.recipes((event) => {
     .id("createdelight:overworld_metal_ore_cluster_ore");
 
   //主世界贵金属矿簇
-  event.recipes.createoreexcavation
+  createoreexcavation
     .vein(
       '{"text": "主世界贵金属矿簇"}',
       "createdelight:overworld_noble_metal_ore_cluster",
@@ -22,21 +23,21 @@ ServerEvents.recipes((event) => {
     .id("createdelight:overworld_noble_metal_ore_cluster_ore");
 
   //下界矿簇
-  event.recipes.createoreexcavation
+  createoreexcavation
     .vein('{"text": "下界矿簇"}', "createdelight:nether_ore_cluster")
     .placement(64, 8, 114514)
     .biomeWhitelist("minecraft:is_nether")
     .id("createdelight:nether_ore_cluster");
 
   //月球矿簇
-  event.recipes.createoreexcavation
+  createoreexcavation
     .vein('{"text": "月球矿簇"}', "createdelight:moon_ore_cluster")
     .placement(64, 8, 114514)
     .biomeWhitelist("northstar:moon_biomes")
     .id("createdelight:moon_ore_cluster_ore");
 
   //火星矿簇
-  event.recipes.createoreexcavation
+  createoreexcavation
     .vein('{"text": "火星矿簇"}', "createdelight:mars_ore_cluster")
     .placement(64, 8, 114514)
     .biomeWhitelist("northstar:mars_biomes")
@@ -50,14 +51,14 @@ ServerEvents.recipes((event) => {
   //   .id("createdelight:mars_gemstone_cluster_ore");
 
   //水星矿簇
-  event.recipes.createoreexcavation
+  createoreexcavation
     .vein('{"text": "水星矿簇"}', "createdelight:mercury_ore_cluster")
     .placement(64, 8, 114514)
     .biomeWhitelist("northstar:mercury_biomes")
     .id("createdelight:mercury_ore_cluster_ore");
 
   //金星矿簇
-  event.recipes.createoreexcavation
+  createoreexcavation
     .vein('{"text": "金星矿簇"}', "createdelight:venus_ore_cluster")
     .placement(128, 16, 721)
     .biomeWhitelist("northstar:venus_biomes")
@@ -87,7 +88,7 @@ ServerEvents.recipes((event) => {
     for (let index = 0; index < l; index++) {
       let fluid = Fluid.of(fluidArr[index], baseFluid.amount * fluidAmountMulti[index]);
 
-      event.recipes.createoreexcavation
+      createoreexcavation
         .drilling(
           output,
           veinId,

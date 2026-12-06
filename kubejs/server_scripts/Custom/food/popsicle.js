@@ -46,6 +46,7 @@ Object.entries(solidPopsicleMoldDemolding).forEach(([mold, popsicle]) => {
 })
 
 ServerEvents.recipes(e => {
+    const { create, ratatouille } = e.recipes
     remove_recipes_id(e, [
         "ratatouille:freezing/melon_popsicle_mold_solid",
         "create:mixing/melon_juice",
@@ -77,15 +78,15 @@ ServerEvents.recipes(e => {
     ]
     popsicle_recipe_list.forEach(popsicle => {
         let iner = "ratatouille:popsicle_mold"
-        e.recipes.create.sequenced_assembly(`createdelight:${popsicle[0].split(":")[1]}_mold_filled`, iner, [
-            e.recipes.create.filling(iner, [iner, popsicle[1]]),
-            e.recipes.create.deploying(iner, [iner, "minecraft:stick"]),
+        create.sequenced_assembly(`createdelight:${popsicle[0].split(":")[1]}_mold_filled`, iner, [
+            create.filling(iner, [iner, popsicle[1]]),
+            create.deploying(iner, [iner, "minecraft:stick"]),
         ])
             .loops(1)
             .transitionalItem(iner)
             .id(`createdelight:assembly/${popsicle[0].split(":")[1]}_mold_filled`)
         freezing(e, `createdelight:${popsicle[0].split(":")[1]}_mold_filled`, `createdelight:${popsicle[0].split(":")[1]}_mold_solid`, 200)
-        e.recipes.ratatouille.demolding([popsicle[0], 'ratatouille:popsicle_mold'], `createdelight:${popsicle[0].split(":")[1]}_mold_solid`).id(`createdelight:demolding/${popsicle[0].split(":")[1]}`)
+        ratatouille.demolding([popsicle[0], 'ratatouille:popsicle_mold'], `createdelight:${popsicle[0].split(":")[1]}_mold_solid`).id(`createdelight:demolding/${popsicle[0].split(":")[1]}`)
     })
     let popsicle_recipe_list_2 = [
         ['mynethersdelight:tear_popsicle', "minecraft:ghast_tear"],
@@ -93,21 +94,21 @@ ServerEvents.recipes(e => {
     ]
     popsicle_recipe_list_2.forEach(popsicle => {
         let iner = "ratatouille:popsicle_mold"
-        e.recipes.create.sequenced_assembly(`createdelight:${popsicle[0].split(":")[1]}_mold_filled`, iner, [
-            e.recipes.create.deploying(iner, [iner, popsicle[1]]),
-            e.recipes.create.deploying(iner, [iner, "minecraft:stick"]),
+        create.sequenced_assembly(`createdelight:${popsicle[0].split(":")[1]}_mold_filled`, iner, [
+            create.deploying(iner, [iner, popsicle[1]]),
+            create.deploying(iner, [iner, "minecraft:stick"]),
         ])
             .loops(1)
             .transitionalItem(iner)
             .id(`createdelight:assembly/${popsicle[0].split(":")[1]}_mold_filled`)
         freezing(e, `createdelight:${popsicle[0].split(":")[1]}_mold_filled`, `createdelight:${popsicle[0].split(":")[1]}_mold_solid`, 200)
-        e.recipes.ratatouille.demolding([popsicle[0], 'ratatouille:popsicle_mold'], `createdelight:${popsicle[0].split(":")[1]}_mold_solid`).id(`createdelight:demolding/${popsicle[0].split(":")[1]}`)
+        ratatouille.demolding([popsicle[0], 'ratatouille:popsicle_mold'], `createdelight:${popsicle[0].split(":")[1]}_mold_solid`).id(`createdelight:demolding/${popsicle[0].split(":")[1]}`)
     })
     {
         let iner = "ratatouille:popsicle_mold"
-        e.recipes.create.sequenced_assembly('ratatouille:melon_popsicle_mold_filled', iner, [
-            e.recipes.create.filling(iner, [iner, Fluid.of("create_central_kitchen:melon_juice")]),
-            e.recipes.create.deploying(iner, [iner, "minecraft:stick"]),
+        create.sequenced_assembly('ratatouille:melon_popsicle_mold_filled', iner, [
+            create.filling(iner, [iner, Fluid.of("create_central_kitchen:melon_juice")]),
+            create.deploying(iner, [iner, "minecraft:stick"]),
         ])
             .loops(1)
             .transitionalItem(iner)

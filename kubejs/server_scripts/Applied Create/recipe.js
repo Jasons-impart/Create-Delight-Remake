@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "appliedcreate:me_gearbox",
         "appliedcreate:kinetic_energy_acceptor",
@@ -9,7 +10,7 @@ ServerEvents.recipes(e => {
         "/appliedcreate:.*housing/",
         "/^appliedcreate:.*provider+$/"
     ])
-    e.recipes.create.mechanical_crafting("appliedcreate:andesite_pattern_provider", [
+    create.mechanical_crafting("appliedcreate:andesite_pattern_provider", [
         "AABAA",
         "ABCBA",
         "BCDCB",
@@ -22,7 +23,7 @@ ServerEvents.recipes(e => {
         D: "ae2:pattern_provider",
         E: "createdelight:mechanical_craft_encoder"
     }).id("createdelight:mechanical_crafting/andesite_pattern_provider")
-    e.recipes.create.mechanical_crafting("appliedcreate:brass_pattern_provider", [
+    create.mechanical_crafting("appliedcreate:brass_pattern_provider", [
         "AABAA",
         "ABCBA",
         "BCDCB",

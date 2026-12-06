@@ -19,6 +19,7 @@ ServerEvents.tags("item", e => {
     ])
 })
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "createcafe:mixing/vanilla_tea_mixing2",
         "createcafe:mixing/avocado_tea_mixing3"
@@ -53,7 +54,7 @@ ServerEvents.recipes(e => {
         ["#forge:fruits/coconut", "farmersrespite:black_tea", "createcafe:coconut_tea"],
     ]
     milk_teas.forEach(milk_tea => {
-        e.recipes.create.mixing(
+        create.mixing(
             Fluid.of(milk_tea[2], 500),
             [
                 milk_tea[0],

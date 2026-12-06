@@ -9,6 +9,7 @@ ServerEvents.tags("item", e => {
 })
 
 ServerEvents.recipes(e => {
+    const { bakeries, vintageimprovements, create, kubejs } = e.recipes
     remove_recipes_id(e, [
         "farmersdelight:pie_crust",
         "farmersdelight:integration/create/mixing/pie_crust_from_mixing",
@@ -41,9 +42,9 @@ ServerEvents.recipes(e => {
         "cosmopolitan:farmersdelight/watet_pie"
     ])
     // baking(e, "createdelight:puff_pastry", "farmersdelight:pie_crust", 1, "food", 100)
-    e.recipes.bakeries.dough_crafting_table("createdelight:raw_pie_crust", "createdelight:puff_pastry", 1)
+    bakeries.dough_crafting_table("createdelight:raw_pie_crust", "createdelight:puff_pastry", 1)
         .id("createdelight:dough_crafting_table/raw_pie_crust")
-    e.recipes.vintageimprovements.curving(
+    vintageimprovements.curving(
         'createdelight:raw_pie_crust',
         "createdelight:puff_pastry",
         2
@@ -63,15 +64,15 @@ ServerEvents.recipes(e => {
         let unbake = pie_recipe[1]
         let pie = pie_recipe[2]
         let iner = "farmersdelight:pie_crust"
-        e.recipes.create.sequenced_assembly(unbake, iner, [
-            e.recipes.create.deploying(iner, [iner, ingredient]),
-            e.recipes.create.filling(iner, [iner, Fluid.of("createdelight:egg_yolk", 250)]),
-            e.recipes.create.deploying(iner, [iner, 'minecraft:sugar'])
+        create.sequenced_assembly(unbake, iner, [
+            create.deploying(iner, [iner, ingredient]),
+            create.filling(iner, [iner, Fluid.of("createdelight:egg_yolk", 250)]),
+            create.deploying(iner, [iner, 'minecraft:sugar'])
         ])
             .loops(1)
             .transitionalItem(iner)
             .id("createdelight:sequenced_assembly/" + unbake.split(":")[1])
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             unbake,
             [
                 ingredient,
@@ -94,16 +95,16 @@ ServerEvents.recipes(e => {
         let unbake = sp_pie_recipe[2]
         let pie = sp_pie_recipe[3]
         let iner = "farmersdelight:pie_crust"
-        e.recipes.create.sequenced_assembly(unbake, iner, [
-            e.recipes.create.deploying(iner, [iner, ingredient_0]),
-            e.recipes.create.deploying(iner, [iner, ingredient_1]),
-            e.recipes.create.filling(iner, [iner, Fluid.of("createdelight:egg_yolk", 250)]),
-            e.recipes.create.deploying(iner, [iner, 'minecraft:sugar'])
+        create.sequenced_assembly(unbake, iner, [
+            create.deploying(iner, [iner, ingredient_0]),
+            create.deploying(iner, [iner, ingredient_1]),
+            create.filling(iner, [iner, Fluid.of("createdelight:egg_yolk", 250)]),
+            create.deploying(iner, [iner, 'minecraft:sugar'])
         ])
             .loops(1)
             .transitionalItem(iner)
             .id("createdelight:sequenced_assembly/" + unbake.split(":")[1])
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             unbake,
             [
                 ingredient_0,
@@ -130,16 +131,16 @@ ServerEvents.recipes(e => {
         let unbake = quiche_recipe[2]
         let pie = quiche_recipe[3]
         let iner = "farmersdelight:pie_crust"
-        e.recipes.create.sequenced_assembly(unbake, iner, [
-            e.recipes.create.deploying(iner, [iner, ingredient_0]),
-            e.recipes.create.deploying(iner, [iner, 'trailandtales_delight:cheese_slice']),
-            e.recipes.create.deploying(iner, [iner, ingredient_1]),
-            e.recipes.create.filling(iner, [iner, Fluid.of("createdelight:egg_yolk", 250)]),
+        create.sequenced_assembly(unbake, iner, [
+            create.deploying(iner, [iner, ingredient_0]),
+            create.deploying(iner, [iner, 'trailandtales_delight:cheese_slice']),
+            create.deploying(iner, [iner, ingredient_1]),
+            create.filling(iner, [iner, Fluid.of("createdelight:egg_yolk", 250)]),
         ])
             .loops(1)
             .transitionalItem(iner)
             .id("createdelight:sequenced_assembly/" + unbake.split(":")[1])
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             unbake,
             [
                 ingredient_0,
@@ -163,14 +164,14 @@ ServerEvents.recipes(e => {
         let ingredient = chees_pie_recipe[0]
         let unbake = chees_pie_recipe[1]
         let pie = chees_pie_recipe[2]
-        e.recipes.create.sequenced_assembly(unbake, iner, [
-            e.recipes.create.deploying(iner, [iner, ingredient]),
-            e.recipes.create.deploying(iner, [iner, 'trailandtales_delight:cheese_slice'])
+        create.sequenced_assembly(unbake, iner, [
+            create.deploying(iner, [iner, ingredient]),
+            create.deploying(iner, [iner, 'trailandtales_delight:cheese_slice'])
         ])
             .loops(1)
             .transitionalItem(iner)
             .id("createdelight:sequenced_assembly/" + unbake.split(":")[1])
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             unbake,
             [
                 ingredient,
@@ -185,16 +186,16 @@ ServerEvents.recipes(e => {
 
     {
         let iner = "farmersdelight:pie_crust"
-        e.recipes.create.sequenced_assembly('createdelight:unbake_tarte_lune', iner, [
-            e.recipes.create.deploying(iner, [iner, 'minecraft:allium']),
-            e.recipes.create.deploying(iner, [iner, 'minecraft:cornflower']),
-            e.recipes.create.deploying(iner, [iner, 'farmersdelight:rice']),
-            e.recipes.create.deploying(iner, [iner, 'trailandtales_delight:cheese_slice'])
+        create.sequenced_assembly('createdelight:unbake_tarte_lune', iner, [
+            create.deploying(iner, [iner, 'minecraft:allium']),
+            create.deploying(iner, [iner, 'minecraft:cornflower']),
+            create.deploying(iner, [iner, 'farmersdelight:rice']),
+            create.deploying(iner, [iner, 'trailandtales_delight:cheese_slice'])
         ])
             .loops(1)
             .transitionalItem(iner)
             .id("createdelight:sequenced_assembly/unbake_tarte_lune")
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             'createdelight:unbake_tarte_lune',
             [
                 'minecraft:cornflower',
@@ -209,14 +210,14 @@ ServerEvents.recipes(e => {
 
     {
         let iner = "farmersdelight:pie_crust"
-        e.recipes.create.sequenced_assembly('createdelight:unbake_cherry_cheese_pie', iner, [
-            e.recipes.create.deploying(iner, [iner, 'trailandtales_delight:cherry_petal']),
-            e.recipes.create.deploying(iner, [iner, 'trailandtales_delight:cheese_slice'])
+        create.sequenced_assembly('createdelight:unbake_cherry_cheese_pie', iner, [
+            create.deploying(iner, [iner, 'trailandtales_delight:cherry_petal']),
+            create.deploying(iner, [iner, 'trailandtales_delight:cheese_slice'])
         ])
             .loops(1)
             .transitionalItem(iner)
             .id("createdelight:sequenced_assembly/unbake_cherry_cheese_pie_1")
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             'createdelight:unbake_cherry_cheese_pie',
             [
                 'trailandtales_delight:cherry_petal',
@@ -226,14 +227,14 @@ ServerEvents.recipes(e => {
                 "farmersdelight:pie_crust",
                 "trailandtales_delight:cheese_slice",
             ]).id("createdelight:shapeless/unbake_cherry_cheese_pie_1_manual_only")
-        e.recipes.create.deploying(
+        create.deploying(
             'createdelight:unbake_cherry_cheese_pie',
             [
                 "farmersdelight:pie_crust",
                 'trailandtales_delight:cherry_cheese_slice'
             ]
         ).id("createdelight:sequenced_assembly/unbake_cherry_cheese_pie_2")
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             'createdelight:unbake_cherry_cheese_pie',
             [
                 'trailandtales_delight:cherry_cheese_slice',
@@ -241,28 +242,28 @@ ServerEvents.recipes(e => {
                 "farmersdelight:pie_crust"
             ]).id("createdelight:shapeless/unbake_cherry_cheese_pie_2_manual_only")
         baking(e, 'createdelight:unbake_cherry_cheese_pie', 'trailandtales_delight:cherry_cheese_pie', 1, "food", 200)
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             "trailandtales_delight:cherry_cheese_pie",
             '4x trailandtales_delight:cherry_cheese_pie_slice'
         ).id("createdelight:shapeless/unbake_cherry_cheese_pie")
     }
     {
         let iner = "farmersdelight:pie_crust"
-        e.recipes.create.sequenced_assembly('createdelight:unbake_chocolate_pie', iner, [
-            e.recipes.create.filling(iner, [iner, Fluid.of("create:chocolate", 250)]),
-            e.recipes.create.filling(iner, [iner, Fluid.of("cosmopolitan:cream", 250)])
+        create.sequenced_assembly('createdelight:unbake_chocolate_pie', iner, [
+            create.filling(iner, [iner, Fluid.of("create:chocolate", 250)]),
+            create.filling(iner, [iner, Fluid.of("cosmopolitan:cream", 250)])
         ])
             .loops(1)
             .transitionalItem(iner)
             .id("createdelight:sequenced_assembly/unbake_chocolate_pie_1")
-        e.recipes.create.sequenced_assembly('createdelight:unbake_chocolate_pie', iner, [
-            e.recipes.create.deploying(iner, [iner, "create:bar_of_chocolate"]),
-            e.recipes.create.deploying(iner, [iner, '#forge:cream'])
+        create.sequenced_assembly('createdelight:unbake_chocolate_pie', iner, [
+            create.deploying(iner, [iner, "create:bar_of_chocolate"]),
+            create.deploying(iner, [iner, '#forge:cream'])
         ])
             .loops(1)
             .transitionalItem(iner)
             .id("createdelight:sequenced_assembly/unbake_chocolate_pie_2")
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             'createdelight:unbake_chocolate_pie',
             [
                 "#forge:cream",
@@ -273,15 +274,15 @@ ServerEvents.recipes(e => {
     }
     {
         let iner = "farmersdelight:pie_crust"
-        e.recipes.create.sequenced_assembly('createdelight:unbake_water_pie', iner, [
-            e.recipes.create.deploying(iner, [iner, '#forge:flour']),
-            e.recipes.create.deploying(iner, [iner, 'minecraft:sugar']),
-            e.recipes.create.filling(iner, [iner, Fluid.water(250)])
+        create.sequenced_assembly('createdelight:unbake_water_pie', iner, [
+            create.deploying(iner, [iner, '#forge:flour']),
+            create.deploying(iner, [iner, 'minecraft:sugar']),
+            create.filling(iner, [iner, Fluid.water(250)])
         ])
             .loops(1)
             .transitionalItem(iner)
             .id("createdelight:sequenced_assembly/unbake_water_pie")
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             'createdelight:unbake_water_pie',
             [
                 '#forge:flour',
@@ -293,14 +294,14 @@ ServerEvents.recipes(e => {
             ]).id("createdelight:shapeless/unbake_water_pie_manual_only")
         baking(e, 'createdelight:unbake_water_pie', 'cosmopolitan:water_pie', 1, "food", 200)
     }
-    e.recipes.create.filling(
+    create.filling(
         'bakeries:cream_pumpkin_pie',
         [
             Fluid.of("cosmopolitan:cream", 250),
             'minecraft:pumpkin_pie'
         ]
     ).id("createdelight:filling/cream_pumpkin_pie")
-    e.recipes.create.deploying(
+    create.deploying(
         'bakeries:cream_pumpkin_pie',
         [
             'minecraft:pumpkin_pie',
@@ -316,15 +317,15 @@ ServerEvents.recipes(e => {
         let unbake = fruit_pie_recipe[1]
         let pie = fruit_pie_recipe[2]
         let iner = 'createdelight:puff_pastry'
-        e.recipes.create.sequenced_assembly("4x " + unbake, iner, [
-            e.recipes.create.deploying(iner, [iner, ingredient]),
-            e.recipes.create.deploying(iner, [iner, ingredient]),
-            e.recipes.create.cutting(iner, iner)
+        create.sequenced_assembly("4x " + unbake, iner, [
+            create.deploying(iner, [iner, ingredient]),
+            create.deploying(iner, [iner, ingredient]),
+            create.cutting(iner, iner)
         ])
             .loops(1)
             .transitionalItem(iner)
             .id("createdelight:sequenced_assembly/" + unbake.split(":")[1])
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             "2x " + unbake,
             [
                 ingredient,

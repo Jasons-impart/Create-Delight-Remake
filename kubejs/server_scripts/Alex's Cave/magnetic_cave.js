@@ -1,16 +1,17 @@
 ServerEvents.recipes(e => {
+    const { create, vintageimprovements, create_new_age, createmetallurgy, kubejs } = e.recipes
     remove_recipes_id(e, [
         "alexscaves:seeking_arrow"
     ])
     //粉碎方铅岩获取铁粒和钒粒
-    e.recipes.create.crushing([
+    create.crushing([
         Item.of('minecraft:iron_nugget').withChance(0.15),
         Item.of('vintageimprovements:vanadium_nugget').withChance(0.1)],
         'alexscaves:galena'
     ).id("createdelight:crushing/galena")
 
     //方铅岩再生
-    e.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
         [
             "alexscaves:galena",
             "create_new_age:magnetite_block"
@@ -21,7 +22,7 @@ ServerEvents.recipes(e => {
             "minecraft:iron_nugget"
         ]
     ).heatRequirement("heated").id("createdelight:pressurizing/galena")
-    e.recipes.create.mixing(
+    create.mixing(
         [
             "alexscaves:galena",
             "create_new_age:magnetite_block"
@@ -34,7 +35,7 @@ ServerEvents.recipes(e => {
     ).id("createdelight:mixing/galena")
 
     //方铅岩充能为充能方铅岩
-    e.recipes.create_new_age.energising(
+    create_new_age.energising(
         "alexscaves:galena",
         "alexscaves:energized_galena_neutral",
         20000
@@ -51,14 +52,14 @@ ServerEvents.recipes(e => {
     ).id("createdelight:centrifugation/energized_galena_neutral")
 
     //三种方铅岩粉碎
-    e.recipes.create.crushing([
+    create.crushing([
         Item.of("minecraft:iron_nugget").withChance(0.2),
         Item.of("vintageimprovements:vanadium_nugget").withChance(0.2),
         Item.of("alexscaves:raw_scarlet_neodymium").withChance(0.15)],
         "alexscaves:energized_galena_scarlet"
     ).id("createdelight:crushing/energized_galena_scarlet")
 
-    e.recipes.create.crushing([
+    create.crushing([
         Item.of("minecraft:iron_nugget").withChance(0.2),
         Item.of("vintageimprovements:vanadium_nugget").withChance(0.2),
         Item.of("alexscaves:raw_azure_neodymium").withChance(0.15)],
@@ -66,7 +67,7 @@ ServerEvents.recipes(e => {
     ).id("createdelight:crushing/energized_galena_azure")
 
 
-    e.recipes.create.crushing([
+    create.crushing([
         Item.of("minecraft:iron_nugget").withChance(0.15),
         Item.of("vintageimprovements:vanadium_nugget").withChance(0.3),
         Item.of("alexscaves:raw_scarlet_neodymium").withChance(0.05),
@@ -75,7 +76,7 @@ ServerEvents.recipes(e => {
     ).id("createdelight:crushing/energized_galena_neutral")
 
     //赤汝、青汝合金
-    e.recipes.createmetallurgy.alloying(
+    createmetallurgy.alloying(
         Fluid.of("createdelightcore:molten_scarlet_neodymium", 90),
         [
             Fluid.of("createmetallurgy:molten_iron", 180),
@@ -84,7 +85,7 @@ ServerEvents.recipes(e => {
         ]
     ).heatRequirement("superheated").id("createdelight:alloying/molten_scarlet_neodymium")
 
-    e.recipes.createmetallurgy.alloying(
+    createmetallurgy.alloying(
         Fluid.of("createdelightcore:molten_azure_neodymium", 90),
         [
             Fluid.of("createmetallurgy:molten_iron", 180),
@@ -111,10 +112,10 @@ ServerEvents.recipes(e => {
 
     //配重块
     let iner_3 = "alexscaves:block_of_scarlet_neodymium"
-    e.recipes.create.sequenced_assembly("alexscaves:heavyweight", iner_3,
+    create.sequenced_assembly("alexscaves:heavyweight", iner_3,
         [
-            e.recipes.vintageimprovements.curving(iner_3, iner_3, 2),
-            e.recipes.create.deploying(iner_3, [iner_3, "createmetallurgy:steel_ingot"])
+            vintageimprovements.curving(iner_3, iner_3, 2),
+            create.deploying(iner_3, [iner_3, "createmetallurgy:steel_ingot"])
         ]
     )
         .transitionalItem(iner_3)
@@ -123,10 +124,10 @@ ServerEvents.recipes(e => {
 
     //机铁之心
     let iner_4 = "minecraft:iron_block"
-    e.recipes.create.sequenced_assembly("alexscaves:heart_of_iron", "minecraft:iron_block",
+    create.sequenced_assembly("alexscaves:heart_of_iron", "minecraft:iron_block",
         [
-            e.recipes.vintageimprovements.turning(iner_4, iner_4),
-            e.recipes.create_new_age.energising(iner_4, iner_4, 20000)
+            vintageimprovements.turning(iner_4, iner_4),
+            create_new_age.energising(iner_4, iner_4, 20000)
         ]
     )
         .transitionalItem(iner_4)
@@ -134,7 +135,7 @@ ServerEvents.recipes(e => {
         .id("createdelight:heart_of_iron")
 
     //磁流核
-    e.recipes.kubejs.shaped("alexscaves:telecore", [
+    kubejs.shaped("alexscaves:telecore", [
         "ABC",
         " D ",
         "   "
@@ -149,10 +150,10 @@ ServerEvents.recipes(e => {
 
     //扫描机兵零件
     let iner_5 = "createdelight:steel_sheet"
-    e.recipes.create.sequenced_assembly("alexscaves:notor_gizmo", "createdelight:steel_sheet",
+    create.sequenced_assembly("alexscaves:notor_gizmo", "createdelight:steel_sheet",
         [
-            e.recipes.create.deploying(iner_5, [iner_5, "alexscaves:raw_azure_neodymium"]),
-            e.recipes.create.deploying(iner_5, [iner_5, "alexscaves:raw_scarlet_neodymium"])
+            create.deploying(iner_5, [iner_5, "alexscaves:raw_azure_neodymium"]),
+            create.deploying(iner_5, [iner_5, "alexscaves:raw_scarlet_neodymium"])
         ]
     )
         .transitionalItem(iner_5)
@@ -162,21 +163,21 @@ ServerEvents.recipes(e => {
     e.replaceInput({ id: "create_oppenheimered:deploying/electron_tube_from_notor_gizmo" }, "create:copper_nugget", "create:iron_sheet")
 
     //追踪箭合成
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "alexscaves:seeking_arrow",
         [
             "minecraft:arrow",
             "alexscaves:scarlet_neodymium_ingot"
         ]
     ).id("createdelight:seeking_arrow")
-    e.recipes.create.filling(
+    create.filling(
         'alexscaves:seeking_arrow',
         [
             'minecraft:arrow',
             Fluid.of("createdelightcore:molten_scarlet_neodymium", 10)
         ]
     ).id("createdelight:filling/seeking_arrow")
-    e.recipes.create.mixing(
+    create.mixing(
         "alexscaves:seeking_arrow",
         [
             "minecraft:arrow",
@@ -185,7 +186,7 @@ ServerEvents.recipes(e => {
     ).id("createdelight:mixing/seeking_arrow")
 
     //富铁粘液球
-    e.recipes.create.mixing(
+    create.mixing(
         'alexscaves:ferrouslime_ball',
         [
             'minecraft:slime_ball',
@@ -193,7 +194,7 @@ ServerEvents.recipes(e => {
         ]
     ).id("createdelight:mixing/ferrouslime_ball")
     //富铁粘液
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createdelightcore:ferrouslime", 90),
         [
             Fluid.of("createdelightcore:slime", 90),
@@ -201,28 +202,28 @@ ServerEvents.recipes(e => {
         ]
     ).id("createdelight:mixing/ferrouslime")
     //紫颂黏液
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createdelightcore:chorusslime", 90),
         [
             Fluid.of("createdelightcore:slime", 90),
             '#forge:chorus_fruits'
         ]
     ).id("createdelight:mixing/chorusslime")
-    e.recipes.create.compacting(
+    create.compacting(
         'alexscaves:ferrouslime_ball',
         Fluid.of("createdelightcore:ferrouslime", 90)
     ).id("createdelight:compacting/ferrouslime")
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createdelightcore:ferrouslime", 90),
         'alexscaves:ferrouslime_ball'
     ).heated().id("createdelight:mixing/ferrouslime_melting")
     //磁悬浮组件
     let iner_6 = "createdelight:incomplete_magnetic_mechanism"
-    e.recipes.create.sequenced_assembly('createdelight:magnetic_mechanism', 'vintageimprovements:vanadium_sheet', [
-            e.recipes.create.filling(iner_6, [iner_6, Fluid.of("createdelightcore:ferrouslime", 90)]),
-            e.recipes.create.deploying(iner_6, [iner_6, "alexscaves:scarlet_neodymium_ingot"]),
-            e.recipes.create.deploying(iner_6, [iner_6, "alexscaves:azure_neodymium_ingot"]),
-            e.recipes.create.deploying(iner_6, [iner_6, "alexscaves:tesla_bulb"])
+    create.sequenced_assembly('createdelight:magnetic_mechanism', 'vintageimprovements:vanadium_sheet', [
+            create.filling(iner_6, [iner_6, Fluid.of("createdelightcore:ferrouslime", 90)]),
+            create.deploying(iner_6, [iner_6, "alexscaves:scarlet_neodymium_ingot"]),
+            create.deploying(iner_6, [iner_6, "alexscaves:azure_neodymium_ingot"]),
+            create.deploying(iner_6, [iner_6, "alexscaves:tesla_bulb"])
     ])
         .loops(1)
         .transitionalItem(iner_6)

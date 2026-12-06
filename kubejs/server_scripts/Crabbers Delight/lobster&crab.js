@@ -50,6 +50,7 @@ ServerEvents.tags("item", e => {
     e.remove("forge:milk/milk_bottle", 'crabbersdelight:coconut_milk')
 })
 ServerEvents.recipes(e => {
+    const { farmersdelight } = e.recipes
     remove_recipes_id(e, [
         "alexsmobs:cooked_lobster_tail_campfire",
         "alexsmobs:cooked_lobster_tail_smoke",
@@ -70,7 +71,7 @@ ServerEvents.recipes(e => {
         "crabbersdelight:raw_clam_meat",
         Item.of("crabbersdelight:pearl").withChance(0.5)
     ])
-    e.recipes.farmersdelight.cooking(
+    farmersdelight.cooking(
         [
             "#crabbersdelight:lobster",
             "#crabbersdelight:shrimps",
@@ -79,7 +80,7 @@ ServerEvents.recipes(e => {
             "#forge:cooked_pork"
         ], "crabbersdelight:seafood_gumbo", 1.0, 200, "bowl"
     ).id("createdelight:cooking/seafood_gumbo")
-    e.recipes.farmersdelight.cooking(
+    farmersdelight.cooking(
         "alexsmobs:lobster_tail",
         'alexsmobs:cooked_lobster_tail',
         1.0, 200

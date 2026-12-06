@@ -1,5 +1,6 @@
 ServerEvents.recipes(e => {
     // 移除配方：沉浸式飞机原本配方
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "immersive_aircraft:airship",
         "immersive_aircraft:quadrocopter",
@@ -28,7 +29,7 @@ ServerEvents.recipes(e => {
         .id("createdelight:rotary_cannon_shaped")
 
     // 动力合成器添加：四轴飞行器
-    e.recipes.create.mechanical_crafting("immersive_aircraft:quadrocopter", [
+    create.mechanical_crafting("immersive_aircraft:quadrocopter", [
         "ABA",
         "BCB",
         "ADA"
@@ -52,7 +53,7 @@ ServerEvents.recipes(e => {
     })
     .id("createdelight:gyrodyne")
     // 动力合成器添加：双翼机
-    e.recipes.create.mechanical_crafting("immersive_aircraft:biplane", [
+    create.mechanical_crafting("immersive_aircraft:biplane", [
         "  A  ",
         "  B  ",
         "CCDCC",
@@ -67,7 +68,7 @@ ServerEvents.recipes(e => {
     })
     .id("createdelight:mechanical_crafting/biplane")
     // 动力合成器添加：锅炉
-    e.recipes.create.mechanical_crafting("immersive_aircraft:boiler", [
+    create.mechanical_crafting("immersive_aircraft:boiler", [
         "AAA",
         "ABA",
         "ACA",
@@ -148,7 +149,7 @@ ServerEvents.recipes(e => {
     })
     .id("createdelight:improved_landing_gear_shaped")
     // 新增配方：猩红双翼机
-    e.recipes.create.mechanical_crafting(
+    create.mechanical_crafting(
         'man_of_many_planes:scarlet_biplane',
         [
             " ABA ",
@@ -165,7 +166,7 @@ ServerEvents.recipes(e => {
         })
         .id("man_of_many_planes:scarlet_biplane")
     // 新增配方：经济双翼机
-    e.recipes.create.mechanical_crafting(
+    create.mechanical_crafting(
         'man_of_many_planes:economy_plane',
         [
             "ABC",

@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     let logs = [
         ['vinery:apple_log', 'minecraft:stripped_oak_log'],
         ['vinery:apple_wood', 'minecraft:stripped_oak_wood'],
@@ -6,7 +7,7 @@ ServerEvents.recipes(e => {
         ['vinery:dark_cherry_wood', 'vinery:stripped_dark_cherry_wood']
     ]
     logs.forEach(log => {
-        e.recipes.create.cutting(
+        create.cutting(
             log[1],
             log[0]
         ).id("createdelight:cutting/" + log[0].split(":")[1])

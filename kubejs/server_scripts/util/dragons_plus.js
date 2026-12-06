@@ -1,3 +1,4 @@
 function dragonsPlus(event) {
-    return event.recipes.create_dragons_plus
+    const { create_dragons_plus } = event.recipes
+    return create_dragons_plus
 }

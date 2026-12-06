@@ -10,12 +10,13 @@
  * @param { number } exp 给予的经验，default 0.35
  */
 function brewingAndPouring(event, base, inputs, fluid, output, amount, time, exp) {
+    const { farmersrespite } = event.recipes
     amount = amount || 1000
     time = time || 200
     exp = exp || 0.35
-    event.recipes.farmersrespite.brewing({ fluid: base, count: amount }, inputs, { fluid: fluid, count: amount }, time, exp)
+    farmersrespite.brewing({ fluid: base, count: amount }, inputs, { fluid: fluid, count: amount }, time, exp)
         .id(`createdelight:brewing/${output.split(":")[1]}_from_${base.split(":")[1]}`)
-    event.recipes.farmersrespite.kettle_pouring(fluid, output, "minecraft:glass_bottle", 250)
+    farmersrespite.kettle_pouring(fluid, output, "minecraft:glass_bottle", 250)
         .id(`createdelight:pouring/${output.split(":")[1]}_from_${base.split(":")[1]}`)
 }
 
@@ -28,11 +29,12 @@ function brewingAndPouring(event, base, inputs, fluid, output, amount, time, exp
  * @param {number} [amount] 每次倾倒的流体数量（mB），default 250
  */
 function pouring(event, input, fluid, container, amount) {
+    const { farmersrespite, brewinandchewin } = event.recipes
     let ingr = Ingredient.of(input)
     let con = container || "minecraft:glass_bottle"
     amount = amount || 250
-    event.recipes.farmersrespite.kettle_pouring(fluid, input, con, amount)
+    farmersrespite.kettle_pouring(fluid, input, con, amount)
         .id(`createdelight:pouring/${ingr.getFirst().getId().split(":")[1]}`)
-    event.recipes.brewinandchewin.keg_pouring(fluid, input, amount, true, con, false)
+    brewinandchewin.keg_pouring(fluid, input, amount, true, con, false)
         .id(`createdelight:keg_pouring/${ingr.getFirst().getId().split(":")[1]}`)
 }

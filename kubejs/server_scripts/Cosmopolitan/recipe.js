@@ -37,7 +37,7 @@ ServerEvents.recipes(e => {
         "cosmopolitan:tub_injecting"
     ])
 
-    const { kubejs, create, create_new_age, farmersdelight } = e.recipes
+    const { kubejs, create, create_new_age, farmersdelight, minecraft } = e.recipes
     e.replaceInput({ mod: "cosmopolitan" }, "#forge:crops/wheat", "#forge:flour")
     e.replaceInput({ id: "minecraft:paper" }, "cosmopolitan:bagasse", 'minecraft:bamboo')
     // 糖蜜瓶与甜菜汤厨锅配方都是 3x #forge:crops/beetroot，容器不同仍会互相抢配方
@@ -71,15 +71,15 @@ ServerEvents.recipes(e => {
      */
     function make_mixed_ice_cream(e, ice_cream_bowl, ice_cream_sandwich, scoop_1, scoop_2, scoop_3) {
         let iner = "minecraft:bowl"
-        e.recipes.create.sequenced_assembly(ice_cream_bowl, iner, [
-            e.recipes.create.deploying(iner, [iner, scoop_1]),
-            e.recipes.create.deploying(iner, [iner, scoop_2]),
-            e.recipes.create.deploying(iner, [iner, scoop_3])
+        create.sequenced_assembly(ice_cream_bowl, iner, [
+            create.deploying(iner, [iner, scoop_1]),
+            create.deploying(iner, [iner, scoop_2]),
+            create.deploying(iner, [iner, scoop_3])
         ])
             .loops(1)
             .transitionalItem(iner)
             .id(`createdelight:create/sequenced_assembly/${ice_cream_bowl.split(":")[1]}`)
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             ice_cream_bowl,
             [
                 "minecraft:bowl",
@@ -89,17 +89,17 @@ ServerEvents.recipes(e => {
             ]
         ).id(`createdelight:shapeless/${ice_cream_bowl.split(":")[1]}`)
         let iner_1 = "cosmopolitan:wafer"
-            e.recipes.create.sequenced_assembly(`2x ${ice_cream_sandwich}`, iner_1, [
-                e.recipes.create.deploying(iner_1, [iner_1, scoop_1]),
-                e.recipes.create.deploying(iner_1, [iner_1, scoop_2]),
-                e.recipes.create.deploying(iner_1, [iner_1, scoop_3]),
-                e.recipes.create.deploying(iner_1, [iner_1, iner_1]),
-                e.recipes.create.cutting(iner_1, iner_1)
+            create.sequenced_assembly(`2x ${ice_cream_sandwich}`, iner_1, [
+                create.deploying(iner_1, [iner_1, scoop_1]),
+                create.deploying(iner_1, [iner_1, scoop_2]),
+                create.deploying(iner_1, [iner_1, scoop_3]),
+                create.deploying(iner_1, [iner_1, iner_1]),
+                create.cutting(iner_1, iner_1)
             ])
                 .loops(1)
                 .transitionalItem(iner_1)
                 .id(`createdelight:create/sequenced_assembly/${ice_cream_sandwich.split(":")[1]}`)
-            e.recipes.kubejs.shaped(
+            kubejs.shaped(
                 ice_cream_sandwich,
                 [
                     " A ",
@@ -112,7 +112,7 @@ ServerEvents.recipes(e => {
                     D: scoop_3,
                 }
             ).id(`createdelight:shapeless/${ice_cream_sandwich.split(":")[1]}`)
-            e.recipes.kubejs.shapeless(
+            kubejs.shapeless(
                 ice_cream_sandwich,
                 [
                     ice_cream_bowl,
@@ -363,7 +363,7 @@ ServerEvents.recipes(e => {
         Item.of('alexscaves:fiddlehead').withChance(0.25)
     ])
 
-    e.recipes.minecraft.crafting_shapeless(
+    minecraft.crafting_shapeless(
         'cosmopolitan:jelly_roll',
         [
             "bakeries:cut_cake_base",

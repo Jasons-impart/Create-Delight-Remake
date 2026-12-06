@@ -17,7 +17,7 @@ ServerEvents.recipes((event) => {
   });
 
   event.replaceInput({mod: "ae2omnicells"}, "ae2:quartz_glass", "#createdelight:quartz_glass")
-  const { create, vintageimprovements } = event.recipes;
+  const { create, vintageimprovements, kubejs } = event.recipes;
   let i1k = "ae2:cell_component_1k";
   let i4k = "ae2:cell_component_4k";
   let i16k = "ae2:cell_component_16k";
@@ -124,7 +124,7 @@ ServerEvents.recipes((event) => {
    * @param {InputItem_} ingr4 
    */
   function craft_shaped(result, ingr1, ingr2, ingr3, ingr4) {
-    event.recipes.kubejs.shaped(result, [
+    kubejs.shaped(result, [
       "ADA",
       "CBC",
       "ACA"

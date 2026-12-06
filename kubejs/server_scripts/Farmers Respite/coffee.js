@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { create, minecraft, ratatouille } = e.recipes
     remove_recipes_id(e, [
         "create_central_kitchen:mixing/coffee",
         "create_central_kitchen:filling/coffee",
@@ -15,7 +16,7 @@ ServerEvents.recipes(e => {
         "farmersrespite:coffee_beans_sack"
     ])
     // 咖啡
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createdelight:americano_fluid", 1000),
         [
             "createcafe:coffee_grounds",
@@ -25,19 +26,19 @@ ServerEvents.recipes(e => {
         .heated()
         .id("createdelight:mixing/coffee/coffee_mixing")
     // 袋装咖啡豆
-    e.recipes.minecraft.crafting_shapeless(
+    minecraft.crafting_shapeless(
         "farmersrespite:coffee_beans_sack",
         ["9x createcafe:roasted_coffee_beans"]
     )
         .id("createdelight:coffee_beans_sack")
-    e.recipes.minecraft.crafting_shapeless(
+    minecraft.crafting_shapeless(
         "9x createcafe:roasted_coffee_beans",
         ["farmersrespite:coffee_beans_sack"]
     )
         .id("createdelight:coffee_beans")
     //焙烧咖啡豆
     blast_and_smelting(e, 'createcafe:coffee_beans', 'createcafe:roasted_coffee_beans', 0.7, 100)
-    e.recipes.ratatouille.baking(
+    ratatouille.baking(
         "createcafe:roasted_coffee_beans",
         "createcafe:coffee_beans",
         200

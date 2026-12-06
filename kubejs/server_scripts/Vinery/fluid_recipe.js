@@ -34,6 +34,7 @@ function vinery_fluid_ingredient(item) {
 }
 
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     e.forEachRecipe({ type: "vinery:wine_fermentation" }, r => {
         /**
          * @type {Internal.FermentationBarrelRecipe}
@@ -44,9 +45,9 @@ ServerEvents.recipes(e => {
         const resFluidId = `createdelight:${resPath}`
         const resFluid = Fluid.of(resFluidId, 1000)
         const resFluid_250 = Fluid.of(resFluidId, 250)
-        e.recipes.create.filling(res, ["vinery:wine_bottle", resFluid_250])
+        create.filling(res, ["vinery:wine_bottle", resFluid_250])
             .id(`createdelight:filling/${resPath}`)
-        e.recipes.create.emptying(["vinery:wine_bottle", resFluid_250], res)
+        create.emptying(["vinery:wine_bottle", resFluid_250], res)
             .id(`createdelight:emptying/${resPath}`)
         pouring(e, res, resFluid.id, "vinery:wine_bottle")
 
@@ -73,13 +74,13 @@ ServerEvents.recipes(e => {
         // console.log(`res: ${recipe.getResultItem(null).id}`)
         // console.log(`ingr: ${recipe.ingredients.get(0).stacks.toString()}`)
     })
-    e.recipes.create.pressing("2x vinery:apple_mash", "minecraft:apple")
+    create.pressing("2x vinery:apple_mash", "minecraft:apple")
         .id("createdelight:pressing/apple_mash")
-    e.recipes.create.compacting(Fluid.of("createdelight:apple_juice", 250), "vinery:apple_mash")
+    create.compacting(Fluid.of("createdelight:apple_juice", 250), "vinery:apple_mash")
         .id("createdelight:compacting/apple_juice")
-    e.recipes.create.filling("vinery:apple_juice", ["vinery:wine_bottle", Fluid.of("createdelight:apple_juice", 250)])
+    create.filling("vinery:apple_juice", ["vinery:wine_bottle", Fluid.of("createdelight:apple_juice", 250)])
         .id("createdelight:filling/apple_juice")
-    e.recipes.create.emptying(["vinery:wine_bottle", Fluid.of("createdelight:apple_juice", 250)], "vinery:apple_juice")
+    create.emptying(["vinery:wine_bottle", Fluid.of("createdelight:apple_juice", 250)], "vinery:apple_juice")
         .id("createdelight:emptying/apple_juice")
     pouring(e, 'vinery:apple_juice', "createdelight:apple_juice", "vinery:wine_bottle", 250)
 })

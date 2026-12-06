@@ -1,5 +1,6 @@
 ServerEvents.recipes(e => {
 
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "create_oppenheimered:mixing/sulfuric_acid",
         "create_oppenheimered:filling/acid_radrook",
@@ -29,7 +30,7 @@ ServerEvents.recipes(e => {
 
 
     //粉碎珍珠出海洋玻璃碎片
-    e.recipes.create.crushing([
+    create.crushing([
         "3x alexscaves:sea_glass_shards",
         Item.of("alexscaves:sea_glass_shards", 3).withChance(0.5)], "alexscaves:pearl")
         .id("createdelight:crushing/pearl")

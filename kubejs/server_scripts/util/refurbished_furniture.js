@@ -6,6 +6,7 @@
  * @param { number } count 
  */
 function combination(event, inputs, output, count) {
+    const { create } = event.recipes
     let recipe = {
         type: "refurbished_furniture:cutting_board_combining",
         count: count,
@@ -18,18 +19,18 @@ function combination(event, inputs, output, count) {
     event.custom(recipe).id(`refurbished_furniture:combining/${output.split(":")[1]}`)
     //增加机动兼容
     if (inputs.length == 2)
-        event.recipes.create.deploying(output, inputs)
+        create.deploying(output, inputs)
             .id(`createdelight:deploying/${output.split(":")[1]}`)
     else if (inputs.length > 2) {
         let deploy_list = []
         for (let index = 1; index < inputs.length; index++) {
             let ingr = inputs[index];
-            deploy_list.push(event.recipes.create.deploying(inputs[0], [inputs[0], ingr]))
+            deploy_list.push(create.deploying(inputs[0], [inputs[0], ingr]))
         }
         let trans = Item.of(`createdelight:incomplete_${output.split(":")[1]}`)
         if (trans.isEmpty())
             trans = inputs[0]
-        event.recipes.create.sequenced_assembly(output, inputs[0], deploy_list)
+        create.sequenced_assembly(output, inputs[0], deploy_list)
         .loops(1)
         .transitionalItem(trans)
         .id(`createdelight:sequenced_assembly/${output.split(":")[1]}`)
@@ -46,9 +47,10 @@ function combination(event, inputs, output, count) {
  * @param { number } time // defult 1200 ticks
  */
 function baking(event, input, output, count, category, time) {
+    const { ratatouille } = event.recipes
     event.custom({ type: "refurbished_furniture:oven_baking", category: category, ingredient: { item: input }, result: { count: count, item: output }, time: time })
         .id(`createdelight:baking/${output.split(":")[1]}_from_${input.split(":")[1]}`)
-    event.recipes.ratatouille.baking(Item.of(output, count), input)
+    ratatouille.baking(Item.of(output, count), input)
         .processingTime(time || 200)
         .id(`createdelight:baking/${output.split(":")[1]}`)
 }

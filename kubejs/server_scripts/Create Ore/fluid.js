@@ -1,20 +1,21 @@
 ServerEvents.recipes(e => {
-    e.recipes.createoreexcavation.vein(
+    const { createoreexcavation } = e.recipes
+    createoreexcavation.vein(
         '{"text": "可可原浆"}',
         "ratatouille:cocoa_liquor_bucket")
         .placement(128, 8, 1919810)
         .biomeWhitelist("createdelight:has_cocoa_liquor")
         .id("createdelight:cocoa_liquor_vein")
-    e.recipes.createoreexcavation.vein(
+    createoreexcavation.vein(
         '{"text": "蜂蜜"}',
         "create:honey_bucket")
         .placement(128, 8, 114514)
         .biomeWhitelist("createdelight:has_honey")
         .id("createdelight:honey_vein")
-    e.recipes.createoreexcavation.extracting(Fluid.of("ratatouille:cocoa_liquor", 100), "createdelight:cocoa_liquor_vein", 100)
+    createoreexcavation.extracting(Fluid.of("ratatouille:cocoa_liquor", 100), "createdelight:cocoa_liquor_vein", 100)
         .stress(1024)
         .id("createdelight:cocoa_liquor_extract")
-    e.recipes.createoreexcavation.extracting(Fluid.of("create:honey", 100), "createdelight:honey_vein", 100)
+    createoreexcavation.extracting(Fluid.of("create:honey", 100), "createdelight:honey_vein", 100)
         .stress(1024)
         .fluid(Fluid.of("the_bumblezone:sugar_water_still", 250))
         .id("createdelight:honey_extract")
