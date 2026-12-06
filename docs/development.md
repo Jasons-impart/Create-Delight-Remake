@@ -21,6 +21,7 @@
 - 使用 let 和 const 声明变量和常量，不要使用 var。
 
 ### 代码内容
+- 在 `ServerEvents.recipes` 回调及接收配方事件的辅助函数内部，统一在函数体顶部用 `const { create, kubejs, ... } = e.recipes`（或 `event.recipes`）解构实际用到的配方命名空间后直接调用（如 `create.mixing(...)`），精简 `e.recipes.xxx` 前缀；禁止在脚本顶层解构或全局缓存，事件本体方法（`e.remove`、`e.custom`、`e.shaped` 等）保持通过事件对象调用。
 - ResourceLocation 中严禁包含大写字母和其他无效字符。
 - 所有自定义配方都应该配有有意义的 id，配方 id 命名空间使用 createdelight。
 - 小刀的配方应当使用 cutting 函数增加，其会将 tetra 的模块化刀的配方一并加入。
