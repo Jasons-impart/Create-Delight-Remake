@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { kubejs } = e.recipes
     remove_recipes_id(e, [
         "culturaldelights:cutting/raw_calamari",
         "culturaldelights:cutting/raw_calamari_from_glowsquid",
@@ -17,7 +18,7 @@ ServerEvents.recipes(e => {
         "culturaldelights:chicken_roll"
     ])
     e.replaceInput({id: "culturaldelights:cooking/eggplant_parmesan"}, "#forge:milk", "#forge:cheese")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "createdelight:raw_empanada",
         [
             "2x culturaldelights:corn_dough",
@@ -45,7 +46,7 @@ ServerEvents.recipes(e => {
             "minecraft:green_dye"
     ])
     //饭团
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "2x culturaldelights:rice_ball",
         [
             "minecraft:dried_kelp",

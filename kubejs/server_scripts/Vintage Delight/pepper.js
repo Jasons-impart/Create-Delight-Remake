@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { kubejs, farmersdelight } = e.recipes
     remove_recipes_id(e, [
         "farmersrespite:cooking/blazing_chili"
     ])
@@ -6,7 +7,7 @@ ServerEvents.recipes(e => {
     e.replaceInput({ id: "culturaldelights:cooking/spicy_curry" }, "farmersdelight:tomato_sauce", "#mynethersdelight:hot_spice")
     e.replaceInput({ id: "casualness_delight:cooking/spicy_strips" }, "#forge:vegetables/onion", "#mynethersdelight:hot_spice")
     e.replaceInput({ id: "mynethersdelight:cooking/spicy_hoglin_stew" }, "mynethersdelight:bullet_pepper", "#mynethersdelight:hot_spice")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "vintagedelight:stuffed_burrito",
         [
             "culturaldelights:tortilla",
@@ -17,7 +18,7 @@ ServerEvents.recipes(e => {
             "#mynethersdelight:hot_spice"
         ]
     ).id("createdelight:stuffed_burrito")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "mynethersdelight:spicy_skewer",
         [
             "#mynethersdelight:strider_meats",
@@ -26,7 +27,7 @@ ServerEvents.recipes(e => {
             "vintagedelight:ghost_pepper"
         ]
     ).id("createdelight:crafting/spicy_skewer_2")
-    e.recipes.farmersdelight.cooking(
+    farmersdelight.cooking(
         [
             "minecraft:blaze_powder",
             "#mynethersdelight:hot_spice",

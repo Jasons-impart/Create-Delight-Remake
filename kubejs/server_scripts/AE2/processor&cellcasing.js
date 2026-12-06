@@ -7,6 +7,7 @@
  */
 
 function make_growing_cluster(e, transitionItems, fluid, amount) {
+  const { create } = e.recipes;
   let fluidIngredient;
   if (typeof fluid === "string") {
     if (fluid.startsWith("#")) {
@@ -25,9 +26,9 @@ function make_growing_cluster(e, transitionItems, fluid, amount) {
   for (let index = 1; index < transitionItems.length; index++) {
     let item = transitionItems[index];
     let lastItem = transitionItems[index - 1];
-    e.recipes.create
+    create
       .sequenced_assembly(item, lastItem, [
-        e.recipes.create.filling(lastItem, [lastItem, fluidIngredient]),
+        create.filling(lastItem, [lastItem, fluidIngredient]),
       ])
       .loops(4)
       .transitionalItem(lastItem)
@@ -36,7 +37,7 @@ function make_growing_cluster(e, transitionItems, fluid, amount) {
 }
 
 ServerEvents.recipes((event) => {
-  const { kubejs, vintageimprovements, create, minecraft } = event.recipes;
+  const { kubejs, vintageimprovements, create } = event.recipes;
 
 
   /**

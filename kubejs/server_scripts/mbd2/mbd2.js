@@ -1,6 +1,7 @@
 ServerEvents.recipes(e => {
     //安山总线
-    e.recipes.create.item_application(
+    const { create, kubejs } = e.recipes
+    create.item_application(
         "createdelight:andesite_import_bus",
         [
             "create:andesite_casing",
@@ -8,18 +9,18 @@ ServerEvents.recipes(e => {
         ]
     )
         .id("createdelight:andesite_import_bus")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "createdelight:andesite_export_bus",
         "createdelight:andesite_import_bus"
     )
         .id("createdelight:andesite_export_bus_from_import_bus")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "createdelight:andesite_import_bus",
         "createdelight:andesite_export_bus"
     )
         .id("createdelight:andesite_import_bus_from_export_bus")
     //钢总线
-    e.recipes.create.item_application(
+    create.item_application(
         "createdelight:steel_import_bus",
         [
             "createdelightcore:steel_casing",
@@ -27,18 +28,18 @@ ServerEvents.recipes(e => {
         ]
     )
         .id("createdelight:steel_import_bus")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "createdelight:steel_export_bus",
         "createdelight:steel_import_bus"
     )
         .id("createdelight:steel_export_bus_from_import_bus")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "createdelight:steel_import_bus",
         "createdelight:steel_export_bus"
     )
         .id("createdelight:steel_import_bus_from_export_bus")
     //锻造钢总线
-    e.recipes.create.item_application(
+    create.item_application(
         "createdelight:forged_steel_import_bus",
         [
             "createdelightcore:forge_steel_casing",
@@ -46,12 +47,12 @@ ServerEvents.recipes(e => {
         ]
     )
         .id("createdelight:forged_steel_import_bus")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "createdelight:forged_steel_export_bus",
         "createdelight:forged_steel_import_bus"
     )
         .id("createdelight:forged_steel_export_bus_from_import_bus")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "createdelight:forged_steel_import_bus",
         "createdelight:forged_steel_export_bus"
     )
@@ -76,7 +77,7 @@ ServerEvents.recipes(e => {
         B: "create:gearbox"
     })
         .id("createdelight:create_in")
-    e.recipes.create.mechanical_crafting("createdelight:hydropower_station", [
+    create.mechanical_crafting("createdelight:hydropower_station", [
         "AAAAA",
         "ABBCA",
         "ABDCA",
@@ -90,7 +91,7 @@ ServerEvents.recipes(e => {
     })
         .id("createdelight:mechanical_crafting/hydropower_station")
     // 涡轮转子
-    e.recipes.create.mechanical_crafting("createdelight:wooden_fan", [
+    create.mechanical_crafting("createdelight:wooden_fan", [
         " A A ",
         "ABBBA",
         " BCB ",
@@ -102,7 +103,7 @@ ServerEvents.recipes(e => {
         C: "create:large_water_wheel"
     })
         .id("createdelight:mechanical_crafting/wooden_fan")
-    e.recipes.create.mechanical_crafting("createdelight:steel_fan", [
+    create.mechanical_crafting("createdelight:steel_fan", [
         " A A ",
         "ABBBA",
         " BCB ",
@@ -116,10 +117,10 @@ ServerEvents.recipes(e => {
         .id("createdelight:mechanical_crafting/steel_fan")
     {
         let iner = 'createdelight:steel_fan'
-        e.recipes.create.sequenced_assembly('createdelight:forge_steel_fan', iner, [
-            e.recipes.create.deploying(iner, [iner, 'ae2:sky_dust']),
-            e.recipes.create.filling(iner, [iner, Fluid.of("createdelightcore:molten_forged_steel", 90)]),
-            e.recipes.create.pressing(iner, iner)
+        create.sequenced_assembly('createdelight:forge_steel_fan', iner, [
+            create.deploying(iner, [iner, 'ae2:sky_dust']),
+            create.filling(iner, [iner, Fluid.of("createdelightcore:molten_forged_steel", 90)]),
+            create.pressing(iner, iner)
         ])
             .transitionalItem(iner)
             .loops(4)
@@ -127,10 +128,10 @@ ServerEvents.recipes(e => {
     }
     {
         let iner = 'createdelight:forge_steel_fan'
-        e.recipes.create.sequenced_assembly('createdelight:dragon_steel_fan', iner, [
-            e.recipes.create.deploying(iner, [iner, 'ae2:sky_dust']),
-            e.recipes.create.filling(iner, [iner, FluidIngredients("createdelight:molten_dragon_steel", 90)]),
-            e.recipes.create.pressing(iner, iner)
+        create.sequenced_assembly('createdelight:dragon_steel_fan', iner, [
+            create.deploying(iner, [iner, 'ae2:sky_dust']),
+            create.filling(iner, [iner, FluidIngredients("createdelight:molten_dragon_steel", 90)]),
+            create.pressing(iner, iner)
         ])
             .transitionalItem(iner)
             .loops(4)
@@ -138,7 +139,7 @@ ServerEvents.recipes(e => {
     }
 
     //合金电炉
-    e.recipes.create.mechanical_crafting("createdelight:alloy_electric_furnace", [
+    create.mechanical_crafting("createdelight:alloy_electric_furnace", [
         "ABBBA",
         "ACCCA",
         "ADEDA",
@@ -153,7 +154,7 @@ ServerEvents.recipes(e => {
         F: "create:sturdy_sheet"
     })
         .id("createdelight:mechanical_crafting/alloy_electric_furnace")
-    e.recipes.kubejs.shaped("createdelight:greenhouse_builder", [
+    kubejs.shaped("createdelight:greenhouse_builder", [
         "ABA",
         "CDC",
         "ABA"
@@ -163,7 +164,7 @@ ServerEvents.recipes(e => {
         C: "create:andesite_casing",
         D: "create:schematicannon"
     }).id("createdelight:greenhouse_builder")
-    e.recipes.kubejs.shaped("createdelight:sell_bin", [
+    kubejs.shaped("createdelight:sell_bin", [
         "ABA",
         "ACA",
         "AAA"
@@ -172,7 +173,7 @@ ServerEvents.recipes(e => {
         B: "#forge:chests",
         C: "lightmanscurrency:trading_core"
     }).id("createdelight:sell_bin")
-    e.recipes.kubejs.shaped("createdelight:life_matter_extractor", [
+    kubejs.shaped("createdelight:life_matter_extractor", [
         "ABA",
         "CDC",
         "AEA"
@@ -184,7 +185,7 @@ ServerEvents.recipes(e => {
         E: "vintageimprovements:centrifuge"
     }).id("createdelight:life_matter_extractor")
 
-    e.recipes.create.mechanical_crafting("createdelight:big_centrifuge", [
+    create.mechanical_crafting("createdelight:big_centrifuge", [
         "AABAA",
         "ACCDA",
         "FCEDF",
@@ -198,7 +199,7 @@ ServerEvents.recipes(e => {
         E: "alexscaves:heart_of_iron",
         F: "northstar:circuit"
     }).id("createdelight:mechanical_crafting/big_centrifuge")
-    e.recipes.create.mechanical_crafting("createdelight:centrifuge_rotor", [
+    create.mechanical_crafting("createdelight:centrifuge_rotor", [
         " A A ",
         "ABABA",
         " ACA ",
@@ -209,7 +210,7 @@ ServerEvents.recipes(e => {
         B: "#forge:spring/over_1000",
         C: "vintageimprovements:centrifuge"
     }).id("createdelight:mechanical_crafting/centrifuge_rotor")
-    e.recipes.create.mechanical_crafting("createdelight:fission_fuel_assembly", [
+    create.mechanical_crafting("createdelight:fission_fuel_assembly", [
         "AAAAA",
         "ABCBA",
         "ABCBA",
@@ -219,7 +220,7 @@ ServerEvents.recipes(e => {
         B: "alexscaves:uranium_rod",
         C: "alexscaves:fissile_core"
     }).id("createdelight:mechanical_crafting/fission_fuel_assembly")
-    e.recipes.create.mechanical_crafting("createdelight:fission_reactor", [
+    create.mechanical_crafting("createdelight:fission_reactor", [
         "AAAAA",
         "ABCBA",
         "ADEDA",
@@ -232,7 +233,7 @@ ServerEvents.recipes(e => {
         D: "northstar:advanced_circuit",
         E: "vintageimprovements:redstone_module"
     }).id("createdelight:mechanical_crafting/fission_reactor")
-    e.recipes.kubejs.shaped(
+    kubejs.shaped(
         "createdelight:order_deliverer_item",
         [
         "AB ",
@@ -249,7 +250,7 @@ ServerEvents.recipes(e => {
     let orderRequesterCertificate = global.Order.reputation.getPermitIngredient("order_requester")
     let orderSubmissionCertificate = global.Order.reputation.getPermitIngredient("order_submission_port")
 
-    e.recipes.kubejs.shaped("createdelightcore:supply_commission_table", [
+    kubejs.shaped("createdelightcore:supply_commission_table", [
         "FBA",
         "CDC",
         "AEA"
@@ -262,7 +263,7 @@ ServerEvents.recipes(e => {
         F: supplyCommissionCertificate
     }).keepIngredient(supplyCommissionCertificate).id("createdelightcore:supply_commission_table")
 
-    e.recipes.kubejs.shaped("createdelightcore:order_requester", [
+    kubejs.shaped("createdelightcore:order_requester", [
         "FBA",
         "CDC",
         "AEA"
@@ -275,7 +276,7 @@ ServerEvents.recipes(e => {
         F: orderRequesterCertificate
     }).keepIngredient(orderRequesterCertificate).id("createdelight:order_requester")
 
-    e.recipes.kubejs.shaped("createdelightcore:order_board", [
+    kubejs.shaped("createdelightcore:order_board", [
         "FBA",
         "CDC",
         "AEA"
@@ -288,7 +289,7 @@ ServerEvents.recipes(e => {
         F: orderBoardCertificate
     }).keepIngredient(orderBoardCertificate).id("createdelight:order_board")
 
-    e.recipes.kubejs.shaped("createdelight:order_submission_port", [
+    kubejs.shaped("createdelight:order_submission_port", [
         "FBA",
         "CDC",
         "AEA"
@@ -308,7 +309,7 @@ ServerEvents.recipes(e => {
     //     ]
     // ).id("createdelight:contract_executor")
 
-    e.recipes.create.mechanical_crafting("createdelight:mechanical_craft_encoder", [
+    create.mechanical_crafting("createdelight:mechanical_craft_encoder", [
         "AABAA",
         "ABCBA",
         "BCDCB",
@@ -321,7 +322,7 @@ ServerEvents.recipes(e => {
         D: "create:factory_gauge"
     }).id("createdelight:mechanical_crafting/mechanical_craft_encoder")
 
-    e.recipes.create.item_application("createdelight:fission_reactor_controller", [
+    create.item_application("createdelight:fission_reactor_controller", [
         "createdelightcore:forge_steel_casing", 
         "vintageimprovements:redstone_module"
     ]).id("createdelight:fission_reactor_controller")

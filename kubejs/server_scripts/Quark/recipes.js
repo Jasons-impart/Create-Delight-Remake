@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "quark:building/crafting/compressed/carrot_crate",
         "quark:building/crafting/compressed/carrot_crate_uncompress",
@@ -26,7 +27,7 @@ ServerEvents.recipes(e => {
     ])
     e.replaceInput({id: "quark:automation/crafting/feeding_trough"}, "minecraft:wheat", "farmersdelight:straw")
     e.replaceInput({id: "quark:automation/crafting/crafter"}, "minecraft:iron_ingot", "create:brass_sheet")
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("create_enchantment_industry:experience", 10),
         'quark:ancient_fruit'
     )

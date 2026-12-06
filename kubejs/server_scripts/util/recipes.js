@@ -51,7 +51,8 @@ function remove_recipes_mod(event, mods) {
  * @param { OutputItem_ } stone 
  */
 function crushing_ore(event, input, output, number, stone) {
-    event.recipes.create.crushing([
+    const { create } = event.recipes
+    create.crushing([
         Item.of(`${number}x ${output}`),
         Item.of(output).withChance(0.75),
         Item.of("create:experience_nugget").withChance(0.75),
@@ -66,8 +67,9 @@ function crushing_ore(event, input, output, number, stone) {
  * @param { number } package_item_number 
  */
 function package_item(event, item, storage_block, package_item_number) {
-    event.recipes.kubejs.shapeless(storage_block, `${package_item_number}x ${item}`).id(`createdelight:${item.split(":")[1]}_2_${storage_block.split(":")[1]}`)
-    event.recipes.kubejs.shapeless(`${package_item_number}x ${item}`, storage_block).id(`createdelight:${storage_block.split(":")[1]}_2_${item.split(":")[1]}`)
+    const { kubejs } = event.recipes
+    kubejs.shapeless(storage_block, `${package_item_number}x ${item}`).id(`createdelight:${item.split(":")[1]}_2_${storage_block.split(":")[1]}`)
+    kubejs.shapeless(`${package_item_number}x ${item}`, storage_block).id(`createdelight:${storage_block.split(":")[1]}_2_${item.split(":")[1]}`)
 }
 
 
@@ -80,8 +82,9 @@ function package_item(event, item, storage_block, package_item_number) {
  * @param { number } time // default 100 ticks
  */
 function blast_and_smelting(event, input, output, xp, time) {
-    event.recipes.minecraft.blasting(output, input, xp, time).id(`createdelight:blasting/${output.split(":")[1]}_from_blasting_${input.split(":")[1]}`)
-    event.recipes.minecraft.smelting(output, input, xp, 2 * time).id(`createdelight:smelting/${output.split(":")[1]}_from_melting_${input.split(":")[1]}`)
+    const { minecraft } = event.recipes
+    minecraft.blasting(output, input, xp, time).id(`createdelight:blasting/${output.split(":")[1]}_from_blasting_${input.split(":")[1]}`)
+    minecraft.smelting(output, input, xp, 2 * time).id(`createdelight:smelting/${output.split(":")[1]}_from_melting_${input.split(":")[1]}`)
 }
 /**
  * @param { Internal.RecipesEventJS } event 
@@ -89,6 +92,7 @@ function blast_and_smelting(event, input, output, xp, time) {
  * @param { OutputItem_|OutputItem_[] } outputs 单个输出或输出数组，支持字符串、Item.of(...)、withChance(...)
  */
 function cutting(event, input, outputs) {
+    const { farmersdelight } = event.recipes
     event.remove({type: "farmersdelight:cutting", input: input})
     if (!(outputs instanceof Array)) {
         outputs = [outputs]
@@ -137,7 +141,7 @@ function cutting(event, input, outputs) {
     let inputId = String(input)
     let inputNamespace = inputId.split(":")[0]
     let inputPath = inputId.split(":")[1]
-    event.recipes.farmersdelight.cutting(input, "#forge:tools/knives", result).id(`createdelight:knives_cutting/${inputNamespace}/${inputPath}`)
+    farmersdelight.cutting(input, "#forge:tools/knives", result).id(`createdelight:knives_cutting/${inputNamespace}/${inputPath}`)
     event.custom(recipe).id(`createdelight:knives_cutting/${inputNamespace}/${inputPath}_2`)
 }
 /**
@@ -147,7 +151,8 @@ function cutting(event, input, outputs) {
  * @param { OutputItem_ } output 
  */
 function make_cake(e, input, output) {
-    e.recipes.create.deploying(output, [
+    const { create } = e.recipes
+    create.deploying(output, [
         "minecraft:cake",
         input
     ])
@@ -209,12 +214,13 @@ function fermenting_recipe_id(results) {
  * @param {number} [heatRequirement]
  */
 function fermenting(e, results, inputs, processingTime, heatRequirement){
+    const { createdieselgenerators } = e.recipes
     processingTime = processingTime || 100
     let recipeId = fermenting_recipe_id(results)
-    let basin_fermenting = e.recipes.createdieselgenerators.basin_fermenting(results, inputs)
+    let basin_fermenting = createdieselgenerators.basin_fermenting(results, inputs)
         .processingTime(processingTime)
         .id(`createdelight:basin_fermenting/${recipeId}`)
-    let bulk_fermenting = e.recipes.createdieselgenerators.bulk_fermenting(results, inputs)
+    let bulk_fermenting = createdieselgenerators.bulk_fermenting(results, inputs)
         .processingTime(processingTime*0.5)
         .id(`createdelight:bulk_fermenting/${recipeId}`)
     if (heatRequirement) {

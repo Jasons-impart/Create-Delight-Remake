@@ -34,7 +34,7 @@ ServerEvents.recipes(e => {
 
     // 生茶叶→白茶叶的机械晾晒沿用 recipe.js 中的 drying_rack 自动复制。
     // 风扇烟熏识别原版配方，耗时沿用 Create 的全局风扇加工设置。
-    e.recipes.minecraft.smoking('farmersrespite:yellow_tea_leaves', 'youkaishomecoming:white_tea_leaves')
+    minecraft.smoking('farmersrespite:yellow_tea_leaves', 'youkaishomecoming:white_tea_leaves')
         .id('createdelight:smoking/oolong_tea_leaves')
     fermenting(e, ['farmersrespite:black_tea_leaves'], ['youkaishomecoming:white_tea_leaves'], 1800)
 })

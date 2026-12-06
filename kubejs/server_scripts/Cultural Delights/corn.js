@@ -3,6 +3,7 @@ LootJS.modifiers(e => {
         .replaceLoot("minecraft:wheat_seeds", "culturaldelights:corn_kernels")
 })
 ServerEvents.recipes(e => {
+    const { kubejs, create, farmersdelight } = e.recipes
     remove_recipes_id(e, [
         "corn_delight:integration/create/milling/wild_corn",
         "corn_delight:integration/create/milling/corn",
@@ -40,7 +41,7 @@ ServerEvents.recipes(e => {
     e.replaceInput({ id: "culturaldelights:cooking/creamed_corn" }, "culturaldelights:corn_cob", "culturaldelights:corn_kernels")
     e.replaceInput({ id: "culturaldelights:cooking/creamed_corn" }, "#forge:milk", '#forge:cream')
     e.replaceInput({ id: "corn_delight:cooking/creamy_corn_drink" }, "culturaldelights:corn_cob", "createdelight:corn_flour")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "9x culturaldelights:corn_kernels",
         "corn_delight:corn_kernel_bag"
     ).id("createdelight:corn_kernels")
@@ -49,31 +50,31 @@ ServerEvents.recipes(e => {
         Item.of("4x culturaldelights:corn_kernels").withChance(0.5),
         'createaddition:biomass'
     ], 400)
-    e.recipes.create.milling(
+    create.milling(
         [
             "2x createdelight:corn_flour",
             Item.of("2x createdelight:corn_flour").withChance(0.5)
         ],
         "culturaldelights:corn_kernels"
     ).id("createdelight:milling/corn_flour")
-    e.recipes.create.mixing("culturaldelights:corn_dough", [
+    create.mixing("culturaldelights:corn_dough", [
         Fluid.water(50),
         "createdelight:corn_flour"
     ]).id("culturaldelights:mixing/corn_dough")
-    e.recipes.create.splashing("culturaldelights:corn_dough", "createdelight:corn_flour")
+    create.splashing("culturaldelights:corn_dough", "createdelight:corn_flour")
     .id("culturaldelights:splashing/corn_dough")
-    e.recipes.create.pressing(
+    create.pressing(
         [
             "corn_delight:tortilla_raw",
             Item.of("corn_delight:tortilla_raw").withChance(0.5)
         ],
         "culturaldelights:corn_dough"
     ).id("createdelight:pressing/tortilla_raw")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "corn_delight:tortilla_raw",
         "culturaldelights:corn_dough"
     ).id("createdelight:crafting/tortilla_raw")
-    e.recipes.farmersdelight.cooking(
+    farmersdelight.cooking(
         [
             "corn_delight:cornbread",
             "#forge:vegetables",

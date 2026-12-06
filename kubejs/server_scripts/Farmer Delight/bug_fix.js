@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "farmersdelight:cutting/sugar_cane_alt"
     ])
@@ -6,7 +7,7 @@ ServerEvents.recipes(e => {
         '2x cosmopolitan:sugarcane_pieces',
         Item.of('minecraft:sugar').withChance(0.5)
     ])
-    e.recipes.create.filling(
+    create.filling(
         'farmersdelight:milk_bottle',
         [
             Fluid.of("minecraft:milk", 250),

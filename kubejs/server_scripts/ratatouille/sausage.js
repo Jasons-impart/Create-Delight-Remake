@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { ratatouille, kubejs } = e.recipes
     remove_recipes_id(e, [
         "butchercraft:sausage_linked",
         "butchercraft:ground_beef_to_sausage",
@@ -15,7 +16,7 @@ ServerEvents.recipes(e => {
     e.replaceInput({ id: "mynethersdelight:crafting/breakfast_sampler" }, "mynethersdelight:roasted_sausage", "#forge:sausage/cooked")
     e.replaceInput({ id: "mynethersdelight:cooking/sausage_and_potatoes" }, "mynethersdelight:hoglin_sausage", "ratatouille:raw_sausage")
     e.replaceInput({ id: "mynethersdelight:crafting/hotdog" }, "mynethersdelight:roasted_sausage", "#forge:sausage/cooked")
-    e.recipes.ratatouille.squeezing(
+    ratatouille.squeezing(
         "ratatouille:raw_sausage",
         [
             "ratatouille:sausage_casing",
@@ -23,7 +24,7 @@ ServerEvents.recipes(e => {
             'minecraft:sugar'
         ]
     ).id("createdelight:squeezing/raw_sausage")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "mynethersdelight:hotdog",
         [
             "#forge:sausage/cooked",

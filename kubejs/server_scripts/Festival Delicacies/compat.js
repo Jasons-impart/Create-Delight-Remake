@@ -1,6 +1,7 @@
 ServerEvents.recipes(e => {
+    const { farmersdelight, create } = e.recipes
     e.remove({ id: "festival_delicacies:fd_cooking/meat_zongzi_fd_cooking" })
-    e.recipes.farmersdelight.cooking(
+    farmersdelight.cooking(
         [
             "#forge:crops/rice",
             "festival_delicacies:preserved_meat",
@@ -16,7 +17,7 @@ ServerEvents.recipes(e => {
         "2x festival_delicacies:chinese_cabbage_leaf",
         Item.of("festival_delicacies:chinese_cabbage_leaf").withChance(0.3)
     ])
-    e.recipes.farmersdelight.cooking(
+    farmersdelight.cooking(
         [
             'neapolitan:roasted_adzuki_beans',
             'neapolitan:roasted_adzuki_beans'
@@ -25,7 +26,7 @@ ServerEvents.recipes(e => {
         1.0, 200,
         "minecraft:bowl"
     ).id("createdelight:red_bean_paste")
-    e.recipes.create.mixing(
+    create.mixing(
         'festival_delicacies:red_bean_paste',
         [
             '2x neapolitan:roasted_adzuki_beans',
@@ -37,7 +38,7 @@ ServerEvents.recipes(e => {
         Item.of('createdelight:artemisia_argyi_seed').withChance(0.5),
         'createaddition:biomass'
     ])
-    e.recipes.farmersdelight.cooking(
+    farmersdelight.cooking(
         [
             'festival_delicacies:mugwort',
             'festival_delicacies:red_bean_paste',

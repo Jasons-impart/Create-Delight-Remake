@@ -1,12 +1,12 @@
 ServerEvents.recipes(e => {
-    const { create, kubejs } = e.recipes
+    const { create, kubejs, createdelight } = e.recipes
     remove_recipes_id(e, [
         "alexscaves:vanilla_ice_cream",
         "alexscaves:chocolate_ice_cream",
         "alexscaves:sweetberry_ice_cream"
     ])
     function make_snowman_cooler_ice_cream(e, ingredient, outputFluidIcecream, icecreamscoop) {
-        e.recipes.create.mixing(
+        create.mixing(
             Fluid.of(outputFluidIcecream, 750),
             [
                 ingredient,
@@ -14,7 +14,7 @@ ServerEvents.recipes(e => {
                 Fluid.of("createdelightcore:base_syrup", 250)
             ]
         ).heatRequirement("cooled").id(`createdelight:cooling_mixing/${outputFluidIcecream.split(":")[1]}`)
-        e.recipes.create.mixing(
+        create.mixing(
             icecreamscoop,
             Fluid.of(outputFluidIcecream, 250)
         ).heatRequirement("frozen").id(`createdelight:cooling_mixing/${icecreamscoop.split(":")[1]}`)
@@ -61,7 +61,7 @@ ServerEvents.recipes(e => {
             ],
             icecream
         ).heated().id(`createdelight:empty_mixing/${icecream.split(":")[1]}`)
-        e.recipes.createdelight.big_centrifugation()
+        createdelight.big_centrifugation()
             .inputFluids(Fluid.of(outputFluidMilkshake, 250))
             .outputFluids(Fluid.of("minecraft:milk", 250))
             .outputFluids(Fluid.of(outputFluidIcecream, 250))
@@ -87,7 +87,7 @@ ServerEvents.recipes(e => {
             icecreamscoop,
             icecream
         ).replaceIngredient(icecream, "minecraft:bowl").id(`createdelight:shapeless/${icecreamscoop.split(":")[1]}`)
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             `4x ${icecreamscoop}`,
             [
                 icecreamblock
@@ -109,21 +109,21 @@ ServerEvents.recipes(e => {
             ]
         ).id(`createdelight:shapeless/${icecream.split(":")[1]}`)
 
-        e.recipes.create.deploying(
+        create.deploying(
             icecreamcone,
             [
                 "cosmopolitan:wafer_cone",
                 icecreamscoop
             ]
         ).id(`createdelight:deploying/${icecreamcone.split(":")[1]}`)
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             icecreamcone,
             [
                 "cosmopolitan:wafer_cone",
                 icecreamscoop
             ]
         ).id(`createdelight:shapeless/${icecreamcone.split(":")[1]}_manual_only`)
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             icecreamcone,
             [
                 "cosmopolitan:wafer_cone",
@@ -131,7 +131,7 @@ ServerEvents.recipes(e => {
             ]
         ).id(`createdelight:shapeless/${icecreamcone.split(":")[1]}_from_icecream`).replaceIngredient(icecream, "minecraft:bowl")
 
-        e.recipes.kubejs.shapeless(
+        kubejs.shapeless(
             milkshake,
             [
                 "minecraft:glass_bottle",
@@ -154,7 +154,7 @@ ServerEvents.recipes(e => {
             ]
         ).id(`createdelight:deploying/${milkshake.split(":")[1]}_form_milk`)
 
-        e.recipes.kubejs.shaped(
+        kubejs.shaped(
             icecreamblock,
             [
                 "AA",

@@ -21,7 +21,7 @@ ServerEvents.recipes((event) => {
     "ae2:network/blocks/pattern_providers_interface"
   ])
 
-  const { kubejs, vintageimprovements, create, minecraft } = event.recipes
+  const { kubejs, vintageimprovements, create, create_new_age } = event.recipes
   // 染料复制
   let colours = [
     "white",
@@ -372,7 +372,7 @@ ServerEvents.recipes((event) => {
     .transitionalItem("createdelight:incomplete_energy_cell")
     .loops(1)
     .id("createdelight:energy_cell_1");
-  event.recipes.create_new_age.energising(
+  create_new_age.energising(
     "ae2:energy_cell",
     Item.of('ae2:energy_cell', { internalCurrentPower: 200000 }).weakNBT(),
     400000
@@ -391,7 +391,7 @@ ServerEvents.recipes((event) => {
     .transitionalItem("createdelight:incomplete_dense_energy_cell")
     .loops(4)
     .id("createdelight:dense_energy_cell");
-  event.recipes.create_new_age.energising(
+  create_new_age.energising(
     "ae2:dense_energy_cell",
     Item.of('ae2:dense_energy_cell', { internalCurrentPower: 1600000 }).weakNBT(),
     3200000
@@ -411,7 +411,7 @@ ServerEvents.recipes((event) => {
     .loops(4)
     .id("createdelight:mega_energy_cell");
   
-  event.recipes.create_new_age.energising(
+  create_new_age.energising(
     "megacells:mega_energy_cell",
     Item.of('megacells:mega_energy_cell', { internalCurrentPower: 12800000 }).weakNBT(),
     25600000

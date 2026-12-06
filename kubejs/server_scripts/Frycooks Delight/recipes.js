@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     remove_recipes_type(e, [
         "frycooks_delight:frying"
     ])
@@ -11,11 +12,11 @@ ServerEvents.recipes(e => {
     ])
     package_item(e, 'frycooks_delight:canola', 'frycooks_delight:canola_crate', 9)
     e.replaceInput({ id: "culturaldelights:smelting/smoked_tomato" }, "farmersdelight:tomato", "some_assembly_required:tomato_slices")
-    e.recipes.create.compacting(
+    create.compacting(
         Fluid.of("createdieselgenerators:plant_oil", 500),
         "2x frycooks_delight:canola_seeds"
     ).id("createdelight:compacting/plant_oil_from_canola_seeds")
-    e.recipes.create.compacting(
+    create.compacting(
         Fluid.of("createdieselgenerators:plant_oil", 500),
         "2x vintagedelight:roasted_peanut"  
     ).id("createdelight:compacting/plant_oil_from_peanut")
@@ -25,7 +26,7 @@ ServerEvents.recipes(e => {
         'createaddition:biomass'
     ])
     // 生炸鸡腿，生炸土豆
-    e.recipes.create.mixing(
+    create.mixing(
         "createdelightcore:unfried_potato",
         [
             "minecraft:potato",
@@ -33,7 +34,7 @@ ServerEvents.recipes(e => {
             Fluid.of("minecraft:water", 50)
         ]
     ).id("createdelight:mixing/unfried_potato")
-    e.recipes.create.mixing(
+    create.mixing(
         "createdelightcore:unfried_chicken_leg",
         [
             'butchercraft:chicken_leg',

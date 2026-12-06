@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "cavedelight:cooking/radgill_stew",
         "cavedelight:cooking/toxic_soup",
@@ -55,7 +56,7 @@ ServerEvents.recipes(e => {
         recipe_book_tab: "meals",
         result: { item: "cavedelight:toxic_soup" },
     }).id("createdelight:cooking/toxic_soup")
-    e.recipes.create.compacting(
+    create.compacting(
         'cavedelight:nutrient_bar',
         [
             'bakeries:flour',
@@ -71,49 +72,49 @@ ServerEvents.recipes(e => {
         "crabbersdelight:fish_bones"
     ])
     brewingAndPouring(e, 'farmersrespite:green_tea', ['alexscaves:fiddlehead', 'alexscaves:fiddlehead'], 'createdelight:fiddlehead_tea', 'cavedelight:fiddlehead_tea')
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createdelight:fiddlehead_tea", 500),
         [
             Fluid.of("farmersrespite:green_tea", 500),
             "alexscaves:fiddlehead"
         ]
     ).id("createdelight:mixing/fiddlehead_tea")
-    e.recipes.create.filling(
+    create.filling(
         "cavedelight:fiddlehead_tea",
         [
             Fluid.of("createdelight:fiddlehead_tea", 250),
             "minecraft:glass_bottle"
         ]
     ).id("createdelight:filling/fiddlehead_tea")
-    e.recipes.create.emptying(
+    create.emptying(
        [
             Fluid.of("createdelight:fiddlehead_tea", 250),
             "minecraft:glass_bottle"
        ],
        "cavedelight:fiddlehead_tea"
     ).id("createdelight:emptying/fiddlehead_tea")
-    e.recipes.create.filling(
+    create.filling(
         "minecraft:copper_ingot",
         [
             'miners_delight:copper_cup',
             Fluid.of("minecraft:lava", 1000)
         ]
     ).id("createdelight:filling/copper_ingot_from_copper_cup")
-    e.recipes.create.emptying(
+    create.emptying(
         [
             Fluid.of("createdelight:green_soylent", 500),
             'create:cardboard'
         ],
         'alexscaves:green_soylent'
     ).id("createdelight:emptying/green_soylent")
-    e.recipes.create.filling(
+    create.filling(
         'cavedelight:bottle_of_green_soylent',
         [
             Fluid.of("createdelight:green_soylent", 250),
             "minecraft:glass_bottle"
         ]
     ).id("createdelight:filling/bottle_of_green_soylent")
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createdelight:radpop_fluid", 500),
         [
             Fluid.of("createdelight:green_soylent", 250),
@@ -121,7 +122,7 @@ ServerEvents.recipes(e => {
             "2x minecraft:sugar"
         ]
     ).id("createdelight:mixing/radpop_fluid")
-    e.recipes.create.filling(
+    create.filling(
         "cavedelight:radpop",
         [
             Fluid.of("createdelight:radpop_fluid", 250),

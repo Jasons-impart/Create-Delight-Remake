@@ -4,13 +4,14 @@ ServerEvents.recipes(e => {
      * @param { OutputItem_ } output 
      * @param { number } time 
      */
+    const { casualness_delight, create, create_bic_bit, minecraft, kubejs, farmersdelight } = e.recipes
     function deep_frying(output, input, time) {
         let name = output.split(":")[1]
-        e.recipes.casualness_delight.deep_frying(input, output, time)
+        casualness_delight.deep_frying(input, output, time)
             .id(`createdelight:deep_frying/${name}`)
-        e.recipes.create.mixing(output, ["butchercraft:lard", input])
+        create.mixing(output, ["butchercraft:lard", input])
             .heatRequirement("heated").id(`createdelight:animal_frying/${name}`)
-        e.recipes.create_bic_bit.deep_frying(output, [Fluid.of("createdieselgenerators:plant_oil", 25), input])
+        create_bic_bit.deep_frying(output, [Fluid.of("createdieselgenerators:plant_oil", 25), input])
             .heatRequirement("heated").id(`createdelight:plant_frying/${name}`)
     }
 
@@ -22,7 +23,7 @@ ServerEvents.recipes(e => {
     ])
 
     // 油炸锅
-    e.recipes.minecraft.crafting_shaped(
+    minecraft.crafting_shaped(
         "casualness_delight:deep_frying_pan", [
         "AB ",
         "CDC",
@@ -34,7 +35,7 @@ ServerEvents.recipes(e => {
         D: "#forge:animal_oil"
     }
     ).id("createdelight:crafting_shaped_animal/deep_frying_pan")
-    e.recipes.minecraft.crafting_shaped(
+    minecraft.crafting_shaped(
         "casualness_delight:deep_frying_pan", [
         "AB ",
         "CDC",
@@ -85,7 +86,7 @@ ServerEvents.recipes(e => {
     deep_frying('dungeonsdelight:fried_ghast_calamari', 'createdelight:raw_ghast_calamari', 100)
     deep_frying('cosmopolitan:potato_pancakes', 'createdelight:raw_potato_pancake', 100)
     deep_frying('create_deepfried:arancini', 'create_deepfried:raw_arancini', 100)
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "casualness_delight:fish_and_chips",
         [
             "vintagedelight:salt_dust",
@@ -96,7 +97,7 @@ ServerEvents.recipes(e => {
     ).id("createdelight:cooking/fish_and_chips")
     deep_frying("culturaldelights:empanada", "createdelight:raw_empanada", 100)
     // 生暴辣疣猪兽排
-    e.recipes.farmersdelight.cooking(
+    farmersdelight.cooking(
         [
             "mynethersdelight:hoglin_loin",
             "#forge:dough",
@@ -110,7 +111,7 @@ ServerEvents.recipes(e => {
     // 生大炸饺
     e.replaceInput({id: "casualness_delight:crafting_shaped/raw_fried_dumpling"}, "minecraft:porkchop", "#forge:meat/raw")
     // 生炸鸡，炸鱼，炸猪排
-    e.recipes.create.mixing(
+    create.mixing(
         'createdelightcore:unfried_fish',
         [
             "#minecraft:fishes",
@@ -118,7 +119,7 @@ ServerEvents.recipes(e => {
             FluidIngredients("forge:egg_yolk", 100)
         ]
     ).id("createdelight:mixing/raw_fish")
-    e.recipes.create.mixing(
+    create.mixing(
         'createdelightcore:unfried_tonkatsu',
         [
             'minecraft:porkchop',
@@ -126,7 +127,7 @@ ServerEvents.recipes(e => {
             FluidIngredients("forge:egg_yolk", 100)
         ]
     ).id("createdelight:mixing/raw_tonkatsu")
-    e.recipes.create.mixing(
+    create.mixing(
         'createdelightcore:unfried_chicken_chip',
         [
             'butchercraft:chicken_breast',
@@ -134,7 +135,7 @@ ServerEvents.recipes(e => {
             FluidIngredients("forge:egg_yolk", 100)
         ]
     ).id("createdelight:mixing/raw_chicken_chip")
-    e.recipes.create.mixing(
+    create.mixing(
         'createdelight:raw_ghast_calamari',
         [
             'dungeonsdelight:ghast_calamari',
@@ -143,7 +144,7 @@ ServerEvents.recipes(e => {
         ]
     ).id("createdelight:mixing/raw_ghast_calamari")
     // 玉米热狗
-    e.recipes.create.mixing(
+    create.mixing(
         "create_deepfried:raw_corn_dog",
         [
             "minecraft:stick",

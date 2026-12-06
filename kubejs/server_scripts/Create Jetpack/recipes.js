@@ -1,9 +1,10 @@
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "create_jetpack:jetpack",
         "create_jetpack:netherite_jetpack"
     ])
-    e.recipes.create.mechanical_crafting("create_jetpack:jetpack", [
+    create.mechanical_crafting("create_jetpack:jetpack", [
         " ABA ",
         "ACDCA",
         "AEFGA",
@@ -21,7 +22,7 @@ ServerEvents.recipes(e => {
         I: "minecraft:elytra"
     })
     .id("createdelight:jetpack")
-    e.recipes.create.mechanical_crafting("create_jetpack:netherite_jetpack", [
+    create.mechanical_crafting("create_jetpack:netherite_jetpack", [
         " ABA ",
         "ACDCA",
         "AEFGA",

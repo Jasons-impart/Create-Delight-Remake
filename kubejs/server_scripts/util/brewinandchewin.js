@@ -45,6 +45,7 @@ function brewinandchewin_cdg_fermenting(event, base, inputs, fluid, output, time
  * @param { number } [time] 默认9600
  */
 function frementing_2(event, base, inputs, fluid, output, container, temperature, time, amount) {
+  const { brewinandchewin } = event.recipes
   temperature = temperature || 3
   amount = amount || 1000
   time = time || 9600
@@ -71,7 +72,7 @@ function frementing_2(event, base, inputs, fluid, output, container, temperature
   event.custom(frementing_receipe).id(`createdelight:fermenting/${output.split(":")[1]}_from_${base.split(":")[1]}`)
   brewinandchewin_cdg_fermenting(event, base, inputs, fluid, output, time, amount)
   // keg_pouring(fluid, output, amount, filling, container, strict)
-  event.recipes.brewinandchewin.keg_pouring(fluid, output, 250, true, container, false).id(`createdelight:pouring/${output.split(":")[1]}`)
+  brewinandchewin.keg_pouring(fluid, output, 250, true, container, false).id(`createdelight:pouring/${output.split(":")[1]}`)
 }
 
 /**

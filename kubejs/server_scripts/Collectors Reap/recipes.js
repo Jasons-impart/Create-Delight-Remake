@@ -5,8 +5,9 @@
  * @param {OutputItem_} output
  */
 function make_cannoli(e, ingredients, output) {
+    const { kubejs, create } = e.recipes
     e.remove({output: output})
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         output,
         [
             "supplementaries:pancake",
@@ -17,11 +18,11 @@ function make_cannoli(e, ingredients, output) {
     ).id(`createdelight:shapeless/${ingredients.split(":")[1]}`)
     {
         let iner = "supplementaries:pancake"
-        e.recipes.create.sequenced_assembly(`2x ${output}`, iner, [
-            e.recipes.create.deploying(iner, [iner, ingredients]),
-            e.recipes.create.deploying(iner, [iner, "bakeries:cheese_cream"]),
-            e.recipes.create.deploying(iner, [iner, "minecraft:sugar"]),
-            e.recipes.create.cutting(iner, iner)
+        create.sequenced_assembly(`2x ${output}`, iner, [
+            create.deploying(iner, [iner, ingredients]),
+            create.deploying(iner, [iner, "bakeries:cheese_cream"]),
+            create.deploying(iner, [iner, "minecraft:sugar"]),
+            create.cutting(iner, iner)
         ])
         .loops(1)
         .transitionalItem(iner)

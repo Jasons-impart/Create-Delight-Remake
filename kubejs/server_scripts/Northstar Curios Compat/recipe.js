@@ -1,5 +1,6 @@
 ServerEvents.recipes(e => {
-    e.recipes.kubejs.shaped(Item.of('minecraft:enchanted_book').enchant('northstar_curios_compat:space_walk', 1), [
+    const { kubejs } = e.recipes
+    kubejs.shaped(Item.of('minecraft:enchanted_book').enchant('northstar_curios_compat:space_walk', 1), [
         "AAA",
         "ABA",
         "ACA"
@@ -8,7 +9,7 @@ ServerEvents.recipes(e => {
         B: "minecraft:book",
         C: "northstar:iron_space_suit_boots"
     }).id("createdelight:space_walk_1")
-    e.recipes.kubejs.shaped(Item.of('minecraft:enchanted_book').enchant('northstar_curios_compat:space_walk', 2), [
+    kubejs.shaped(Item.of('minecraft:enchanted_book').enchant('northstar_curios_compat:space_walk', 2), [
         "AAA",
         "ABA",
         "ACA"

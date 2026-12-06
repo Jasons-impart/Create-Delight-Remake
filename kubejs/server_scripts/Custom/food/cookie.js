@@ -9,6 +9,7 @@ ServerEvents.tags("item", e => {
 })
 
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "quark:tweaks/crafting/utility/bent/cookie",
         "minecraft:cookie",
@@ -47,7 +48,7 @@ ServerEvents.recipes(e => {
         let ingredients = input instanceof Array ? input.slice() : [input]
         ingredients.push("#forge:animal_oil")
         ingredients.push(Fluid.of("createdelight:cake_batter", 100))
-        e.recipes.create.mixing(
+        create.mixing(
             result,
             ingredients
         ).id(`createdelight:mixing/${result.split(":")[1]}`)
@@ -85,7 +86,7 @@ ServerEvents.recipes(e => {
         const effect = effectHolder.getSuspiciousEffect()
         const duration = herbalCookieDuration(effect, effectHolder.getEffectDuration())
         const data = herbalCookieData(effect, duration)
-        e.recipes.create.mixing(
+        create.mixing(
             herbalCookieStack("createdelight:herbal_cookie_dough", 4, data),
             [
                 flower,
@@ -96,7 +97,7 @@ ServerEvents.recipes(e => {
     })
     baking(e, "createdelight:herbal_cookie_dough", "cosmopolitan:herbal_cookie", 4, "food", 100)
     //猫爪曲奇
-    e.recipes.create.mixing(
+    create.mixing(
         "4x createdelight:paw_cookie_dough",
         [
             'cosmopolitan:wheatgrass',
@@ -106,7 +107,7 @@ ServerEvents.recipes(e => {
     ).id("createdelight:mixing/paw_cookie_dough")
     baking(e, "createdelight:paw_cookie_dough", 'cosmopolitan:paw_cookie', 4, "food", 100)
     //白桦曲奇
-    e.recipes.create.filling(
+    create.filling(
         'cosmopolitan:birch_cookie',
         [
             'minecraft:cookie',

@@ -1,9 +1,10 @@
 ServerEvents.recipes(e => {
+    const { kubejs } = e.recipes
     remove_recipes_id(e, [
         "cratedelight:potato_crate_smelting_fd"
     ])
 
-    e.recipes.kubejs.shaped("createdelight:mechanic_grinding_wheel", [
+    kubejs.shaped("createdelight:mechanic_grinding_wheel", [
         "AAA",
         "ACB",
         "AAA"

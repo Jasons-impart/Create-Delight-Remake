@@ -8,7 +8,8 @@
 function metal_production_line(event, metal, heat, time) {
     // event.recipes.createmetallurgy.melting(Fluid.of(`${metal[4]}`, 810), metal[0])
     //     .heatRequirement(heat).processingTime(2 * time).id(`createdelight:melting/${metal[0].split(":")[1]}`)
-    let bulk = event.recipes.createmetallurgy.bulk_melting(Fluid.of(`${metal[4]}`, 810), metal[0])
+    const { createmetallurgy, kubejs, create, vintageimprovements } = event.recipes
+    let bulk = createmetallurgy.bulk_melting(Fluid.of(`${metal[4]}`, 810), metal[0])
         .minHeatRequirement(6)
         .processingTime(100)
     if (heat == "superheat")
@@ -22,31 +23,31 @@ function metal_production_line(event, metal, heat, time) {
     // .processingTime(time)
     // .id(`createdelight:bulk_melting/${metal[4].split(":")[1]}`)
 
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[4]}`, 90), metal[1])
+    createmetallurgy.melting(Fluid.of(`${metal[4]}`, 90), metal[1])
         .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[1].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[4]}`, 10), metal[2])
+    createmetallurgy.melting(Fluid.of(`${metal[4]}`, 10), metal[2])
         .heatRequirement(heat).processingTime(0.5 * time).id(`createdelight:melting/${metal[2].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[4]}`, 90), metal[3])
+    createmetallurgy.melting(Fluid.of(`${metal[4]}`, 90), metal[3])
         .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[3].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_basin(metal[0], Fluid.of(`${metal[4]}`, 810))
+    createmetallurgy.casting_in_basin(metal[0], Fluid.of(`${metal[4]}`, 810))
         .processingTime(2 * time).id(`createdelight:casting_in_basin/${metal[0].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[4]}`, 90), "createmetallurgy:graphite_ingot_mold"])
+    createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[4]}`, 90), "createmetallurgy:graphite_ingot_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[1].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[4]}`, 10), "createmetallurgy:graphite_nugget_mold"])
+    createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[4]}`, 10), "createmetallurgy:graphite_nugget_mold"])
         .processingTime(0.5 * time).id(`createdelight:casting_in_table/${metal[2].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[3], [Fluid.of(`${metal[4]}`, 90), "createmetallurgy:graphite_plate_mold"])
+    createmetallurgy.casting_in_table(metal[3], [Fluid.of(`${metal[4]}`, 90), "createmetallurgy:graphite_plate_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[3].split(":")[1]}`)
-    event.recipes.kubejs.shapeless(`${metal[0]}`, `9x ${metal[1]}`)
+    kubejs.shapeless(`${metal[0]}`, `9x ${metal[1]}`)
         .id(`createdelight:crafting/${metal[1].split(":")[1]}_2_${metal[0].split(":")[1]}`)
-    event.recipes.kubejs.shapeless(`9x ${metal[1]}`, `${metal[0]}`)
+    kubejs.shapeless(`9x ${metal[1]}`, `${metal[0]}`)
         .id(`createdelight:crafting/${metal[0].split(":")[1]}_2_${metal[1].split(":")[1]}`)
-    event.recipes.kubejs.shapeless(`${metal[1]}`, `9x ${metal[2]}`)
+    kubejs.shapeless(`${metal[1]}`, `9x ${metal[2]}`)
         .id(`createdelight:crafting/${metal[2].split(":")[1]}_2_${metal[1].split(":")[1]}`)
-    event.recipes.kubejs.shapeless(`9x ${metal[2]}`, `${metal[1]}`)
+    kubejs.shapeless(`9x ${metal[2]}`, `${metal[1]}`)
         .id(`createdelight:crafting/${metal[1].split(":")[1]}_2_${metal[2].split(":")[1]}`)
-    event.recipes.create.sequenced_assembly(Item.of(metal[3], 9), metal[0], [
-        event.recipes.vintageimprovements.hammering(metal[0], metal[0]),
-        event.recipes.create.cutting(metal[0], metal[0])
+    create.sequenced_assembly(Item.of(metal[3], 9), metal[0], [
+        vintageimprovements.hammering(metal[0], metal[0]),
+        create.cutting(metal[0], metal[0])
     ])
         .loops(1)
         .transitionalItem(metal[0])
@@ -61,7 +62,8 @@ function metal_production_line(event, metal, heat, time) {
 function metal_production_line_2(event, metal, heat, time) {
     // event.recipes.createmetallurgy.melting(Fluid.of(`${metal[4]}`, 810), metal[0])
     //     .heatRequirement(heat).processingTime(2 * time).id(`createdelight:melting/${metal[0].split(":")[1]}`)
-    let bulk = event.recipes.createmetallurgy.bulk_melting(Fluid.of(`${metal[4]}`, 810), metal[0])
+    const { createmetallurgy, create, vintageimprovements } = event.recipes
+    let bulk = createmetallurgy.bulk_melting(Fluid.of(`${metal[4]}`, 810), metal[0])
         .minHeatRequirement(6)
         .processingTime(100)
     if (heat == "superheat")
@@ -73,23 +75,23 @@ function metal_production_line_2(event, metal, heat, time) {
     // .minHeatRequirement(-50)
     // .processingTime(time)
     // .id(`createdelight:bulk_melting/${metal[4].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[4]}`, 90), metal[1])
+    createmetallurgy.melting(Fluid.of(`${metal[4]}`, 90), metal[1])
         .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[1].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[4]}`, 10), metal[2])
+    createmetallurgy.melting(Fluid.of(`${metal[4]}`, 10), metal[2])
         .heatRequirement(heat).processingTime(0.5 * time).id(`createdelight:melting/${metal[2].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[4]}`, 90), metal[3])
+    createmetallurgy.melting(Fluid.of(`${metal[4]}`, 90), metal[3])
         .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[3].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_basin(metal[0], Fluid.of(`${metal[4]}`, 810))
+    createmetallurgy.casting_in_basin(metal[0], Fluid.of(`${metal[4]}`, 810))
         .processingTime(2 * time).id(`createdelight:casting_in_basin/${metal[0].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[4]}`, 90), "createmetallurgy:graphite_ingot_mold"])
+    createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[4]}`, 90), "createmetallurgy:graphite_ingot_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[1].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[4]}`, 10), "createmetallurgy:graphite_nugget_mold"])
+    createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[4]}`, 10), "createmetallurgy:graphite_nugget_mold"])
         .processingTime(0.5 * time).id(`createdelight:casting_in_table/${metal[2].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[3], [Fluid.of(`${metal[4]}`, 90), "createmetallurgy:graphite_plate_mold"])
+    createmetallurgy.casting_in_table(metal[3], [Fluid.of(`${metal[4]}`, 90), "createmetallurgy:graphite_plate_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[3].split(":")[1]}`)
-    event.recipes.create.sequenced_assembly(Item.of(metal[3], 9), metal[0], [
-        event.recipes.vintageimprovements.hammering(metal[0], metal[0]),
-        event.recipes.create.cutting(metal[0], metal[0])
+    create.sequenced_assembly(Item.of(metal[3], 9), metal[0], [
+        vintageimprovements.hammering(metal[0], metal[0]),
+        create.cutting(metal[0], metal[0])
     ])
         .loops(1)
         .transitionalItem(metal[0])
@@ -104,7 +106,8 @@ function metal_production_line_2(event, metal, heat, time) {
 function metal_production_line_3(event, metal, heat, time) {
     // event.recipes.createmetallurgy.melting(Fluid.of(`${metal[3]}`, 810), metal[0])
     //     .heatRequirement(heat).processingTime(2 * time).id(`createdelight:melting/${metal[0].split(":")[1]}`)
-    let bulk = event.recipes.createmetallurgy.bulk_melting(Fluid.of(`${metal[3]}`, 810), metal[0])
+    const { createmetallurgy, create, vintageimprovements } = event.recipes
+    let bulk = createmetallurgy.bulk_melting(Fluid.of(`${metal[3]}`, 810), metal[0])
         .minHeatRequirement(6)
         .processingTime(100)
     if (heat == "superheat")
@@ -116,19 +119,19 @@ function metal_production_line_3(event, metal, heat, time) {
     // .minHeatRequirement(-50)
     // .processingTime(time)
     // .id(`createdelight:bulk_melting/${metal[3].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[3]}`, 90), metal[1])
+    createmetallurgy.melting(Fluid.of(`${metal[3]}`, 90), metal[1])
         .heatRequirement(heat).processingTime(0.5 * time).id(`createdelight:melting/${metal[1].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[3]}`, 90), metal[2])
+    createmetallurgy.melting(Fluid.of(`${metal[3]}`, 90), metal[2])
         .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[2].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_basin(metal[0], Fluid.of(`${metal[3]}`, 810))
+    createmetallurgy.casting_in_basin(metal[0], Fluid.of(`${metal[3]}`, 810))
         .processingTime(2 * time).id(`createdelight:casting_in_basin/${metal[0].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[3]}`, 90), "createmetallurgy:graphite_ingot_mold"])
+    createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[3]}`, 90), "createmetallurgy:graphite_ingot_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[1].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[3]}`, 90), "createmetallurgy:graphite_plate_mold"])
+    createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[3]}`, 90), "createmetallurgy:graphite_plate_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[2].split(":")[1]}`)
-    event.recipes.create.sequenced_assembly(Item.of(metal[2], 9), metal[0], [
-        event.recipes.vintageimprovements.hammering(metal[0], metal[0]),
-        event.recipes.create.cutting(metal[0], metal[0])
+    create.sequenced_assembly(Item.of(metal[2], 9), metal[0], [
+        vintageimprovements.hammering(metal[0], metal[0]),
+        create.cutting(metal[0], metal[0])
     ])
         .loops(1)
         .transitionalItem(metal[0])
@@ -141,17 +144,18 @@ function metal_production_line_3(event, metal, heat, time) {
  * @param { number } time // default 80ticks
  */
 function metal_production_line_4(event, metal, heat, time) {
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[3]}`, 90), metal[0])
+    const { createmetallurgy } = event.recipes
+    createmetallurgy.melting(Fluid.of(`${metal[3]}`, 90), metal[0])
         .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[0].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[3]}`, 10), metal[1])
+    createmetallurgy.melting(Fluid.of(`${metal[3]}`, 10), metal[1])
         .heatRequirement(heat).processingTime(0.5 * time).id(`createdelight:melting/${metal[1].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[3]}`, 90), metal[2])
+    createmetallurgy.melting(Fluid.of(`${metal[3]}`, 90), metal[2])
         .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[2].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[0], [Fluid.of(`${metal[3]}`, 90), "createmetallurgy:graphite_ingot_mold"])
+    createmetallurgy.casting_in_table(metal[0], [Fluid.of(`${metal[3]}`, 90), "createmetallurgy:graphite_ingot_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[0].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[3]}`, 10), "createmetallurgy:graphite_nugget_mold"])
+    createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[3]}`, 10), "createmetallurgy:graphite_nugget_mold"])
         .processingTime(0.5 * time).id(`createdelight:casting_in_table/${metal[1].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[3]}`, 90), "createmetallurgy:graphite_plate_mold"])
+    createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[3]}`, 90), "createmetallurgy:graphite_plate_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[2].split(":")[1]}`)
 }
 
@@ -164,7 +168,8 @@ function metal_production_line_4(event, metal, heat, time) {
 function metal_production_line_6(event, metal, heat, time) {
     // event.recipes.createmetallurgy.melting(Fluid.of(`${metal[6]}`, 810), metal[0])
     //     .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[0].split(":")[1]}`)
-    let bulk = event.recipes.createmetallurgy.bulk_melting(Fluid.of(`${metal[6]}`, 810), metal[0])
+    const { createmetallurgy, create, vintageimprovements } = event.recipes
+    let bulk = createmetallurgy.bulk_melting(Fluid.of(`${metal[6]}`, 810), metal[0])
         .minHeatRequirement(6)
         .processingTime(time)
     if (heat == "superheat")
@@ -175,30 +180,30 @@ function metal_production_line_6(event, metal, heat, time) {
     // .minHeatRequirement(-50)
     // .processingTime(time)
     // .id(`createdelight:bulk_melting/${metal[6].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[6]}`, 90), metal[1])
+    createmetallurgy.melting(Fluid.of(`${metal[6]}`, 90), metal[1])
         .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[1].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[6]}`, 10), metal[2])
+    createmetallurgy.melting(Fluid.of(`${metal[6]}`, 10), metal[2])
         .heatRequirement(heat).processingTime(0.5 * time).id(`createdelight:melting/${metal[2].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[6]}`, 90), metal[3])
+    createmetallurgy.melting(Fluid.of(`${metal[6]}`, 90), metal[3])
         .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[3].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[6]}`, 45), metal[4])
+    createmetallurgy.melting(Fluid.of(`${metal[6]}`, 45), metal[4])
         .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[4].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[6]}`, 45), metal[5])
+    createmetallurgy.melting(Fluid.of(`${metal[6]}`, 45), metal[5])
         .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[5].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[6]}`, 90), "createmetallurgy:graphite_ingot_mold"])
+    createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[6]}`, 90), "createmetallurgy:graphite_ingot_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[1].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[6]}`, 10), "createmetallurgy:graphite_nugget_mold"])
+    createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[6]}`, 10), "createmetallurgy:graphite_nugget_mold"])
         .processingTime(0.5 * time).id(`createdelight:casting_in_table/${metal[2].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[3], [Fluid.of(`${metal[6]}`, 90), "createmetallurgy:graphite_plate_mold"])
+    createmetallurgy.casting_in_table(metal[3], [Fluid.of(`${metal[6]}`, 90), "createmetallurgy:graphite_plate_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[3].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[4], [Fluid.of(`${metal[6]}`, 45), "createmetallurgy:graphite_rod_mold"])
+    createmetallurgy.casting_in_table(metal[4], [Fluid.of(`${metal[6]}`, 45), "createmetallurgy:graphite_rod_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[4].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_basin(metal[0], Fluid.of(`${metal[6]}`, 810))
+    createmetallurgy.casting_in_basin(metal[0], Fluid.of(`${metal[6]}`, 810))
         .processingTime(time * 3).id(`createdelight:casting_in_basin/${metal[0].split(":")[1]}`)
 
-    event.recipes.create.sequenced_assembly(Item.of(metal[3], 9), metal[0], [
-        event.recipes.vintageimprovements.hammering(metal[0], metal[0]),
-        event.recipes.create.cutting(metal[0], metal[0])
+    create.sequenced_assembly(Item.of(metal[3], 9), metal[0], [
+        vintageimprovements.hammering(metal[0], metal[0]),
+        create.cutting(metal[0], metal[0])
     ])
         .loops(1)
         .transitionalItem(metal[0])
@@ -216,7 +221,8 @@ function metal_production_line_7(event, metal, heat, time) {
     // event.recipes.createmetallurgy.melting(Fluid.of(`${metal[2]}`, 810), metal[0])
     //     .heatRequirement(heat).processingTime(2 * time).id(`createdelight:melting/${metal[0].split(":")[1]}`)
 
-    let bulk = event.recipes.createmetallurgy.bulk_melting(Fluid.of(`${metal[2]}`, 810), metal[0])
+    const { createmetallurgy } = event.recipes
+    let bulk = createmetallurgy.bulk_melting(Fluid.of(`${metal[2]}`, 810), metal[0])
         .minHeatRequirement(6)
         .processingTime(100)
     if (heat == "superheat")
@@ -228,11 +234,11 @@ function metal_production_line_7(event, metal, heat, time) {
     // .processingTime(time)
     // .id(`createdelight:bulk_melting/${metal[2].split(":")[1]}`)
     bulk.id(`createdelight:bulk_melting/${metal[0].split(":")[1]}`)
-    event.recipes.createmetallurgy.melting(Fluid.of(`${metal[2]}`, 90), metal[1])
+    createmetallurgy.melting(Fluid.of(`${metal[2]}`, 90), metal[1])
         .heatRequirement(heat).processingTime(0.5 * time).id(`createdelight:melting/${metal[1].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_basin(metal[0], Fluid.of(`${metal[2]}`, 810))
+    createmetallurgy.casting_in_basin(metal[0], Fluid.of(`${metal[2]}`, 810))
         .processingTime(2 * time).id(`createdelight:casting_in_basin/${metal[0].split(":")[1]}`)
-    event.recipes.createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[2]}`, 90), "createmetallurgy:graphite_ingot_mold"])
+    createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[2]}`, 90), "createmetallurgy:graphite_ingot_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[1].split(":")[1]}`)
 }
 /**
@@ -253,8 +259,9 @@ byProductMap.set("createdelight:titanium_dust", ["createmetallurgy:iron_dust", 0
  * @param { InputItem_[] } metal //dirty_dust, dust, crushed_raw_ore, raw_ore, nugget, ingot
  */
 function metal_production_line_5(event, metal) {
+    const { vintageimprovements, createdelight, create } = event.recipes
     let byProduct = byProductMap.get(metal[1])
-    event.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
         [Item.of(metal[0], 2), Item.of(metal[0], 1).withChance(0.66)], [
         FluidIngredients("forge:sulfuric_acid", 100),
         metal[3]
@@ -269,31 +276,31 @@ function metal_production_line_5(event, metal) {
         [Item.of(metal[4], 12), Item.of(metal[4], 6).withChance(0.25)],
         metal[2])
         .id(`createdelight:centrifugation/${metal[4].split(":")[1]}`)
-    event.recipes.createdelight.small_centrifugation()
+    createdelight.small_centrifugation()
         .outputItems([metal[1], Item.of(byProduct[0]).withChance(byProduct[1])])
         .chance(0.5, builder => builder.outputItems(Item.of(metal[1])))
         .inputItems(metal[0])
         .perTick(builder => builder.inputFE(100))
         .id(`createdelight:small_centrifugation/${metal[0].split(":")[1]}`)
-    event.recipes.createdelight.small_centrifugation()
+    createdelight.small_centrifugation()
         .outputItems([Item.of(metal[4], 12)])
         .chance(0.5, builder => builder.outputItems(Item.of(metal[4], 6)))
         .inputItems(metal[2])
         .perTick(builder => builder.inputFE(100))
         .id(`createdelight:small_centrifugation/${metal[4].split(":")[1]}`)
-    event.recipes.vintageimprovements.vibrating(
+    vintageimprovements.vibrating(
         Item.of(metal[4], 18),
         metal[2])
         .id(`createdelight:vibrating/${metal[4].split(":")[1]}`)
-    event.recipes.create.splashing([Item.of(metal[4], 9), Item.of(byProduct[0]).withChance(byProduct[1])], metal[2])
+    create.splashing([Item.of(metal[4], 9), Item.of(byProduct[0]).withChance(byProduct[1])], metal[2])
         .id(`createdelight:splashing/${metal[2].split(":")[1]}`)
-    event.recipes.create.splashing([metal[1], Item.of(byProduct[0]).withChance(byProduct[1])], metal[0])
+    create.splashing([metal[1], Item.of(byProduct[0]).withChance(byProduct[1])], metal[0])
         .id(`createdelight:splashing/${metal[0].split(":")[1]}`)
     if (event.findRecipeIds(`createmetallurgy:milling/${metal[3].split(":")[1]}`).isEmpty())
-        event.recipes.create.crushing([metal[2], Item.of("create:experience_nugget").withChance(0.75)], metal[3])
+        create.crushing([metal[2], Item.of("create:experience_nugget").withChance(0.75)], metal[3])
             .id(`createdelight:crushing/${metal[3].split(":")[1]}`)
     if (event.findRecipeIds(`createmetallurgy:milling/${metal[2].split(":")[1]}`).isEmpty())
-        event.recipes.create.milling([metal[0], Item.of(metal[0]).withChance(0.25)], metal[2])
+        create.milling([metal[0], Item.of(metal[0]).withChance(0.25)], metal[2])
             .id(`createdelight:milling/${metal[2].split(":")[1]}`)
 
 }
@@ -307,9 +314,10 @@ function metal_production_line_5(event, metal) {
  * @param {number} [minHeatRequirement]
  */
 function entity_melting(e, results, entity, damage, ingredient, maxHeatRequirement, minHeatRequirement) {
+    const { createmetallurgy } = e.recipes
     let ingr = ingredient == null ? [] : (Array.isArray(ingredient) ? ingredient : [ingredient])
     let res = Array.isArray(results) ? results : [results]
-    return e.recipes.createmetallurgy.entity_melting(
+    return createmetallurgy.entity_melting(
         { type: entity, damage: damage },
         ingr,
         res,
