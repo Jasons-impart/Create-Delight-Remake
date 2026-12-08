@@ -8,7 +8,7 @@
   "effect.kaleidoscope_tavern.long_reach.description": "Each level adds 3 blocks to your block and entity interaction range.",
   "effect.kaleidoscope_tavern.tomb_raider.description": "Attacking disarmable mobs such as zombies, skeletons, or piglins has a 30% chance to make them drop their main-hand item. Dropped damageable items have 1 durability left.",
   "effect.kaleidoscope_tavern.xp_drain.description": "Draws in experience orbs within 8 blocks and lets you collect them faster.",
-  "effect.kaleidoscope_tavern.upside_down.description": "Names non-player creatures within 16 blocks Grumm, turning them upside down.",
-  "effect.kaleidoscope_tavern.zenith.description": "Teleports you to the surface directly above you and grants 30 seconds of Fire Resistance. Works only below the surface.",
-  "effect.kaleidoscope_tavern.shriek_attack.description": "Fires a sound wave up to 32 blocks in the direction you are looking, damaging and knocking back creatures it hits. Deals damage equal to 120% of your current health."
+  "effect.kaleidoscope_tavern.upside_down.description": "Names non-player mobs Grumm, turning them upside down. Affects mobs within 16 blocks at level I, plus 8 blocks per additional level.",
+  "effect.kaleidoscope_tavern.zenith.description": "Teleports you to the highest surface directly above you. Level I grants 30 seconds of Hunger I. Level II grants 15 seconds each of Slow Falling and Regeneration I. Level III and above grant 15 seconds each of Slow Falling and Regeneration II, plus 30 seconds of Absorption I.",
+  "effect.kaleidoscope_tavern.shriek_attack.description": "Fires a sound wave up to 32 blocks in the direction you are looking, damaging and knocking back creatures it hits. Level I deals 1.2 times your current health as damage, and each additional level adds 0.3 times your current health."
 }
