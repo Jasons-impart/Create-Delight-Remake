@@ -116,6 +116,26 @@
     {
       "id": "cavedelight:radpop",
       "required": false
+    },
+    {
+      "id": "kaleidoscope_tavern:signature_cocktail",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_world_liquor:cola",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_world_liquor:kwas_chlebowy",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_world_liquor:sour_plum",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_world_liquor:tonic_water",
+      "required": false
     }
   ]
 }

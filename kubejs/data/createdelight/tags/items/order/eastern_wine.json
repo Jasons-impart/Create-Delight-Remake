@@ -6,10 +6,6 @@
       "required": false
     },
     {
-      "id": "youkaishomecoming:mead",
-      "required": false
-    },
-    {
       "id": "youkaishomecoming:sparrow_sake",
       "required": false
     },
@@ -34,10 +30,6 @@
       "required": false
     },
     {
-      "id": "youkaishomecoming:dassai",
-      "required": false
-    },
-    {
       "id": "youkaishomecoming:tengu_tango",
       "required": false
     },
@@ -50,11 +42,31 @@
       "required": false
     },
     {
-      "id": "brewinandchewin:rice_wine",
+      "id": "youkaishomecoming:scarlet_mist",
       "required": false
     },
     {
-      "id": "youkaishomecoming:scarlet_mist",
+      "id": "kaleidoscope_tavern:madame_shexiang",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_tavern:plum_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_tavern:sakura_wine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_world_liquor:bamboo_leaf_green_liquor",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_world_liquor:dassai",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_world_liquor:maotai",
       "required": false
     }
   ]
