@@ -1,0 +1,125 @@
+{
+  "item": "smc:friends_drink",
+  "effects": [
+    [
+      {
+        "effect": "minecraft:hunger",
+        "duration": 30,
+        "amplifier": 0,
+        "probability": 1.0
+      }
+    ],
+    [
+      {
+        "effect": "kaleidoscope_tavern:slightly_tipsy",
+        "duration": 45,
+        "amplifier": 0,
+        "probability": 1.0
+      }
+    ],
+    [
+      {
+        "effect": "kaleidoscope_tavern:slightly_tipsy",
+        "duration": 30,
+        "amplifier": 0,
+        "probability": 1.0
+      },
+      {
+        "effect": "smc:ohh_ye_ye",
+        "duration": 187,
+        "amplifier": 0,
+        "probability": 1.0
+      },
+      {
+        "effect": "farmersdelight:comfort",
+        "duration": 90,
+        "amplifier": 0,
+        "probability": 1.0
+      },
+      {
+        "effect": "minecraft:speed",
+        "duration": 60,
+        "amplifier": 0,
+        "probability": 1.0
+      }
+    ],
+    [
+      {
+        "effect": "kaleidoscope_tavern:slightly_tipsy",
+        "duration": 30,
+        "amplifier": 0,
+        "probability": 1.0
+      },
+      {
+        "effect": "smc:ohh_ye_ye",
+        "duration": 374,
+        "amplifier": 0,
+        "probability": 1.0
+      },
+      {
+        "effect": "farmersdelight:comfort",
+        "duration": 180,
+        "amplifier": 0,
+        "probability": 1.0
+      },
+      {
+        "effect": "minecraft:speed",
+        "duration": 120,
+        "amplifier": 0,
+        "probability": 1.0
+      }
+    ],
+    [
+      {
+        "effect": "kaleidoscope_tavern:slightly_tipsy",
+        "duration": 20,
+        "amplifier": 0,
+        "probability": 1.0
+      },
+      {
+        "effect": "smc:ohh_ye_ye",
+        "duration": 561,
+        "amplifier": 0,
+        "probability": 1.0
+      },
+      {
+        "effect": "farmersdelight:comfort",
+        "duration": 360,
+        "amplifier": 0,
+        "probability": 1.0
+      },
+      {
+        "effect": "minecraft:speed",
+        "duration": 180,
+        "amplifier": 0,
+        "probability": 1.0
+      }
+    ],
+    [
+      {
+        "effect": "kaleidoscope_tavern:slightly_tipsy",
+        "duration": 10,
+        "amplifier": 0,
+        "probability": 1.0
+      },
+      {
+        "effect": "smc:ohh_ye_ye",
+        "duration": 748,
+        "amplifier": 0,
+        "probability": 1.0
+      },
+      {
+        "effect": "farmersdelight:comfort",
+        "duration": 540,
+        "amplifier": 0,
+        "probability": 1.0
+      },
+      {
+        "effect": "minecraft:speed",
+        "duration": 240,
+        "amplifier": 0,
+        "probability": 1.0
+      }
+    ]
+  ]
+}

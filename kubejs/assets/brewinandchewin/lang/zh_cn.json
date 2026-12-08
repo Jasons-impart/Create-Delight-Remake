@@ -50,7 +50,7 @@
   "brewinandchewin.jei.tooltip.error.recipe.transfer.invalid_fluid": "无效流体物品",
   "brewinandchewin.jei.tooltip.error.recipe.transfer.not_enough_fluid": "流体不足",
   "brewinandchewin.jei.tooltip.error.recipe.transfer.temperature": "温度错误",
-  "brewinandchewin.tooltip.dread_nog": "不祥之兆（10:00）",
+  "brewinandchewin.tooltip.dread_nog": "不祥之兆（基础 60 分钟，重复饮用可叠加至 V 级）",
   "brewinandchewin.tooltip.tipsy1": "微醺 I（%s:00）",
   "brewinandchewin.tooltip.tipsy2": "微醺 II（%s:00）",
   "brewinandchewin.tooltip.tipsy3": "微醺 III（%s:00）",

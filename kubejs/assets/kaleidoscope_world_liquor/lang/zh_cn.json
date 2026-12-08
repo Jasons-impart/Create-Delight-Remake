@@ -1,0 +1,21 @@
+{
+  "effect.kaleidoscope_world_liquor.beheading.description": "近战攻击非首领生物时，I 级有 4% 概率将其斩杀。每高一级增加 3 个百分点。目标有对应头颅时会掉落。",
+  "effect.kaleidoscope_world_liquor.boating_master.description": "驾船时按住前进键可加速，松开后减速。效果等级越高，加速越快。",
+  "effect.kaleidoscope_world_liquor.captain_gift.description": "可在水面行走，按住潜行键可入水。",
+  "effect.kaleidoscope_world_liquor.continuous_heal.description": "生命值未满时，每游戏刻恢复等同于效果等级的生命值。",
+  "effect.kaleidoscope_world_liquor.crazy.description": "立即对自身施加全部原版状态效果，持续 10 秒，等级与本效果相同。",
+  "effect.kaleidoscope_world_liquor.creative_flight.description": "获得创造模式飞行能力，双击跳跃键可开始或停止飞行。",
+  "effect.kaleidoscope_world_liquor.double_damage.description": "直接攻击时，I 级有 20% 概率造成双倍伤害。每高一级增加 20 个百分点。",
+  "effect.kaleidoscope_world_liquor.explosion.description": "立即在当前位置引发会破坏方块的爆炸。I 级威力为 5，每高一级增加 1。",
+  "effect.kaleidoscope_world_liquor.frost_walker.description": "在地面移动时，暂时将脚边的水源冻成霜冰。",
+  "effect.kaleidoscope_world_liquor.ground_crit.description": "在地面近战时，I 级有 20% 概率造成 1.5 倍伤害。每高一级增加 10 个百分点。",
+  "effect.kaleidoscope_world_liquor.hostile_detection.description": "高亮 32 格内敌对生物的轮廓，隔着方块也能看见。",
+  "effect.kaleidoscope_world_liquor.level_boost.description": "立即增加经验等级。I 级增加 3 级，每高一级再增加 3 级。",
+  "effect.kaleidoscope_world_liquor.luck.description": "生成战利品时，每等级额外尝试抽取一次，每次有 25% 概率，最多尝试 5 次。只追加尚未出现的物品种类。",
+  "effect.kaleidoscope_world_liquor.multi_jump.description": "在空中下落时，再按跳跃键可额外跳跃。每等级可多跳一次，效果期间免疫摔落伤害。",
+  "effect.kaleidoscope_world_liquor.respawn.description": "立即传送到重生点，重生点失效时返回主世界出生点。I 级获得 15 秒饥饿 I；II 级改为获得 15 秒生命恢复 II；III 级及以上同时获得 15 秒生命恢复 II 与 30 秒伤害吸收 II。",
+  "effect.kaleidoscope_world_liquor.reverse_gravity.description": "反转重力和视角，可在天花板上行走和起跳。效果期间免疫摔落伤害。",
+  "effect.kaleidoscope_world_liquor.tequila.description": "I 级将单次所受伤害限制在最大生命值的 40% 以内。每高一级，上限降低 5 个百分点，最低为 5%。",
+  "effect.kaleidoscope_world_liquor.treasure_guide.description": "击杀生物、挖掘矿石或破坏作物时，I 级有 15% 概率使掉落物翻倍。每高一级增加 5 个百分点。",
+  "effect.kaleidoscope_world_liquor.treasure_sense.description": "高亮附近尚未生成战利品的容器、运输矿车和可刷拭方块。"
+}

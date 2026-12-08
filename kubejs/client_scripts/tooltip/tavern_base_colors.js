@@ -3,7 +3,10 @@ ItemEvents.tooltip(event => {
         if (!item.hasTag("kaleidoscope_tavern:cocktail_ingredient")) return
 
         const itemId = item.getId()
-        if (itemId.startsWith("kaleidoscope_tavern:") || itemId.startsWith("kaleidoscope_fruit_brew:")
+        if (itemId.startsWith("kaleidoscope_tavern:")
+            || itemId.startsWith("kaleidoscope_fruit_brew:")
+            || itemId.startsWith("kaleidoscope_world_liquor:")
+            || itemId === "smc:friends_drink" || itemId === "smc:ice_tea"
             || itemId === "minecraft:potion") return
 
         // 每次悬浮读取客户端标签，专服重载后的颜色随标签同步。
