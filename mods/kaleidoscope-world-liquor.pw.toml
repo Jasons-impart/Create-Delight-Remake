@@ -1,0 +1,13 @@
+name = "Kaleidoscope World Liquor"
+filename = "kaleidoscope_world_liquor-1.2.0-forge-mc1.20.1-all.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "dc71e1ea80e6b10fc7c24c51ff3c4d8a2030e860"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9666349
+project-id = 1502365

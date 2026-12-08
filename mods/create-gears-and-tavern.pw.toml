@@ -1,0 +1,13 @@
+name = "Create: Gears and Tavern"
+filename = "creategearsandtavern-1.2.0-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "ffa0b23f8259d5871ce3b0e4e36d3a9d2e6926ab"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9625448
+project-id = 1504275

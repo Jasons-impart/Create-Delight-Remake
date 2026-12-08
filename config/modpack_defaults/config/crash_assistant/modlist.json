@@ -559,6 +559,11 @@
     "name": "Create: Fast SchematicCannon",
     "version": "1.4.1-6.0.x-forge-1.20.1"
   },
+  "creategearsandtavern-1.2.0-1.20.1.jar": {
+    "modId": "creategearsandtavern",
+    "name": "Create: Gears and Tavern",
+    "version": "1.2.0-1.20.1"
+  },
   "createidlx-1.20.1-1.3.jar": {
     "modId": "createidlx",
     "name": "Create: Improved Display Link Experience",
@@ -1164,6 +1169,11 @@
     "name": "Kaleidoscope Fruit Brew",
     "version": "1.20.1-1.0.2"
   },
+  "kaleidoscope_world_liquor-1.2.0-forge-mc1.20.1-all.jar": {
+    "modId": "kaleidoscope_world_liquor",
+    "name": "Kaleidoscope World Liquor",
+    "version": "1.2.0-forge-mc1.20.1-all"
+  },
   "kaleidoscopedoll-1.3.1-forge+mc1.20.1.jar": {
     "modId": "kaleidoscopedoll",
     "name": "Kaleidoscope Doll",
@@ -1519,10 +1529,10 @@
     "name": "Quality Food",
     "version": "1.20.1-2.4.3-all"
   },
-  "quality_food_fluids-1.20.1-0.1.4-cdr-vinegar-compat3.jar": {
+  "quality_food_fluids-1.20.1-0.1.5.jar": {
     "modId": "quality_food_fluids",
     "name": "Quality Food Fluids",
-    "version": "0.1.4"
+    "version": "1.20.1-0.1.5"
   },
   "quantified api-omni-2.2.3.jar": {
     "modId": "quantified api-omni",
