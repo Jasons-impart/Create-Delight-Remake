@@ -1,0 +1,22 @@
+# 后续开发待办
+
+- [ ] 实现类似 Extra Delight 的烤箱，适配披萨、派、饼干等烤制配方，并整理这些食品的兼容流程。
+  - 现有 `baking()` 会把配方同时注册给翻新家具烤箱和 Ratatouille，派和曲奇已在复用这个入口。 [烘焙函数](../../kubejs/server_scripts/util/refurbished_furniture.js) · [派](<../../kubejs/server_scripts/Farmer Delight/pie.js>) · [曲奇](../../kubejs/server_scripts/Custom/food/cookie.js)
+  - 四种生披萨已有制作配方，熟披萨已有切片配方。先核对生披萨到熟披萨的出料，再用披萨、派和曲奇各一款串起生坯、烘烤和成品加工，整理新烤箱的配方接入流程。 [披萨配方](../../kubejs/server_scripts/Custom/food/pizza.js)
+- [ ] 完善油炸食物的兼容流程并整理成文。
+  - `deep_frying()` 已为同一种食物注册深炸锅、猪油加热搅拌和植物油深炸三条路线。按设备整理油种、耗油量、用时和产出，先核对脚本里标记的 Create Bic Bit 薯条配方冲突。 [油炸配方](<../../kubejs/server_scripts/Casualness Delight/frying.js>)
+- [ ] 完成寿司的品质兼容，并整理寿司的兼容流程。
+  - Create 的饭团和寿司加工配方、妖怪归家寿司台的食材映射已有各自入口。对照品质原料白名单，分别核对大米到饭团、饭团和鱼料到成品的品质传递，再补齐两条工序所需的品质规则。 [饭团与寿司](../../kubejs/server_scripts/Custom/food/roll.js) · [寿司台](<../../kubejs/server_scripts/Youkai's Homecoming/sushi.js>) · [品质原料标签](<../../kubejs/server_scripts/Quality Food/tags.js>)
+- [ ] 整理面包系列的兼容流程。
+  - Bakeries 的贝果、可颂、吐司和佛卡夏等已走共用烘焙入口，多种面团已纳入品质原料白名单。按面团、烘烤、切片和再加工梳理现有路线，把下界面包切片和午餐肉三明治等跨模组配方一并记下来。 [Bakeries 配方](../../kubejs/server_scripts/Bakeries/recipe.js) · [下界面包](<../../kubejs/server_scripts/My Nethers Delight/recipes.js>) · [午餐肉配方](<../../kubejs/server_scripts/Luncheon Meats Delight/recipes.js>)
+- [ ] 完成东北乐事的兼容适配，并调整相关配方。
+  - 已有花生榨油、植物油灌瓶与排液、酱油发酵和妖怪归家酱油容器适配。沿现有脚本清点其余调味料、主食和菜品，核对原料能否互用、用哪种设备加工，以及是否已有相同产出的配方。 [东北乐事配方](<../../kubejs/server_scripts/Northeast China Delight/recipes.js>)
+- [ ] 为屠宰乐事产出的各类下水和肉类补充更多菜品，并补齐与东北乐事的其余兼容。
+  - 肉钩和多方块的猪胴体拆解配方已包含东北猪肝、猪肠、排骨、猪肘和油边。现有九转大肠使用 `butchercraft:cooked_tripe`。先核对东北猪肠能否接入这道菜，再盘点猪肝、油边等食材可以补哪些菜品。 [肉钩拆解](../../kubejs/data/butchercraft/recipes/pig.json) · [多方块拆解](../../kubejs/server_scripts/mbd2_recipes/butchery.js) · [屠宰乐事菜品](../../kubejs/server_scripts/Butchercraft/food.js)
+- [ ] 扩展屠宰乐事对主世界以外各维度生物的兼容。
+  - 现有胴体标签和拆解以山羊、绵羊、牛、猪、鸡和多种兔为基础。先按维度盘点生物与掉落，挑一种验证击杀后如何获得胴体，以及肉钩和多方块分别能拆出什么产物，再按验证过的流程扩展。 [胴体标签](../../kubejs/server_scripts/Butchercraft/tags.js) · [拆解配方](../../kubejs/server_scripts/mbd2_recipes/butchery.js)
+- [ ] 用 AI 重新审查各类多方块机器的代码，优化性能和运行逻辑。
+- [ ] 完成魔法食事的兼容适配，并调整相关配方。
+  - `farmers_spell` 的苹果挞、神莓派已有刀切配方，三明治也已有基础夹馅适配。按现有计划核对闪烁十字面包、紫晶糖、红丝绒蛋糕的原料和工序，补齐料理属性与紫晶甜菜的季节和湿度适配，并排查残留或重复配方。 [工作站兼容计划](workstation-compat-and-machine-fixes-plan.md)
+- [ ] 完善订单系统，制作模型并绘制贴图。
+- [ ] 重写 MC 百科（MCMod）和 CurseForge 的整合包介绍页。
