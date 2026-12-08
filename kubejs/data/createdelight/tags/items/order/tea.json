@@ -220,6 +220,14 @@
     {
       "id": "bakeries:matcha_latte",
       "required": false
+    },
+    {
+      "id": "kaleidoscope_world_liquor:cool_tea",
+      "required": false
+    },
+    {
+      "id": "smc:ice_tea",
+      "required": false
     }
   ]
 }

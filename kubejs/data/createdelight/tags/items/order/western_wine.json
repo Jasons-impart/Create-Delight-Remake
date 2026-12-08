@@ -2,267 +2,83 @@
   "replace": false,
   "values": [
     {
-      "id": "fruitsdelight:bellini_cocktail",
+      "id": "#createdelight:alcohol/western_drunk_sources",
       "required": false
     },
     {
-      "id": "farmersdelight:apple_cider",
+      "id": "kaleidoscope_tavern:allium_garden",
       "required": false
     },
     {
-      "id": "ends_delight:chorus_fruit_wine",
+      "id": "kaleidoscope_tavern:bloody_mary",
       "required": false
     },
     {
-      "id": "brewinandchewin:beer",
+      "id": "kaleidoscope_tavern:brass_heart",
       "required": false
     },
     {
-      "id": "brewinandchewin:bloody_mary",
+      "id": "kaleidoscope_tavern:depth_charge",
       "required": false
     },
     {
-      "id": "brewinandchewin:dread_nog",
+      "id": "kaleidoscope_tavern:emerald",
       "required": false
     },
     {
-      "id": "brewinandchewin:egg_grog",
+      "id": "kaleidoscope_tavern:godfather",
       "required": false
     },
     {
-      "id": "brewinandchewin:mead",
+      "id": "kaleidoscope_tavern:grasshopper",
       "required": false
     },
     {
-      "id": "brewinandchewin:pale_jane",
+      "id": "kaleidoscope_tavern:mojito",
       "required": false
     },
     {
-      "id": "brewinandchewin:red_rum",
+      "id": "kaleidoscope_tavern:nether_special",
       "required": false
     },
     {
-      "id": "brewinandchewin:saccharine_rum",
+      "id": "kaleidoscope_tavern:screwdriver",
       "required": false
     },
     {
-      "id": "brewinandchewin:salty_folly",
+      "id": "kaleidoscope_tavern:sculk_special",
       "required": false
     },
     {
-      "id": "brewinandchewin:steel_toe_stout",
+      "id": "kaleidoscope_tavern:white_lady",
       "required": false
     },
     {
-      "id": "brewinandchewin:strongroot_ale",
+      "id": "kaleidoscope_world_liquor:around_the_world",
       "required": false
     },
     {
-      "id": "brewinandchewin:vodka",
+      "id": "kaleidoscope_world_liquor:gin_tonic",
       "required": false
     },
     {
-      "id": "cosmopolitan:cosmopolitan_cocktail",
+      "id": "kaleidoscope_world_liquor:highball",
       "required": false
     },
     {
-      "id": "cosmopolitan:enchanted_cosmopolitan_cocktail",
+      "id": "kaleidoscope_world_liquor:jerk",
       "required": false
     },
     {
-      "id": "cosmopolitan:cachaca",
+      "id": "kaleidoscope_world_liquor:long_island_iced_tea",
       "required": false
     },
     {
-      "id": "cosmopolitan:exotic_mirage",
+      "id": "kaleidoscope_world_liquor:pine_colada",
       "required": false
     },
     {
-      "id": "cosmopolitan:generic_romance",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:green_beer",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:morning_fog",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:neverending_night",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:steeleaf_nectar",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:glittering_grenadine",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:kombucha",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:withering_dross",
-      "required": false
-    },
-    {
-      "id": "collectorsreap:deific_blood",
-      "required": false
-    },
-    {
-      "id": "collectorsreap:hermits_sour",
-      "required": false
-    },
-    {
-      "id": "collectorsreap:rose_moon",
-      "required": false
-    },
-    {
-      "id": "collectorsreap:reanimators_garden",
-      "required": false
-    },
-    {
-      "id": "collectorsreap:heavens_cream",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:wildberry_punch",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:smoggy_aperol",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:twilight_chartreuse",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:root_beer",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:winter_glogg",
-      "required": false
-    },
-    {
-      "id": "farmers_spell:amethyst_tequila",
-      "required": false
-    },
-    {
-      "id": "farmers_spell:butterbeer",
-      "required": false
-    },
-    {
-      "id": "farmers_spell:catacombs_wine",
-      "required": false
-    },
-    {
-      "id": "farmers_spell:ice_venom_wine",
-      "required": false
-    },
-    {
-      "id": "farmers_spell:ink_beer",
-      "required": false
-    },
-    {
-      "id": "dungeonsdelight:bloody_mary",
-      "required": false
-    },
-    {
-      "id": "dungeonsdelight:liveroot_beer",
-      "required": false
-    },
-    {
-      "id": "dungeonsdelight:ghastly_spirits",
-      "required": false
-    },
-    {
-      "id": "irons_spellbooks:fire_ale",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:apple_cider",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:bayberry_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:blueberry_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:cranberry_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:durian_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:fig_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:glowberry_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:hamimelon_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:hawberry_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:kiwi_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:lemon_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:lychee_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:mango_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:mangosteen_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:orange_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:peach_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:pear_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:persimmon_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:pineapple_wine",
-      "required": false
-    },
-    {
-      "id": "kaleidoscope_fruit_brew:tequila",
+      "id": "kaleidoscope_world_liquor:shrimp_cocktail",
       "required": false
     }
   ]
