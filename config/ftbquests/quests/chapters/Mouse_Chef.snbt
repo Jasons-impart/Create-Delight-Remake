@@ -1124,7 +1124,7 @@
 			size: 2.0d
 			tasks: [{
 				id: "6868476CF1A4C0CF"
-				item: "brewinandchewin:bloody_mary"
+				item: "kaleidoscope_tavern:bloody_mary"
 				type: "item"
 			}]
 			x: -35.0d
@@ -1142,7 +1142,7 @@
 			size: 2.0d
 			tasks: [{
 				id: "43642FE61CCD89D9"
-				item: "brewinandchewin:vodka"
+				item: "kaleidoscope_tavern:vodka"
 				type: "item"
 			}]
 			x: -29.0d
@@ -1250,7 +1250,7 @@
 			size: 2.0d
 			tasks: [{
 				id: "0711B2ABEDE5BDDA"
-				item: "brewinandchewin:rice_wine"
+				item: "youkaishomecoming:hakutsuru"
 				type: "item"
 			}]
 			x: -35.0d
@@ -1286,7 +1286,7 @@
 			size: 2.0d
 			tasks: [{
 				id: "4D572418FB6E1666"
-				item: "brewinandchewin:mead"
+				item: "kaleidoscope_tavern:honey_wine"
 				type: "item"
 			}]
 			x: -32.0d
