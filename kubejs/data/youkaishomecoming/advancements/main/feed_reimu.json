@@ -181,16 +181,6 @@
       },
       "trigger": "youkaishomecoming:feed_reimu"
     },
-    "youkaishomecoming:dassai": {
-      "conditions": {
-        "item": {
-          "items": [
-            "youkaishomecoming:dassai"
-          ]
-        }
-      },
-      "trigger": "youkaishomecoming:feed_reimu"
-    },
     "youkaishomecoming:dried_fish": {
       "conditions": {
         "item": {
@@ -376,16 +366,6 @@
         "item": {
           "items": [
             "youkaishomecoming:matcha_mochi"
-          ]
-        }
-      },
-      "trigger": "youkaishomecoming:feed_reimu"
-    },
-    "youkaishomecoming:mead": {
-      "conditions": {
-        "item": {
-          "items": [
-            "youkaishomecoming:mead"
           ]
         }
       },
@@ -897,16 +877,10 @@
       "youkaishomecoming:mio"
     ],
     [
-      "youkaishomecoming:mead"
-    ],
-    [
       "youkaishomecoming:sparrow_sake"
     ],
     [
       "youkaishomecoming:daiginjo"
-    ],
-    [
-      "youkaishomecoming:dassai"
     ],
     [
       "youkaishomecoming:tengu_tango"

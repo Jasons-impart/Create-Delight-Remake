@@ -8,5 +8,9 @@ StartupEvents.modifyCreativeTab("brewinandchewin:brewinandchewin", e => {
     'brewinandchewin:glow_berry_marmalade',
     'brewinandchewin:apple_jelly',
     'brewinandchewin:pizza',
+    'brewinandchewin:mead',
+    'brewinandchewin:vodka',
+    'brewinandchewin:bloody_mary',
+    'brewinandchewin:rice_wine',
   ])
 })

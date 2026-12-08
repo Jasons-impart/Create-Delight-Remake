@@ -82,24 +82,24 @@ ServerEvents.recipes(e => {
     ], "brewinandchewin:kombucha", "brewinandchewin:kombucha", 3, 4800, undefined, "drinks", 1.0, [
         { type: "forge:mod_loaded", modid: "farmersrespite" }
     ])
-    fermenting_bc_only(e, "brewinandchewin:rice_wine", [
+    fermenting_bc_only(e, "youkaishomecoming:hakutsuru", [
         "minecraft:honey_bottle",
         "farmersdelight:tree_bark",
         "minecraft:lily_of_the_valley",
         "minecraft:sugar"
     ], "brewinandchewin:pale_jane", "brewinandchewin:pale_jane", 4, 2400)
-    fermenting_bc_only(e, "brewinandchewin:bloody_mary", [
+    fermenting_bc_only(e, "creategearsandtavern:rum", [
         "minecraft:crimson_fungus",
         "minecraft:nether_wart",
         "minecraft:fermented_spider_eye",
         "minecraft:shroomlight"
     ], "brewinandchewin:red_rum", "brewinandchewin:red_rum", 5, 2400)
-    fermenting_bc_only(e, "brewinandchewin:mead", [
+    fermenting_bc_only(e, "create:honey", [
         "minecraft:sweet_berries",
         "minecraft:sugar_cane",
         "minecraft:melon"
     ], "brewinandchewin:saccharine_rum", "brewinandchewin:saccharine_rum", 4, 2400)
-    fermenting_bc_only(e, "brewinandchewin:vodka", [
+    fermenting_bc_only(e, "creategearsandtavern:vodka", [
         "minecraft:sea_pickle",
         "minecraft:dried_kelp",
         "minecraft:seagrass"
@@ -135,34 +135,6 @@ ServerEvents.recipes(e => {
         "brewinandchewin:beer",
         3, 4800
     )
-    fermenting_bc_only(e, "minecraft:water",
-        [
-            "#forge:crops/potato",
-            "ratatouille:wheat_kernels",
-            'culturaldelights:corn_kernels'
-        ],
-        "brewinandchewin:vodka",
-        "brewinandchewin:vodka",
-        3, 4800
-    )
-    fermenting_bc_only(e, "create:honey",
-        [
-            "ratatouille:wheat_kernels",
-            "minecraft:sweet_berries"
-        ],
-        "brewinandchewin:mead",
-        "brewinandchewin:mead",
-        3, 4800
-    )
-    fermenting_bc_only(e, "minecraft:water",
-        [
-            "#forge:crops/rice",
-            'createdelight:dry_yeast'
-        ],
-        'brewinandchewin:rice_wine',
-        'brewinandchewin:rice_wine',
-        3, 4800
-    )
     fermenting_bc_only(e, "brewinandchewin:beer",
         [
             "#forge:vegetables/beetroot",
@@ -184,14 +156,6 @@ ServerEvents.recipes(e => {
         "brewinandchewin:steel_toe_stout",
         "brewinandchewin:steel_toe_stout",
         1, 4800
-    )
-    fermenting_bc_only(e, "brewinandchewin:vodka",
-        [
-            'butchercraft:blood_fluid_bottle'
-        ],
-        'brewinandchewin:bloody_mary',
-        'brewinandchewin:bloody_mary',
-        4, 4800
     )
     fermenting_bc_only(e, "cosmopolitan:birch_sap",
         [
@@ -244,6 +208,15 @@ ServerEvents.recipes(e => {
         "create:honey", "create:honey_bucket", 1000,
         true, "minecraft:bucket", false
     ).id("brewinandchewin:pouring/honey_bucket")
+    // B&C 倒酒按基液 ID 入桶，由 QFF 继承瓶酒品质。
+    e.recipes.brewinandchewin.keg_pouring(
+        "creategearsandtavern:rum", "kaleidoscope_tavern:rum", 250,
+        true, "kaleidoscope_tavern:empty_bottle", false
+    ).id("createdelight:pouring/kaleidoscope_tavern/rum")
+    e.recipes.brewinandchewin.keg_pouring(
+        "creategearsandtavern:vodka", "kaleidoscope_tavern:vodka", 250,
+        true, "kaleidoscope_tavern:empty_bottle", false
+    ).id("createdelight:pouring/kaleidoscope_tavern/vodka")
     e.recipes.brewinandchewin.keg_pouring(
         "brewinandchewin:flaxen_cheese", "brewinandchewin:unripe_flaxen_cheese_wheel", 1000,
         false, "minecraft:honeycomb", false
