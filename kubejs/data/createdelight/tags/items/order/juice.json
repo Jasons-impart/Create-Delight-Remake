@@ -92,6 +92,10 @@
     {
       "id": "farmersdelight:melon_juice",
       "required": false
+    },
+    {
+      "id": "kaleidoscope_tavern:watermelon_juice",
+      "required": false
     }
   ]
 }
