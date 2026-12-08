@@ -4,24 +4,46 @@ global.CDVinegar = {
     fluid: "createdelight:vinegar",
     amount: 250,
     container: "minecraft:glass_bottle",
-    barrel: {
+    barrels: [{
         id: "createdelight:tavern_barrel/vinegar",
+        base: "minecraft:water",
         ingredients: [
-            {ingredient: "northeast_china_delight:soy_residue", count: 5},
-            {ingredient: ["#forge:seeds/corn", "#forge:crops/buckwheat"], count: 5},
-            {ingredient: "createdelight:dry_yeast", count: 16}
+            "#createdelight:vinegar_grains",
+            "createdelight:dry_yeast"
         ],
         servings: 16,
-        unitTime: 11520
+        unitTime: 2400
+    }, {
+        id: "createdelight:tavern_barrel/vinegar_from_mio",
+        base: "youkaishomecoming:mio",
+        ingredients: ["createdelight:dry_yeast"],
+        servings: 16,
+        unitTime: 1200
+    }],
+    // 东北乐事大缸 MAX_ENTRIES = 12，按每瓶 250 mB = 1 份主料 + 1 份干酵母统一为 6 瓶（1500 mB）。
+    vat: {
+        id: "northeast_china_delight:vat/vinegar",
+        waterLayers: 3,
+        seconds: 120,
+        grainCount: 6,
+        yeastCount: 6,
+        productMb: 1500
     },
-    vat: {id: "northeast_china_delight:vat/vinegar", waterLayers: 3, seconds: 360, yeastCount: 10}
+    vatFromMio: {
+        id: "createdelight:vat/vinegar_from_mio",
+        seconds: 60,
+        mioCount: 6,
+        yeastCount: 6,
+        productMb: 1500
+    }
 }
 
 if (global.CDStartupJavaClasses.$TavernBarrelRecipes) {
-    global.CDStartupJavaClasses.$TavernBarrelRecipes.registerFixedBatch(
-        global.CDVinegar.barrel.id,
-        global.CDVinegar.barrel.ingredients.map(input => input.count)
-    )
+    global.CDVinegar.barrels.forEach(brew => {
+        global.CDStartupJavaClasses.$TavernBarrelRecipes.registerFixedBatch(
+            brew.id, brew.ingredients.map(() => brew.servings)
+        )
+    })
 }
 
 ItemEvents.modification(event => {

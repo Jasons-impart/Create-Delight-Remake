@@ -6,7 +6,6 @@ ServerEvents.tags("item", e => {
       "farmers_spell:catacombs_wine",
       "dungeonsdelight:bloody_mary",
       "youkaishomecoming:kiku",
-      "youkaishomecoming:dassai",
       "youkaishomecoming:scarlet_mist",
     ],
     light_purple: [
@@ -14,8 +13,6 @@ ServerEvents.tags("item", e => {
       "farmers_spell:amethyst_tequila",
     ],
     gold: [
-      "farmersdelight:apple_cider",
-      "youkaishomecoming:mead",
       "youkaishomecoming:daiginjo",
       "youkaishomecoming:tengu_tango",
     ],
@@ -42,6 +39,26 @@ ServerEvents.tags("item", e => {
     const items = externalShakerBases[color].filter(id => Item.exists(id))
     e.add("kaleidoscope_tavern:cocktail_ingredient_" + color, items)
   })
+
+  e.add("createdelight:tavern_shaker_mixers", [
+    "minecraft:allium",
+    "minecraft:apple",
+    "minecraft:echo_shard",
+    "minecraft:honeycomb",
+    "minecraft:milk_bucket",
+    "minecraft:nether_wart",
+    "minecraft:prismarine_shard",
+    "minecraft:sculk",
+    "minecraft:sculk_vein",
+    "minecraft:sugar",
+    "farmersdelight:tomato",
+    "fruitsdelight:lemon_slice",
+    "fruitsdelight:orange",
+    "neapolitan:mint_leaves",
+    "neapolitan:vanilla_pods",
+    "vintagedelight:salt_dust"
+  ])
+  e.add("kaleidoscope_tavern:cocktail_ingredient", "#createdelight:tavern_shaker_mixers")
 
   e.add("c:hidden_from_recipe_viewers", "kaleidoscope_tavern:vinegar")
   // 瓶酒和果汁桶不是食物，需要材料白名单才能承载并传递 QF 品质。
@@ -97,9 +114,6 @@ ServerEvents.tags("item", e => {
     'kaleidoscope_tavern:ice_grape',
     'kaleidoscope_tavern:gold_grape',
     'kaleidoscope_tavern:green_grape',
-  ])
-  e.remove("forge:fruits/grapes", [
-    'kaleidoscope_tavern:grape',
   ])
 })
 ServerEvents.tags("fluid", e => {

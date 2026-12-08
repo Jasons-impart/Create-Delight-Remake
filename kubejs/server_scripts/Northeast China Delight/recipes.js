@@ -178,19 +178,63 @@ ServerEvents.recipes(e => {
     e.forEachRecipe({id: vinegar.vat.id}, recipe => {
         const config = recipe.json.getAsJsonObject("config")
         config.add("seconds", JsonIO.parseRaw(String(vinegar.vat.seconds)))
-        const slots = config.getAsJsonArray("slots")
-        const yeast = slots.get(0).deepCopy()
-        yeast.getAsJsonObject("ingredient").addProperty("item", "createdelight:dry_yeast")
-        yeast.getAsJsonObject("bounds").add("count", JsonIO.parseRaw(String(vinegar.vat.yeastCount)))
-        slots["add(com.google.gson.JsonElement)"](yeast)
+        config.add("slots", JsonIO.parseRaw(JSON.stringify([
+            {
+                ingredient: {tag: "createdelight:vinegar_grains"},
+                fate: "CONSUME",
+                bounds: {type: "exact", count: vinegar.vat.grainCount}
+            },
+            {
+                ingredient: {item: "createdelight:dry_yeast"},
+                fate: "CONSUME",
+                bounds: {type: "exact", count: vinegar.vat.yeastCount},
+                layer: "SEASONING"
+            }
+        ])))
         const liquid = config.getAsJsonObject("liquid")
         liquid.add("water_min", JsonIO.parseRaw(String(vinegar.vat.waterLayers)))
         liquid.add("water_max", JsonIO.parseRaw(String(vinegar.vat.waterLayers)))
         liquid.addProperty("product", vinegar.fluid)
+        liquid.add("product_mb", JsonIO.parseRaw(String(vinegar.vat.productMb)))
         liquid.addProperty("serving_container", vinegar.container)
         liquid.addProperty("serving_item", vinegar.item)
         recipe.save()
     })
+
+    e.custom({
+        type: "northeast_china_delight:vat",
+        config: {
+            kind: "VINEGAR",
+            verb: {translate: "process.northeast_china_delight.vat.brewing"},
+            priority: 25,
+            seal: "CLOTH",
+            seconds: vinegar.vatFromMio.seconds,
+            liquid: {
+                water_min: 0,
+                water_max: 0,
+                water_after: "KEEP",
+                product: vinegar.fluid,
+                product_mb: vinegar.vatFromMio.productMb,
+                serving_container: vinegar.container,
+                serving_item: vinegar.item
+            },
+            slots: [
+                {
+                    ingredient: {item: "youkaishomecoming:mio"},
+                    fate: "CONSUME",
+                    bounds: {type: "exact", count: vinegar.vatFromMio.mioCount}
+                },
+                {
+                    ingredient: {item: "createdelight:dry_yeast"},
+                    fate: "CONSUME",
+                    bounds: {type: "exact", count: vinegar.vatFromMio.yeastCount},
+                    layer: "SEASONING"
+                }
+            ],
+            biome_seconds: {COLD: 1.25, WARM: 0.5, HOT: 0.5},
+            display_models: []
+        }
+    }).id(vinegar.vatFromMio.id)
 
     create.filling(vinegar.item, [vinegar.container, Fluid.of(vinegar.fluid, vinegar.amount)])
         .id("createdelight:filling/northeast_china_delight/vinegar_bottle")

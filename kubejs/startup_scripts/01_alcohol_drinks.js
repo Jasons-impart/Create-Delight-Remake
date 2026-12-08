@@ -33,25 +33,111 @@ global.CDKaleidoscopeFruitBrewDrinks = Platform.isLoaded("kaleidoscope_fruit_bre
     juice: entry[3] || "kaleidoscope_fruit_brew:" + entry[0].replace(/_wine$/, "_juice")
 })) : []
 
+// JEED 参考瓶酒第三档与杯装特调第一档，含整合包的 drink_effect 覆写。
+const worldLiquorTipsy = "kaleidoscope_tavern:slightly_tipsy"
+const worldLiquorBottleEffects = {
+    absolut_vodka: [worldLiquorTipsy, "kaleidoscope_world_liquor:reverse_gravity",
+        "minecraft:slow_falling", "minecraft:resistance"],
+    bacardi_carta_blanca: [worldLiquorTipsy, "kaleidoscope_world_liquor:treasure_sense",
+        "minecraft:haste", "minecraft:luck"],
+    bamboo_leaf_green_liquor: [worldLiquorTipsy, "minecraft:invisibility",
+        "kaleidoscope_tavern:grass_stealth", "minecraft:speed"],
+    bombay_sapphire_gin: [worldLiquorTipsy, "kaleidoscope_world_liquor:multi_jump"],
+    cool_tea: ["minecraft:weakness", "minecraft:slow_falling", "kaleidoscope_world_liquor:frost_walker"],
+    dassai: [worldLiquorTipsy, "kaleidoscope_world_liquor:luck"],
+    "smc:friends_drink": [worldLiquorTipsy, "smc:ohh_ye_ye", "farmersdelight:comfort", "minecraft:speed"],
+    "smc:ice_tea": ["minecraft:weakness", "minecraft:slow_falling", "smc:elbow_strike"],
+    jack_daniel: [worldLiquorTipsy, "kaleidoscope_world_liquor:beheading"],
+    johnnie_walker: [worldLiquorTipsy, "kaleidoscope_world_liquor:treasure_guide"],
+    kwas_chlebowy: ["minecraft:weakness", "kaleidoscope_world_liquor:ground_crit"],
+    lafite_1982: [worldLiquorTipsy, "minecraft:health_boost", "minecraft:regeneration"],
+    maotai: [worldLiquorTipsy, "minecraft:levitation", "minecraft:slow_falling",
+        "minecraft:strength", "minecraft:resistance"],
+    pina_colada: [worldLiquorTipsy, "kaleidoscope_world_liquor:boating_master",
+        "minecraft:water_breathing", "minecraft:dolphins_grace"],
+    skyy_vodka: [worldLiquorTipsy, "kaleidoscope_world_liquor:hostile_detection", "minecraft:night_vision"],
+    smirnoff_red_vodka: [worldLiquorTipsy, "minecraft:hero_of_the_village"],
+    sour_plum: ["minecraft:weakness", "kaleidoscope_world_liquor:tequila"],
+    spiryt_vodka: [worldLiquorTipsy, "kaleidoscope_world_liquor:captain_gift"],
+    strongbow: [worldLiquorTipsy, "minecraft:absorption", "minecraft:regeneration"]
+}
+const worldLiquorCocktailEffects = {
+    around_the_world: ["kaleidoscope_world_liquor:crazy"],
+    gin_tonic: ["kaleidoscope_world_liquor:continuous_heal"],
+    highball: ["kaleidoscope_world_liquor:creative_flight"],
+    jerk: ["kaleidoscope_world_liquor:explosion"],
+    long_island_iced_tea: ["kaleidoscope_world_liquor:respawn"],
+    pine_colada: ["kaleidoscope_world_liquor:double_damage"],
+    shrimp_cocktail: ["kaleidoscope_world_liquor:level_boost"]
+}
+
+function worldLiquorDrinks(effects, barrel) {
+    return Object.keys(effects).map(path => ({
+        item: path.includes(":") ? path : "kaleidoscope_world_liquor:" + path,
+        fluid: null,
+        amount: 250,
+        container: barrel ? "kaleidoscope_tavern:empty_bottle" : "kaleidoscope_tavern:empty_glassware",
+        cgt: Platform.isLoaded("creategearsandtavern"),
+        tavernEffects: effects[path],
+        drunk: effects[path].includes(worldLiquorTipsy),
+        barrel: barrel
+    }))
+}
+
+global.CDWorldLiquorDrinks = Platform.isLoaded("kaleidoscope_world_liquor")
+    ? worldLiquorDrinks(worldLiquorBottleEffects, true).concat(worldLiquorDrinks(worldLiquorCocktailEffects, false))
+    : []
+
+const youkaiRice = "farmersdelight:rice"
+const youkaiRiceWort = "createdelight:rice_wort"
+global.CDYoukaiDrinks = Platform.isLoaded("youkaishomecoming") ? [
+    ["mio", "minecraft:glass_bottle", [youkaiRice, "minecraft:sugar"]],
+    ["sparrow_sake", "minecraft:bamboo", [youkaiRice, "vintagedelight:raw_oats", "minecraft:feather"]],
+    ["kiku", "minecraft:bowl", [youkaiRice, "minecraft:brown_mushroom", "minecraft:oxeye_daisy"]],
+    ["hakutsuru", "minecraft:bowl", [youkaiRice, "youkaishomecoming:white_tea_leaves"]],
+    ["kappa_village", "minecraft:bowl", [youkaiRice, "vintagedelight:cucumber", "neapolitan:mint_leaves"]],
+    ["suigei", "minecraft:bowl", [youkaiRice, "minecraft:dried_kelp", "fruitsdelight:lemon_slice"]],
+    ["daiginjo", "minecraft:bowl", [youkaiRice, "minecraft:ice"], youkaiRiceWort, 7200],
+    ["tengu_tango", "minecraft:bowl", [youkaiRice, "fruitsdelight:hawberry", "vintagedelight:ghost_pepper"],
+        "minecraft:water", 7200],
+    ["full_moons_eve", "minecraft:bowl", [youkaiRice, "youkaishomecoming:udumbara_flower"],
+        "kaleidoscope_tavern:glow_berries_juice", 7200],
+    ["wind_priestesses", "minecraft:glass_bottle", [youkaiRice, "youkaishomecoming:matcha", "youkaishomecoming:lime_circle_danmaku"],
+        "minecraft:water", 7200],
+    ["scarlet_mist", "minecraft:glass_bottle", ["collectorsreap:pomegranate"], "createdelight:scarlet_mist_wort", 9600]
+].map(entry => {
+    const path = entry[0]
+    const item = "youkaishomecoming:" + path
+    return {
+        item: item,
+        fluid: item,
+        amount: 250,
+        container: entry[1],
+        barrel: {
+            id: "createdelight:tavern_barrel/youkaishomecoming/" + path,
+            ingredients: entry[2].concat("createdelight:dry_yeast"),
+            base: entry[3] || "minecraft:water",
+            unitTime: entry[4] || 6000,
+            servings: 16
+        }
+    }
+}) : []
+
 // 酒类统一清单：颜色取物品贴图中的酒体主色，可直接手动调整 color。
 // color 只用于本包新增的纯流体；已有原生流体保持原注册。
 global.CDAlcoholDrinks = [
     {"item": "fruitsdelight:bellini_cocktail", "fluid": "fruitsdelight:bellini_cocktail", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "farmersdelight:apple_cider", "fluid": "farmersrespite:apple_cider", "amount": 250, "container": "minecraft:glass_bottle"},
     {"item": "ends_delight:chorus_fruit_wine", "fluid": "create_central_kitchen:chorus_fruit_wine", "amount": 250, "container": "minecraft:glass_bottle",
         "fillingId": "ends_delight:filling/chorus_fruit_wine", "emptyingId": "ends_delight:emptying/chorus_fruit_wine"},
     {"item": "brewinandchewin:beer", "fluid": "brewinandchewin:beer", "amount": 250, "container": "brewinandchewin:tankard"},
-    {"item": "brewinandchewin:bloody_mary", "fluid": "brewinandchewin:bloody_mary", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "brewinandchewin:dread_nog", "fluid": "brewinandchewin:dread_nog", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "brewinandchewin:egg_grog", "fluid": "brewinandchewin:egg_grog", "amount": 250, "container": "brewinandchewin:tankard"},
-    {"item": "brewinandchewin:mead", "fluid": "brewinandchewin:mead", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "brewinandchewin:pale_jane", "fluid": "brewinandchewin:pale_jane", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "brewinandchewin:red_rum", "fluid": "brewinandchewin:red_rum", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "brewinandchewin:saccharine_rum", "fluid": "brewinandchewin:saccharine_rum", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "brewinandchewin:salty_folly", "fluid": "brewinandchewin:salty_folly", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "brewinandchewin:steel_toe_stout", "fluid": "brewinandchewin:steel_toe_stout", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "brewinandchewin:strongroot_ale", "fluid": "brewinandchewin:strongroot_ale", "amount": 250, "container": "brewinandchewin:tankard"},
-    {"item": "brewinandchewin:vodka", "fluid": "brewinandchewin:vodka", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "cosmopolitan:cosmopolitan_cocktail", "fluid": "createdelight:cosmopolitan_cosmopolitan_cocktail", "amount": 250, "container": "minecraft:glass_bottle", "color": 0xf54d8b},
     {"item": "cosmopolitan:enchanted_cosmopolitan_cocktail", "fluid": "createdelight:cosmopolitan_enchanted_cosmopolitan_cocktail", "amount": 250, "container": "minecraft:glass_bottle", "color": 0xf34e9c},
     {"item": "cosmopolitan:cachaca", "fluid": "cosmopolitan:cachaca", "amount": 250, "container": "brewinandchewin:tankard"},
@@ -61,19 +147,6 @@ global.CDAlcoholDrinks = [
     {"item": "cosmopolitan:morning_fog", "fluid": "cosmopolitan:morning_fog", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "cosmopolitan:neverending_night", "fluid": "cosmopolitan:neverending_night", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "cosmopolitan:steeleaf_nectar", "fluid": "cosmopolitan:steeleaf_nectar", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "youkaishomecoming:mio", "fluid": "youkaishomecoming:mio", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "youkaishomecoming:mead", "fluid": "youkaishomecoming:mead", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "youkaishomecoming:sparrow_sake", "fluid": "youkaishomecoming:sparrow_sake", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "youkaishomecoming:kiku", "fluid": "youkaishomecoming:kiku", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "youkaishomecoming:hakutsuru", "fluid": "youkaishomecoming:hakutsuru", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "youkaishomecoming:kappa_village", "fluid": "youkaishomecoming:kappa_village", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "youkaishomecoming:suigei", "fluid": "youkaishomecoming:suigei", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "youkaishomecoming:daiginjo", "fluid": "youkaishomecoming:daiginjo", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "youkaishomecoming:dassai", "fluid": "youkaishomecoming:dassai", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "youkaishomecoming:tengu_tango", "fluid": "youkaishomecoming:tengu_tango", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "youkaishomecoming:full_moons_eve", "fluid": "youkaishomecoming:full_moons_eve", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "youkaishomecoming:wind_priestesses", "fluid": "youkaishomecoming:wind_priestesses", "amount": 250, "container": "minecraft:glass_bottle"},
-    {"item": "brewinandchewin:rice_wine", "fluid": "brewinandchewin:rice_wine", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "brewinandchewin:glittering_grenadine", "fluid": "brewinandchewin:glittering_grenadine", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "brewinandchewin:kombucha", "fluid": "brewinandchewin:kombucha", "amount": 250, "container": "brewinandchewin:tankard"},
     {"item": "brewinandchewin:withering_dross", "fluid": "brewinandchewin:withering_dross", "amount": 250, "container": "brewinandchewin:tankard"},
@@ -94,16 +167,14 @@ global.CDAlcoholDrinks = [
     {"item": "farmers_spell:ice_venom_wine", "fluid": "farmers_spell:ice_venom_wine", "amount": 250, "container": "minecraft:glass_bottle", "removeNausea": true},
     {"item": "farmers_spell:ink_beer", "fluid": "createdelight:farmers_spell_ink_beer", "amount": 250, "container": "minecraft:glass_bottle", "removeNausea": true, "color": 0x202020},
     {"item": "dungeonsdelight:bloody_mary", "fluid": "createdelight:dungeonsdelight_bloody_mary", "amount": 250, "container": "minecraft:glass_bottle", "color": 0x782535},
-    {"item": "dungeonsdelight:liveroot_beer", "fluid": "createdelight:dungeonsdelight_liveroot_beer", "amount": 250, "container": "minecraft:glass_bottle", "color": 0x774b2a},
     {"item": "dungeonsdelight:ghastly_spirits", "fluid": "createdelight:dungeonsdelight_ghastly_spirits", "amount": 250, "container": "minecraft:glass_bottle", "color": 0x67a8a9},
     {"item": "irons_spellbooks:fire_ale", "fluid": "createdelight:irons_spellbooks_fire_ale", "amount": 250, "container": "brewinandchewin:tankard", "color": 0x831312,
         "tooltipEffects": [
             {"effect": "minecraft:nausea", "duration": 100, "amplifier": 3},
             {"effect": "minecraft:fire_resistance", "duration": 900, "amplifier": 0},
             {"effect": "minecraft:haste", "duration": 900, "amplifier": 2}
-        ]},
-    {"item": "youkaishomecoming:scarlet_mist", "fluid": "youkaishomecoming:scarlet_mist", "amount": 250, "container": "minecraft:glass_bottle"}
-].concat(global.CDKaleidoscopeFruitBrewDrinks)
+        ]}
+].concat(global.CDYoukaiDrinks, global.CDKaleidoscopeFruitBrewDrinks, global.CDWorldLiquorDrinks.filter(drink => drink.cgt))
 
 // 已移除获取方式的原生葡萄酒仅保留注册 ID，不再接入酒类适配。
 global.CDRemovedWineCups = [
@@ -114,3 +185,17 @@ global.CDRemovedWineItems = []
 global.CDRemovedWineCups.forEach(item => {
     global.CDRemovedWineItems.push(item, item + "_bottle")
 })
+
+global.CDRetiredDrinkItems = [
+    "farmersdelight:apple_cider",
+    "farmersrespite:strong_apple_cider",
+    "farmersrespite:long_apple_cider",
+    "youkaishomecoming:dassai",
+    "youkaishomecoming:mead",
+    "brewinandchewin:mead",
+    "brewinandchewin:vodka",
+    "brewinandchewin:bloody_mary",
+    "brewinandchewin:rice_wine",
+    "dungeonsdelight:liveroot_beer",
+    "northeast_china_delight:kvass"
+].concat(global.CDRemovedWineItems)

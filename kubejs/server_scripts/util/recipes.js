@@ -42,6 +42,12 @@ function remove_recipes_mod(event, mods) {
     })
 }
 
+function add_tavern_barrel_batch(event, item, container, brew) {
+    event.recipes.kaleidoscope_tavern.barrel(
+        Item.of(item, brew.servings), container,
+        brew.ingredients.map(input => Ingredient.of(input)), brew.base, brew.unitTime
+    ).id(brew.id)
+}
 
 /**
  * @param { Internal.RecipesEventJS } event 

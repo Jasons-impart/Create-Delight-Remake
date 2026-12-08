@@ -209,6 +209,15 @@ ServerEvents.recipes(e => {
     ])
     cutting(e, "youkaishomecoming:red_velvet_cake", "7x youkaishomecoming:red_velvet_cake_slice")
 
+    remove_recipes_id(e, global.CDYoukaiDrinks.map(drink => drink.item))
+    global.CDYoukaiDrinks.forEach(drink => {
+        add_tavern_barrel_batch(e, drink.item, drink.container, drink.barrel)
+    })
+    create.mixing(Fluid.of("createdelight:scarlet_mist_wort", 1000), [
+        Fluid.of("butchercraft:blood_fluid", 1000),
+        "2x minecraft:rose_bush", "minecraft:poppy", "2x youkaishomecoming:red_circle_danmaku"
+    ]).processingTime(80).id("createdelight:alcohol_preparation/scarlet_mist_wort")
+
     e.recipes.youkaishomecoming.simple_fermentation(
         ["#forge:mushrooms", "#forge:flour", "minecraft:sugar"],
         Fluid.of("minecraft:water", 250),
@@ -216,25 +225,30 @@ ServerEvents.recipes(e => {
         [],
         2400
     ).id("createdelight:simple_fermentation/yeast")
-    fermenting(e,[
-        "4x vintagedelight:organic_mash",
-        Fluid.of("createdelight:vinegar", 1000)
-    ], [
-        "#forge:mushrooms",
+    // 与森罗酒桶、东北乐事大缸统一制醋比例：每 250 mB 醋需 1 份主料（粮食或淇酒）+ 1 份干酵母。
+    const vinegarGrainInputs = [
+        "#createdelight:vinegar_grains", "#createdelight:vinegar_grains",
+        "#createdelight:vinegar_grains", "#createdelight:vinegar_grains",
+        "createdelight:dry_yeast", "createdelight:dry_yeast",
+        "createdelight:dry_yeast", "createdelight:dry_yeast",
+        Fluid.water(1000)
+    ]
+    e.recipes.createdieselgenerators.basin_fermenting([Fluid.of("createdelight:vinegar", 1000)], vinegarGrainInputs)
+        .processingTime(1200).id("createdelight:basin_fermenting/vinegar_from_grains")
+    e.recipes.createdieselgenerators.bulk_fermenting([Fluid.of("createdelight:vinegar", 1000)], vinegarGrainInputs)
+        .processingTime(600).id("createdelight:bulk_fermenting/vinegar_from_grains")
+
+    const vinegarMioInputs = [
+        "createdelight:dry_yeast", "createdelight:dry_yeast",
+        "createdelight:dry_yeast", "createdelight:dry_yeast",
         Fluid.of("youkaishomecoming:mio", 1000)
-    ], 1800)
+    ]
+    e.recipes.createdieselgenerators.basin_fermenting([Fluid.of("createdelight:vinegar", 1000)], vinegarMioInputs)
+        .processingTime(600).id("createdelight:basin_fermenting/vinegar_from_mio")
+    e.recipes.createdieselgenerators.bulk_fermenting([Fluid.of("createdelight:vinegar", 1000)], vinegarMioInputs)
+        .processingTime(300).id("createdelight:bulk_fermenting/vinegar_from_mio")
     create.milling("youkaishomecoming:matcha", "#forge:tea_leaves/green")
         .id("createdelight:milling/matcha")
-
-    fermenting(e,
-        Fluid.of("youkaishomecoming:mio", 1000),
-        [
-            "#forge:grain/rice",
-            "#forge:grain/rice",
-            "#forge:grain/rice",
-            "#forge:grain/rice",
-            Fluid.water(1000)
-        ], 1800)
 
     fermenting(e,[
         Fluid.of("northeast_china_delight:soy_sauce", 1000)
@@ -481,20 +495,6 @@ ServerEvents.recipes(e => {
     // 晾肉架配方（原为 kubejs/data/youkaishomecoming/recipes/ 下的数据包配方）
     e.recipes.youkaishomecoming.drying_rack("brewinandchewin:jerky", "#forge:meat/raw", 9600)
         .id("youkaishomecoming:jerky_drying")
-    // 简易发酵配方
-    e.recipes.youkaishomecoming.simple_fermentation(
-        [
-            "minecraft:rose_bush",
-            "minecraft:rose_bush",
-            "minecraft:poppy",
-            "youkaishomecoming:red_circle_danmaku",
-            "youkaishomecoming:red_circle_danmaku"
-        ],
-        Fluid.of("butchercraft:blood_fluid", 1000),
-        Fluid.of("youkaishomecoming:scarlet_mist", 1000),
-        [],
-        3600
-    ).id("youkaishomecoming:scarlet_mist")
     // 切割配方
     e.recipes.farmersdelight.cutting("vintagedelight:cucumber_noodles", "#forge:tools/knives", ["2x youkaishomecoming:cucumber_slice"])
         .id("youkaishomecoming:cucumber_cutting")

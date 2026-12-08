@@ -9,7 +9,7 @@ if (global.CDStartupJavaClasses.$ItemFluidContainers) {
 }
 
 StartupEvents.postInit(() => {
-    const drinks = global.CDKaleidoscopeFruitBrewDrinks.filter(drink => drink.cgt)
+    const drinks = global.CDAlcoholDrinks.filter(drink => drink.cgt)
     if (!drinks.length) return
 
     // CGT 动态注册酒液，注册结束后按物品查询真实 ID，包含重名时使用的路径。
@@ -21,6 +21,6 @@ StartupEvents.postInit(() => {
         const entry = definition == null ? null : fluids.getEntry(definition.drinkId())
         if (entry == null) throw new Error("CGT drink fluid is missing for " + drink.item)
         drink.fluid = registry.getKey(entry.source()).toString()
-        global.CDStartupJavaClasses.$AlcoholDrinks.registerFluid(drink.fluid)
+        if (drink.drunk !== false) global.CDStartupJavaClasses.$AlcoholDrinks.registerFluid(drink.fluid)
     })
 })

@@ -1,4 +1,10 @@
 {
+    "fluid.createdelight.grain_wort": "Grain Wort",
+    "item.createdelight.grain_wort_bucket": "Grain Wort Bucket",
+    "fluid.createdelight.rice_wort": "Rice Wort",
+    "item.createdelight.rice_wort_bucket": "Rice Wort Bucket",
+    "fluid.createdelight.scarlet_mist_wort": "Scarlet Mist Wort",
+    "item.createdelight.scarlet_mist_wort_bucket": "Scarlet Mist Wort Bucket",
   "block.createdelight.blaze_cake_batter": "Blaze Cake Batter",
   "block.createdelight.frost_cake_batter": "Frozen Cake Batter",
   "block.createdelight.experience_cake_batter": "Enchanted Cake Batter",

@@ -19,17 +19,14 @@ ServerEvents.tags("fluid", event => {
                 global.CDServerJavaClasses.$ForgeRegistries.FLUIDS.getKey(fluid.getFlowing()).toString())
         }
     })
-    global.CDRemovedWineCups.forEach(id => {
-        event.remove("quality_food_fluids:quality_fluids", id)
-        let fluid = global.CDServerJavaClasses.$ForgeRegistries.FLUIDS.getValue(
-            global.CDServerJavaClasses.$ResourceLocation.tryParse(id))
-        if (fluid instanceof global.CDServerJavaClasses.$FlowingFluid) {
-            event.remove("quality_food_fluids:quality_fluids",
-                global.CDServerJavaClasses.$ForgeRegistries.FLUIDS.getKey(fluid.getFlowing()).toString())
-        }
-    })
 })
 
 ServerEvents.tags("item", event => {
     event.add("createdelight:tavern_fermented_drinks", global.CDTavernFermentedDrinks)
+    event.add("createdelight:vinegar_grains", [
+        "#forge:crops/rice",
+        "#forge:seeds/corn",
+        "#forge:crops/buckwheat",
+        "ratatouille:wheat_kernels"
+    ])
 })
