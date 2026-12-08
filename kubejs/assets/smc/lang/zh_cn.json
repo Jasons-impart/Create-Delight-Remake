@@ -1,0 +1,4 @@
+{
+  "effect.smc.elbow_strike.description": "攻击时播放肘击音效。每等级增加 1 点攻击击退属性。",
+  "effect.smc.ohh_ye_ye.description": "使自身和周围 16 格内的生物在画面中旋转、弹动。"
+}

@@ -1,0 +1,21 @@
+{
+  "effect.kaleidoscope_world_liquor.beheading.description": "Melee attacks have a 4% chance to instantly kill non-boss mobs at level I. Each additional level adds 3 percentage points. The target drops its head if it has a corresponding head item.",
+  "effect.kaleidoscope_world_liquor.boating_master.description": "Hold forward while steering a boat to speed up. Release forward to slow down. Higher effect levels increase acceleration.",
+  "effect.kaleidoscope_world_liquor.captain_gift.description": "Lets you walk on water. Hold sneak to enter the water.",
+  "effect.kaleidoscope_world_liquor.continuous_heal.description": "When below full health, restores one health point per effect level each game tick.",
+  "effect.kaleidoscope_world_liquor.crazy.description": "Immediately applies all vanilla status effects to you for 10 seconds at the same level as this effect.",
+  "effect.kaleidoscope_world_liquor.creative_flight.description": "Grants Creative mode flight. Double-tap jump to start or stop flying.",
+  "effect.kaleidoscope_world_liquor.double_damage.description": "Direct attacks have a 20% chance to deal double damage at level I. Each additional level adds 20 percentage points.",
+  "effect.kaleidoscope_world_liquor.explosion.description": "Immediately causes a block-damaging explosion at your position. The explosion has a power of 5 at level I, plus 1 per additional level.",
+  "effect.kaleidoscope_world_liquor.frost_walker.description": "Temporarily freezes nearby water sources into frosted ice as you walk.",
+  "effect.kaleidoscope_world_liquor.ground_crit.description": "Melee attacks on the ground have a 20% chance to deal 1.5 times their damage at level I. Each additional level adds 10 percentage points.",
+  "effect.kaleidoscope_world_liquor.hostile_detection.description": "Outlines hostile mobs within 32 blocks, even through walls.",
+  "effect.kaleidoscope_world_liquor.level_boost.description": "Immediately grants 3 experience levels at level I, plus 3 per additional effect level.",
+  "effect.kaleidoscope_world_liquor.luck.description": "When loot is generated, each effect level grants one attempt to roll extra loot at a 25% chance per attempt, up to five attempts. Adds only item types that have not appeared in the loot.",
+  "effect.kaleidoscope_world_liquor.multi_jump.description": "Press jump again while falling to jump in midair. Each effect level grants one extra jump. Prevents fall damage while active.",
+  "effect.kaleidoscope_world_liquor.respawn.description": "Immediately teleports you to your respawn point, or to the Overworld spawn if invalid. Level I grants Hunger I for 15 seconds; level II grants Regeneration II for 15 seconds instead; level III and above grant both Regeneration II for 15 seconds and Absorption II for 30 seconds.",
+  "effect.kaleidoscope_world_liquor.reverse_gravity.description": "Reverses gravity and flips your view. You can walk and jump on ceilings and take no fall damage while the effect lasts.",
+  "effect.kaleidoscope_world_liquor.tequila.description": "Caps damage from a single hit at 40% of your maximum health at level I. Each additional level lowers the cap by 5 percentage points, to a minimum of 5%.",
+  "effect.kaleidoscope_world_liquor.treasure_guide.description": "Killing mobs, mining ores, or breaking crops has a 15% chance to double item drops at level I. Each additional level adds 5 percentage points.",
+  "effect.kaleidoscope_world_liquor.treasure_sense.description": "Highlights nearby containers, minecarts with containers, and brushable blocks whose loot has yet to be generated."
+}

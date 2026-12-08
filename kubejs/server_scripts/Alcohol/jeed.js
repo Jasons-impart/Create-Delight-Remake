@@ -2,7 +2,7 @@ ServerEvents.recipes(event => {
     if (!Platform.isLoaded("jeed")) return
     jeed_effect_provider(event, "youkaishomecoming:drunk", {
         providers: ["#createdelight:order/wine"],
-        fluid_providers: global.CDAlcoholDrinks.filter(drink => Item.exists(drink.item))
+        fluid_providers: global.CDAlcoholDrinks.filter(drink => drink.drunk !== false && Item.exists(drink.item))
             .map(drink => drink.fluid)
     }).id("createdelight:jeed/alcohol/drunk")
     const nativeProviders = {}
