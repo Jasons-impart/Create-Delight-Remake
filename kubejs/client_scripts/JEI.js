@@ -40,6 +40,7 @@ JEIEvents.addFluids(e => {
   ])
 })
 JEIEvents.hideItems(e => {
+  e.hide(global.CDRetiredDrinkItems.filter(id => Item.exists(id)))
   e.hide([
     // 使用创造模式物品栏移除一直失败，被迫使用JEI隐藏。
     // 其他情况下，能用创造模式物品栏移除就用创造模式物品栏移除

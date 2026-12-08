@@ -222,10 +222,6 @@ ServerEvents.tags("item", e => {
     })
     e.add("quality_food:material_whitelist", iceCreamScoops)
 
-    global.CDRemovedWineItems.forEach(id => {
-        e.remove("quality_food:material_whitelist", id)
-        e.add("quality_food:blacklist", id)
-    })
     e.add("quality_food:material_whitelist",
         global.CDAlcoholDrinks.map(drink => drink.item).filter(id => Item.exists(id)))
 
