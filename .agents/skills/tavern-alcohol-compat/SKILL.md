@@ -9,9 +9,10 @@ description: 适配 Create-Delight Remake 酒类到森罗酒馆雪克杯、酒�
 
 ## 接入雪克杯
 
-1. 成品能从正常来源获得铁品质且已有返容器方式时，在[森罗标签脚本](../../../kubejs/server_scripts/Kaleidoscope%20Tavern/tags.js)加入对应的 `kaleidoscope_tavern:cocktail_ingredient_<颜色>`，确认该组由 `cocktail_ingredient` 总标签引用。原生特调继续按颜色组匹配，Core 读取实际投入的物品栈，要求 QF 铁品质及以上。原版药水沿用森罗规则。
+1. 成品能从正常来源获得铁品质且已有返容器方式时，在[森罗标签脚本](../../../kubejs/server_scripts/Kaleidoscope%20Tavern/tags.js)加入对应的 `kaleidoscope_tavern:cocktail_ingredient_<颜色>`，确认该组由 `cocktail_ingredient` 总标签引用。Core 读取实际投入的基酒物品栈，要求 QF 铁品质及以上。原版药水沿用森罗规则。
 2. 铁品质不可达时，检查物品能否承载 QF 品质及生产设备是否传递品质，再补实际缺口。黄油啤酒和迷人血玛丽在原锅具直接出成品，品质在该工序结算。
 3. 成功投料缺少预期余物时，按优先级查森罗原生容器处理、物品的 crafting remainder、`ItemFluidContainers` 已有映射。需要补血玛丽一类锅具产物时，也核对原配方的装瓶容器字段。实现细节见 [Core 品质机制](../../../CDC-mod-src/docs/dev-knowledge/quality-food.md)。
+4. `e.recipes.kaleidoscope_tavern.shaker` 的三份原料按 Forge `Ingredient` 无序匹配。指定基酒用物品 ID，允许同色替换用颜色标签，重复份数各写一项。按实际标签成员核对相同三份投入是否能匹配不同成品。可用普通品质的非酒精辅料加入 `createdelight:tavern_shaker_mixers`，由总标签引用并核对瓶器返还。四款经典特调见[世界名酒配方](../../../kubejs/server_scripts/Kaleidoscope%20World%20Liquor/recipe.js)。
 
 ## 迁入酒桶生产
 
