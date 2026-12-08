@@ -44,7 +44,7 @@ ServerEvents.recipes(e => {
         "northeast_china_delight:filling/vegetable_oil_bottle",
         "northeast_china_delight:emptying/vegetable_oil_bottle",
         "northeast_china_delight:milling/peanut_butter",
-        // 调料瓶通过原生流体能力分液，醋瓶能力读取统一流体注册。
+        // 调料瓶按剩余量排液，醋和植物油使用统一流体。
         "northeast_china_delight:emptying/peanut_butter_bottle",
         "northeast_china_delight:emptying/chili_oil_bottle",
         "northeast_china_delight:emptying/soy_sauce_bottle",
@@ -177,29 +177,64 @@ ServerEvents.recipes(e => {
     e.forEachRecipe({id: vinegar.vat.id}, recipe => {
         const config = recipe.json.getAsJsonObject("config")
         config.add("seconds", JsonIO.parseRaw(String(vinegar.vat.seconds)))
-        const slots = config.getAsJsonArray("slots")
-        const yeast = slots.get(0).deepCopy()
-        yeast.getAsJsonObject("ingredient").addProperty("item", "createdelight:dry_yeast")
-        yeast.getAsJsonObject("bounds").add("count", JsonIO.parseRaw(String(vinegar.vat.yeastCount)))
-        slots["add(com.google.gson.JsonElement)"](yeast)
+        config.add("slots", JsonIO.parseRaw(JSON.stringify([
+            {
+                ingredient: {tag: "createdelight:vinegar_grains"},
+                fate: "CONSUME",
+                bounds: {type: "exact", count: vinegar.vat.grainCount}
+            },
+            {
+                ingredient: {item: "createdelight:dry_yeast"},
+                fate: "CONSUME",
+                bounds: {type: "exact", count: vinegar.vat.yeastCount},
+                layer: "SEASONING"
+            }
+        ])))
         const liquid = config.getAsJsonObject("liquid")
         liquid.add("water_min", JsonIO.parseRaw(String(vinegar.vat.waterLayers)))
         liquid.add("water_max", JsonIO.parseRaw(String(vinegar.vat.waterLayers)))
         liquid.addProperty("product", vinegar.fluid)
+        liquid.add("product_mb", JsonIO.parseRaw(String(vinegar.vat.productMb)))
         liquid.addProperty("serving_container", vinegar.container)
         liquid.addProperty("serving_item", vinegar.item)
         recipe.save()
     })
 
+    e.custom({
+        type: "northeast_china_delight:vat",
+        config: {
+            kind: "VINEGAR",
+            verb: {translate: "process.northeast_china_delight.vat.brewing"},
+            priority: 25,
+            seal: "CLOTH",
+            seconds: vinegar.vatFromMio.seconds,
+            liquid: {
+                water_min: 0,
+                water_max: 0,
+                water_after: "KEEP",
+                product: vinegar.fluid,
+                product_mb: vinegar.vatFromMio.productMb,
+                serving_container: vinegar.container,
+                serving_item: vinegar.item
+            },
+            slots: [
+                {
+                    ingredient: {item: "youkaishomecoming:mio"},
+                    fate: "CONSUME",
+                    bounds: {type: "exact", count: vinegar.vatFromMio.mioCount}
+                },
+                {
+                    ingredient: {item: "createdelight:dry_yeast"},
+                    fate: "CONSUME",
+                    bounds: {type: "exact", count: vinegar.vatFromMio.yeastCount},
+                    layer: "SEASONING"
+                }
+            ],
+            biome_seconds: {COLD: 1.25, WARM: 0.5, HOT: 0.5},
+            display_models: []
+        }
+    }).id(vinegar.vatFromMio.id)
+
     create.filling(vinegar.item, [vinegar.container, Fluid.of(vinegar.fluid, vinegar.amount)])
         .id("createdelight:filling/northeast_china_delight/vinegar_bottle")
-
-    // 植物油瓶的原生能力仍输出东北乐事植物油，按剩余量保留指定流体的分液配方。
-    for (let usedMb = 0; usedMb < 250; usedMb++) {
-        create.emptying([
-            "minecraft:glass_bottle",
-            Fluid.of("createdieselgenerators:plant_oil", 250 - usedMb)
-        ], Item.of("northeast_china_delight:cooking_oil", {Damage: usedMb}).weakNBT())
-            .id("createdelight:emptying/northeast_china_delight/cooking_oil_bottle/damage_" + usedMb)
-    }
 })

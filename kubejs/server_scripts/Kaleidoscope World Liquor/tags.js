@@ -1,0 +1,32 @@
+ServerEvents.tags("item", event => {
+    event.add("createdelight:tavern_shaker_mixers", [
+        "cosmopolitan:spring_soda",
+        "minecraft:ice",
+        "crabbersdelight:coconut_milk",
+        "fruitsdelight:pineapple_slice",
+        "collectorsreap:lime_slice",
+        "neapolitan:mint_candies",
+        "mynethersdelight:bullet_pepper",
+        "ends_delight:chorus_fruit_grain",
+        "minecraft:glow_berries",
+        "irons_spellbooks:arcane_essence",
+        "crabbersdelight:shrimp",
+        "minecraft:phantom_membrane"
+    ])
+    if (!global.CDWorldLiquorDrinks.length) return
+
+    global.CDWorldLiquorDrinks.forEach(drink => {
+        event.add(drink.barrel ? "createdelight:tavern_fermented_drinks" : "createdelight:tavern_cocktails", drink.item)
+        event.add("quality_food:material_whitelist", drink.item)
+    })
+    event.add("createdelight:tavern_shaker_mixers", [
+        "kaleidoscope_world_liquor:cola",
+        "kaleidoscope_world_liquor:tonic_water"
+    ])
+    event.remove("kaleidoscope_tavern:cocktail_ingredient_brown", "kaleidoscope_world_liquor:cola")
+    event.remove("kaleidoscope_tavern:cocktail_ingredient_white", "kaleidoscope_world_liquor:tonic_water")
+})
+
+ServerEvents.tags("block", event => {
+    event.add("quality_food:quality_blocks", global.CDWorldLiquorDrinks.filter(drink => !drink.barrel).map(drink => drink.item))
+})
