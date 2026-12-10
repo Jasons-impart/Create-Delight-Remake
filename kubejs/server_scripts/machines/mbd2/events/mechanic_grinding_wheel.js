@@ -4,9 +4,8 @@ MBDMachineEvents.onTick("createdelight:mechanic_grinding_wheel", e => {
     const { level, holder } = machine
     /**@type {Internal.KineticBlockEntity} */
     let be = holder
-    let interval = Math.max(5, Math.floor((40 - (35 * Math.abs(be.speed) / 256)) / 5) * 5)
-    if (level.time % interval != 0 || Math.abs(be.speed) == 0)
-        return
+    let interval = Math.max(5, Math.floor((40 - (35 * Math.abs(be.speed)) / 256) / 5) * 5)
+    if (level.time % interval != 0 || Math.abs(be.speed) == 0) return
     /**@type {ItemStackTransfer} */
     let input = machine.getTraitByName("item_input_slot").storage
     /**@type {ItemStackTransfer} */
@@ -19,8 +18,7 @@ MBDMachineEvents.onTick("createdelight:mechanic_grinding_wheel", e => {
         if (ret.is("air")) {
             if (quality.level() > 0) {
                 item.nbt.remove(global.CDServerJavaClasses.$QualityUtils.QUALITY_TAG)
-                if (item.nbt.empty)
-                    item.removeTag()
+                if (item.nbt.empty) item.removeTag()
             }
             ItemTransferHelper.insertItemStacked(output, item, false)
             input.extractItem(index, item.count, false, false)
@@ -39,7 +37,8 @@ MBDMachineEvents.onRightClick("createdelight:mechanic_grinding_wheel", e => {
         let itemClass = TetraUtil.getItem(heldItem)
         if (itemClass != null) {
             if (!itemClass.isBroken(heldItem)) {
-                let multipler = Math.max(0, itemClass.getHoningProgress(heldItem) / itemClass.getHoningLimit(heldItem) - 0.2) / 0.8
+                let multipler =
+                    Math.max(0, itemClass.getHoningProgress(heldItem) / itemClass.getHoningLimit(heldItem) - 0.2) / 0.8
                 itemClass.tickHoningProgression(player, heldItem, Math.ceil(damage * multipler))
             }
         }

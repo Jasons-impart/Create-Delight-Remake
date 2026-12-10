@@ -1,4 +1,3 @@
-
 function getOrderMarketModifier(level, orderInfo) {
     global.Order.ensureDataLoaded()
     let player = global.Order.reputation.getPlayer(level, orderInfo)
@@ -22,38 +21,34 @@ function getOrderGiftRolls(orderInfo, qualityScore, customerRewardCount) {
     let qualityChance = Math.max(0, Number(qualityScore) - 1) * 0.35
     let diversityChance = Math.max(0, entries.length - 1) * 0.05
     let extraChance = Math.min(0.8, qualityChance + diversityChance)
-    if (Utils.random.nextFloat() < extraChance)
-        baseBudget++
+    if (Utils.random.nextFloat() < extraChance) baseBudget++
 
-    let giftMultiplier = orderInfo.rewardMultipliers != null && orderInfo.rewardMultipliers.gifts != null
-        ? Math.max(0, Number(orderInfo.rewardMultipliers.gifts))
-        : 1
+    let giftMultiplier =
+        orderInfo.rewardMultipliers != null && orderInfo.rewardMultipliers.gifts != null
+            ? Math.max(0, Number(orderInfo.rewardMultipliers.gifts))
+            : 1
     let customerScale = Math.max(0, Number(customerRewardCount) || 0)
     return Math.min(4, stochasticRoundOrderReward(baseBudget * customerScale * giftMultiplier))
 }
 
 function getOrderUsedClauseMap(orderInfo) {
     let result = {}
-    if (orderInfo == null)
-        return result
-    let modifiers = orderInfo.modifiers == null && orderInfo.generationSpec != null
-        ? orderInfo.generationSpec.modifiers
-        : orderInfo.modifiers
-    global.Order.toArray(modifiers).forEach(value => result[`${value}`] = true)
+    if (orderInfo == null) return result
+    let modifiers =
+        orderInfo.modifiers == null && orderInfo.generationSpec != null
+            ? orderInfo.generationSpec.modifiers
+            : orderInfo.modifiers
+    global.Order.toArray(modifiers).forEach(value => (result[`${value}`] = true))
     return result
 }
 
 function addOrderClauseCandidate(pool, key, weight, grade, usedClauses) {
     let safeWeight = Math.max(0, Number(weight) || 0)
-    if (safeWeight <= 0 || usedClauses[key])
-        return
+    if (safeWeight <= 0 || usedClauses[key]) return
     let clause = global.Order.getClause(key)
-    if (clause == null || key == "newcomer")
-        return
-    if (clause.minGrade != null && grade < clause.minGrade)
-        return
-    if (clause.maxGrade != null && grade > clause.maxGrade)
-        return
+    if (clause == null || key == "newcomer") return
+    if (clause.minGrade != null && grade < clause.minGrade) return
+    if (clause.maxGrade != null && grade > clause.maxGrade) return
 
     for (let i = 0; i < pool.length; i++) {
         if (pool[i].key == key) {
@@ -92,10 +87,8 @@ function getOrderClauseRewardPool(orderInfo, qualityScore, marketModifier) {
         addOrderClauseCandidate(pool, "small_trial", 2.0, grade, usedClauses)
         addOrderClauseCandidate(pool, "specialty_supply", 3.0, grade, usedClauses)
     }
-    if (entries.length >= 3)
-        addOrderClauseCandidate(pool, "banquet_assortment", 3.0, grade, usedClauses)
-    if (totalCount >= maxTotal * 0.7)
-        addOrderClauseCandidate(pool, "bulk_purchase", 2.0, grade, usedClauses)
+    if (entries.length >= 3) addOrderClauseCandidate(pool, "banquet_assortment", 3.0, grade, usedClauses)
+    if (totalCount >= maxTotal * 0.7) addOrderClauseCandidate(pool, "bulk_purchase", 2.0, grade, usedClauses)
     if (totalCount <= maxTotal * 0.4) {
         addOrderClauseCandidate(pool, "small_trial", 1.0, grade, usedClauses)
         addOrderClauseCandidate(pool, "small_premium", 1.5, grade, usedClauses)
@@ -104,28 +97,24 @@ function getOrderClauseRewardPool(orderInfo, qualityScore, marketModifier) {
         addOrderClauseCandidate(pool, "small_premium", 2.0, grade, usedClauses)
         addOrderClauseCandidate(pool, "quality_inspection", 3.0, grade, usedClauses)
     }
-    if (Number(qualityScore) >= 2.5)
-        addOrderClauseCandidate(pool, "quality_inspection", 2.0, grade, usedClauses)
+    if (Number(qualityScore) >= 2.5) addOrderClauseCandidate(pool, "quality_inspection", 2.0, grade, usedClauses)
     return pool
 }
 
 function pickOrderClauseReward(pool) {
     let totalWeight = 0
-    pool.forEach(value => totalWeight += Math.max(0, Number(value.weight) || 0))
-    if (totalWeight <= 0)
-        return null
+    pool.forEach(value => (totalWeight += Math.max(0, Number(value.weight) || 0)))
+    if (totalWeight <= 0) return null
     let roll = Utils.random.nextFloat() * totalWeight
     for (let i = 0; i < pool.length; i++) {
         roll -= Math.max(0, Number(pool[i].weight) || 0)
-        if (roll <= 0)
-            return pool[i].key
+        if (roll <= 0) return pool[i].key
     }
     return pool[pool.length - 1].key
 }
 
 function getOrderClauseReturnReason(orderInfo, qualityScore, clauseKey) {
-    if (clauseKey == "urgent_delivery")
-        return "timeliness"
+    if (clauseKey == "urgent_delivery") return "timeliness"
     let entries = orderInfo == null || orderInfo.entries == null ? [] : orderInfo.entries
     let totalCount = 0
     let totalMinQuality = 0
@@ -138,33 +127,28 @@ function getOrderClauseReturnReason(orderInfo, qualityScore, clauseKey) {
     let maxTotal = Math.max(1, Number(gradeProfile.maxTotal) || 1)
     let averageMinQuality = entries.length == 0 ? 1 : totalMinQuality / entries.length
 
-    if ((clauseKey == "small_trial" || clauseKey == "specialty_supply") && entries.length <= 1)
-        return "single"
-    if (clauseKey == "banquet_assortment" && entries.length >= 3)
-        return "diverse"
-    if (clauseKey == "bulk_purchase" && totalCount >= maxTotal * 0.7)
-        return "volume"
-    if ((clauseKey == "small_premium" || clauseKey == "quality_inspection")
-        && (averageMinQuality >= 2 || Number(qualityScore) >= 1.75))
+    if ((clauseKey == "small_trial" || clauseKey == "specialty_supply") && entries.length <= 1) return "single"
+    if (clauseKey == "banquet_assortment" && entries.length >= 3) return "diverse"
+    if (clauseKey == "bulk_purchase" && totalCount >= maxTotal * 0.7) return "volume"
+    if (
+        (clauseKey == "small_premium" || clauseKey == "quality_inspection") &&
+        (averageMinQuality >= 2 || Number(qualityScore) >= 1.75)
+    )
         return "quality"
-    if (clauseKey == "reputation_priority" || clauseKey == "cash_settlement")
-        return "settlement"
+    if (clauseKey == "reputation_priority" || clauseKey == "cash_settlement") return "settlement"
     return "general"
 }
 
 function getOrderClauseReward(orderInfo, qualityScore, marketModifier) {
-    if (orderInfo == null)
-        return null
+    if (orderInfo == null) return null
 
     let grade = Math.max(1, Math.min(6, Number(orderInfo.orderGrade) || 1))
-    if (grade < 2)
-        return null
+    if (grade < 2) return null
 
     let usedClauses = getOrderUsedClauseMap(orderInfo)
-    let urgentChance = [0, 0, 0, 0.10, 0.15, 0.18, 0.22][grade]
+    let urgentChance = [0, 0, 0, 0.1, 0.15, 0.18, 0.22][grade]
     let qualityChance = Math.min(0.06, Math.max(0, Number(qualityScore) - 1) * 0.03)
-    if (grade >= 3)
-        urgentChance += qualityChance
+    if (grade >= 3) urgentChance += qualityChance
 
     let timeRoll = Utils.random.nextFloat()
     if (timeRoll < urgentChance && !usedClauses.urgent_delivery)
@@ -177,28 +161,27 @@ function getOrderClauseReward(orderInfo, qualityScore, marketModifier) {
     let standardChance = [0, 0, 0.14, 0.18, 0.22, 0.24, 0.26][grade]
     standardChance += Math.min(0.08, Math.max(0, Number(qualityScore) - 1) * 0.04)
     standardChance += Math.min(0.08, modifiersUsed * 0.04)
-    if (Utils.random.nextFloat() >= Math.min(0.6, standardChance))
-        return null
+    if (Utils.random.nextFloat() >= Math.min(0.6, standardChance)) return null
 
     let clauseKey = pickOrderClauseReward(getOrderClauseRewardPool(orderInfo, qualityScore, marketModifier))
-    return clauseKey == null ? null : Item.of("createdelight:order_clause", 1, {
-        OrderClause: clauseKey,
-        ClauseReturnReason: getOrderClauseReturnReason(orderInfo, qualityScore, clauseKey)
-    })
+    return clauseKey == null
+        ? null
+        : Item.of("createdelight:order_clause", 1, {
+              OrderClause: clauseKey,
+              ClauseReturnReason: getOrderClauseReturnReason(orderInfo, qualityScore, clauseKey)
+          })
 }
 
 function buildOrderRewardBundles(level, orderInfo, qualityScore, marketModifier) {
     global.Order.ensureDataLoaded()
     let customer = global.Order.customerProperties[orderInfo.type]
     let reward = customer.reward
-    if (reward == null)
-        reward = [`createdelight:orders/${orderInfo.type}`, 1]
+    if (reward == null) reward = [`createdelight:orders/${orderInfo.type}`, 1]
 
     let list = Utils.newList()
     list.add(global.Order.getGuildVoucher(1))
     let clauseReward = getOrderClauseReward(orderInfo, qualityScore, marketModifier)
-    if (clauseReward != null)
-        list.add(clauseReward)
+    if (clauseReward != null) list.add(clauseReward)
     let giftRolls = getOrderGiftRolls(orderInfo, qualityScore, reward[1])
     for (let i = 0; i < giftRolls; i++) {
         let rewardItems = LootUtils.getLootItems(reward[0], level)
@@ -214,7 +197,9 @@ function buildOrderRewardBundles(level, orderInfo, qualityScore, marketModifier)
 
     let rewardBundles = []
     for (let i = 0; i < list.length; i += 9) {
-        rewardBundles.push(global.CDServerJavaClasses.$PackageItem.containing(list.subList(i, Math.min(i + 9, list.length))))
+        rewardBundles.push(
+            global.CDServerJavaClasses.$PackageItem.containing(list.subList(i, Math.min(i + 9, list.length)))
+        )
     }
     return rewardBundles
 }
@@ -245,8 +230,8 @@ function getOrderMarketBreakdown(marketModifier) {
     let totalRaw = categoryRaw + customerRaw
     let maxBonus = Math.max(0, Number(config.maxBonus))
     let consumedBonus = Math.min(maxBonus, totalRaw)
-    let categoryConsumed = totalRaw <= 0 ? 0 : consumedBonus * categoryRaw / totalRaw
-    let customerConsumed = totalRaw <= 0 ? 0 : consumedBonus * customerRaw / totalRaw
+    let categoryConsumed = totalRaw <= 0 ? 0 : (consumedBonus * categoryRaw) / totalRaw
+    let customerConsumed = totalRaw <= 0 ? 0 : (consumedBonus * customerRaw) / totalRaw
     return {
         categoryPercent: Math.round(categoryConsumed * 100),
         customerPercent: Math.round(customerConsumed * 100),
@@ -256,8 +241,7 @@ function getOrderMarketBreakdown(marketModifier) {
 }
 
 function placeRewardBundles(level, pos, direction, start, end, rewardBundles) {
-    if (rewardBundles.length == 0)
-        return
+    if (rewardBundles.length == 0) return
     let outputIndex = start
     let startBe = null
     for (let index = start; index <= end; index++) {
@@ -268,12 +252,15 @@ function placeRewardBundles(level, pos, direction, start, end, rewardBundles) {
             break
         }
     }
-    if (startBe == null)
-        return
+    if (startBe == null) return
     for (let index = 0; index < rewardBundles.length; index++) {
         let element = rewardBundles[index]
         if (startBe.manuallyAddedItems.size() == 4) {
-            global.CDServerJavaClasses.$PackageEntity.fromItemStack(level, pos[direction](outputIndex).offset(0.5, 1, 0.5), element)
+            global.CDServerJavaClasses.$PackageEntity.fromItemStack(
+                level,
+                pos[direction](outputIndex).offset(0.5, 1, 0.5),
+                element
+            )
         } else {
             startBe.manuallyAddedItems.push(element)
             startBe.notifyUpdate()
@@ -285,8 +272,7 @@ function clearOrderSegment(level, pos, direction, start, end) {
     for (let index = start; index <= end; index++) {
         /**@type {Internal.TableClothBlockEntity} */
         let obe = level.getBlockEntity(pos[direction](index), "create:table_cloth")
-        if (!obe.isPresent())
-            continue
+        if (!obe.isPresent()) continue
         let be = obe.get()
         be.manuallyAddedItems.clear()
         be.notifyUpdate()
@@ -294,14 +280,11 @@ function clearOrderSegment(level, pos, direction, start, end) {
 }
 
 function findOrderInStack(item) {
-    if (item.is("createdelight:order"))
-        return item
-    if (!item.hasTag("create:packages"))
-        return null
+    if (item.is("createdelight:order")) return item
+    if (!item.hasTag("create:packages")) return null
     let found = null
     global.CDServerJavaClasses.$PackageItem.getContents(item).allItems.forEach(content => {
-        if (found == null && content.is("createdelight:order"))
-            found = content
+        if (found == null && content.is("createdelight:order")) found = content
     })
     return found
 }
@@ -337,8 +320,7 @@ function getOrderSettlementSummary(summaries, player) {
 
 function recordOrderSettlement(level, orderInfo, qualityScore, marketModifier, summaries) {
     let result = global.Order.reputation.awardForOrder(level, orderInfo, qualityScore)
-    if (result == null)
-        return
+    if (result == null) return
 
     let money = getOrderMoneySettlement(level, orderInfo, qualityScore, marketModifier)
     let market = getOrderMarketBreakdown(marketModifier)
@@ -352,9 +334,10 @@ function recordOrderSettlement(level, orderInfo, qualityScore, marketModifier, s
     summary.scoreTotal += money.qualityScore
     summary.scoreMax = Math.max(summary.scoreMax, money.qualityScore)
     summary.marketMultiplierTotal += money.marketMultiplier
-    summary.marketMultiplierMin = summary.marketMultiplierMin == null
-        ? money.marketMultiplier
-        : Math.min(summary.marketMultiplierMin, money.marketMultiplier)
+    summary.marketMultiplierMin =
+        summary.marketMultiplierMin == null
+            ? money.marketMultiplier
+            : Math.min(summary.marketMultiplierMin, money.marketMultiplier)
     summary.timeMultiplierTotal += money.timeMultiplier
     summary.timeMultiplierMax = Math.max(summary.timeMultiplierMax, money.timeMultiplier)
     summary.finalLevel = result.level
@@ -362,8 +345,7 @@ function recordOrderSettlement(level, orderInfo, qualityScore, marketModifier, s
     summary.categoryPercentTotal += market.categoryPercent
     summary.customerPercentTotal += market.customerPercent
     summary.rawConsumptionMax = Math.max(summary.rawConsumptionMax, market.rawPercent)
-    if (market.saturated)
-        summary.saturatedCount++
+    if (market.saturated) summary.saturatedCount++
 
     global.Order.marketSaturation.recordCompletion(result.player, orderInfo, 1)
     global.syncOrderMarketSaturation(result.player)
@@ -381,44 +363,52 @@ function flushOrderSettlementSummaries(summaries) {
         let avgCustomer = Math.round(summary.customerPercentTotal / count)
 
         summary.player.tell(Text.translate("message.createdelight.order_batch_title", [summary.count]))
-        summary.player.tell(Text.translate("message.createdelight.order_batch_money", [
-            global.MoneyUtil.convertBaseValueToString(summary.finalMoney),
-            global.MoneyUtil.convertBaseValueToString(summary.orderMoney)
-        ]))
-        summary.player.tell(Text.translate("message.createdelight.order_batch_score", [
-            avgScore.toFixed(2),
-            Math.round(avgMarket * 100),
-            Math.round(minMarket * 100)
-        ]))
-        summary.player.tell(Text.translate("message.createdelight.order_batch_time_bonus", [
-            Math.round(avgTime * 100),
-            Math.round(summary.timeMultiplierMax * 100)
-        ]))
-        summary.player.tell(Text.translate("message.createdelight.order_batch_reputation", [
-            summary.reputationGain,
-            summary.completionBonus,
-            summary.finalLevel
-        ]))
-        summary.player.tell(Text.translate("message.createdelight.order_batch_market", [
-            avgCategory,
-            avgCustomer,
-            summary.rawConsumptionMax,
-            summary.saturatedCount
-        ]))
+        summary.player.tell(
+            Text.translate("message.createdelight.order_batch_money", [
+                global.MoneyUtil.convertBaseValueToString(summary.finalMoney),
+                global.MoneyUtil.convertBaseValueToString(summary.orderMoney)
+            ])
+        )
+        summary.player.tell(
+            Text.translate("message.createdelight.order_batch_score", [
+                avgScore.toFixed(2),
+                Math.round(avgMarket * 100),
+                Math.round(minMarket * 100)
+            ])
+        )
+        summary.player.tell(
+            Text.translate("message.createdelight.order_batch_time_bonus", [
+                Math.round(avgTime * 100),
+                Math.round(summary.timeMultiplierMax * 100)
+            ])
+        )
+        summary.player.tell(
+            Text.translate("message.createdelight.order_batch_reputation", [
+                summary.reputationGain,
+                summary.completionBonus,
+                summary.finalLevel
+            ])
+        )
+        summary.player.tell(
+            Text.translate("message.createdelight.order_batch_market", [
+                avgCategory,
+                avgCustomer,
+                summary.rawConsumptionMax,
+                summary.saturatedCount
+            ])
+        )
         if (summary.saturatedCount > 0)
             summary.player.tell(Text.translate("message.createdelight.order_market_recovery_hint"))
     }
 }
 
 function settleOrderSegment(level, pos, direction, start, end, orderStack, packages, summaries) {
-    if (orderStack == null)
-        return false
+    if (orderStack == null) return false
 
     let orderInfo = orderStack.nbt.createdelightOrderInfo
     let nums = global.Order.checkAllPackages([orderInfo], packages)
     let qualityScore = nums[0]
-    if (qualityScore <= 0)
-        return false
+    if (qualityScore <= 0) return false
 
     let marketModifier = getOrderMarketModifier(level, orderInfo)
     let rewardBundles = buildOrderRewardBundles(level, orderInfo, qualityScore, marketModifier)
@@ -480,8 +470,7 @@ MBDMachineEvents.onTick("createdelight:order_deliverer", e => {
                     let item = be.manuallyAddedItems
                     let find = null
                     item.forEach(stack => {
-                        if (find == null)
-                            find = findOrderInStack(stack)
+                        if (find == null) find = findOrderInStack(stack)
                     })
 
                     if (find != null) {
@@ -495,9 +484,9 @@ MBDMachineEvents.onTick("createdelight:order_deliverer", e => {
                         order = find
                     }
                     if (order != null) {
-                        item.filter(item => item
-                            .hasTag("create:packages") && findOrderInStack(item) == null)
-                            .forEach(item => ItemTransferHelper.insertItemStacked(packages, item, false))
+                        item.filter(item => item.hasTag("create:packages") && findOrderInStack(item) == null).forEach(
+                            item => ItemTransferHelper.insertItemStacked(packages, item, false)
+                        )
                     }
                     lastIndex = index
                 }

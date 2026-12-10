@@ -13,15 +13,12 @@ MBDMachineEvents.onStructureFormed("createdelight:alloy_electric_furnace", e => 
             // console.log(`slot ${i} item: ${stack}`)
             if (ItemTransferHelper.canItemStacksStack(item, stack)) {
                 hasItem = true
-                if (stack.count < 64)
-                    canStack = true
-                else
-                    return false
+                if (stack.count < 64) canStack = true
+                else return false
             }
         }
         // console.log(hasItem, canStack)
         // 返回条件：如果没有该物品或该物品能堆叠，则允许；否则阻止
         return !hasItem || (hasItem && canStack)
     })
-
 })

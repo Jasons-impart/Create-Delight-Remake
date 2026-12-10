@@ -1,38 +1,37 @@
 //初始化CustomData
 MBDMachineEvents.onStructureFormed("createdelight:fission_reactor", e => {
     let customData = e.event.machine.customData
-        let machine = e.event.machine
-        let assembly_count = 0
-        /** @type {Internal.MBDMultiblockMachine} */
-        let multiblock = machine
+    let machine = e.event.machine
+    let assembly_count = 0
+    /** @type {Internal.MBDMultiblockMachine} */
+    let multiblock = machine
 
-        multiblock.parts.forEach(part => {
-            /** @type {Internal.MBDPartMachine} */
-            let machinePart = part
-            if (machinePart.definition.id() == "createdelight:fission_fuel_assembly")
-                assembly_count++
-        })
-    if(customData.getInt("assembly_count") != assembly_count) {
+    multiblock.parts.forEach(part => {
+        /** @type {Internal.MBDPartMachine} */
+        let machinePart = part
+        if (machinePart.definition.id() == "createdelight:fission_fuel_assembly") assembly_count++
+    })
+    if (customData.getInt("assembly_count") != assembly_count) {
         customData.putInt("assembly_count", assembly_count)
     }
-    if(!customData.getDouble("burning_rate")) {
+    if (!customData.getDouble("burning_rate")) {
         customData.putDouble("burning_rate", 0)
     }
-    if(!customData.getDouble("temperature")) {
+    if (!customData.getDouble("temperature")) {
         customData.putDouble("temperature", 298.15)
     }
-    if(!customData.getDouble("degree_of_damage")) {
+    if (!customData.getDouble("degree_of_damage")) {
         customData.putDouble("degree_of_damage", 0)
     }
-    if(!customData.getDouble("multiplier")) {
+    if (!customData.getDouble("multiplier")) {
         customData.putDouble("multiplier", 0)
     }
 })
-const BASE_HEAT_RATE = 0.08         // 基础发热率
-const BASE_COOL_RATE = 0.08         // 基础冷却率
-const TEMP_MULTIPLIER = 0.0005      // 温度对效率的影响
-const CRITICAL_TEMP = 1500.0        //临界温度，超出后增加损坏率
-const MELTDOWN_TEMP = 2500.0        //融毁温度，超出后直接爆炸
+const BASE_HEAT_RATE = 0.08 // 基础发热率
+const BASE_COOL_RATE = 0.08 // 基础冷却率
+const TEMP_MULTIPLIER = 0.0005 // 温度对效率的影响
+const CRITICAL_TEMP = 1500.0 //临界温度，超出后增加损坏率
+const MELTDOWN_TEMP = 2500.0 //融毁温度，超出后直接爆炸
 
 //升温逻辑及代码判断
 MBDMachineEvents.onTick("createdelight:fission_reactor", e => {
@@ -57,21 +56,40 @@ MBDMachineEvents.onTick("createdelight:fission_reactor", e => {
     let damageProduced = 0
     if (newTemp >= CRITICAL_TEMP) {
         damageProduced = 0.01 * customData.getInt("assembly_count") * 3
-        if(degree_of_damage > 50) {
-            machine.level.playSound(null, machine.pos.x, machine.pos.y, machine.pos.z, "alexscaves:nuclear_siren", "blocks", 1, 1)
+        if (degree_of_damage > 50) {
+            machine.level.playSound(
+                null,
+                machine.pos.x,
+                machine.pos.y,
+                machine.pos.z,
+                "alexscaves:nuclear_siren",
+                "blocks",
+                1,
+                1
+            )
         }
     }
 
     let newDamage = Math.max(0, degree_of_damage + damageProduced - coolingDamage * 3)
-    if (newDamage != degree_of_damage) {customData.putDouble("degree_of_damage", newDamage)}
-    
-    if (temp < 1000) { multiplier = 0 }
-    else if (temp >= 1000 && temp <= 1500) { multiplier = (1 + 2 * (temp - 1000) / 500) }
-    else { multiplier = 3 }
+    if (newDamage != degree_of_damage) {
+        customData.putDouble("degree_of_damage", newDamage)
+    }
+
+    if (temp < 1000) {
+        multiplier = 0
+    } else if (temp >= 1000 && temp <= 1500) {
+        multiplier = 1 + (2 * (temp - 1000)) / 500
+    } else {
+        multiplier = 3
+    }
     customData.putDouble("multiplier", multiplier)
 
-    if (degree_of_damage >= 100) {ReactorUtil.Bombbbb(machine)}
-    if (newTemp >= MELTDOWN_TEMP) {ReactorUtil.Bombbbb(machine)}
+    if (degree_of_damage >= 100) {
+        ReactorUtil.Bombbbb(machine)
+    }
+    if (newTemp >= MELTDOWN_TEMP) {
+        ReactorUtil.Bombbbb(machine)
+    }
     // machine.level.tell(`damageProduced:${damageProduced}, damageReducecd:${damageReducecd}, newDamage:${newDamage}, boolean:${newTemp >= CRITICAL_TEMP}`)
 })
 //温度对于产电的调节
@@ -83,9 +101,9 @@ MBDMachineEvents.onBeforeRecipeModify("createdelight:fission_reactor", e => {
 })
 MBDMachineEvents.onAfterRecipeModify("createdelight:fission_reactor", e => {
     const { machine, recipe } = e.event
-    let multiplier = machine.customData.getDouble("multiplier") 
+    let multiplier = machine.customData.getDouble("multiplier")
 
-    if(multiplier != 0) {
+    if (multiplier != 0) {
         e.event.setRecipe(recipe.copy(ContentModifier.multiplier(multiplier), false, "both"))
     } else {
         e.event.setRecipe(recipe.copy(ContentModifier.multiplier(0), false, "out"))
@@ -95,7 +113,7 @@ MBDMachineEvents.onAfterRecipeModify("createdelight:fission_reactor", e => {
 // 输入槽位有流体且输出槽位可接受配方产出时，使连续工作的空配方失效
 MBDMachineEvents.onAfterRecipeWorking("createdelight:fission_reactor", e => {
     const { machine, recipe } = e.event
-    
+
     if (recipe.id && recipe.id == "createdelight:fission_react/empty") {
         let recipeLogic = machine.recipeLogic
         let fluid = machine.getCapability(ForgeCapabilities.FLUID_HANDLER).orElse(null)
@@ -121,13 +139,14 @@ MBDMachineEvents.onAfterRecipeWorking("createdelight:fission_reactor", e => {
         //     })
         // })
         //输入槽位有流体且输出槽位可接受配方产出时，使连续工作的空配方失效
-        if (!fluid.getFluidInTank(0).empty
-            && fluid.getFluidInTank(0).amount >= maxFluidInput
-            && fluid.getFluidInTank(1).amount + maxFluidOutput <= fluid.getTankCapacity(1)
-            && energy.getEnergyStored() + maxEnergyOutput <= energy.getMaxEnergyStored()
-            ) {
-                recipeLogic.markLastRecipeDirty()
-            }
+        if (
+            !fluid.getFluidInTank(0).empty &&
+            fluid.getFluidInTank(0).amount >= maxFluidInput &&
+            fluid.getFluidInTank(1).amount + maxFluidOutput <= fluid.getTankCapacity(1) &&
+            energy.getEnergyStored() + maxEnergyOutput <= energy.getMaxEnergyStored()
+        ) {
+            recipeLogic.markLastRecipeDirty()
+        }
     }
 })
 
@@ -155,9 +174,8 @@ MBDMachineEvents.onStructureInvalid("createdelight:fission_reactor", e => {
     }
 })
 
-
 //实现机器紧急启停效果
-    //UI实现
+//UI实现
 MBDMachineEvents.onUI("createdelight:fission_reactor", e => {
     const { machine, root } = e.event
     const customData = machine.customData
@@ -165,7 +183,7 @@ MBDMachineEvents.onUI("createdelight:fission_reactor", e => {
 
     let damage = root.getFirstWidgetById("degree_of_damage")
     let temperature = root.getFirstWidgetById("temperature")
-    let reactor_switch = root.getFirstWidgetById("switch") 
+    let reactor_switch = root.getFirstWidgetById("switch")
     /**@type {SwitchWidget} */
     let reactor_on = root.getFirstWidgetById("reactor_on")
     /**@type {SwitchWidget} */
@@ -179,7 +197,7 @@ MBDMachineEvents.onUI("createdelight:fission_reactor", e => {
     let burningRate = root.getFirstWidgetById("burningRate")
     /** @type {TextFieldWidget} */
     let modify_burning_rate = root.getFirstWidgetById("modify_burning_rate")
-    if(burning_rate != 0) {
+    if (burning_rate != 0) {
         reactor_on.setPressed(true)
         reactor_off.setPressed(false)
     } else {
@@ -188,55 +206,61 @@ MBDMachineEvents.onUI("createdelight:fission_reactor", e => {
     }
 
     reactor_off.setOnPressCallback(p => {
-        if(!p.isRemote && reactor_off.pressed) {
+        if (!p.isRemote && reactor_off.pressed) {
             reactor_on.setPressed(false)
             customData.putDouble("burning_rate", 0)
         }
-        if(!p.isRemote && !reactor_off.pressed) {
+        if (!p.isRemote && !reactor_off.pressed) {
             reactor_off.setPressed(true)
         }
         return
     })
 
     reactor_on.setOnPressCallback(p => {
-        if(!p.isRemote && reactor_on.pressed) {
+        if (!p.isRemote && reactor_on.pressed) {
             reactor_off.setPressed(false)
             customData.putDouble("burning_rate", 1)
         }
-        if(!p.isRemote && !reactor_on.pressed) {
+        if (!p.isRemote && !reactor_on.pressed) {
             reactor_on.setPressed(true)
         }
         return
     })
 
-    damage.setTextProvider(() => 
-        Component.translate("message.createdelight.fission_reactor.degree_of_damage", Math.round(customData.getDouble("degree_of_damage") * 100) / 100)
+    damage.setTextProvider(() =>
+        Component.translate(
+            "message.createdelight.fission_reactor.degree_of_damage",
+            Math.round(customData.getDouble("degree_of_damage") * 100) / 100
+        )
     )
 
-    temperature.setTextProvider(() => 
-        Component.translate("message.createdelight.fission_reactor.temperature", Math.round(customData.getDouble("temperature") * 100) / 100)
+    temperature.setTextProvider(() =>
+        Component.translate(
+            "message.createdelight.fission_reactor.temperature",
+            Math.round(customData.getDouble("temperature") * 100) / 100
+        )
     )
 
-    reactor_switch.setTextProvider(() => 
+    reactor_switch.setTextProvider(() =>
         Component.translate("message.createdelight.fission_reactor.switch").append(
-            customData.getDouble("temperature") >= 1500 
+            customData.getDouble("temperature") >= 1500
                 ? Component.translate(
-                    customData.getDouble("temperature") >= 2000 
-                        ? "message.createdelight.fission_reactor.meltdown_temp" 
-                        : "message.createdelight.fission_reactor.critical_temp"
-                )
+                      customData.getDouble("temperature") >= 2000
+                          ? "message.createdelight.fission_reactor.meltdown_temp"
+                          : "message.createdelight.fission_reactor.critical_temp"
+                  )
                 : Component.translate(
-                    customData.getDouble("burning_rate") != 0
-                        ? "message.createdelight.fission_reactor.switch_on" 
-                        : "message.createdelight.fission_reactor.switch_off"
-                )
+                      customData.getDouble("burning_rate") != 0
+                          ? "message.createdelight.fission_reactor.switch_on"
+                          : "message.createdelight.fission_reactor.switch_off"
+                  )
         )
     )
 
     modify_burning_rate.currentString = (burning_rate * 100 || 0).toFixed()
     modify_burning_rate.setNumbersOnlyInt(0, 100)
     modify_burning_rate.setTextResponder(num => {
-        if(num != 0) {
+        if (num != 0) {
             reactor_on.setPressed(true)
             reactor_off.setPressed(false)
         } else {
@@ -247,36 +271,55 @@ MBDMachineEvents.onUI("createdelight:fission_reactor", e => {
     })
 
     heatProduced.setTextProvider(() =>
-        Component.translate("message.createdelight.fission_reactor.heat_produced", Math.round(ReactorUtil.heatProduced(machine) * 100) / 100)
+        Component.translate(
+            "message.createdelight.fission_reactor.heat_produced",
+            Math.round(ReactorUtil.heatProduced(machine) * 100) / 100
+        )
     )
 
     cooling.setTextProvider(() =>
-        Component.translate("message.createdelight.fission_reactor.fluid_cooling", Math.round(ReactorUtil.cooling(machine)[0] * 100) / 100)
+        Component.translate(
+            "message.createdelight.fission_reactor.fluid_cooling",
+            Math.round(ReactorUtil.cooling(machine)[0] * 100) / 100
+        )
     )
 
     ambientCooling.setTextProvider(() =>
-        Component.translate("message.createdelight.fission_reactor.ambient_cooling",
+        Component.translate(
+            "message.createdelight.fission_reactor.ambient_cooling",
             Math.round((0.05 + (customData.getDouble("temperature") - 298.15) * 0.0001) * 100) / 100
         )
     )
 
     inputFluid.setTextProvider(() =>
-        Component.translate("message.createdelight.fission_reactor.input_fluid", Math.round(ReactorUtil.inputFluid(machine,) * 100) / 100)
+        Component.translate(
+            "message.createdelight.fission_reactor.input_fluid",
+            Math.round(ReactorUtil.inputFluid(machine) * 100) / 100
+        )
     )
 
     outputFluid.setTextProvider(() =>
-        Component.translate("message.createdelight.fission_reactor.output_fluid", Math.round(ReactorUtil.outputFluid(machine) * 100) / 100)
+        Component.translate(
+            "message.createdelight.fission_reactor.output_fluid",
+            Math.round(ReactorUtil.outputFluid(machine) * 100) / 100
+        )
     )
 
     outputEnergy.setTextProvider(() =>
-        Component.translate("message.createdelight.fission_reactor.output_energy", Math.round(ReactorUtil.outputEnergy(machine)) / 1000)
+        Component.translate(
+            "message.createdelight.fission_reactor.output_energy",
+            Math.round(ReactorUtil.outputEnergy(machine)) / 1000
+        )
     )
 
     burningRate.setTextProvider(() =>
-        Component.translate("message.createdelight.fission_reactor.burning_rate", Math.round(customData.getDouble("burning_rate") * 100))
+        Component.translate(
+            "message.createdelight.fission_reactor.burning_rate",
+            Math.round(customData.getDouble("burning_rate") * 100)
+        )
     )
 })
-    //配方逻辑
+//配方逻辑
 MBDMachineEvents.onBeforeRecipeWorking("createdelight:fission_reactor", e => {
     const { machine } = e.event
     if (machine.customData.getDouble("burning_rate") == 0) {
@@ -290,16 +333,13 @@ MBDMachineEvents.onFuelRecipeModify("createdelight:fission_reactor", e => {
     }
 })
 
-
-
-
 // /**
-//  * 
-//  * @param {Internal.Level} level 
-//  * @param {BlockPos} pos 
-//  * @param {number} age 
-//  * @param {Map<string, number>} list 
-//  * @param {number} degree_of_damage 
+//  *
+//  * @param {Internal.Level} level
+//  * @param {BlockPos} pos
+//  * @param {number} age
+//  * @param {Map<string, number>} list
+//  * @param {number} degree_of_damage
 //  * @returns {Map<string, number>}
 //  */
 // function nuclearDiffusionByAge(level, pos, age, list, degree_of_damage) {
@@ -318,12 +358,12 @@ MBDMachineEvents.onFuelRecipeModify("createdelight:fission_reactor", e => {
 // }
 
 // /**
-//  * 
+//  *
 //  * @param {Internal.Level} level
 //  * @param {BlockPos} pos
 //  * @param {number} size
 //  * @param {Map<string, number>} list
-//  * @param {number} degree_of_damage 
+//  * @param {number} degree_of_damage
 //  * @returns {Map<string, number>}
 //  */
 // function nuclearDiffusionByCount(level, pos, size, list, degree_of_damage) {

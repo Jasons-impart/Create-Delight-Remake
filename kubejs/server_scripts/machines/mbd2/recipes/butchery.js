@@ -1,11 +1,10 @@
 ServerEvents.recipes(e => {
     //屠宰山羊
     const { createdelight } = e.recipes
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:goat_carcass")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(160)
         .outputItems("10x butchercraft:goat_chop")
         .outputItems("butchercraft:heart")
@@ -28,11 +27,10 @@ ServerEvents.recipes(e => {
         .outputFluids("butchercraft:blood_fluid")
         .id("createdelight:butcher/goat")
     //屠宰羊
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:sheep_carcass")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(160)
         .outputItems("10x minecraft:mutton")
         .outputItems("butchercraft:heart")
@@ -55,11 +53,10 @@ ServerEvents.recipes(e => {
         .outputFluids("butchercraft:blood_fluid")
         .id("createdelight:butcher/sheep")
     //屠宰牛
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:cow_carcass")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(240)
         .outputItems("64x minecraft:beef")
         .outputItems("butchercraft:heart")
@@ -83,11 +80,10 @@ ServerEvents.recipes(e => {
         .outputFluids(Fluid.of("butchercraft:blood_fluid", 3000))
         .id("createdelight:butcher/cow")
     //屠宰猪
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:pig_carcass")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(200)
         .outputItems("12x minecraft:porkchop")
         .outputItems("butchercraft:heart")
@@ -114,11 +110,10 @@ ServerEvents.recipes(e => {
         .outputFluids(Fluid.of("butchercraft:blood_fluid", 2000))
         .id("createdelight:butcher/pig")
     //屠宰鸡
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:chicken_carcass")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(80)
         .outputItems("minecraft:chicken")
         .outputItems("butchercraft:heart")
@@ -134,11 +129,10 @@ ServerEvents.recipes(e => {
         .outputFluids(Fluid.of("butchercraft:blood_fluid", 500))
         .id("createdelight:butcher/chicken")
     //屠宰黑兔
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:black_rabbit_carcass")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(120)
         .outputItems("minecraft:rabbit")
         .outputItems("butchercraft:heart")
@@ -154,11 +148,10 @@ ServerEvents.recipes(e => {
         .outputFluids(Fluid.of("butchercraft:blood_fluid", 500))
         .id("createdelight:butcher/black_rabbit")
     //屠宰棕兔
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:brown_rabbit_carcass")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(120)
         .outputItems("minecraft:rabbit")
         .outputItems("butchercraft:heart")
@@ -174,11 +167,10 @@ ServerEvents.recipes(e => {
         .outputFluids(Fluid.of("butchercraft:blood_fluid", 500))
         .id("createdelight:butcher/brown_rabbit")
     //屠宰斑点兔
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:splotched_rabbit_carcass")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(120)
         .outputItems("minecraft:rabbit")
         .outputItems("butchercraft:heart")
@@ -194,11 +186,10 @@ ServerEvents.recipes(e => {
         .outputFluids(Fluid.of("butchercraft:blood_fluid", 500))
         .id("createdelight:butcher/splotched_rabbit")
     //屠宰金兔
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:gold_rabbit_carcass")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(120)
         .outputItems("minecraft:rabbit")
         .outputItems("butchercraft:heart")
@@ -214,11 +205,10 @@ ServerEvents.recipes(e => {
         .outputFluids(Fluid.of("butchercraft:blood_fluid", 500))
         .id("createdelight:butcher/gold_rabbit")
     //屠宰盐腌兔
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:salt_rabbit_carcass")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(120)
         .outputItems("minecraft:rabbit")
         .outputItems("butchercraft:heart")
@@ -234,11 +224,10 @@ ServerEvents.recipes(e => {
         .outputFluids(Fluid.of("butchercraft:blood_fluid", 500))
         .id("createdelight:butcher/salt_rabbit")
     //屠宰白兔
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:white_rabbit_carcass")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(120)
         .outputItems("minecraft:rabbit")
         .outputItems("butchercraft:heart")
@@ -254,11 +243,10 @@ ServerEvents.recipes(e => {
         .outputFluids(Fluid.of("butchercraft:blood_fluid", 500))
         .id("createdelight:butcher/white_rabbit")
     //屠宰牛头
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:cow_head_item")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(40)
         .outputItems("butchercraft:cow_skull_head_item")
         .outputItems("2x butchercraft:eyeball")
@@ -269,11 +257,10 @@ ServerEvents.recipes(e => {
         .outputItems("2x butchercraft:horn")
         .id("createdelight:butcher/cow_head")
     //屠宰羊头
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:sheep_head_item")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(40)
         .outputItems("butchercraft:sheep_skull_head_item")
         .outputItems("2x butchercraft:eyeball")
@@ -284,11 +271,10 @@ ServerEvents.recipes(e => {
         .outputItems("3x minecraft:string")
         .id("createdelight:butcher/sheep_head")
     //屠宰猪头
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:pig_head_item")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(40)
         .outputItems("butchercraft:pig_skull_head_item")
         .outputItems("2x butchercraft:eyeball")
@@ -298,11 +284,10 @@ ServerEvents.recipes(e => {
         .outputItems("3x butchercraft:leather_scrap")
         .id("createdelight:butcher/pig_head")
     //屠宰山羊头
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:goat_head_item")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(40)
         .outputItems("butchercraft:goat_skull_head_item")
         .outputItems("2x butchercraft:eyeball")
@@ -312,11 +297,10 @@ ServerEvents.recipes(e => {
         .outputItems("4x butchercraft:leather_scrap")
         .id("createdelight:butcher/goat_head")
     //屠宰鸡头
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:chicken_head_item")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(40)
         .outputItems("butchercraft:chicken_skull_head_item")
         .outputItems("2x butchercraft:eyeball")
@@ -327,11 +311,10 @@ ServerEvents.recipes(e => {
         .outputItems("minecraft:feather")
         .id("createdelight:butcher/chicken_head")
     //屠宰棕兔头
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:rabbit_brown_head_item")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(40)
         .outputItems("butchercraft:rabbit_skull_head_item")
         .outputItems("2x butchercraft:eyeball")
@@ -342,11 +325,10 @@ ServerEvents.recipes(e => {
         .outputItems(Item.of("butchercraft:brown_bunny_tail", "{Damage:0}"))
         .id("createdelight:butcher/rabbit_brown_head")
     //屠宰金兔头
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:rabbit_gold_head_item")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(40)
         .outputItems("butchercraft:rabbit_skull_head_item")
         .outputItems("2x butchercraft:eyeball")
@@ -357,11 +339,10 @@ ServerEvents.recipes(e => {
         .outputItems(Item.of("butchercraft:gold_bunny_tail", "{Damage:0}"))
         .id("createdelight:butcher/rabbit_gold_head")
     //屠宰盐腌兔头
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:rabbit_salt_head_item")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(40)
         .outputItems("butchercraft:rabbit_skull_head_item")
         .outputItems("2x butchercraft:eyeball")
@@ -372,11 +353,10 @@ ServerEvents.recipes(e => {
         .outputItems(Item.of("butchercraft:salt_bunny_tail", "{Damage:0}"))
         .id("createdelight:butcher/rabbit_salt_head")
     //屠宰斑点兔头
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:rabbit_splotched_head_item")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(40)
         .outputItems("butchercraft:rabbit_skull_head_item")
         .outputItems("2x butchercraft:eyeball")
@@ -387,11 +367,10 @@ ServerEvents.recipes(e => {
         .outputItems(Item.of("butchercraft:splotched_bunny_tail", "{Damage:0}"))
         .id("createdelight:butcher/rabbit_splotched_head")
     //屠宰白兔头
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:rabbit_white_head_item")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(40)
         .outputItems("butchercraft:rabbit_skull_head_item")
         .outputItems("2x butchercraft:eyeball")
@@ -402,11 +381,10 @@ ServerEvents.recipes(e => {
         .outputItems(Item.of("butchercraft:white_bunny_tail", "{Damage:0}"))
         .id("createdelight:butcher/rabbit_white_head")
     //屠宰黑兔头
-    createdelight.butchery()
+    createdelight
+        .butchery()
         .inputItems("butchercraft:rabbit_black_head_item")
-        .perTick(builder => builder
-            .inputStress(1024)
-        )
+        .perTick(builder => builder.inputStress(1024))
         .duration(40)
         .outputItems("butchercraft:rabbit_skull_head_item")
         .outputItems("2x butchercraft:eyeball")

@@ -72,66 +72,23 @@ function toLootTableId(id) {
 }
 
 const IDAS_CHEST_GROUPS = {
-    "abandonedhouse": [
-        "abandonedhouse",
-        "abandonedhouse_create",
-        "abandonedhouse_library",
-    ],
-    "ancient_mines": [
-        "minesbasic",
-        "minescreate",
-        "mineshall",
-    ],
-    "ancient_portal": [
-        "ancient_portal_nether",
-        "ancient_portal_overworld",
-    ],
+    "abandonedhouse": ["abandonedhouse", "abandonedhouse_create", "abandonedhouse_library"],
+    "ancient_mines": ["minesbasic", "minescreate", "mineshall"],
+    "ancient_portal": ["ancient_portal_nether", "ancient_portal_overworld"],
     "ancient_statue": [
         "ancient_statue_jungle",
         "ancient_statue_treasure_desert",
         "ancient_statue_treasure_jungle",
-        "ancient_statue_treasure_plains",
+        "ancient_statue_treasure_plains"
     ],
-    "apothecary_abode": [
-        "apothecary_abode",
-        "apothecary_abode_books",
-    ],
-    "archmages_tower": [
-        "archmages_tower",
-        "archmages_tower_library",
-        "archmages_tower_treasure",
-    ],
-    "bazaar": [
-        "bazaar",
-        "bazaar_food",
-        "bazaar_tools",
-    ],
-    "bearclaw_inn": [
-        "bearclaw_inn_bedroom",
-        "bearclaw_inn_food",
-    ],
-    "beekeepers_house": [
-        "beekeepers_bedroom",
-        "beekeepers_food",
-        "beekeepers_tools",
-    ],
-    "botanist": [
-        "botanist",
-        "botanist_bedroom",
-        "botanist_food",
-    ],
-    "brickhouse": [
-        "brickhouse",
-        "brickhouse_library",
-        "brickhouse_windmill",
-    ],
-    "castle": [
-        "castle",
-        "castle_bedroom",
-        "castle_food",
-        "castle_library",
-        "castle_throne",
-    ],
+    "apothecary_abode": ["apothecary_abode", "apothecary_abode_books"],
+    "archmages_tower": ["archmages_tower", "archmages_tower_library", "archmages_tower_treasure"],
+    "bazaar": ["bazaar", "bazaar_food", "bazaar_tools"],
+    "bearclaw_inn": ["bearclaw_inn_bedroom", "bearclaw_inn_food"],
+    "beekeepers_house": ["beekeepers_bedroom", "beekeepers_food", "beekeepers_tools"],
+    "botanist": ["botanist", "botanist_bedroom", "botanist_food"],
+    "brickhouse": ["brickhouse", "brickhouse_library", "brickhouse_windmill"],
+    "castle": ["castle", "castle_bedroom", "castle_food", "castle_library", "castle_throne"],
     "collectors_museum": [
         "museum_basic",
         "museum_bedroom",
@@ -140,105 +97,54 @@ const IDAS_CHEST_GROUPS = {
         "museum_jail",
         "museum_library",
         "museum_space",
-        "museum_treasure",
+        "museum_treasure"
     ],
-    "cottage": [
-        "cottage",
-    ],
+    "cottage": ["cottage"],
     "desert_pyramid": [
         "desert_pyramid",
         "desert_pyramid_library",
         "desert_pyramid_surface",
         "desert_pyramid_tomb",
         "desert_pyramid_tools",
-        "desert_pyramid_treasure",
+        "desert_pyramid_treasure"
     ],
-    "dig_site": [
-        "dig_site",
-        "dig_site_desert",
-        "dig_site_tools",
-        "dig_site_treasure",
-    ],
-    "dread_citadel": [
-        "dread_citadel",
-        "dread_citadel_library",
-        "dread_citadel_throne",
-    ],
+    "dig_site": ["dig_site", "dig_site_desert", "dig_site_tools", "dig_site_treasure"],
+    "dread_citadel": ["dread_citadel", "dread_citadel_library", "dread_citadel_throne"],
     "enchantingtower": [
         "enchantingtower_basic",
         "enchantingtower_basic_ars",
         "enchantingtower_library",
         "enchantingtower_top",
-        "enchantingtower_top_ars",
+        "enchantingtower_top_ars"
     ],
-    "farmhouse": [
-        "farmhouse",
-        "farmhouse_bedroom",
-        "farmhouse_food",
-        "farmhouse_mill",
-    ],
-    "fishermans_lodge": [
-        "fishermans_lodge",
-        "fishermans_lodge_tools",
-    ],
-    "frozen_crypt": [
-        "frozen_crypt",
-    ],
+    "farmhouse": ["farmhouse", "farmhouse_bedroom", "farmhouse_food", "farmhouse_mill"],
+    "fishermans_lodge": ["fishermans_lodge", "fishermans_lodge_tools"],
+    "frozen_crypt": ["frozen_crypt"],
     "haunted_manor": [
         "haunted_manor",
         "haunted_manor_library",
         "haunted_manor_tools",
         "haunted_manor_treasure",
-        "if_haunted_manor",
+        "if_haunted_manor"
     ],
-    "hermits_hollow": [
-        "hollow_bedroom",
-        "hollow_food",
-    ],
-    "hunters_cabin": [
-        "hunters_cabin",
-        "hunters_cabin_library",
-        "hunters_cabin_tools",
-    ],
+    "hermits_hollow": ["hollow_bedroom", "hollow_food"],
+    "hunters_cabin": ["hunters_cabin", "hunters_cabin_library", "hunters_cabin_tools"],
     "labyrinth": [
         "if_labyrinth_tomb",
         "labyrinth",
         "labyrinth_croc",
         "labyrinth_library",
         "labyrinth_tomb",
-        "labyrinth_treasure",
+        "labyrinth_treasure"
     ],
-    "mason_house": [
-        "mason_house",
-        "mason_house_bedroom",
-        "mason_house_food",
-    ],
-    "necromancers_spire": [
-        "necromancers_spire",
-    ],
-    "nexus": [
-        "nexus",
-    ],
-    "pillager_camp": [
-        "pillager_camp",
-    ],
-    "pillager_fortress": [
-        "pillager_basic",
-        "pillager_bedroom",
-        "pillager_jail",
-        "pillager_library",
-    ],
-    "redhorn_guild": [
-        "redhorn_guild",
-        "redhorn_guild_bedroom",
-        "redhorn_guild_tools",
-    ],
-    "ruined_church": [
-        "ruined_church",
-    ],
-    "ruined_fort": [
-        "ruined_fort",
-    ],
+    "mason_house": ["mason_house", "mason_house_bedroom", "mason_house_food"],
+    "necromancers_spire": ["necromancers_spire"],
+    "nexus": ["nexus"],
+    "pillager_camp": ["pillager_camp"],
+    "pillager_fortress": ["pillager_basic", "pillager_bedroom", "pillager_jail", "pillager_library"],
+    "redhorn_guild": ["redhorn_guild", "redhorn_guild_bedroom", "redhorn_guild_tools"],
+    "ruined_church": ["ruined_church"],
+    "ruined_fort": ["ruined_fort"],
     "ruins_of_the_deep": [
         "ruins_basic",
         "ruins_bedroom",
@@ -247,121 +153,262 @@ const IDAS_CHEST_GROUPS = {
         "ruins_library",
         "ruins_ocean",
         "ruins_tools",
-        "ruins_treasure",
+        "ruins_treasure"
     ],
-    "sirens_cove": [
-        "sirens_cove",
-    ],
-    "sunken_ship": [
-        "sunken_ship_supply",
-        "sunken_ship_treasure",
-    ],
-    "the_log": [
-        "the_log",
-        "the_log_tools",
-    ],
+    "sirens_cove": ["sirens_cove"],
+    "sunken_ship": ["sunken_ship_supply", "sunken_ship_treasure"],
+    "the_log": ["the_log", "the_log_tools"],
     "tinkers_citadel": [
         "tinkers_citadel",
         "tinkers_citadel_bedroom",
         "tinkers_citadel_create",
         "tinkers_citadel_library",
         "tinkers_citadel_tools",
-        "tinkers_citadel_vault",
+        "tinkers_citadel_vault"
     ],
     "tinkers_workshop": [
         "tinkers_workshop",
         "tinkers_workshop_basic",
         "tinkers_workshop_bedroom",
         "tinkers_workshop_tools",
-        "tinkers_workshop_vault",
+        "tinkers_workshop_vault"
     ],
-    "train_ruins": [
-        "train_ruins",
-        "train_ruins_bedroom",
-        "train_ruins_create",
-    ],
-    "tree_of_wisdom": [
-        "tree_of_wisdom",
-    ],
-    "treetop_tavern": [
-        "treetop_tavern",
-        "treetop_tavern_bedroom",
-        "treetop_tavern_food",
-        "treetop_tavern_tools",
-    ],
-    "windswept_shrine": [
-        "windswept_shrine",
-    ],
-    "winter_wagon": [
-        "winter_wagon",
-        "winter_wagon_tools",
-    ],
-    "witches_treestump": [
-        "witches_treestump",
-    ],
-    "wizardtower": [
-        "wizardtower_basic",
-        "wizardtower_library",
-        "wizardtower_top",
-    ],
+    "train_ruins": ["train_ruins", "train_ruins_bedroom", "train_ruins_create"],
+    "tree_of_wisdom": ["tree_of_wisdom"],
+    "treetop_tavern": ["treetop_tavern", "treetop_tavern_bedroom", "treetop_tavern_food", "treetop_tavern_tools"],
+    "windswept_shrine": ["windswept_shrine"],
+    "winter_wagon": ["winter_wagon", "winter_wagon_tools"],
+    "witches_treestump": ["witches_treestump"],
+    "wizardtower": ["wizardtower_basic", "wizardtower_library", "wizardtower_top"]
 }
 
 // Note: "shepard" matches the jar's actual file names.
 const INTEGRATED_VILLAGE_THEMES = {
     "airship_village": {
-        suffixes: ["", "_bedroom", "_blacksmith", "_cartographer", "_cleric", "_create", "_farmhouse", "_fletcher", "_kitchen", "_leatherworker", "_library", "_mason", "_shepard", "_treasure"],
-        crops: ["createcafe:coffee_beans", "create_bic_bit:sunflower_seeds", "supplementaries:flax_seeds"],
+        suffixes: [
+            "",
+            "_bedroom",
+            "_blacksmith",
+            "_cartographer",
+            "_cleric",
+            "_create",
+            "_farmhouse",
+            "_fletcher",
+            "_kitchen",
+            "_leatherworker",
+            "_library",
+            "_mason",
+            "_shepard",
+            "_treasure"
+        ],
+        crops: ["createcafe:coffee_beans", "create_bic_bit:sunflower_seeds", "supplementaries:flax_seeds"]
     },
     "cabin_village": {
-        suffixes: ["", "_bedroom", "_blacksmith", "_cartographer", "_cleric", "_farmhouse", "_fisherman", "_fletcher", "_kitchen", "_leatherworker", "_library", "_mason", "_shepard"],
-        crops: ["vintagedelight:oat_seeds", "minecraft:pumpkin_seeds", "minecraft:beetroot_seeds"],
+        suffixes: [
+            "",
+            "_bedroom",
+            "_blacksmith",
+            "_cartographer",
+            "_cleric",
+            "_farmhouse",
+            "_fisherman",
+            "_fletcher",
+            "_kitchen",
+            "_leatherworker",
+            "_library",
+            "_mason",
+            "_shepard"
+        ],
+        crops: ["vintagedelight:oat_seeds", "minecraft:pumpkin_seeds", "minecraft:beetroot_seeds"]
     },
     "clockwork_village": {
-        suffixes: ["", "_bedroom", "_blacksmith", "_cartographer", "_cleric", "_farmhouse", "_fisherman", "_fletcher", "_kitchen", "_leatherworker", "_library", "_mason", "_shepard"],
-        crops: ["create_bic_bit:sunflower_seeds", "frycooks_delight:canola_seeds", "minecraft:wheat_seeds"],
+        suffixes: [
+            "",
+            "_bedroom",
+            "_blacksmith",
+            "_cartographer",
+            "_cleric",
+            "_farmhouse",
+            "_fisherman",
+            "_fletcher",
+            "_kitchen",
+            "_leatherworker",
+            "_library",
+            "_mason",
+            "_shepard"
+        ],
+        crops: ["create_bic_bit:sunflower_seeds", "frycooks_delight:canola_seeds", "minecraft:wheat_seeds"]
     },
     "kutcha_village": {
-        suffixes: ["", "_bedroom", "_blacksmith", "_cartographer", "_cleric", "_farmhouse", "_fisherman", "_fletcher", "_kitchen", "_leatherworker", "_library", "_mason", "_shepard"],
-        crops: ["festival_delicacies:garlic_chive_seeds", "festival_delicacies:eggplant_seeds", "culturaldelights:cucumber_seeds"],
+        suffixes: [
+            "",
+            "_bedroom",
+            "_blacksmith",
+            "_cartographer",
+            "_cleric",
+            "_farmhouse",
+            "_fisherman",
+            "_fletcher",
+            "_kitchen",
+            "_leatherworker",
+            "_library",
+            "_mason",
+            "_shepard"
+        ],
+        crops: [
+            "festival_delicacies:garlic_chive_seeds",
+            "festival_delicacies:eggplant_seeds",
+            "culturaldelights:cucumber_seeds"
+        ]
     },
     "marketstead_village": {
-        suffixes: ["", "_bedroom", "_blacksmith", "_butcher", "_cleric", "_create", "_farmhouse", "_fisherman", "_fletcher", "_kitchen", "_leatherworker", "_library", "_mason", "_tomb"],
-        crops: ["farmersdelight:cabbage_seeds", "farmersdelight:tomato_seeds", "corn_delight:corn_seeds"],
+        suffixes: [
+            "",
+            "_bedroom",
+            "_blacksmith",
+            "_butcher",
+            "_cleric",
+            "_create",
+            "_farmhouse",
+            "_fisherman",
+            "_fletcher",
+            "_kitchen",
+            "_leatherworker",
+            "_library",
+            "_mason",
+            "_tomb"
+        ],
+        crops: ["farmersdelight:cabbage_seeds", "farmersdelight:tomato_seeds", "corn_delight:corn_seeds"]
     },
     "mediterranean_village": {
-        suffixes: ["", "_bedroom", "_blacksmith", "_butcher", "_create", "_farmhouse", "_kitchen", "_library", "_shepard", "_treasure"],
-        crops: ["vinery:red_grape_seeds", "vinery:white_grape_seeds", "culturaldelights:avocado_pit"],
+        suffixes: [
+            "",
+            "_bedroom",
+            "_blacksmith",
+            "_butcher",
+            "_create",
+            "_farmhouse",
+            "_kitchen",
+            "_library",
+            "_shepard",
+            "_treasure"
+        ],
+        crops: ["vinery:red_grape_seeds", "vinery:white_grape_seeds", "culturaldelights:avocado_pit"]
     },
     "minka_village": {
-        suffixes: ["", "_bedroom", "_blacksmith", "_cartographer", "_cleric", "_farmhouse", "_fisherman", "_fletcher", "_kitchen", "_library", "_treasure"],
-        crops: ["createdelight:adzuki_beans_seed", "festival_delicacies:chinese_cabbage_seeds", "festival_delicacies:fennel_seeds"],
+        suffixes: [
+            "",
+            "_bedroom",
+            "_blacksmith",
+            "_cartographer",
+            "_cleric",
+            "_farmhouse",
+            "_fisherman",
+            "_fletcher",
+            "_kitchen",
+            "_library",
+            "_treasure"
+        ],
+        crops: [
+            "createdelight:adzuki_beans_seed",
+            "festival_delicacies:chinese_cabbage_seeds",
+            "festival_delicacies:fennel_seeds"
+        ]
     },
     "mossy_mounds": {
-        suffixes: ["", "_bedroom", "_blacksmith", "_cartographer", "_cleric", "_farmhouse", "_fisherman", "_fletcher", "_kitchen", "_leatherworker", "_library", "_mason", "_shepard", "_treasure"],
-        crops: ["supplementaries:flax_seeds", "collectorsreap:pomegranate_seeds", "collectorsreap:lime_seeds"],
+        suffixes: [
+            "",
+            "_bedroom",
+            "_blacksmith",
+            "_cartographer",
+            "_cleric",
+            "_farmhouse",
+            "_fisherman",
+            "_fletcher",
+            "_kitchen",
+            "_leatherworker",
+            "_library",
+            "_mason",
+            "_shepard",
+            "_treasure"
+        ],
+        crops: ["supplementaries:flax_seeds", "collectorsreap:pomegranate_seeds", "collectorsreap:lime_seeds"]
     },
     "oasis_village": {
-        suffixes: ["", "_bedroom", "_blacksmith", "_cartographer", "_cleric", "_farmhouse", "_kitchen", "_leatherworker", "_library", "_mason", "_shepard"],
-        crops: ["createcafe:cassava_seeds", "collectorsreap:lime_seeds", "culturaldelights:cucumber_seeds"],
+        suffixes: [
+            "",
+            "_bedroom",
+            "_blacksmith",
+            "_cartographer",
+            "_cleric",
+            "_farmhouse",
+            "_kitchen",
+            "_leatherworker",
+            "_library",
+            "_mason",
+            "_shepard"
+        ],
+        crops: ["createcafe:cassava_seeds", "collectorsreap:lime_seeds", "culturaldelights:cucumber_seeds"]
     },
     "pirate_village": {
-        suffixes: ["", "_bedroom", "_blacksmith", "_cartographer", "_cleric", "_create", "_farmhouse", "_kitchen", "_leatherworker", "_library", "_mason", "_shepard", "_treasure"],
-        crops: ["corn_delight:corn_seeds", "frycooks_delight:canola_seeds", "minecraft:melon_seeds"],
+        suffixes: [
+            "",
+            "_bedroom",
+            "_blacksmith",
+            "_cartographer",
+            "_cleric",
+            "_create",
+            "_farmhouse",
+            "_kitchen",
+            "_leatherworker",
+            "_library",
+            "_mason",
+            "_shepard",
+            "_treasure"
+        ],
+        crops: ["corn_delight:corn_seeds", "frycooks_delight:canola_seeds", "minecraft:melon_seeds"]
     },
     "swamp_village": {
-        suffixes: ["", "_armorer", "_bedroom", "_blacksmith", "_butcher", "_cleric", "_create", "_farmhouse", "_fisherman", "_fletcher", "_kitchen", "_leatherworker", "_library", "_mason", "_tomb"],
-        crops: ["culturaldelights:eggplant_seeds", "festival_delicacies:fennel_seeds", "neapolitan:strawberry_pips"],
+        suffixes: [
+            "",
+            "_armorer",
+            "_bedroom",
+            "_blacksmith",
+            "_butcher",
+            "_cleric",
+            "_create",
+            "_farmhouse",
+            "_fisherman",
+            "_fletcher",
+            "_kitchen",
+            "_leatherworker",
+            "_library",
+            "_mason",
+            "_tomb"
+        ],
+        crops: ["culturaldelights:eggplant_seeds", "festival_delicacies:fennel_seeds", "neapolitan:strawberry_pips"]
     },
     "tavern_village": {
-        suffixes: ["", "_bedroom", "_blacksmith", "_butcher", "_create", "_farmhouse", "_kitchen", "_library", "_shepard", "_treasure"],
-        crops: ["frycooks_delight:canola_seeds", "vintagedelight:cucumber_seeds", "farmersdelight:rice_panicle"],
-    },
+        suffixes: [
+            "",
+            "_bedroom",
+            "_blacksmith",
+            "_butcher",
+            "_create",
+            "_farmhouse",
+            "_kitchen",
+            "_library",
+            "_shepard",
+            "_treasure"
+        ],
+        crops: ["frycooks_delight:canola_seeds", "vintagedelight:cucumber_seeds", "farmersdelight:rice_panicle"]
+    }
 }
 
 const NORTHSTAR_CHEST_TABLES = [
     "northstar:chests/lunar_base_chest",
     "northstar:chests/martian_base_chest",
-    "northstar:chests/martian_base_seed_chest",
+    "northstar:chests/martian_base_seed_chest"
 ]
 
 const INTEGRATED_STRONGHOLD_TABLES = [
@@ -383,7 +430,7 @@ const INTEGRATED_STRONGHOLD_TABLES = [
     "integrated_stronghold/chests/storage",
     "integrated_stronghold/chests/stronghold",
     "integrated_stronghold/chests/torture_chamber",
-    "integrated_stronghold/chests/treasure",
+    "integrated_stronghold/chests/treasure"
 ]
 
 const KAISYN_TABLES = [
@@ -400,7 +447,7 @@ const KAISYN_TABLES = [
     "kaisyn/village/village_badlands_house",
     "kaisyn/village/village_jungle_house",
     "kaisyn/village/village_mushroom_house",
-    "kaisyn/village/village_swamp_house",
+    "kaisyn/village/village_swamp_house"
 ]
 
 const IDAS_CHEST_TABLES = buildChestTables("idas", IDAS_CHEST_GROUPS)
@@ -410,13 +457,23 @@ const INTEGRATED_VILLAGE_BONUS_TABLES = collectTablesWithKeys(INTEGRATED_VILLAGE
 const IDAS_SPACE_TABLES = ["idas/chests/collectors_museum/museum_space"]
 
 const HIGH_TIER_KEYS = [
-    "treasure", "throne", "tomb", "crypt", "dungeon", "citadel", "stronghold",
-    "sanctorum", "secret_lab", "maze", "torture", "prison", "armory", "nether_portal",
+    "treasure",
+    "throne",
+    "tomb",
+    "crypt",
+    "dungeon",
+    "citadel",
+    "stronghold",
+    "sanctorum",
+    "secret_lab",
+    "maze",
+    "torture",
+    "prison",
+    "armory",
+    "nether_portal"
 ]
 
-const MID_TIER_KEYS = [
-    "library", "blacksmith", "create", "castle", "mines", "temple", "ruins", "tower",
-]
+const MID_TIER_KEYS = ["library", "blacksmith", "create", "castle", "mines", "temple", "ruins", "tower"]
 
 // Currency follows a straight 1:10 denomination chain:
 // iron -> copper -> gold -> emerald -> netherite.
@@ -448,8 +505,8 @@ function buildCurrencyPools(tableId, baseTier) {
                 entries: [
                     ["createdelightcore:emerald_coin", 15, [1, 2]],
                     ["createdelightcore:gold_coin", 6, [4, 8]],
-                    ["createdelightcore:copper_coin", 2, [8, 16]],
-                ],
+                    ["createdelightcore:copper_coin", 2, [8, 16]]
+                ]
             },
             {
                 name: "currency_hoard_bonus",
@@ -457,9 +514,9 @@ function buildCurrencyPools(tableId, baseTier) {
                 entries: [
                     ["createdelightcore:emerald_coin", 10, [1, 3]],
                     ["createdelightcore:gold_coin", 4, [3, 6]],
-                    ["createdelightcore:netherite_coin", 1],
-                ],
-            },
+                    ["createdelightcore:netherite_coin", 1]
+                ]
+            }
         ]
     }
 
@@ -472,8 +529,8 @@ function buildCurrencyPools(tableId, baseTier) {
                     ["createdelightcore:gold_coin", 18, [1, 3]],
                     ["createdelightcore:copper_coin", 7, [4, 10]],
                     ["createdelightcore:emerald_coin", 4],
-                    ["createdelightcore:iron_coin", 2, [20, 40]],
-                ],
+                    ["createdelightcore:iron_coin", 2, [20, 40]]
+                ]
             },
             {
                 name: "currency_cache_bonus",
@@ -481,9 +538,9 @@ function buildCurrencyPools(tableId, baseTier) {
                 entries: [
                     ["createdelightcore:gold_coin", 12, [2, 4]],
                     ["createdelightcore:emerald_coin", 5],
-                    ["createdelightcore:copper_coin", 3, [6, 12]],
-                ],
-            },
+                    ["createdelightcore:copper_coin", 3, [6, 12]]
+                ]
+            }
         ]
     }
 
@@ -495,8 +552,8 @@ function buildCurrencyPools(tableId, baseTier) {
                 entries: [
                     ["createdelightcore:copper_coin", 18, [1, 3]],
                     ["createdelightcore:iron_coin", 8, [10, 20]],
-                    ["createdelightcore:gold_coin", 5],
-                ],
+                    ["createdelightcore:gold_coin", 5]
+                ]
             },
             {
                 name: "currency_pouch_bonus",
@@ -504,9 +561,9 @@ function buildCurrencyPools(tableId, baseTier) {
                 entries: [
                     ["createdelightcore:copper_coin", 14, [2, 4]],
                     ["createdelightcore:gold_coin", 6],
-                    ["createdelightcore:iron_coin", 4, [12, 24]],
-                ],
-            },
+                    ["createdelightcore:iron_coin", 4, [12, 24]]
+                ]
+            }
         ]
     }
 
@@ -516,17 +573,17 @@ function buildCurrencyPools(tableId, baseTier) {
             rolls: [1, 1],
             entries: [
                 ["createdelightcore:iron_coin", 16, [4, 12]],
-                ["createdelightcore:copper_coin", 7, [1, 2]],
-            ],
+                ["createdelightcore:copper_coin", 7, [1, 2]]
+            ]
         },
         {
             name: "currency_loose_change_bonus",
             rolls: [0, 1],
             entries: [
                 ["createdelightcore:iron_coin", 12, [2, 8]],
-                ["createdelightcore:copper_coin", 4],
-            ],
-        },
+                ["createdelightcore:copper_coin", 4]
+            ]
+        }
     ]
 }
 
@@ -591,10 +648,7 @@ function buildWeightedItems(entries) {
         entryWasMerged = false
         for (mergedKeyIndex = 0; mergedKeyIndex < mergedEntries.length; mergedKeyIndex++) {
             mergedEntry = mergedEntries[mergedKeyIndex]
-            if (
-                mergedEntry.itemId === sourceItemId &&
-                countSpecsMatch(mergedEntry.countSpec, sourceCountSpec)
-            ) {
+            if (mergedEntry.itemId === sourceItemId && countSpecsMatch(mergedEntry.countSpec, sourceCountSpec)) {
                 mergedEntry.weight += sourceWeightValue
                 entryWasMerged = true
                 break
@@ -605,7 +659,7 @@ function buildWeightedItems(entries) {
             mergedEntries.push({
                 itemId: sourceItemId,
                 countSpec: sourceCountSpec,
-                weight: sourceWeightValue,
+                weight: sourceWeightValue
             })
         }
     }
@@ -622,13 +676,15 @@ function buildWeightedItems(entries) {
                     "count": {
                         "type": "minecraft:uniform",
                         "min": pooledItemCountSpec[0],
-                        "max": pooledItemCountSpec[1],
+                        "max": pooledItemCountSpec[1]
                     },
-                    "add": false,
+                    "add": false
                 }
                 lootEntry.customFunction(countFunctionJson)
             } else {
-                lootEntry = LootEntry.of(Item.of(pooledEntry.itemId, pooledItemCountSpec)).withWeight(pooledEntry.weight)
+                lootEntry = LootEntry.of(Item.of(pooledEntry.itemId, pooledItemCountSpec)).withWeight(
+                    pooledEntry.weight
+                )
             }
 
             weightedItems.push(lootEntry)
@@ -674,12 +730,14 @@ function addLootPools(event, tableId, poolConfigs) {
             modifier = event.addLootTableModifier(normalizedTableId)
         }
 
-        modifier.pool((function(rollRangeValue, weightedItemsValue) {
-            return function(groupedPool) {
-                groupedPool.rolls(rollRangeValue)
-                groupedPool.addWeightedLoot(weightedItemsValue)
-            }
-        })(currentRollRange, currentWeightedItems))
+        modifier.pool(
+            (function (rollRangeValue, weightedItemsValue) {
+                return function (groupedPool) {
+                    groupedPool.rolls(rollRangeValue)
+                    groupedPool.addWeightedLoot(weightedItemsValue)
+                }
+            })(currentRollRange, currentWeightedItems)
+        )
 
         appliedPoolCount += 1
         // console.info(
@@ -701,9 +759,9 @@ function buildTechPools(tableId, tier) {
                 ["create:andesite_alloy", 28, [1, 6]],
                 ["create:electron_tube", 14, [1, 3]],
                 ["createaddition:copper_wire", 16, [1, 5]],
-                ["createaddition:iron_rod", 14, [1, 4]],
-            ],
-        },
+                ["createaddition:iron_rod", 14, [1, 4]]
+            ]
+        }
     ]
 
     if (tier >= 2) {
@@ -716,7 +774,7 @@ function buildTechPools(tableId, tier) {
                 ["createaddition:capacitor", 7, [1, 2]],
                 ["createdieselgenerators:engine_piston", 6, [1, 2]],
                 ["create_new_age:overcharged_iron", 3, [1, 2]]
-            ],
+            ]
         }
 
         if (tier === 2) {
@@ -734,8 +792,8 @@ function buildTechPools(tableId, tier) {
                 ["create:precision_mechanism", 10],
                 ["create_sa:heat_engine", 5],
                 ["northstar:circuit", 5],
-                ["createaddition:superconducting_connector", 3],
-            ],
+                ["createaddition:superconducting_connector", 3]
+            ]
         })
     }
 
@@ -743,11 +801,7 @@ function buildTechPools(tableId, tier) {
     if (tableId.indexOf("library") !== -1) {
         contextualEntries.push(["create:schematic", 12])
     }
-    if (
-        tableId.indexOf("tools") !== -1 ||
-        tableId.indexOf("blacksmith") !== -1 ||
-        tableId.indexOf("armory") !== -1
-    ) {
+    if (tableId.indexOf("tools") !== -1 || tableId.indexOf("blacksmith") !== -1 || tableId.indexOf("armory") !== -1) {
         contextualEntries.push(["create:wrench", 10])
     }
 
@@ -755,7 +809,7 @@ function buildTechPools(tableId, tier) {
         techPools.push({
             name: "tech_context",
             rolls: [0, 1],
-            entries: contextualEntries,
+            entries: contextualEntries
         })
     }
 
@@ -771,8 +825,8 @@ function buildNorthstarSpacePools(tableId) {
                 ["northstar:liquid_oxygen_bucket", 20],
                 ["northstar:lunar_sapphire_shard", 25],
                 ["northstar:circuit", 18],
-                ["northstar:titanium_nugget", 22, [2, 6]],
-            ],
+                ["northstar:titanium_nugget", 22, [2, 6]]
+            ]
         },
         {
             name: "space_ae_salvage",
@@ -781,9 +835,9 @@ function buildNorthstarSpacePools(tableId) {
                 ["ae2:certus_quartz_crystal", 18, [1, 4]],
                 ["ae2:fluix_crystal", 12, [1, 3]],
                 ["ae2:sky_dust", 10, [1, 4]],
-                ["ae2:silicon", 14, [1, 3]],
-            ],
-        },
+                ["ae2:silicon", 14, [1, 3]]
+            ]
+        }
     ]
 
     if (tableId.indexOf("martian_base") !== -1) {
@@ -792,8 +846,8 @@ function buildNorthstarSpacePools(tableId) {
             rolls: [0, 1],
             entries: [
                 ["northstar:martian_steel_ingot", 20],
-                ["northstar:advanced_circuit", 8],
-            ],
+                ["northstar:advanced_circuit", 8]
+            ]
         })
     }
 
@@ -805,8 +859,8 @@ function buildNorthstarSpacePools(tableId) {
                 ["ae2:charged_certus_quartz_crystal", 14, [1, 3]],
                 ["ae2:logic_processor", 8],
                 ["ae2:calculation_processor", 5],
-                ["ae2:engineering_processor", 3],
-            ],
+                ["ae2:engineering_processor", 3]
+            ]
         })
     }
 
@@ -817,8 +871,8 @@ function buildNorthstarSpacePools(tableId) {
             entries: [
                 ["northstar:dormant_martian_seed", 30],
                 ["northstar:dormant_martian_sapling", 18],
-                ["northstar:martian_strawberry", 26],
-            ],
+                ["northstar:martian_strawberry", 26]
+            ]
         })
     }
 
@@ -832,15 +886,12 @@ function tierForTable(id) {
 }
 
 function buildVillageCropPools(tableId, crops) {
-    const isAgricultural = (
-        tableId.indexOf("farmhouse") !== -1 ||
-        tableId.indexOf("kitchen") !== -1 ||
-        tableId.indexOf("food") !== -1
-    )
+    const isAgricultural =
+        tableId.indexOf("farmhouse") !== -1 || tableId.indexOf("kitchen") !== -1 || tableId.indexOf("food") !== -1
 
     const themeCropEntries = []
     crops.forEach((crop, index) => {
-        const themeCropWeight = isAgricultural ? (24 - index * 3) : (14 - index * 2)
+        const themeCropWeight = isAgricultural ? 24 - index * 3 : 14 - index * 2
         if (themeCropWeight > 3) {
             themeCropEntries.push([crop, themeCropWeight])
         }
@@ -850,18 +901,15 @@ function buildVillageCropPools(tableId, crops) {
         {
             name: "village_theme_crops",
             rolls: isAgricultural ? [1, 2] : [1, 1],
-            entries: themeCropEntries,
-        },
+            entries: themeCropEntries
+        }
     ]
 }
 
 function applyIdasLoot(event) {
     IDAS_CHEST_TABLES.forEach(id => {
         const tier = tierForTable(id)
-        addLootPools(event, id, combinePools(
-            buildTechPools(id, tier),
-            buildCurrencyPools(id, tier)
-        ))
+        addLootPools(event, id, combinePools(buildTechPools(id, tier), buildCurrencyPools(id, tier)))
     })
 }
 
@@ -872,10 +920,7 @@ function applyIntegratedVillageLoot(event) {
         const crops = INTEGRATED_VILLAGE_THEMES[theme].crops
         INTEGRATED_VILLAGE_TABLES_BY_THEME[theme].forEach(id => {
             const tier = tierForTable(id)
-            addLootPools(event, id, combinePools(
-                buildVillageCropPools(id, crops),
-                buildCurrencyPools(id, tier)
-            ))
+            addLootPools(event, id, combinePools(buildVillageCropPools(id, crops), buildCurrencyPools(id, tier)))
             integratedCropTableCount += 1
         })
     })
@@ -890,11 +935,11 @@ function applyIntegratedVillageLoot(event) {
 function applyNorthstarLoot(event) {
     NORTHSTAR_CHEST_TABLES.forEach(id => {
         const tier = Math.max(2, tierForTable(id))
-        addLootPools(event, id, combinePools(
-            buildTechPools(id, tier),
-            buildNorthstarSpacePools(id),
-            buildCurrencyPools(id, tier)
-        ))
+        addLootPools(
+            event,
+            id,
+            combinePools(buildTechPools(id, tier), buildNorthstarSpacePools(id), buildCurrencyPools(id, tier))
+        )
     })
 
     IDAS_SPACE_TABLES.forEach(id => {
@@ -906,32 +951,31 @@ function applyLegacyDungeonLoot(event) {
     // Existing extra targets kept to preserve prior unified-loot behavior.
     INTEGRATED_STRONGHOLD_TABLES.forEach(id => {
         const tier = Math.max(2, tierForTable(id))
-        addLootPools(event, id, combinePools(
-            buildTechPools(id, tier),
-            buildCurrencyPools(id, tier)
-        ))
+        addLootPools(event, id, combinePools(buildTechPools(id, tier), buildCurrencyPools(id, tier)))
     })
 
-    KAISYN_TABLES
-        .filter(id => id.indexOf("/outpost/") !== -1)
-        .forEach(id => {
-            const tier = Math.max(1, tierForTable(id))
-            addLootPools(event, id, combinePools(
+    KAISYN_TABLES.filter(id => id.indexOf("/outpost/") !== -1).forEach(id => {
+        const tier = Math.max(1, tierForTable(id))
+        addLootPools(
+            event,
+            id,
+            combinePools(
                 [
-                {
-                    name: "outpost_armament",
-                    rolls: [1, 1],
-                    entries: [
-                        ["minecraft:arrow", 30, 8],
-                        ["minecraft:string", 18, 3],
-                        ["minecraft:iron_nugget", 12, 4],
-                        ["minecraft:crossbow", 2],
-                    ],
-                },
+                    {
+                        name: "outpost_armament",
+                        rolls: [1, 1],
+                        entries: [
+                            ["minecraft:arrow", 30, 8],
+                            ["minecraft:string", 18, 3],
+                            ["minecraft:iron_nugget", 12, 4],
+                            ["minecraft:crossbow", 2]
+                        ]
+                    }
                 ],
                 buildCurrencyPools(id, tier)
-            ))
-        })
+            )
+        )
+    })
 }
 
 LootJS.modifiers(event => {

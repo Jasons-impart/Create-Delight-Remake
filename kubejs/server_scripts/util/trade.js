@@ -1,10 +1,10 @@
 let TradeUtil = {}
 /**
- * 
- * @param {Internal.VillagerTradingEventJS} e 
- * @param {Internal.VillagerProfession_} villager 
+ *
+ * @param {Internal.VillagerTradingEventJS} e
+ * @param {Internal.VillagerProfession_} villager
  * @param {[InputItem_[], InputItem_][]} trades
- * @param {number} index 
+ * @param {number} index
  */
 TradeUtil.replaceVillageTradeIndex = function (e, villager, trades, index) {
     // if (villager.startsWith("minecraft:") || !villager.includes(":"))
@@ -14,11 +14,11 @@ TradeUtil.replaceVillageTradeIndex = function (e, villager, trades, index) {
     this.addVillageTradeIndex(e, villager, trades, index)
 }
 /**
- * 
- * @param {Internal.VillagerTradingEventJS} e 
- * @param {Internal.VillagerProfession_} villager 
+ *
+ * @param {Internal.VillagerTradingEventJS} e
+ * @param {Internal.VillagerProfession_} villager
  * @param {[InputItem_[], InputItem_][]} trades
- * @param {number} index 
+ * @param {number} index
  */
 TradeUtil.addVillageTradeIndex = function (e, villager, trades, index) {
     trades.forEach(trade => {
@@ -26,7 +26,7 @@ TradeUtil.addVillageTradeIndex = function (e, villager, trades, index) {
     })
 }
 /**
- * 
+ *
  * @returns {Internal.TraderAPIImpl}
  */
 TradeUtil.getTradeAPI = function () {

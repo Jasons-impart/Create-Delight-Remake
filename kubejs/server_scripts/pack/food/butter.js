@@ -1,70 +1,49 @@
 ServerEvents.tags("item", e => {
-    e.add("forge:whipped_cream", [
-        "cosmopolitan:cream_bucket",
-        "cosmopolitan:cream"
-    ])
-    e.add("forge:animal_oil", [
-        "butchercraft:lard",
-        "createdelight:butter"
-    ])
+    e.add("forge:whipped_cream", ["cosmopolitan:cream_bucket", "cosmopolitan:cream"])
+    e.add("forge:animal_oil", ["butchercraft:lard", "createdelight:butter"])
 })
 
 ServerEvents.recipes(e => {
     const { create, kubejs } = e.recipes
-    e.replaceInput({ id: "mynethersdelight:cooking/crimson_stroganoff" }, "#forge:milk", '#forge:cream')
-    create.mixing(
-        Fluid.of("cosmopolitan:cream", 500),
-        Fluid.of("cosmopolitan:condensed_milk", 250)
-    )
+    e.replaceInput({ id: "mynethersdelight:cooking/crimson_stroganoff" }, "#forge:milk", "#forge:cream")
+    create
+        .mixing(Fluid.of("cosmopolitan:cream", 500), Fluid.of("cosmopolitan:condensed_milk", 250))
         .id("createdelight:mixing/cream")
-    
-    create.mixing(
-        Fluid.of("cosmopolitan:condensed_milk", 250),
-        [Fluid.of("minecraft:milk", 250), "minecraft:sugar"]
-    )
+
+    create
+        .mixing(Fluid.of("cosmopolitan:condensed_milk", 250), [Fluid.of("minecraft:milk", 250), "minecraft:sugar"])
         .heated()
         .id("createdelight:mixing/condensed_milk")
-    create.mixing(
-        Fluid.of("cosmopolitan:condensed_milk", 250),
-        [Fluid.of("minecraft:milk", 250), Fluid.of("createdelightcore:base_syrup", 50)]
-    )
+    create
+        .mixing(Fluid.of("cosmopolitan:condensed_milk", 250), [
+            Fluid.of("minecraft:milk", 250),
+            Fluid.of("createdelightcore:base_syrup", 50)
+        ])
         .heated()
         .id("createdelight:mixing/condensed_milk_from_syrup")
-    centrifugation(e, 
-        [
-            Fluid.of("cosmopolitan:cream", 750),
-            Fluid.of("minecraft:water", 250)
-        ], 
+    centrifugation(
+        e,
+        [Fluid.of("cosmopolitan:cream", 750), Fluid.of("minecraft:water", 250)],
         [Fluid.of("minecraft:milk", 1000), "minecraft:sugar"]
-    )
-        .id("createdelight:big_centrifugation/whipped_cream")
-    create.mixing(
-        "createdelight:butter",
-        Fluid.of("cosmopolitan:cream", 250)
-    )
-        .id("createdelight:compacting/butter")
-    kubejs.shapeless(
-        '4x createdelight:butter',
-        'cosmopolitan:cream_bucket'
-    )
-        .replaceIngredient('cosmopolitan:cream_bucket', 'minecraft:bucket')
-        .id('createdelight:crafting/butter')
+    ).id("createdelight:big_centrifugation/whipped_cream")
+    create.mixing("createdelight:butter", Fluid.of("cosmopolitan:cream", 250)).id("createdelight:compacting/butter")
+    kubejs
+        .shapeless("4x createdelight:butter", "cosmopolitan:cream_bucket")
+        .replaceIngredient("cosmopolitan:cream_bucket", "minecraft:bucket")
+        .id("createdelight:crafting/butter")
     // 开酥
-    kubejs.shapeless(
-        "createdelight:oil_dough",
-        [
-            "#forge:animal_oil",
-            "create:dough"
-        ]
-    ).id("createdelight:crafting/oil_dough")
+    kubejs
+        .shapeless("createdelight:oil_dough", ["#forge:animal_oil", "create:dough"])
+        .id("createdelight:crafting/oil_dough")
     let iner = "createdelight:oil_dough_with_butter"
-    create.sequenced_assembly("4x createdelight:puff_pastry", "createdelight:oil_dough", [
-        create.deploying(iner, [iner, "#forge:animal_oil"]),
-        create.pressing(iner, iner),
-        create.deploying(iner, [iner, "#forge:animal_oil"]),
-        create.pressing(iner, iner),
-        create.cutting(iner, iner)
-    ])
+    create
+        .sequenced_assembly("4x createdelight:puff_pastry", "createdelight:oil_dough", [
+            create.deploying(iner, [iner, "#forge:animal_oil"]),
+            create.pressing(iner, iner),
+            create.deploying(iner, [iner, "#forge:animal_oil"]),
+            create.pressing(iner, iner),
+            create.cutting(iner, iner)
+        ])
         .transitionalItem(iner)
         .loops(1)
         .id("createdelight:sequenced_assembly/puff_pastry")

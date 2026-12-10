@@ -1,9 +1,9 @@
 // /**
-//  * 
-//  * @param {Internal.Level} level 
-//  * @param {BlockPos} pos 
-//  * @param {number} age 
-//  * @param {Map<string, number>} list 
+//  *
+//  * @param {Internal.Level} level
+//  * @param {BlockPos} pos
+//  * @param {number} age
+//  * @param {Map<string, number>} list
 //  * @returns {Map<string, number>}
 //  */
 // function nuclearDiffusionByAge(level, pos, age, list) {
@@ -21,7 +21,7 @@
 // }
 
 // /**
-//  * 
+//  *
 //  * @param {Internal.Level} level
 //  * @param {BlockPos} pos
 //  * @param {number} size

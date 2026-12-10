@@ -1,5 +1,4 @@
 MBDMachineEvents.onBeforeRecipeWorking("createdelight:assembly_line", e => {
-
     let event = e.event
     const { machine, recipe } = event
     /** @type {Internal.MBDMultiblockMachine} */
@@ -68,16 +67,17 @@ MBDMachineEvents.onStructureFormed("createdelight:assembly_line", e => {
 })
 
 MBDRecipeTypeEvents.onTransferProxyRecipe("createdelight:assembly_line", e => {
-    let event = e.event;
-    const { recipeType, proxyTypeId, proxyType, proxyRecipeId, proxyRecipe } = event;
+    let event = e.event
+    const { recipeType, proxyTypeId, proxyType, proxyRecipeId, proxyRecipe } = event
     if (proxyTypeId.toString() === "create:sequenced_assembly") {
-
         let changed = false
         /**@type {Internal.SequencedAssemblyRecipe} */
         let proxySequencedAssemblyRecipe = proxyRecipe
         /**@type {Internal.MBDRecipeSchema$MBDRecipeJS} */
         let resRecipe = recipeType.recipeBuilder() // same as create recipe via kjs event
-        resRecipe.inputItems(Ingredient.of(proxySequencedAssemblyRecipe.getIngredient(), 64 / proxySequencedAssemblyRecipe.loops))
+        resRecipe.inputItems(
+            Ingredient.of(proxySequencedAssemblyRecipe.getIngredient(), 64 / proxySequencedAssemblyRecipe.loops)
+        )
         // console.log(proxyRecipeId)
         if (proxySequencedAssemblyRecipe.sequence.size() > 1)
             proxySequencedAssemblyRecipe.sequence.forEach(recipe => {
@@ -97,12 +97,15 @@ MBDRecipeTypeEvents.onTransferProxyRecipe("createdelight:assembly_line", e => {
                 //     console.log(fluidIngr.get(0).getMatchingFluidStacks())
                 // }
                 if (!fluidIngr.empty) {
-                    let fluids = fluidIngr.get(0).getMatchingFluidStacks().map(fluid => {
-                        let resAmount = fluid.amount * 64 / proxySequencedAssemblyRecipe.loops
-                        if (proxySequencedAssemblyRecipe.loops != 1 && 64 % proxySequencedAssemblyRecipe.loops != 0)
-                            resAmount = parseInt(resAmount / 50) * 50
-                        return Fluid.of(fluid.fluid, resAmount)
-                    })
+                    let fluids = fluidIngr
+                        .get(0)
+                        .getMatchingFluidStacks()
+                        .map(fluid => {
+                            let resAmount = (fluid.amount * 64) / proxySequencedAssemblyRecipe.loops
+                            if (proxySequencedAssemblyRecipe.loops != 1 && 64 % proxySequencedAssemblyRecipe.loops != 0)
+                                resAmount = parseInt(resAmount / 50) * 50
+                            return Fluid.of(fluid.fluid, resAmount)
+                        })
                     resRecipe.inputFluids([fluids])
                     changed = true
                 }
@@ -111,26 +114,25 @@ MBDRecipeTypeEvents.onTransferProxyRecipe("createdelight:assembly_line", e => {
                         /**@type {Internal.ItemApplicationRecipe} */
                         let appRecipe = pRecipe
                         if (appRecipe.shouldKeepHeldItem())
-                            resRecipe.chance(0, builder =>
-                                builder.inputItems(Ingredient.of(ingr.get(1), 1)))
-                        else
-                            resRecipe.inputItems(Ingredient.of(ingr.get(1), 64))
-                    }
-                    else
-                        resRecipe.inputItems(Ingredient.of(ingr.get(1), 64))
+                            resRecipe.chance(0, builder => builder.inputItems(Ingredient.of(ingr.get(1), 1)))
+                        else resRecipe.inputItems(Ingredient.of(ingr.get(1), 64))
+                    } else resRecipe.inputItems(Ingredient.of(ingr.get(1), 64))
                     changed = true
                 }
             })
 
         resRecipe
             .duration(parseInt(Math.sqrt(proxySequencedAssemblyRecipe.loops) * 100))
-            .outputItems(Item.of(proxySequencedAssemblyRecipe.getResultItem(null), 64 / proxySequencedAssemblyRecipe.loops * proxySequencedAssemblyRecipe.getResultItem(null).count))
+            .outputItems(
+                Item.of(
+                    proxySequencedAssemblyRecipe.getResultItem(null),
+                    (64 / proxySequencedAssemblyRecipe.loops) * proxySequencedAssemblyRecipe.getResultItem(null).count
+                )
+            )
             .id(proxyRecipeId + "_mbd2")
         // console.log("changed:" + changed)
-        if (changed)
-            event.mbdRecipe = resRecipe.buildMBDRecipe()
-        else
-            event.mbdRecipe = null
+        if (changed) event.mbdRecipe = resRecipe.buildMBDRecipe()
+        else event.mbdRecipe = null
         // console.log("on finish")
     }
 })

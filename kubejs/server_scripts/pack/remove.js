@@ -25,8 +25,5 @@ ServerEvents.recipes(e => {
         "tetra:more_mod_tetra/forge_hammer/mmt_settled_scroll",
         "tetra:more_mod_tetra/malum/mmt_malum_scythe_scroll"
     ])
-    remove_recipes_mod(e, [
-        "ftbquests",
-        "itemfilters",
-    ])
+    remove_recipes_mod(e, ["ftbquests", "itemfilters"])
 })
