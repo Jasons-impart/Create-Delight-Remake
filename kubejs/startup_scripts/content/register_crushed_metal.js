@@ -1,7 +1,5 @@
 StartupEvents.registry("item", e => {
-    let metals = [
-        "titanium",
-    ]
+    let metals = ["titanium"]
 
     metals.forEach(metal => {
         e.create(`createdelight:crushed_raw_${metal}`)

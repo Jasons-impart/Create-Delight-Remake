@@ -2,8 +2,12 @@
 
 global.CDStartupJavaClasses = {
     // Lightman's Currency
-    $AuctionTradeData: Java.loadClass("io.github.lightman314.lightmanscurrency.common.traders.auction.tradedata.AuctionTradeData"),
-    $ItemTradeData: Java.loadClass("io.github.lightman314.lightmanscurrency.common.traders.item.tradedata.ItemTradeData"),
+    $AuctionTradeData: Java.loadClass(
+        "io.github.lightman314.lightmanscurrency.common.traders.auction.tradedata.AuctionTradeData"
+    ),
+    $ItemTradeData: Java.loadClass(
+        "io.github.lightman314.lightmanscurrency.common.traders.item.tradedata.ItemTradeData"
+    ),
     $PlayerListing: Java.loadClass("io.github.lightman314.lightmanscurrency.common.traders.rules.types.PlayerListing"),
     $TraderAPI: Java.loadClass("io.github.lightman314.lightmanscurrency.api.traders.TraderAPI"),
     $TraderData: Java.loadClass("io.github.lightman314.lightmanscurrency.api.traders.TraderData"),
@@ -20,8 +24,12 @@ global.CDStartupJavaClasses = {
     $FoodList: Java.loadClass("com.tarinoita.solsweetpotato.tracking.FoodList"),
     $ItemEffect: Java.loadClass("se.mickelus.tetra.effect.ItemEffect"),
     $ModularItem: Java.loadClass("se.mickelus.tetra.items.modular.ModularItem"),
-    $OrderCandidateFinder: Java.loadClass("io.github.jasonsimpart.createdelightcore.content.order.OrderCandidateFinder"),
-    $OrderDataKubeBridge: Java.loadClass("io.github.jasonsimpart.createdelightcore.content.order.data.OrderDataKubeBridge"),
+    $OrderCandidateFinder: Java.loadClass(
+        "io.github.jasonsimpart.createdelightcore.content.order.OrderCandidateFinder"
+    ),
+    $OrderDataKubeBridge: Java.loadClass(
+        "io.github.jasonsimpart.createdelightcore.content.order.data.OrderDataKubeBridge"
+    ),
     $OrderGoodsQuality: Java.loadClass("io.github.jasonsimpart.createdelightcore.content.order.OrderGoodsQuality"),
     $OrderInfo: Java.loadClass("io.github.jasonsimpart.createdelightcore.content.order.OrderInfo"),
     $OrderTypeProperties: Java.loadClass("io.github.jasonsimpart.createdelightcore.content.order.OrderTypeProperties"),
@@ -38,7 +46,9 @@ global.CDStartupJavaClasses = {
     probejs$$RecipeSchema: Java.loadClass("dev.latvian.mods.kubejs.recipe.schema.RecipeSchema"),
     probejs$$RegistryInfo: Java.loadClass("dev.latvian.mods.kubejs.registry.RegistryInfo"),
     sophisticatedBackpacks$$RegistryInfo: Java.loadClass("dev.latvian.mods.kubejs.registry.RegistryInfo"),
-    sophisticatedBackpacks$$ShapedRecipeSchema: Java.loadClass("dev.latvian.mods.kubejs.recipe.schema.minecraft.ShapedRecipeSchema")
+    sophisticatedBackpacks$$ShapedRecipeSchema: Java.loadClass(
+        "dev.latvian.mods.kubejs.recipe.schema.minecraft.ShapedRecipeSchema"
+    )
 }
 global.CDLightmansCurrencyApi = {
     CoinValue: global.CDStartupJavaClasses.CoinValue,
@@ -58,7 +68,9 @@ global.CDStartupJavaClasses.getTetraWorkbenchStats = function () {
     if (this.TetraWorkbenchStats == null) {
         this.TetraWorkbenchStats = {
             $StatFormat: Java.loadClass("se.mickelus.tetra.gui.stats.getter.StatFormat"),
-            $StatGetterEffectEfficiency: Java.loadClass("se.mickelus.tetra.gui.stats.getter.StatGetterEffectEfficiency"),
+            $StatGetterEffectEfficiency: Java.loadClass(
+                "se.mickelus.tetra.gui.stats.getter.StatGetterEffectEfficiency"
+            ),
             $TooltipGetterMultiValue: Java.loadClass("se.mickelus.tetra.gui.stats.getter.TooltipGetterMultiValue"),
             $WorkbenchStatsGui: Java.loadClass("se.mickelus.tetra.blocks.workbench.gui.WorkbenchStatsGui"),
             $StatsHelper: Java.loadClass("se.mickelus.tetra.gui.stats.StatsHelper"),

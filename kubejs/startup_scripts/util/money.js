@@ -7,7 +7,10 @@ MoneyUtil.getMoneyChain = function () {
 }
 
 MoneyUtil.coinValueFromBase = function (value) {
-    return global.CDLightmansCurrencyApi.CoinValue["fromNumber(java.lang.String,long)"](MoneyUtil.getMoneyChain(), value)
+    return global.CDLightmansCurrencyApi.CoinValue["fromNumber(java.lang.String,long)"](
+        MoneyUtil.getMoneyChain(),
+        value
+    )
 }
 
 MoneyUtil.coinValueFromItemOrValue = function (item, value) {
@@ -27,8 +30,7 @@ MoneyUtil.playerCanAfford = function (player, value) {
 MoneyUtil.extractPlayerMoney = function (player, value) {
     let coinValue = MoneyUtil.coinValueFromBase(value)
     let handler = global.CDLightmansCurrencyApi.MoneyAPI.getApi().GetPlayersMoneyHandler(player)
-    if (!handler.getStoredMoney().containsValue(coinValue))
-        return false
+    if (!handler.getStoredMoney().containsValue(coinValue)) return false
     let extracted = handler.extractMoney(coinValue, false)
     return extracted != null && extracted.containsValue(coinValue)
 }
@@ -54,10 +56,9 @@ MoneyUtil.addCoreCoinDownExchangeRecipes = function (e) {
         let output = lowerExchange.getFirst().getCoin()
         let count = Number(lowerExchange.getSecond())
 
-        minecraft.crafting_shapeless(
-            Item.of(MoneyUtil.getItemId(output), count),
-            [MoneyUtil.getItemId(input)]
-        ).id(`createdelight:${MoneyUtil.getCoinName(input)}_2_${MoneyUtil.getCoinName(output)}`)
+        minecraft
+            .crafting_shapeless(Item.of(MoneyUtil.getItemId(output), count), [MoneyUtil.getItemId(input)])
+            .id(`createdelight:${MoneyUtil.getCoinName(input)}_2_${MoneyUtil.getCoinName(output)}`)
     })
 }
 
@@ -69,8 +70,7 @@ MoneyUtil.addCoreCoinDownExchangeRecipes = function (e) {
 MoneyUtil.convertBaseValueToItems = function (value) {
     /** @type {Internal.CoinValue} */
     let coinValue = MoneyUtil.coinValueFromBase(value)
-    if (coinValue.getAsItemList)
-        return coinValue.getAsItemList()
+    if (coinValue.getAsItemList) return coinValue.getAsItemList()
     return ["minecraft:air"]
 }
 
@@ -84,31 +84,45 @@ MoneyUtil.convertBaseValueToString = function (values) {
         MoneyUtil.convertBaseValueToItems(values).forEach(item => {
             switch (item.id) {
                 case "createdelightcore:iron_coin":
-                    component.append(item.count.toString()).append(Component.of("§f\uAA01§r").font("createdelight:coin_font")).append(" ")
+                    component
+                        .append(item.count.toString())
+                        .append(Component.of("§f\uAA01§r").font("createdelight:coin_font"))
+                        .append(" ")
                     break
                 case "createdelightcore:copper_coin":
-                    component.append(item.count.toString()).append(Component.of("§f\uAA02§r").font("createdelight:coin_font")).append(" ")
+                    component
+                        .append(item.count.toString())
+                        .append(Component.of("§f\uAA02§r").font("createdelight:coin_font"))
+                        .append(" ")
                     break
                 case "createdelightcore:gold_coin":
-                    component.append(item.count.toString()).append(Component.of("§f\uAA03§r").font("createdelight:coin_font")).append(" ")
+                    component
+                        .append(item.count.toString())
+                        .append(Component.of("§f\uAA03§r").font("createdelight:coin_font"))
+                        .append(" ")
                     break
                 case "createdelightcore:emerald_coin":
-                    component.append(item.count.toString()).append(Component.of("§f\uAA04§r").font("createdelight:coin_font")).append(" ")
+                    component
+                        .append(item.count.toString())
+                        .append(Component.of("§f\uAA04§r").font("createdelight:coin_font"))
+                        .append(" ")
                     break
                 case "createdelightcore:netherite_coin":
-                    component.append(item.count.toString()).append(Component.of("§f\uAA05§r").font("createdelight:coin_font")).append(" ")
+                    component
+                        .append(item.count.toString())
+                        .append(Component.of("§f\uAA05§r").font("createdelight:coin_font"))
+                        .append(" ")
                     break
             }
         })
-    else
-        component = Component.of("§f\uAA01§r").font("createdelight:coin_font")
+    else component = Component.of("§f\uAA01§r").font("createdelight:coin_font")
     return component
 }
 
 /**
- * 
- * @param {Internal.ItemStack} itemStack 
- * @returns 
+ *
+ * @param {Internal.ItemStack} itemStack
+ * @returns
  */
 MoneyUtil.calculateFoodValue = function (itemStack) {
     // 1. 尝试获取预设的 OEV 价值

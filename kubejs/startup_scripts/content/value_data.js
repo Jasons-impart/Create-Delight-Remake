@@ -1,5 +1,5 @@
 // 默认食材价值，如果希望是其他值，加入Dict
-const DefaultFoodIngredientValue = 1;
+const DefaultFoodIngredientValue = 1
 // 默认价值列表
 // 如果是食材，建议考虑统一添加#quality_food:material_whitelist标签，而不是加入这个列表
 let DefaultFoodIngredientList = [
@@ -80,7 +80,7 @@ let DefaultFoodIngredientList = [
     "butchercraft:sinew",
     "butchercraft:fat",
 
-    "createdelight:dry_yeast",
+    "createdelight:dry_yeast"
 ]
 
 let MaterialWhitelistValueDict = {
@@ -305,7 +305,7 @@ let MaterialWhitelistValueDict = {
     "youkaishomecoming:dried_mandrake_flower": 6,
     "collectorsreap:lime_popsicle": 6,
     "collectorsreap:urchin": 4,
-    "brewinandchewin:unripe_scarlet_cheese_wheel": 32,
+    "brewinandchewin:unripe_scarlet_cheese_wheel": 32
 }
 
 let FoodIngredientValueDict = {
@@ -352,28 +352,25 @@ let FoodIngredientValueDict = {
 
     "createdelight:butter": 2,
 
-    "miners_delight:wild_cave_carrots": 4,
+    "miners_delight:wild_cave_carrots": 4
 }
 
 // 价值黑名单，加入黑名单的物品在计算价值时会被忽略
 // 不能把这些物品基础价值置为0，因为0价值物品会让他们作为输入物品参与的配方能够计算产物价值
-let ValueBlackList = [
-    "fruitsdelight:durian_shell",
-    "fruitsdelight:durian_helmet",
-]
+let ValueBlackList = ["fruitsdelight:durian_shell", "fruitsdelight:durian_helmet"]
 
 // 保证默认价值的物品在Map中先出现，这样特殊价值的设定就可以覆盖默认价值设定
 global.FoodIngredientValueDict = new Map(
     DefaultFoodIngredientList.map(item => [item, DefaultFoodIngredientValue])
         .concat(Object.entries(MaterialWhitelistValueDict))
         .concat(Object.entries(FoodIngredientValueDict))
-);
+)
 
-global.ValueBlackList = ValueBlackList;
+global.ValueBlackList = ValueBlackList
 
 // 默认配方价值倍率，如果希望是其他值，加入Dict。如果值过大可能会上溢导致kjs加载失败。
-global.DefaultRecipeValueMultiplier = 2;
+global.DefaultRecipeValueMultiplier = 2
 let RecipeValueMultiplierDict = {
     "crafting": 1
 }
-global.RecipeValueMultiplierDict = new Map(Object.entries(RecipeValueMultiplierDict));
+global.RecipeValueMultiplierDict = new Map(Object.entries(RecipeValueMultiplierDict))

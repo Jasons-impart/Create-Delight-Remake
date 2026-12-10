@@ -1,8 +1,8 @@
 ItemEvents.modification(e => {
     /**
-     * 
-     * @param {Special.Item} id 
-     * @param {number} burnTime 
+     *
+     * @param {Special.Item} id
+     * @param {number} burnTime
      * @param {Internal.Item_} remainItem
      */
     function modify(id, burnTime, remainItem) {
@@ -28,9 +28,9 @@ ItemEvents.modification(e => {
     // capability 且无剩余物」的物品跳过 shrink，缺剩余物会留下 cap 已空的残桶。
     modify("createdelight:cryo_fuel_bucket", 0, "minecraft:bucket")
     modify("createmetallurgy:coke_block", 18000)
-    modify('createaddition:biomass_pellet', 0)
-    modify('createaddition:biomass_pellet_block', 0)
+    modify("createaddition:biomass_pellet", 0)
+    modify("createaddition:biomass_pellet_block", 0)
     modify("mynethersdelight:magma_cake_slice", 5000)
     modify("mynethersdelight:hot_cream_cone", 3000)
-    modify('createdelight:fuel_hotcream', 10000)
+    modify("createdelight:fuel_hotcream", 10000)
 })

@@ -1,5 +1,6 @@
 StartupEvents.registry("item", event => {
-    event.create("createdelight:orbital_telemetry_scanner")
+    event
+        .create("createdelight:orbital_telemetry_scanner")
         .translationKey("item.createdelight.orbital_telemetry_scanner")
         .texture("northstar:item/telescope")
         .rarity("rare")

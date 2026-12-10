@@ -6,13 +6,9 @@ new Schema("festival_delicacies:stove")
     .simpleKey("cookingType", "anyString", "default")
     .simpleKey("container", "inputItem", "")
 
-new Schema("festival_delicacies:chopping")
-    .simpleKey("ingredient", "inputItem")
-    .simpleKey("results", "outputItemArray")
+new Schema("festival_delicacies:chopping").simpleKey("ingredient", "inputItem").simpleKey("results", "outputItemArray")
 
-new Schema("festival_delicacies:drying")
-    .simpleKey("ingredient", "inputItem")
-    .simpleKey("result", "outputItem")
+new Schema("festival_delicacies:drying").simpleKey("ingredient", "inputItem").simpleKey("result", "outputItem")
 
 new Schema("festival_delicacies:fermenting")
     .simpleKey("ingredients", "inputItemArray")

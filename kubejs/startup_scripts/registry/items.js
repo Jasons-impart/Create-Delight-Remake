@@ -16,16 +16,13 @@ StartupEvents.registry("item", e => {
     // 土豆加牛肉
     e.create("createdelight:potato_stew_beef", "create:sequenced_assembly")
         .food(food => {
-            food.hunger(7)
-                .saturation(0.6)
-                .meat()
+            food.hunger(7).saturation(0.6).meat()
         })
         .translationKey("item.createdelight.potato_stew_beef")
     // 河豚寿司
     e.create("createdelight:fugu_roll")
         .food(food => {
-            food.hunger(7)
-                .saturation(1)
+            food.hunger(7).saturation(1)
         })
         .translationKey("item.createdelight.fugu_roll")
     //辐鳃鱼寿司
@@ -41,14 +38,11 @@ StartupEvents.registry("item", e => {
     // 深海寿司卷切片
     e.create("createdelight:deep_sea_sushi_roll_slice")
         .food(food => {
-            food.hunger(7)
-                .saturation(1)
-                .effect("alexscaves:deepsight", 1200, 0, 1.0)
+            food.hunger(7).saturation(1).effect("alexscaves:deepsight", 1200, 0, 1.0)
         })
         .translationKey("item.createdelight.deep_sea_sushi_roll_slice")
     // 注册挂面
-    e.create("createdelight:vermicelli")
-        .translationKey("item.createdelight.vermicelli")
+    e.create("createdelight:vermicelli").translationKey("item.createdelight.vermicelli")
 
     // 注册未烤制的派
     let UnbakedPie = [
@@ -69,7 +63,7 @@ StartupEvents.registry("item", e => {
         "water_pie",
         "stargazy_pie",
         "portobello_quiche",
-        "quiche_lorraine",
+        "quiche_lorraine"
     ]
     UnbakedPie.forEach(pie => {
         e.create(`createdelight:unbake_${pie}`)
@@ -93,29 +87,25 @@ StartupEvents.registry("item", e => {
         "star",
         "herbal",
         "paw",
-        "bat",
+        "bat"
     ]
     CookieDough.forEach(dough => {
         e.create(`createdelight:${dough}_cookie_dough`)
             .tag("forge:cookie_dough")
             .translationKey(`item.createdelight.${dough}_cookie_dough`)
             .food(food => {
-                food.hunger(1)
-                    .saturation(1)
-                    .fastToEat()
-                    .effect("minecraft:hunger", 200, 1, 0.8)
+                food.hunger(1).saturation(1).fastToEat().effect("minecraft:hunger", 200, 1, 0.8)
             })
     })
 
-
     //注册未烤制玛芬
     let muffin_list = [
-        'red_velvet_cupcake',
-        'mixed_berry_muffin',
-        'chocolate_pumpkin_muffin',
-        'blueberry_muffin',
-        'cranberry_muffin',
-        'monster_muffin'
+        "red_velvet_cupcake",
+        "mixed_berry_muffin",
+        "chocolate_pumpkin_muffin",
+        "blueberry_muffin",
+        "cranberry_muffin",
+        "monster_muffin"
     ]
     muffin_list.forEach(muffin => {
         e.create(`createdelight:unbaked_${muffin}`)
@@ -124,18 +114,7 @@ StartupEvents.registry("item", e => {
     })
 
     //注册冰棍中间形态
-    let popsicle_list = [
-        'empty',
-        'chorus_fruit',
-        'tear',
-        'milk',
-        'hamimelon',
-        'lime',
-        'kiwi',
-        'berry',
-        'big',
-        'corn',
-    ]
+    let popsicle_list = ["empty", "chorus_fruit", "tear", "milk", "hamimelon", "lime", "kiwi", "berry", "big", "corn"]
     popsicle_list.forEach(popsicle => {
         e.create(`createdelight:${popsicle}_popsicle_mold_filled`)
             .tag("forge:popsicle_mold_filled")
@@ -179,14 +158,12 @@ StartupEvents.registry("item", e => {
                 .effect("minecraft:hunger", 200, 1, 1.0)
                 .effect("minecraft:nausea", 200, 1, 1.0)
         })
-    e.create("createdelight:raw_pie_crust")
-        .translationKey("item.createdelight.raw_pie_crust")
+    e.create("createdelight:raw_pie_crust").translationKey("item.createdelight.raw_pie_crust")
 
     e.create("createdelight:yorkshire_pudding_and_beef")
         .translationKey("item.createdelight.yorkshire_pudding_and_beef")
         .food(food => {
-            food.hunger(12)
-                .saturation(1)
+            food.hunger(12).saturation(1)
         })
     e.create("createdelight:oil_dough_with_butter", "create:sequenced_assembly")
         .translationKey("item.createdelight.oil_dough_with_butter")
@@ -198,66 +175,53 @@ StartupEvents.registry("item", e => {
                 .effect("minecraft:nausea", 200, 1, 1.0)
         })
     // 板面
-    e.create("createdelight:board_noodles")
-        .translationKey("item.createdelight.board_noodles")
+    e.create("createdelight:board_noodles").translationKey("item.createdelight.board_noodles")
     // 老冰棍
     e.create("createdelight:empty_popsicle")
         .translationKey("item.createdelight.empty_popsicle")
         .food(food => {
-            food.hunger(2)
-                .saturation(0.25)
-                .fastToEat()
+            food.hunger(2).saturation(0.25).fastToEat()
         })
     // 鱿鱼圈
     e.create("createdelight:raw_calamari")
         .translationKey("item.createdelight.raw_calamari")
         .food(food => {
-            food.hunger(1)
-                .saturation(1)
+            food.hunger(1).saturation(1)
         })
     //生恶魂圈
     e.create("createdelight:raw_ghast_calamari")
         .translationKey("item.createdelight.raw_ghast_calamari")
         .food(food => {
-            food.hunger(1)
-                .saturation(1)
+            food.hunger(1).saturation(1)
         })
     // 生潘恩达炸饺
     e.create("createdelight:raw_empanada")
         .translationKey("item.createdelight.raw_empanada")
         .food(food => {
-            food.hunger(4)
-                .saturation(0.25)
+            food.hunger(4).saturation(0.25)
         })
     // 燕麦面包
     e.create("createdelight:oat_bread")
         .translationKey("item.createdelight.oat_bread")
         .food(food => {
-            food.hunger(5)
-                .saturation(0.5)
-                .effect("minecraft:regeneration", 60, 1, 1.0)
+            food.hunger(5).saturation(0.5).effect("minecraft:regeneration", 60, 1, 1.0)
         })
     // 玉米粉
-    e.create("createdelight:corn_flour")
-        .translationKey("item.createdelight.corn_flour")
+    e.create("createdelight:corn_flour").translationKey("item.createdelight.corn_flour")
     // 腊肠
     e.create("createdelight:salami")
         .translationKey("item.createdelight.salami")
         .food(food => {
-            food.hunger(6)
-                .saturation(0.7)
-                .effect("farmersdelight:nourishment", 600, 1, 1.0)
+            food.hunger(6).saturation(0.7).effect("farmersdelight:nourishment", 600, 1, 1.0)
         })
     // 生土豆饼
     e.create("createdelight:raw_potato_pancake")
         .translationKey("item.createdelight.raw_potato_pancake")
         .food(food => {
-            food.hunger(2)
-                .saturation(0.5)
+            food.hunger(2).saturation(0.5)
         })
     // 威化面团
-    e.create("createdelight:wafer_dough")
-        .translationKey("item.createdelight.wafer_dough")
+    e.create("createdelight:wafer_dough").translationKey("item.createdelight.wafer_dough")
     // 九转大肠
     e.create("createdelight:braised_intestines_in_brown_sauce")
         .rarity("epic")
@@ -269,8 +233,8 @@ StartupEvents.registry("item", e => {
                 .eaten(ea => {
                     ea.server.scheduleInTicks(1, func => {
                         if (!ea.player.isCreative()) {
-                            if (!ea.player.getInventory().add('minecraft:bowl')) {
-                                ea.player.drop('minecraft:bowl', false)
+                            if (!ea.player.getInventory().add("minecraft:bowl")) {
+                                ea.player.drop("minecraft:bowl", false)
                             }
                         }
                     })
@@ -289,8 +253,8 @@ StartupEvents.registry("item", e => {
                 .eaten(ea => {
                     ea.server.scheduleInTicks(1, func => {
                         if (!ea.player.isCreative()) {
-                            if (!ea.player.getInventory().add('minecraft:bowl')) {
-                                ea.player.drop('minecraft:bowl', false)
+                            if (!ea.player.getInventory().add("minecraft:bowl")) {
+                                ea.player.drop("minecraft:bowl", false)
                             }
                         }
                     })
@@ -300,23 +264,18 @@ StartupEvents.registry("item", e => {
     // 玉米热狗相关
     e.create("createdelight:mayo_corn_dog")
         .food(food => {
-            food.hunger(8)
-                .saturation(0.6)
-                .effect("minecraft:resistance", 200, 0, 1.0)
+            food.hunger(8).saturation(0.6).effect("minecraft:resistance", 200, 0, 1.0)
         })
         .translationKey("item.createdelight.mayo_corn_dog")
     e.create("createdelight:ketchup_corn_dog")
         .food(food => {
-            food.hunger(8)
-                .saturation(0.6)
-                .effect("minecraft:fire_resistance", 200, 0, 1.0)
+            food.hunger(8).saturation(0.6).effect("minecraft:fire_resistance", 200, 0, 1.0)
         })
         .translationKey("item.createdelight.ketchup_corn_dog")
     //空饭团
     e.create("createdelight:empty_riceball")
         .food(food => {
-            food.hunger(4)
-                .saturation(0.6)
+            food.hunger(4).saturation(0.6)
         })
         .translationKey("item.createdelight.empty_riceball")
     //纸包炸恶魂意面
@@ -327,8 +286,8 @@ StartupEvents.registry("item", e => {
                 .eaten(ea => {
                     ea.server.scheduleInTicks(1, func => {
                         if (!ea.player.isCreative()) {
-                            if (!ea.player.getInventory().add('create_bic_bit:dirty_paper')) {
-                                ea.player.drop('create_bic_bit:dirty_paper', false)
+                            if (!ea.player.getInventory().add("create_bic_bit:dirty_paper")) {
+                                ea.player.drop("create_bic_bit:dirty_paper", false)
                             }
                         }
                     })
@@ -383,60 +342,74 @@ StartupEvents.registry("item", e => {
     //未完成的寿司
     // e.create("createdelight:sushi_unrolledroll", "create:sequenced_assembly")
     //     .translationKey("item.createdelight.sushi_unrolledroll")
-    e.create("createdelight:incomplete_gunkan", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_gunkan")
+    e.create("createdelight:incomplete_gunkan", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_gunkan"
+    )
     e.create("createdelight:incomplete_nigiri", "create:sequenced_assembly")
         .texture("createdelight:item/empty_riceball")
         .translationKey("item.createdelight.incomplete_nigiri")
-    e.create("createdelight:incomplete_hosomaki", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_hosomaki")
-    e.create("createdelight:incomplete_futomaki", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_futomaki")
-    e.create("createdelight:incomplete_california", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_california")
+    e.create("createdelight:incomplete_hosomaki", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_hosomaki"
+    )
+    e.create("createdelight:incomplete_futomaki", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_futomaki"
+    )
+    e.create("createdelight:incomplete_california", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_california"
+    )
 
     // 未完成相关
     // 未成形子弹：序列组装产物，再用动力锯切成不同种类子弹
     //（普通物品类型即可：组装进度靠 NBT 存储且可正常参与序列组装；
     //  不用 create:sequenced_assembly 类型可避免物品栏常驻的黑色进度条）
-    e.create("createdelight:incomplete_bullet")
-        .translationKey("item.createdelight.incomplete_bullet")
-    e.create("createdelight:incomplete_layered_magnet", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_layered_magnet")
-    e.create("createdelight:incomplete_alternator", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_alternator")
-    e.create("createdelight:incomplete_diesel_engine", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_diesel_engine")
-    e.create("createdelight:incomplete_huge_diesel_engine", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_huge_diesel_engine")
-    e.create("createdelight:incomplete_large_diesel_engine", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_large_diesel_engine")
-    e.create("createdelight:incomplete_basic_motor", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_basic_motor")
-    e.create("createdelight:incomplete_advanced_motor", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_advanced_motor")
-    e.create("createdelight:incomplete_reinforced_motor", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_reinforced_motor")
-    e.create("createdelight:incomplete_carbon_brushes", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_carbon_brushes")
-    e.create("createdelight:incomplete_electric_motor", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_electric_motor")
-    e.create("createdelight:incompleted_modular_accumulator", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incompleted_modular_accumulator")
-    e.create("createdelight:incomplete_electron_tube", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_electron_tube")
-    e.create("createdelight:bleak_electron_tube")
-        .translationKey("item.createdelight.bleak_electron_tube")
-    e.create("createdelight:incomplete_fs_upgrade", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_fs_upgrade")
-    e.create("createdelight:incomplete_graviton_tube", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_graviton_tube")
-    e.create("createdelight:guncotton")
-        .translationKey("item.createdelight.guncotton")
+    e.create("createdelight:incomplete_bullet").translationKey("item.createdelight.incomplete_bullet")
+    e.create("createdelight:incomplete_layered_magnet", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_layered_magnet"
+    )
+    e.create("createdelight:incomplete_alternator", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_alternator"
+    )
+    e.create("createdelight:incomplete_diesel_engine", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_diesel_engine"
+    )
+    e.create("createdelight:incomplete_huge_diesel_engine", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_huge_diesel_engine"
+    )
+    e.create("createdelight:incomplete_large_diesel_engine", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_large_diesel_engine"
+    )
+    e.create("createdelight:incomplete_basic_motor", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_basic_motor"
+    )
+    e.create("createdelight:incomplete_advanced_motor", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_advanced_motor"
+    )
+    e.create("createdelight:incomplete_reinforced_motor", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_reinforced_motor"
+    )
+    e.create("createdelight:incomplete_carbon_brushes", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_carbon_brushes"
+    )
+    e.create("createdelight:incomplete_electric_motor", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_electric_motor"
+    )
+    e.create("createdelight:incompleted_modular_accumulator", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incompleted_modular_accumulator"
+    )
+    e.create("createdelight:incomplete_electron_tube", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_electron_tube"
+    )
+    e.create("createdelight:bleak_electron_tube").translationKey("item.createdelight.bleak_electron_tube")
+    e.create("createdelight:incomplete_fs_upgrade", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_fs_upgrade"
+    )
+    e.create("createdelight:incomplete_graviton_tube", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_graviton_tube"
+    )
+    e.create("createdelight:guncotton").translationKey("item.createdelight.guncotton")
 
     // 订单交付器
-    e.create("createdelight:order_deliverer_item")
-        .translationKey("item.createdelight.order_deliverer_item")
+    e.create("createdelight:order_deliverer_item").translationKey("item.createdelight.order_deliverer_item")
     // 订单商会声望凭证：由服务端按玩家当前声望写入许可 NBT，配方使用时不会消耗。
     e.create("createdelight:order_reputation_certificate")
         .unstackable()
@@ -453,9 +426,7 @@ StartupEvents.registry("item", e => {
     //     .rarity("epic")
 
     // 异界笔记
-    e.create("createdelight:otherworld_note")
-        .translationKey("item.createdelight.otherworld_note")
-        .rarity("rare")
+    e.create("createdelight:otherworld_note").translationKey("item.createdelight.otherworld_note").rarity("rare")
 
     // 通用压印模板（ae用）
     e.create("createdelight:universal_press")
@@ -481,25 +452,38 @@ StartupEvents.registry("item", e => {
         .maxDamage(64)
         .translationKey("item.createdelight.sky_stone_paste")
         .tag("createdelight:sky_stone")
-    let processorNames = ["engineering", "calculation", "logic", "accumulation", "omni_link", "complex_link", "multidimensional_expansion"];
+    let processorNames = [
+        "engineering",
+        "calculation",
+        "logic",
+        "accumulation",
+        "omni_link",
+        "complex_link",
+        "multidimensional_expansion"
+    ]
     processorNames.forEach(name => {
         // 初加工的电路板
-        e.create(`createdelight:initial_processing_of_printed_${name}_processor`)
-            .translationKey(`item.createdelight.initial_processing_of_printed_${name}_processor`);
+        e.create(`createdelight:initial_processing_of_printed_${name}_processor`).translationKey(
+            `item.createdelight.initial_processing_of_printed_${name}_processor`
+        )
         // 待压印的处理器
-        e.create(`createdelight:${name}_processor_inscribed`)
-            .translationKey(`item.createdelight.${name}_processor_inscribed`);
-    });
-    let housingTypes = ["item", "fluid", "mega_item", "mega_fluid", "omni", "complex_omni", "quantum_omni"];
+        e.create(`createdelight:${name}_processor_inscribed`).translationKey(
+            `item.createdelight.${name}_processor_inscribed`
+        )
+    })
+    let housingTypes = ["item", "fluid", "mega_item", "mega_fluid", "omni", "complex_omni", "quantum_omni"]
 
     housingTypes.forEach(type => {
-        e.create(`createdelight:initial_processing_of_${type}_cell_housing`)
-            .translationKey(`item.createdelight.initial_processing_of_${type}_cell_housing`)
-        e.create(`createdelight:${type}_cell_housing_blank`)
-            .translationKey(`item.createdelight.${type}_cell_housing_blank`)
-        e.create(`createdelight:unformed_${type}_cell_housing`)
-            .translationKey(`item.createdelight.unformed_${type}_cell_housing`)
-    });
+        e.create(`createdelight:initial_processing_of_${type}_cell_housing`).translationKey(
+            `item.createdelight.initial_processing_of_${type}_cell_housing`
+        )
+        e.create(`createdelight:${type}_cell_housing_blank`).translationKey(
+            `item.createdelight.${type}_cell_housing_blank`
+        )
+        e.create(`createdelight:unformed_${type}_cell_housing`).translationKey(
+            `item.createdelight.unformed_${type}_cell_housing`
+        )
+    })
     // 石英玻璃部件
     e.create("createdelight:quartz_glass_parts")
         .translationKey("item.createdelight.quartz_glass_parts")
@@ -508,21 +492,17 @@ StartupEvents.registry("item", e => {
         .translationKey("item.createdelight.quartz_vibrant_glass_parts")
         .tag("createdelight:quartz_vibrant_glass")
     // 陨铜锭
-    e.create("createdelight:andesite_structure_component")
-        .translationKey("item.createdelight.andesite_structure_component")
-    e.create("createdelight:copper_fluid_component")
-        .translationKey("item.createdelight.copper_fluid_component")
-    e.create("createdelight:brass_control_component")
-        .translationKey("item.createdelight.brass_control_component")
-    e.create("createdelight:kinetic_transmission_component")
-        .translationKey("item.createdelight.kinetic_transmission_component")
-    e.create("createdelight:sealed_joint_component")
-        .translationKey("item.createdelight.sealed_joint_component")
-    e.create("createdelight:logic_component")
-        .translationKey("item.createdelight.logic_component")
-    e.create("createdelight:sky_copper_ingot")
-        .translationKey("item.createdelight.sky_copper_ingot")
-        .fireResistant()
+    e.create("createdelight:andesite_structure_component").translationKey(
+        "item.createdelight.andesite_structure_component"
+    )
+    e.create("createdelight:copper_fluid_component").translationKey("item.createdelight.copper_fluid_component")
+    e.create("createdelight:brass_control_component").translationKey("item.createdelight.brass_control_component")
+    e.create("createdelight:kinetic_transmission_component").translationKey(
+        "item.createdelight.kinetic_transmission_component"
+    )
+    e.create("createdelight:sealed_joint_component").translationKey("item.createdelight.sealed_joint_component")
+    e.create("createdelight:logic_component").translationKey("item.createdelight.logic_component")
+    e.create("createdelight:sky_copper_ingot").translationKey("item.createdelight.sky_copper_ingot").fireResistant()
     // 元件外壳封头
     e.create("createdelight:cell_housing_curving_head")
         .translationKey("item.createdelight.cell_housing_curving_head")
@@ -531,8 +511,9 @@ StartupEvents.registry("item", e => {
     e.create("createdelight:magnetic_mechanism")
         .rarity("uncommon")
         .translationKey("item.createdelight.magnetic_mechanism")
-    e.create("createdelight:incomplete_magnetic_mechanism", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_magnetic_mechanism")
+    e.create("createdelight:incomplete_magnetic_mechanism", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_magnetic_mechanism"
+    )
     // 矿石注册
     let clusters = [
         ["overworld_metal", "common"],
@@ -542,45 +523,35 @@ StartupEvents.registry("item", e => {
         ["mars", "epic"],
         ["mercury", "common"],
         ["venus", "epic"],
-        ["glacio", "epic"],
+        ["glacio", "epic"]
     ]
     clusters.forEach(cluster => {
         e.create(`createdelight:${cluster[0]}_ore_cluster`)
             .rarity(cluster[1])
             .translationKey(`item.createdelight.${cluster[0]}_ore_cluster`)
-    });
+    })
     // 特例矿石
     e.create("createdelight:mars_gemstone_cluster")
         .rarity("uncommon")
         .translationKey("item.createdelight.mars_gemstone_cluster")
     // 探矿仪
-    e.create("createdelight:prospector")
-        .unstackable()
-        .translationKey("item.createdelight.prospector")
-    e.create("createdelight:prospector_core")
-        .translationKey("item.createdelight.prospector_core")
+    e.create("createdelight:prospector").unstackable().translationKey("item.createdelight.prospector")
+    e.create("createdelight:prospector_core").translationKey("item.createdelight.prospector_core")
     // β-正交晶系六方铁
-    e.create("createdelight:phase_transition_iron")
-        .translationKey("item.createdelight.phase_transition_iron")
+    e.create("createdelight:phase_transition_iron").translationKey("item.createdelight.phase_transition_iron")
     // 人造钻石
-    e.create("createdelight:mmd_diamond")
-        .translationKey("item.createdelight.mmd_diamond")
-        .tag("forge:gems/diamond")
+    e.create("createdelight:mmd_diamond").translationKey("item.createdelight.mmd_diamond").tag("forge:gems/diamond")
 
     //未完成的纸
-    e.create("createdelight:incomplete_paper")
-        .translationKey("item.createdelight.incomplete_paper")
+    e.create("createdelight:incomplete_paper").translationKey("item.createdelight.incomplete_paper")
     //废纸
-    e.create("createdelight:waste_paper")
-        .translationKey("item.createdelight.waste_paper")
+    e.create("createdelight:waste_paper").translationKey("item.createdelight.waste_paper")
 
     //未完成的皮革
-    e.create("createdelight:unfinished_leather")
-        .translationKey("item.createdelight.unfinished_leather")
+    e.create("createdelight:unfinished_leather").translationKey("item.createdelight.unfinished_leather")
 
     //干酵母
-    e.create("createdelight:dry_yeast")
-        .translationKey("item.createdelight.dry_yeast")
+    e.create("createdelight:dry_yeast").translationKey("item.createdelight.dry_yeast")
 
     // DEBUG工具
     e.create("createdelight:debug_reload_tool")
@@ -639,8 +610,9 @@ StartupEvents.registry("item", e => {
         "createdelight:lightning_dragonsteel_armorplate"
     ]
     incomplete_item.forEach(item => {
-        e.create(`createdelight:incomplete_${item.split(":")[1]}`, "create:sequenced_assembly")
-            .translationKey(`item.createdelight.incomplete_${item}`)
+        e.create(`createdelight:incomplete_${item.split(":")[1]}`, "create:sequenced_assembly").translationKey(
+            `item.createdelight.incomplete_${item}`
+        )
     })
     let incomplete_burger = [
         "alexsdelight:bison_burger",
@@ -677,17 +649,15 @@ StartupEvents.registry("item", e => {
     // // AE: 未完成的 熵变机械臂 充能手杖 样板
     // ["charged_staff", "entropy_manipulator", "blank_pattern"]
     // e.create("createdelight:incomplete_", "create:sequenced_assembly").translationKey("item.createdelight.incomplete_").texture("ae2:item/")
-    // 
+    //
     e.create("createdelight:steel_sheet")
         .tag("forge:plates")
         .tag("forge:plates/steel")
         .translationKey("item.createdelight.steel_sheet")
     //采血器
-    e.create("createdelight:blood_collection_device")
-        .translationKey("item.createdelight.blood_collection_device")
+    e.create("createdelight:blood_collection_device").translationKey("item.createdelight.blood_collection_device")
     //针
-    e.create("createdelight:needle")
-        .translationKey("item.createdelight.needle")
+    e.create("createdelight:needle").translationKey("item.createdelight.needle")
     e.create("createdelight:quality_absorber")
         .useDuration(item => 20)
         .translationKey("item.createdelight.quality_absorber")
@@ -710,8 +680,7 @@ StartupEvents.registry("item", e => {
     //基因种子
     let seed_quality = ["inferior", "normal", "refined", "pure", "flawless"]
     seed_quality.forEach(q => {
-        e.create(`createdelight:${q}_genetic_seed`)
-            .translationKey(`item.createdelight.${q}_genetic_seed`)
+        e.create(`createdelight:${q}_genetic_seed`).translationKey(`item.createdelight.${q}_genetic_seed`)
     })
 
     e.create("createdelight:unactivated_crystalline_flower")
@@ -719,60 +688,63 @@ StartupEvents.registry("item", e => {
         .color((item, num) => Color.GRAY)
         .translationKey("item.createdelight.unactivated_crystalline_flower")
 
-
-    e.create("createdelight:order")
-            .translationKey("item.createdelight.order")
-    e.create("createdelight:unopened_order")
-            .translationKey("item.createdelight.unopened_order")
-    e.create("createdelight:order_seal")
-            .translationKey("item.createdelight.order_seal")
-    e.create("createdelight:order_clause")
-            .translationKey("item.createdelight.order_clause")
+    e.create("createdelight:order").translationKey("item.createdelight.order")
+    e.create("createdelight:unopened_order").translationKey("item.createdelight.unopened_order")
+    e.create("createdelight:order_seal").translationKey("item.createdelight.order_seal")
+    e.create("createdelight:order_clause").translationKey("item.createdelight.order_clause")
     //悚怖之心
-    e.create("createdelight:dread_heart")
-        .rarity("epic")
-        .translationKey("item.createdelight.dread_heart")
+    e.create("createdelight:dread_heart").rarity("epic").translationKey("item.createdelight.dread_heart")
     //恶魔之眼
-    e.create("createdelight:devil_eye")
-        .rarity("epic")
-        .translationKey("item.createdelight.devil_eye")
+    e.create("createdelight:devil_eye").rarity("epic").translationKey("item.createdelight.devil_eye")
     //锻造钢锭
     e.create("createdelight:forged_steel_ingot")
         .tag("forge:ingots")
         .tag("forge:ingots/forged_steel")
         .translationKey("item.createdelight.forged_steel_ingot")
     //锻造钢板
-    e.create("createdelight:forged_steel_sheet")
-        .translationKey("item.createdelight.forged_steel_sheet")
+    e.create("createdelight:forged_steel_sheet").translationKey("item.createdelight.forged_steel_sheet")
     //恶魔典籍
-    e.create("createdelight:demonic_codex")
-        .rarity("epic")
-        .translationKey("item.createdelight.demonic_codex")
+    e.create("createdelight:demonic_codex").rarity("epic").translationKey("item.createdelight.demonic_codex")
     //悚怖锻造模板
-    let dread_upgrade = e.create("createdelight:dread_upgrade_smithing_template", "smithing_template")
+    let dread_upgrade = e
+        .create("createdelight:dread_upgrade_smithing_template", "smithing_template")
         .armorIcons()
         .ingotIcon()
     dread_upgrade.appliesToText = Text.translate("item.createdelight.smithing_template.dread_upgrade.applies_to").blue()
-    dread_upgrade.ingredientsText = Text.translate("item.createdelight.smithing_template.dread_upgrade.ingredients").blue()
-    dread_upgrade.appliesToSlotDescriptionText = Text.translate("item.createdelight.smithing_template.dread_upgrade.base_slot_description").blue()
-    dread_upgrade.ingredientSlotDescriptionText = Text.translate("item.createdelight.smithing_template.dread_upgrade.additions_slot_description").blue()
+    dread_upgrade.ingredientsText = Text.translate(
+        "item.createdelight.smithing_template.dread_upgrade.ingredients"
+    ).blue()
+    dread_upgrade.appliesToSlotDescriptionText = Text.translate(
+        "item.createdelight.smithing_template.dread_upgrade.base_slot_description"
+    ).blue()
+    dread_upgrade.ingredientSlotDescriptionText = Text.translate(
+        "item.createdelight.smithing_template.dread_upgrade.additions_slot_description"
+    ).blue()
     dread_upgrade.displayName(Component.translate("item.createdelight.dread_upgrade_smithing_template").blue())
 
     // 黑骑士装备升级模板（原模组只有模型、贴图和标签引用，未实际注册物品）
-    let knight_upgrade = e.create("blackknightarmor:knight_upgrade_smithing_template", "smithing_template")
+    let knight_upgrade = e
+        .create("blackknightarmor:knight_upgrade_smithing_template", "smithing_template")
         .armorIcons()
         .ingotIcon()
         .texture("blackknightarmor:item/knight_upgrade_smithing_template")
-    knight_upgrade.appliesToText = Text.translate("item.blackknightarmor.smithing_template.knight_upgrade.applies_to").blue()
-    knight_upgrade.ingredientsText = Text.translate("item.blackknightarmor.smithing_template.knight_upgrade.ingredients").blue()
-    knight_upgrade.appliesToSlotDescriptionText = Text.translate("item.blackknightarmor.smithing_template.knight_upgrade.base_slot_description").blue()
-    knight_upgrade.ingredientSlotDescriptionText = Text.translate("item.blackknightarmor.smithing_template.knight_upgrade.additions_slot_description").blue()
+    knight_upgrade.appliesToText = Text.translate(
+        "item.blackknightarmor.smithing_template.knight_upgrade.applies_to"
+    ).blue()
+    knight_upgrade.ingredientsText = Text.translate(
+        "item.blackknightarmor.smithing_template.knight_upgrade.ingredients"
+    ).blue()
+    knight_upgrade.appliesToSlotDescriptionText = Text.translate(
+        "item.blackknightarmor.smithing_template.knight_upgrade.base_slot_description"
+    ).blue()
+    knight_upgrade.ingredientSlotDescriptionText = Text.translate(
+        "item.blackknightarmor.smithing_template.knight_upgrade.additions_slot_description"
+    ).blue()
     knight_upgrade.displayName(Component.translate("item.blackknightarmor.knight_upgrade_smithing_template").blue())
 
     //注册红丝绒蛋糕相关
-    e.create("createdelight:red_velvet_cake_mold_filled")
-        .translationKey("item.createdelight.red_velvet_cake_mold_filled")
-    e.create("createdelight:red_velvet_cake_mold_baked")
-        .translationKey("item.createdelight.red_velvet_cake_mold_baked")
+    e.create("createdelight:red_velvet_cake_mold_filled").translationKey(
+        "item.createdelight.red_velvet_cake_mold_filled"
+    )
+    e.create("createdelight:red_velvet_cake_mold_baked").translationKey("item.createdelight.red_velvet_cake_mold_baked")
 })
-

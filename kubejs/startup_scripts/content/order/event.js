@@ -5,4 +5,3 @@ let CreateDelight = {}
 CreateDelight.goodsMap = Utils.newMap()
 
 global.CreateDelight = CreateDelight
-
