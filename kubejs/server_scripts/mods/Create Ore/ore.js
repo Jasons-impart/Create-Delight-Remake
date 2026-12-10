@@ -1,5 +1,6 @@
 ServerEvents.tags("minecraft:worldgen/biome", e => {
-    e.add("northstar:venus_biomes",
+    e.add(
+        "northstar:venus_biomes",
         "northstar:venus_fungal_caverns",
         "northstar:venus_fungal_forest",
         "northstar:venus_lava_caves",
@@ -7,7 +8,8 @@ ServerEvents.tags("minecraft:worldgen/biome", e => {
         "northstar:venusian_plains",
         "northstar:venusian_wastes"
     )
-    e.add("northstar:mars_biomes",
+    e.add(
+        "northstar:mars_biomes",
         "northstar:martian_crimsite_caverns",
         "northstar:martian_dunes",
         "northstar:martian_highlands",
@@ -15,9 +17,11 @@ ServerEvents.tags("minecraft:worldgen/biome", e => {
         "northstar:martian_overgrown_caverns",
         "northstar:martian_peaks"
     )
-    e.add("northstar:mercury_biomes",
+    e.add(
+        "northstar:mercury_biomes",
         "northstar:mercury_basins",
         "northstar:mercury_hills",
         "northstar:mercury_icy_caverns",
-        "northstar:mercury_magmatic_caverns")
+        "northstar:mercury_magmatic_caverns"
+    )
 })

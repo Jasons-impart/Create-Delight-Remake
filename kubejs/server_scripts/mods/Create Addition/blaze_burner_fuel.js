@@ -9,6 +9,6 @@ ServerEvents.recipes(e => {
         "createaddition:liquid_burning/plantoil",
         "createaddition:liquid_burning/biofuel",
         "createaddition:liquid_burning/lava",
-        "createaddition:liquid_burning/crude_oil",
+        "createaddition:liquid_burning/crude_oil"
     ])
 })

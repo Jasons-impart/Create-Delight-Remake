@@ -1,10 +1,10 @@
 // ServerEvents.recipes(e => {
 //     const {createmetallurgy} = e.recipes
 //         /**
-//      * 
-//      * @param {InputItem_} block 
-//      * @param {Internal.FluidStackJS_} fluid 
-//      * @param {number} processingTime 
+//      *
+//      * @param {InputItem_} block
+//      * @param {Internal.FluidStackJS_} fluid
+//      * @param {number} processingTime
 //      */
 //         function melting_block(block, fluid, processingTime) {
 //             createmetallurgy.melting(Fluid.of(fluid, 810), block, processingTime)

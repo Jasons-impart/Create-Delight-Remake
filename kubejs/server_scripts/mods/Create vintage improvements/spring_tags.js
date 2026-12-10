@@ -14,10 +14,7 @@ ServerEvents.tags("item", e => {
     e.add("forge:spring/between_500_2_1000", [
         "vintageimprovements:iron_spring",
         "vintageimprovements:steel_spring",
-        "vintageimprovements:blaze_spring",
+        "vintageimprovements:blaze_spring"
     ])
-    e.add("forge:spring/over_1000", [
-        "vintageimprovements:nethersteel_spring",
-        "vintageimprovements:netherite_spring"
-    ])
+    e.add("forge:spring/over_1000", ["vintageimprovements:nethersteel_spring", "vintageimprovements:netherite_spring"])
 })
