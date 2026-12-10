@@ -15,5 +15,6 @@ ServerEvents.recipes(e => {
         "iceandfire:dragonsteel_lightning_axe",
         "iceandfire:dragonsteel_lightning_shovel",
         "iceandfire:dragonsteel_lightning_hoe",
-        "dreadsteel:dreadsteel_ingot"])
+        "dreadsteel:dreadsteel_ingot"
+    ])
 })

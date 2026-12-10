@@ -25,12 +25,10 @@ ServerEvents.recipes(e => {
         "quark:tweaks/crafting/utility/chests/mixed_chest_wood",
         "quark:building/crafting/chests/mixed_chest"
     ])
-    e.replaceInput({id: "quark:automation/crafting/feeding_trough"}, "minecraft:wheat", "farmersdelight:straw")
-    e.replaceInput({id: "quark:automation/crafting/crafter"}, "minecraft:iron_ingot", "create:brass_sheet")
-    create.mixing(
-        Fluid.of("create_enchantment_industry:experience", 10),
-        'quark:ancient_fruit'
-    )
-    .heated()
-    .id("createdelight:experience_from_ancient_fruit")
+    e.replaceInput({ id: "quark:automation/crafting/feeding_trough" }, "minecraft:wheat", "farmersdelight:straw")
+    e.replaceInput({ id: "quark:automation/crafting/crafter" }, "minecraft:iron_ingot", "create:brass_sheet")
+    create
+        .mixing(Fluid.of("create_enchantment_industry:experience", 10), "quark:ancient_fruit")
+        .heated()
+        .id("createdelight:experience_from_ancient_fruit")
 })

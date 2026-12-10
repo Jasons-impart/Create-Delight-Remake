@@ -9,20 +9,24 @@ ServerEvents.recipes(e => {
         "create_central_kitchen:sequenced_assembly/bacon_sandwich",
         "create_central_kitchen:sequenced_assembly/egg_sandwich",
         "refurbished_furniture:frying/sweet_berry_jam",
-        "refurbished_furniture:frying/glow_berry_jam",
+        "refurbished_furniture:frying/glow_berry_jam"
     ])
-    remove_recipes_input(e, [
-        'refurbished_furniture:toast'
-    ])
-    combination(e, [
-        'some_assembly_required:bread_slice',
-        'trailandtales_delight:cheese_slice',
-        'some_assembly_required:bread_slice'
-    ], 'refurbished_furniture:cheese_sandwich', 1)
-    combination(e, [
-        'some_assembly_required:toasted_bread_slice',
-        'culturaldelights:cut_avocado'
-    ], 'culturaldelights:avocado_toast', 1)
-    e.replaceInput({type: "refurbished_furniture:workbench_constructing"}, "minecraft:wheat", "farmersdelight:straw")
-
+    remove_recipes_input(e, ["refurbished_furniture:toast"])
+    combination(
+        e,
+        [
+            "some_assembly_required:bread_slice",
+            "trailandtales_delight:cheese_slice",
+            "some_assembly_required:bread_slice"
+        ],
+        "refurbished_furniture:cheese_sandwich",
+        1
+    )
+    combination(
+        e,
+        ["some_assembly_required:toasted_bread_slice", "culturaldelights:cut_avocado"],
+        "culturaldelights:avocado_toast",
+        1
+    )
+    e.replaceInput({ type: "refurbished_furniture:workbench_constructing" }, "minecraft:wheat", "farmersdelight:straw")
 })

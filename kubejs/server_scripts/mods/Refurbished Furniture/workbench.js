@@ -19,12 +19,17 @@ ServerEvents.recipes(e => {
 
     // 沙发/凳子共用：木板 + 稻草 + 白羊毛 + 染料
     function seat(color, planks, straw, wool, kind) {
-        constructing(`${color}_${kind}`, [
-            mat(planks, null, "minecraft:planks"),
-            mat(straw, "farmersdelight:straw"),
-            mat(wool, "minecraft:white_wool"),
-            mat(1, `minecraft:${color}_dye`)
-        ], `refurbished_furniture:${color}_${kind}`, 2)
+        constructing(
+            `${color}_${kind}`,
+            [
+                mat(planks, null, "minecraft:planks"),
+                mat(straw, "farmersdelight:straw"),
+                mat(wool, "minecraft:white_wool"),
+                mat(1, `minecraft:${color}_dye`)
+            ],
+            `refurbished_furniture:${color}_${kind}`,
+            2
+        )
     }
 
     // DyeColor 枚举：getName() 即 "light_blue" 等染料色名

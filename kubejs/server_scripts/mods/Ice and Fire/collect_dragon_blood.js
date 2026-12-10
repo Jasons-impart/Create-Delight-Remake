@@ -1,11 +1,14 @@
 ItemEvents.entityInteracted("createdelight:blood_collection_device", e => {
-    if (e.player.cooldowns.isOnCooldown("createdelight:blood_collection_device"))
-        return
+    if (e.player.cooldowns.isOnCooldown("createdelight:blood_collection_device")) return
     let entity = e.target
-    if (!entity || !entity.living)
-        return
+    if (!entity || !entity.living) return
     //限制主手使用
-    if (!(e.player.mainHandItem == "createdelight:blood_collection_device" && e.player.offHandItem == "minecraft:glass_bottle"))
+    if (
+        !(
+            e.player.mainHandItem == "createdelight:blood_collection_device" &&
+            e.player.offHandItem == "minecraft:glass_bottle"
+        )
+    )
         return
 
     if (entity instanceof global.CDServerJavaClasses.$EntityDragonBase) {
@@ -19,11 +22,9 @@ ItemEvents.entityInteracted("createdelight:blood_collection_device", e => {
             dragon.attack(e.player.damageSources().genericKill(), damage)
             if (dragon.type == "iceandfire:fire_dragon") {
                 e.player.give("iceandfire:fire_dragon_blood")
-            }
-            else if (dragon.type == "iceandfire:ice_dragon") {
+            } else if (dragon.type == "iceandfire:ice_dragon") {
                 e.player.give("iceandfire:ice_dragon_blood")
-            }
-            else if (dragon.type == "iceandfire:lightning_dragon") {
+            } else if (dragon.type == "iceandfire:lightning_dragon") {
                 e.player.give("iceandfire:lightning_dragon_blood")
             }
             e.player.cooldowns.addCooldown(e.player.mainHandItem.item, 60)

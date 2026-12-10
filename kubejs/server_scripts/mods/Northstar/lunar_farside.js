@@ -61,7 +61,10 @@ function buildAbandonedOrbitalStation(server, pos) {
 
     runInLunarStationDimension(server, `fill ${x - 1} ${y - 1} ${z + 7} ${x + 1} ${y + 2} ${z + 7} air`)
     runInLunarStationDimension(server, `fill ${x - 3} ${y - 2} ${z + 8} ${x + 3} ${y - 2} ${z + 20} ${trim}`)
-    runInLunarStationDimension(server, `fill ${x - 2} ${y - 1} ${z + 8} ${x + 2} ${y - 1} ${z + 20} create:metal_girder`)
+    runInLunarStationDimension(
+        server,
+        `fill ${x - 2} ${y - 1} ${z + 8} ${x + 2} ${y - 1} ${z + 20} create:metal_girder`
+    )
     runInLunarStationDimension(server, `fill ${x - 5} ${y - 1} ${z - 5} ${x - 5} ${y + 4} ${z - 5} create:metal_girder`)
     runInLunarStationDimension(server, `fill ${x + 5} ${y - 1} ${z - 5} ${x + 5} ${y + 4} ${z - 5} create:metal_girder`)
     runInLunarStationDimension(server, `setblock ${x - 5} ${y + 4} ${z - 5} minecraft:sea_lantern`)
@@ -69,9 +72,17 @@ function buildAbandonedOrbitalStation(server, pos) {
     runInLunarStationDimension(server, `setblock ${x} ${y + 5} ${z} minecraft:redstone_lamp[lit=true]`)
 
     runInLunarStationDimension(server, `fill ${x + 6} ${y + 3} ${z + 4} ${x + 9} ${y + 6} ${z + 7} air`)
-    runInLunarStationDimension(server, `fill ${x + 7} ${y - 2} ${z + 5} ${x + 10} ${y} ${z + 8} minecraft:oxidized_cut_copper`)
+    runInLunarStationDimension(
+        server,
+        `fill ${x + 7} ${y - 2} ${z + 5} ${x + 10} ${y} ${z + 8} minecraft:oxidized_cut_copper`
+    )
     runInLunarStationDimension(server, `setblock ${x + 4} ${y - 1} ${z - 3} minecraft:chest[facing=west]`)
-    runInLunarStationDimension(server, `data merge block ${x + 4} ${y - 1} ${z - 3} {LootTable:\"createdelight:chests/abandoned_orbital_station\",CustomName:'{\"text\":\"破损的遥测储存箱\",\"color\":\"dark_aqua\"}'}`)
+    runInLunarStationDimension(
+        server,
+        `data merge block ${x + 4} ${y - 1} ${
+            z - 3
+        } {LootTable:\"createdelight:chests/abandoned_orbital_station\",CustomName:'{\"text\":\"破损的遥测储存箱\",\"color\":\"dark_aqua\"}'}`
+    )
 
     runInLunarStationDimension(server, `setblock ${x - 3} ${y - 1} ${z + 1} northstar:computer_rack[facing=east]`)
     runInLunarStationDimension(server, `setblock ${x - 3} ${y - 1} ${z - 1} northstar:astronomy_table`)
@@ -96,10 +107,13 @@ function addLunarStationWaypoint(atlas, pos) {
 
     for (let i = 0; i < destinations.size(); i++) {
         let entry = destinations.getCompound(i)
-        if (entry.getString("Dimension") != LUNAR_STATION_DIMENSION)
-            continue
+        if (entry.getString("Dimension") != LUNAR_STATION_DIMENSION) continue
         let entryPos = entry.getCompound("Position")
-        if (entryPos.getInt("X") == waypoint.x && entryPos.getInt("Y") == waypoint.y && entryPos.getInt("Z") == waypoint.z) {
+        if (
+            entryPos.getInt("X") == waypoint.x &&
+            entryPos.getInt("Y") == waypoint.y &&
+            entryPos.getInt("Z") == waypoint.z
+        ) {
             entry.put("label", createLabel())
             atlasTag.put("destinations", destinations)
             root.put("atlas", atlasTag)
@@ -124,19 +138,16 @@ function addLunarStationWaypoint(atlas, pos) {
 
 function useOrbitalTelemetryScanner(event) {
     const { player, level, server } = event
-    if (level.clientSide)
-        return
+    if (level.clientSide) return
     if (`${level.dimension}` != LUNAR_STATION_DIMENSION) {
         player.setStatusMessage(Component.translate("message.createdelight.orbital_scanner.wrong_dimension"))
         return
     }
-    if (player.cooldowns.isOnCooldown(event.item.item))
-        return
+    if (player.cooldowns.isOnCooldown(event.item.item)) return
 
     let atlas = null
     player.inventory.allItems.forEach(stack => {
-        if (atlas == null && stack.id == "northstar:space_atlas")
-            atlas = stack
+        if (atlas == null && stack.id == "northstar:space_atlas") atlas = stack
     })
     if (atlas == null) {
         player.setStatusMessage(Component.translate("message.createdelight.orbital_scanner.need_atlas"))
@@ -147,7 +158,9 @@ function useOrbitalTelemetryScanner(event) {
     if (player.persistentData.getBoolean(`${LUNAR_STATION_DATA_PREFIX}generated`)) {
         placeLunarStationWaypoint(server, pos)
         addLunarStationWaypoint(atlas, pos)
-        player.setStatusMessage(Component.translate("message.createdelight.orbital_scanner.rediscovered", pos.x, pos.y, pos.z))
+        player.setStatusMessage(
+            Component.translate("message.createdelight.orbital_scanner.rediscovered", pos.x, pos.y, pos.z)
+        )
         player.addItemCooldown(event.item.item, 40)
         player.swing()
         return
@@ -167,7 +180,9 @@ function useOrbitalTelemetryScanner(event) {
             player.persistentData.putInt(`${LUNAR_STATION_DATA_PREFIX}y`, pos.y)
             player.persistentData.putInt(`${LUNAR_STATION_DATA_PREFIX}z`, pos.z)
             addLunarStationWaypoint(atlas, pos)
-            player.setStatusMessage(Component.translate("message.createdelight.orbital_scanner.found", pos.x, pos.y, pos.z))
+            player.setStatusMessage(
+                Component.translate("message.createdelight.orbital_scanner.found", pos.x, pos.y, pos.z)
+            )
         } else {
             player.setStatusMessage(Component.translate("message.createdelight.orbital_scanner.failed"))
         }
@@ -180,15 +195,13 @@ ItemEvents.rightClicked("createdelight:orbital_telemetry_scanner", event => {
 })
 
 ServerEvents.recipes(event => {
-    event.shaped("createdelight:orbital_telemetry_scanner", [
-        " T ",
-        "ACP",
-        " B "
-    ], {
-        T: "minecraft:spyglass",
-        A: "northstar:advanced_circuit",
-        C: "create:precision_mechanism",
-        P: "northstar:titanium_sheet",
-        B: "create:brass_casing"
-    }).id("createdelight:shaped/orbital_telemetry_scanner")
+    event
+        .shaped("createdelight:orbital_telemetry_scanner", [" T ", "ACP", " B "], {
+            T: "minecraft:spyglass",
+            A: "northstar:advanced_circuit",
+            C: "create:precision_mechanism",
+            P: "northstar:titanium_sheet",
+            B: "create:brass_casing"
+        })
+        .id("createdelight:shaped/orbital_telemetry_scanner")
 })

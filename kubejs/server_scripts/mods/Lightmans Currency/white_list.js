@@ -1,18 +1,14 @@
 function cdTraderUnlockStackMatches(stack, target) {
-    if (stack == null || stack.isEmpty())
-        return false
+    if (stack == null || stack.isEmpty()) return false
     let targetStack = Item.of(target)
-    if (!stack.is(targetStack.id))
-        return false
-    if (!targetStack.hasNBT())
-        return true
+    if (!stack.is(targetStack.id)) return false
+    if (!targetStack.hasNBT()) return true
     return stack.hasNBT() && stack.nbt.equals(targetStack.nbt)
 }
 
 /** @param {Internal.ServerPlayer} player */
 function unlockTraderTradeForPlayer(player, id, item) {
-    if (!(item instanceof Array))
-        item = [item]
+    if (!(item instanceof Array)) item = [item]
     let trader = global.CDServerJavaClasses.$TraderDataCache.TYPE.get(false).getTrader(id)
     if (trader == null) {
         console.error(`Unable to unlock persistent trader '${id}': trader not found`)
@@ -27,12 +23,14 @@ function unlockTraderTradeForPlayer(player, id, item) {
                  */
                 let listRule = rule
                 /**
-                * @type {Internal.ItemTradeData}
-                */
+                 * @type {Internal.ItemTradeData}
+                 */
                 let itemTradeData = tradeData
                 item.forEach(item => {
-                    if (cdTraderUnlockStackMatches(itemTradeData.getSellItem(0), item)
-                        || cdTraderUnlockStackMatches(itemTradeData.getSellItem(1), item)) {
+                    if (
+                        cdTraderUnlockStackMatches(itemTradeData.getSellItem(0), item) ||
+                        cdTraderUnlockStackMatches(itemTradeData.getSellItem(1), item)
+                    ) {
                         if (listRule.addToWhitelist(player)) {
                             trader.markTradeRulesDirty()
                             changed = true
@@ -47,15 +45,12 @@ function unlockTraderTradeForPlayer(player, id, item) {
 
 function hasCompletedTradeUnlockQuest(player, questId) {
     let file = global.CDServerJavaClasses.$ServerQuestFile.INSTANCE
-    if (file == null)
-        return false
+    if (file == null) return false
     let quest = file.getQuest(file.getID(questId))
-    if (quest == null)
-        return false
+    if (quest == null) return false
     // Rhino 对 getOrCreateTeamData(Entity/UUID) 重载二义；须按生效队伍 UUID 查（组队=小队，不是 player.uuid）
     let teamOptional = global.CDServerJavaClasses.$FTBTeamsAPI.api().getManager().getTeamForPlayerID(player.uuid)
-    if (teamOptional == null || !teamOptional.isPresent())
-        return false
+    if (teamOptional == null || !teamOptional.isPresent()) return false
     let teamData = file.getOrCreateTeamData(teamOptional.get().getId())
     return teamData != null && teamData.isCompleted(quest)
 }
@@ -82,7 +77,16 @@ let tech_list = [
     ["057F6F421273C4DC", "northstar:martian_steel_ingot"]
 ]
 let res_list = [
-    ["63356DE1A41FB7E0", ["minecraft:copper_ingot", "minecraft:iron_ingot", "minecraft:coal", "createdelightcore:tin_ingot", "create:zinc_ingot"]],
+    [
+        "63356DE1A41FB7E0",
+        [
+            "minecraft:copper_ingot",
+            "minecraft:iron_ingot",
+            "minecraft:coal",
+            "createdelightcore:tin_ingot",
+            "create:zinc_ingot"
+        ]
+    ],
     ["441F72B76AC3D7AC", ["minecraft:gold_ingot", "minecraft:diamond", "iceandfire:silver_ingot"]],
     ["36114A8D5283E6E5", ["createmetallurgy:tungsten_ingot", "minecraft:ancient_debris"]]
 ]
@@ -101,8 +105,7 @@ function cdOrderClauseTradeStack(clause) {
 function cdUnlockOrderClauseTrades(player, minimumExclusiveLevel, currentLevel, notify) {
     let changed = false
     order_clause_trade_unlocks.forEach(tier => {
-        if (tier.level <= minimumExclusiveLevel || tier.level > currentLevel)
-            return
+        if (tier.level <= minimumExclusiveLevel || tier.level > currentLevel) return
         tier.clauses.forEach(clause => {
             let clauseChanged = unlockTraderTradeForPlayer(
                 player,
@@ -110,11 +113,13 @@ function cdUnlockOrderClauseTrades(player, minimumExclusiveLevel, currentLevel, 
                 cdOrderClauseTradeStack(clause)
             )
             if (clauseChanged && notify) {
-                player.tell(Text.translate(
-                    "message.createdelight.order_clause.trade_unlocked",
-                    tier.level,
-                    Text.translate(`tooltip.createdelight.order_clause.${clause}.name`)
-                ))
+                player.tell(
+                    Text.translate(
+                        "message.createdelight.order_clause.trade_unlocked",
+                        tier.level,
+                        Text.translate(`tooltip.createdelight.order_clause.${clause}.name`)
+                    )
+                )
             }
             changed = clauseChanged || changed
         })
@@ -122,7 +127,7 @@ function cdUnlockOrderClauseTrades(player, minimumExclusiveLevel, currentLevel, 
     return changed
 }
 
-global.Order.reputation.notifyTradeUnlocks = function(player, beforeLevel, afterLevel) {
+global.Order.reputation.notifyTradeUnlocks = function (player, beforeLevel, afterLevel) {
     if (cdUnlockOrderClauseTrades(player, beforeLevel, afterLevel, true))
         global.CDServerJavaClasses.$TraderDataCache.TYPE.get(false).reloadPersistentTraders()
 }
@@ -143,24 +148,18 @@ res_list.forEach(v => {
 PlayerEvents.loggedIn(e => {
     let changed = false
     tech_list.forEach(v => {
-        if (!hasCompletedTradeUnlockQuest(e.player, v[0]))
-            return
+        if (!hasCompletedTradeUnlockQuest(e.player, v[0])) return
         changed = unlockTraderTradeForPlayer(e.player, "technology_help_trade", v[1]) || changed
     })
     res_list.forEach(v => {
-        if (!hasCompletedTradeUnlockQuest(e.player, v[0]))
-            return
+        if (!hasCompletedTradeUnlockQuest(e.player, v[0])) return
         changed = unlockTraderTradeForPlayer(e.player, "resource_trader", v[1]) || changed
     })
     let reputationLevel = global.Order.reputation.getLevel(e.player)
     let clauseChanged = cdUnlockOrderClauseTrades(e.player, 0, reputationLevel, false)
     if (clauseChanged) {
-        e.player.tell(Text.translate(
-            "message.createdelight.order_clause.trade_reconciled",
-            reputationLevel
-        ))
+        e.player.tell(Text.translate("message.createdelight.order_clause.trade_reconciled", reputationLevel))
     }
     changed = clauseChanged || changed
-    if (changed)
-        global.CDServerJavaClasses.$TraderDataCache.TYPE.get(false).reloadPersistentTraders()
+    if (changed) global.CDServerJavaClasses.$TraderDataCache.TYPE.get(false).reloadPersistentTraders()
 })

@@ -1,3 +1,1 @@
-FTBQuestsEvents.completed(e => {
-    
-})
+FTBQuestsEvents.completed(e => {})

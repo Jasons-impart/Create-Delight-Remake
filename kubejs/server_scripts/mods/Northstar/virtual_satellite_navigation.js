@@ -78,8 +78,7 @@ const SATELLITE_HAZARDOUS_BLOCKS = {
 
 function readSatelliteData(player) {
     let raw = player.persistentData.getString(SATELLITE_DATA_KEY)
-    if (!raw)
-        return { version: 1, satellites: {} }
+    if (!raw) return { version: 1, satellites: {} }
     try {
         return normalizeSatelliteData(player, JSON.parse(raw))
     } catch (error) {
@@ -91,7 +90,9 @@ function readSatelliteData(player) {
             console.warn(`[Create Delight] Repaired virtual satellite data for ${player.username}`)
             return repaired
         } catch (repairError) {
-            console.error(`[Create Delight] Failed to parse virtual satellite data for ${player.username}: ${error}; repair failed: ${repairError}`)
+            console.error(
+                `[Create Delight] Failed to parse virtual satellite data for ${player.username}: ${error}; repair failed: ${repairError}`
+            )
         }
         return { version: 1, satellites: {} }
     }
@@ -103,11 +104,9 @@ function finiteSatelliteNumber(value, fallback) {
 }
 
 function normalizeSatelliteData(player, data) {
-    if (data == null || typeof data != "object")
-        data = {}
+    if (data == null || typeof data != "object") data = {}
     data.version = finiteSatelliteNumber(data.version, 1)
-    if (data.satellites == null || typeof data.satellites != "object")
-        data.satellites = {}
+    if (data.satellites == null || typeof data.satellites != "object") data.satellites = {}
 
     Object.keys(data.satellites).forEach(groupId => {
         let satellite = data.satellites[groupId]
@@ -125,14 +124,16 @@ function normalizeSatelliteData(player, data) {
 }
 
 function writeSatelliteData(player, data) {
-    player.persistentData.putString(SATELLITE_DATA_KEY, JSON.stringify(data, (key, value) => {
-        return typeof value == "number" && !isFinite(value) ? 0 : value
-    }))
+    player.persistentData.putString(
+        SATELLITE_DATA_KEY,
+        JSON.stringify(data, (key, value) => {
+            return typeof value == "number" && !isFinite(value) ? 0 : value
+        })
+    )
 }
 
 function syncSatelliteDataToClient(player) {
-    if (player == null)
-        return
+    if (player == null) return
     player.sendData(SATELLITE_DATA_SYNC_PACKET, {
         raw: JSON.stringify(readSatelliteData(player))
     })
@@ -145,8 +146,7 @@ function dimensionName(dimension) {
 function findDeploymentGroup(dimension) {
     let groupId = null
     Object.keys(SATELLITE_GROUPS).forEach(id => {
-        if (SATELLITE_GROUPS[id].deploymentDimensions.indexOf(dimension) >= 0)
-            groupId = id
+        if (SATELLITE_GROUPS[id].deploymentDimensions.indexOf(dimension) >= 0) groupId = id
     })
     return groupId
 }
@@ -154,8 +154,7 @@ function findDeploymentGroup(dimension) {
 function findCoverageGroup(dimension) {
     let groupId = null
     Object.keys(SATELLITE_GROUPS).forEach(id => {
-        if (SATELLITE_GROUPS[id].targetDimensions.indexOf(dimension) >= 0)
-            groupId = id
+        if (SATELLITE_GROUPS[id].targetDimensions.indexOf(dimension) >= 0) groupId = id
     })
     return groupId
 }
@@ -164,11 +163,9 @@ function getAvailableTargetDimensions(data) {
     let dimensions = []
     Object.keys(SATELLITE_GROUPS).forEach(groupId => {
         let satellite = data.satellites[groupId]
-        if (!satellite || satellite.state != "active" || satellite.energy <= 0)
-            return
+        if (!satellite || satellite.state != "active" || satellite.energy <= 0) return
         SATELLITE_GROUPS[groupId].targetDimensions.forEach(dimension => {
-            if (dimensions.indexOf(dimension) < 0)
-                dimensions.push(dimension)
+            if (dimensions.indexOf(dimension) < 0) dimensions.push(dimension)
         })
     })
     return dimensions
@@ -177,39 +174,36 @@ function getAvailableTargetDimensions(data) {
 function findSpaceAtlas(player) {
     let atlas = null
     player.inventory.allItems.forEach(stack => {
-        if (atlas == null && stack.id == "northstar:space_atlas")
-            atlas = stack
+        if (atlas == null && stack.id == "northstar:space_atlas") atlas = stack
     })
     return atlas
 }
 
 function parseSatelliteCoordinate(value) {
     let text = `${value}`.trim()
-    if (!/^-?\d+$/.test(text))
-        return null
+    if (!/^-?\d+$/.test(text)) return null
     let coordinate = Number(text)
-    if (!Number.isFinite(coordinate) || Math.abs(coordinate) > SATELLITE_COORDINATE_LIMIT)
-        return null
+    if (!Number.isFinite(coordinate) || Math.abs(coordinate) > SATELLITE_COORDINATE_LIMIT) return null
     return Math.floor(coordinate)
 }
 
 function dimensionFromName(name) {
     let dimension = null
     Object.keys(SATELLITE_DIMENSION_NAMES).forEach(id => {
-        if (SATELLITE_DIMENSION_NAMES[id] == name)
-            dimension = id
+        if (SATELLITE_DIMENSION_NAMES[id] == name) dimension = id
     })
     return dimension
 }
 
 function satelliteLandingSummary(dimension, request, landing) {
     let platformHint = landing.waterLanding ? "（水面，将部署着陆平台）" : ""
-    return `${dimensionName(dimension)}：${request.x}, ${request.z} → ${landing.x}, ${landing.y + 1}, ${landing.z}${platformHint}`
+    return `${dimensionName(dimension)}：${request.x}, ${request.z} → ${landing.x}, ${landing.y + 1}, ${
+        landing.z
+    }${platformHint}`
 }
 
 function isSatelliteWater(fluidState) {
-    if (fluidState.isEmpty())
-        return false
+    if (fluidState.isEmpty()) return false
     let fluidId = global.CDServerJavaClasses.$ForgeRegistries.FLUIDS.getKey(fluidState.getType())
     return fluidId != null && (`${fluidId}` == "minecraft:water" || `${fluidId}` == "minecraft:flowing_water")
 }
@@ -217,38 +211,36 @@ function isSatelliteWater(fluidState) {
 function isSafeLandingColumn(level, x, z) {
     // The scan entry point generates only the requested chunk. Risk samples crossing
     // its edge must not synchronously generate more chunks on the server thread.
-    if (!level.hasChunk(Math.floor(x / 16), Math.floor(z / 16)))
-        return null
+    if (!level.hasChunk(Math.floor(x / 16), Math.floor(z / 16))) return null
     let surfaceY = level.getHeight(global.CDServerJavaClasses.$HeightmapTypes.MOTION_BLOCKING_NO_LEAVES, x, z) - 1
-    if (surfaceY <= level.minBuildHeight || surfaceY >= level.maxBuildHeight - 2)
-        return null
+    if (surfaceY <= level.minBuildHeight || surfaceY >= level.maxBuildHeight - 2) return null
 
     let groundPos = new global.CDServerJavaClasses.$BlockPos(x, surfaceY, z)
-    if (!level.worldBorder.isWithinBounds(x + 0.5, z + 0.5))
-        return null
+    if (!level.worldBorder.isWithinBounds(x + 0.5, z + 0.5)) return null
 
     let groundState = level.getBlockState(groundPos)
     let groundId = `${level.getBlock(groundPos).id}`
     let fluidState = groundState.getFluidState()
-    if (groundState.isAir() || SATELLITE_HAZARDOUS_BLOCKS[groundId])
-        return null
-    if (!fluidState.isEmpty() && !isSatelliteWater(fluidState))
-        return null
+    if (groundState.isAir() || SATELLITE_HAZARDOUS_BLOCKS[groundId]) return null
+    if (!fluidState.isEmpty() && !isSatelliteWater(fluidState)) return null
     return surfaceY
 }
 
 function evaluateLandingSite(level, centerX, centerZ) {
     let centerY = isSafeLandingColumn(level, centerX, centerZ)
-    if (centerY == null)
-        return null
+    if (centerY == null) return null
 
     let centerPos = new global.CDServerJavaClasses.$BlockPos(centerX, centerY, centerZ)
     let waterLanding = isSatelliteWater(level.getBlockState(centerPos).getFluidState())
     if (waterLanding) {
         let localX = ((centerX % 16) + 16) % 16
         let localZ = ((centerZ % 16) + 16) % 16
-        if (localX < SATELLITE_LANDING_PLATFORM_RADIUS || localX > 15 - SATELLITE_LANDING_PLATFORM_RADIUS ||
-            localZ < SATELLITE_LANDING_PLATFORM_RADIUS || localZ > 15 - SATELLITE_LANDING_PLATFORM_RADIUS)
+        if (
+            localX < SATELLITE_LANDING_PLATFORM_RADIUS ||
+            localX > 15 - SATELLITE_LANDING_PLATFORM_RADIUS ||
+            localZ < SATELLITE_LANDING_PLATFORM_RADIUS ||
+            localZ > 15 - SATELLITE_LANDING_PLATFORM_RADIUS
+        )
             return null
     }
 
@@ -260,15 +252,14 @@ function evaluateLandingSite(level, centerX, centerZ) {
         for (let offsetZ = -SATELLITE_RISK_SAMPLE_RADIUS; offsetZ <= SATELLITE_RISK_SAMPLE_RADIUS; offsetZ++) {
             totalColumns++
             let y = isSafeLandingColumn(level, centerX + offsetX, centerZ + offsetZ)
-            if (y == null)
-                continue
+            if (y == null) continue
             validColumns++
             minY = Math.min(minY, y)
             maxY = Math.max(maxY, y)
         }
     }
     let heightDelta = validColumns > 0 ? maxY - minY : 0
-    let safetyScore = Math.max(1, Math.round(validColumns / totalColumns * 60 + Math.max(0, 40 - heightDelta * 4)))
+    let safetyScore = Math.max(1, Math.round((validColumns / totalColumns) * 60 + Math.max(0, 40 - heightDelta * 4)))
     return {
         x: centerX,
         y: centerY,
@@ -287,8 +278,7 @@ function searchSafeLandingSite(level, requestedX, requestedZ) {
     level.getChunk(requestedChunkX, requestedChunkZ)
 
     let direct = evaluateLandingSite(level, requestedX, requestedZ)
-    if (direct != null)
-        return direct
+    if (direct != null) return direct
 
     let chunkMinX = requestedChunkX * 16
     let chunkMinZ = requestedChunkZ * 16
@@ -308,8 +298,7 @@ function searchSafeLandingSite(level, requestedX, requestedZ) {
     candidates.sort((a, b) => a.distance - b.distance)
     for (let i = 0; i < candidates.length; i++) {
         let candidate = evaluateLandingSite(level, candidates[i].x, candidates[i].z)
-        if (candidate != null)
-            return candidate
+        if (candidate != null) return candidate
     }
     return null
 }
@@ -347,8 +336,7 @@ function writeSatelliteWaypoint(atlas, dimension, landing, label) {
 
     let exists = destinations.containsKey(destination)
     let maxWaypoints = global.CDServerJavaClasses.$NorthstarConfigs.server().spaceAtlasMaxWaypoints.get()
-    if (!exists && destinations.size() >= maxWaypoints)
-        return false
+    if (!exists && destinations.size() >= maxWaypoints) return false
 
     content.addDestination(destination, Component.literal(label))
     content.build().toTag(root)
@@ -356,47 +344,43 @@ function writeSatelliteWaypoint(atlas, dimension, landing, label) {
 }
 
 function rollbackSatelliteBlocks(level, changes) {
-    if (changes == null)
-        return
-    for (let i = changes.length - 1; i >= 0; i--)
-        level.setBlockAndUpdate(changes[i].pos, changes[i].state)
+    if (changes == null) return
+    for (let i = changes.length - 1; i >= 0; i--) level.setBlockAndUpdate(changes[i].pos, changes[i].state)
 }
 
 function placeSatelliteLandingPlatform(level, landing) {
-    if (!landing.waterLanding)
-        return { changes: [] }
+    if (!landing.waterLanding) return { changes: [] }
 
     let platformBlock = global.CDServerJavaClasses.$ForgeRegistries.BLOCKS.getValue(
         new global.CDServerJavaClasses.$ResourceLocation(SATELLITE_LANDING_PLATFORM_BLOCK)
     )
-    if (platformBlock == null)
-        return null
+    if (platformBlock == null) return null
 
     let platformState = platformBlock.defaultBlockState()
     let changes = []
     for (let offsetX = -SATELLITE_LANDING_PLATFORM_RADIUS; offsetX <= SATELLITE_LANDING_PLATFORM_RADIUS; offsetX++) {
-        for (let offsetZ = -SATELLITE_LANDING_PLATFORM_RADIUS; offsetZ <= SATELLITE_LANDING_PLATFORM_RADIUS; offsetZ++) {
-            let pos = new global.CDServerJavaClasses.$BlockPos(
-                landing.x + offsetX,
-                landing.y,
-                landing.z + offsetZ
-            )
-            if (!level.hasChunk(Math.floor(pos.x / 16), Math.floor(pos.z / 16)) ||
-                !level.worldBorder.isWithinBounds(pos.x + 0.5, pos.z + 0.5)) {
+        for (
+            let offsetZ = -SATELLITE_LANDING_PLATFORM_RADIUS;
+            offsetZ <= SATELLITE_LANDING_PLATFORM_RADIUS;
+            offsetZ++
+        ) {
+            let pos = new global.CDServerJavaClasses.$BlockPos(landing.x + offsetX, landing.y, landing.z + offsetZ)
+            if (
+                !level.hasChunk(Math.floor(pos.x / 16), Math.floor(pos.z / 16)) ||
+                !level.worldBorder.isWithinBounds(pos.x + 0.5, pos.z + 0.5)
+            ) {
                 rollbackSatelliteBlocks(level, changes)
                 return null
             }
 
             let previousState = level.getBlockState(pos)
             let fluidState = previousState.getFluidState()
-            if (!previousState.isAir() && fluidState.isEmpty())
-                continue
+            if (!previousState.isAir() && fluidState.isEmpty()) continue
             if (!fluidState.isEmpty() && !isSatelliteWater(fluidState)) {
                 rollbackSatelliteBlocks(level, changes)
                 return null
             }
-            if (previousState == platformState)
-                continue
+            if (previousState == platformState) continue
 
             if (!level.setBlockAndUpdate(pos, platformState)) {
                 rollbackSatelliteBlocks(level, changes)
@@ -413,18 +397,15 @@ function placeSatelliteWaypoint(level, landing) {
     let waypointBlock = global.CDServerJavaClasses.$ForgeRegistries.BLOCKS.getValue(
         new global.CDServerJavaClasses.$ResourceLocation(SATELLITE_WAYPOINT_BLOCK)
     )
-    if (waypointBlock == null)
-        return null
+    if (waypointBlock == null) return null
 
     let previousState = level.getBlockState(waypointPos)
     let previousId = `${level.getBlock(waypointPos).id}`
     let changed = previousId != SATELLITE_WAYPOINT_BLOCK
-    if (changed)
-        level.setBlockAndUpdate(waypointPos, waypointBlock.defaultBlockState())
+    if (changed) level.setBlockAndUpdate(waypointPos, waypointBlock.defaultBlockState())
 
     let placedId = `${level.getBlock(waypointPos).id}`
-    if (placedId != SATELLITE_WAYPOINT_BLOCK)
-        return null
+    if (placedId != SATELLITE_WAYPOINT_BLOCK) return null
 
     return {
         landing: {
@@ -443,8 +424,7 @@ function placeSatelliteWaypoint(level, landing) {
 
 function deployVirtualSatellite(event) {
     const { player, level, item } = event
-    if (level.clientSide)
-        return
+    if (level.clientSide) return
 
     let dimension = `${level.dimension}`
     let groupId = findDeploymentGroup(dimension)
@@ -472,31 +452,28 @@ function deployVirtualSatellite(event) {
     writeSatelliteData(player, data)
     syncSatelliteDataToClient(player)
 
-    if (!player.isCreative())
-        item.shrink(1)
+    if (!player.isCreative()) item.shrink(1)
     player.addItemCooldown(item.item, 40)
     player.playSound("minecraft:ui.toast.challenge_complete")
-    player.setStatusMessage(Component.translate("message.createdelight.satellite.deployed", group.name, SATELLITE_INITIAL_ENERGY))
+    player.setStatusMessage(
+        Component.translate("message.createdelight.satellite.deployed", group.name, SATELLITE_INITIAL_ENERGY)
+    )
     player.swing()
 }
 
 function scanSatelliteNavigation(player, dimension, request) {
-    if (findSpaceAtlas(player) == null)
-        return { ok: false, message: "背包中需要携带一份星图，才能开始卫星扫描。" }
+    if (findSpaceAtlas(player) == null) return { ok: false, message: "背包中需要携带一份星图，才能开始卫星扫描。" }
 
     let server = player.server
     let data = readSatelliteData(player)
     let dimensions = getAvailableTargetDimensions(data)
-    if (dimensions.indexOf(dimension) < 0)
-        return { ok: false, message: "该天体没有可用卫星，或导航能源已经耗尽。" }
+    if (dimensions.indexOf(dimension) < 0) return { ok: false, message: "该天体没有可用卫星，或导航能源已经耗尽。" }
 
     let targetLevel = server.getLevel(dimension)
-    if (targetLevel == null)
-        return { ok: false, message: `目标维度当前不可用：${dimension}` }
+    if (targetLevel == null) return { ok: false, message: `目标维度当前不可用：${dimension}` }
 
     let landing = searchSafeLandingSite(targetLevel, request.x, request.z)
-    if (landing == null)
-        return { ok: false, message: "目标区块内没有找到可用地表。" }
+    if (landing == null) return { ok: false, message: "目标区块内没有找到可用地表。" }
 
     return {
         ok: true,
@@ -516,12 +493,10 @@ function confirmSatelliteNavigation(player, item, pending) {
         return { ok: false, message: "卫星已离线，或导航能源已经耗尽。" }
 
     let atlas = findSpaceAtlas(player)
-    if (atlas == null)
-        return { ok: false, message: "背包中需要携带一份星图。" }
+    if (atlas == null) return { ok: false, message: "背包中需要携带一份星图。" }
 
     let targetLevel = player.server.getLevel(pending.dimension)
-    if (targetLevel == null)
-        return { ok: false, message: `目标维度当前不可用：${pending.dimension}` }
+    if (targetLevel == null) return { ok: false, message: `目标维度当前不可用：${pending.dimension}` }
 
     if (!ensureSatelliteLandingChunk(targetLevel, pending.landing))
         return { ok: false, message: "目标区块当前不可用，请重新扫描。" }
@@ -534,8 +509,7 @@ function confirmSatelliteNavigation(player, item, pending) {
     let landing = null
     try {
         placedPlatform = placeSatelliteLandingPlatform(targetLevel, recheckedLanding)
-        if (placedPlatform == null)
-            return { ok: false, message: "已找到水面着陆点，但无法在那里部署着陆平台。" }
+        if (placedPlatform == null) return { ok: false, message: "已找到水面着陆点，但无法在那里部署着陆平台。" }
 
         placedWaypoint = placeSatelliteWaypoint(targetLevel, recheckedLanding)
         if (placedWaypoint == null) {
@@ -545,16 +519,14 @@ function confirmSatelliteNavigation(player, item, pending) {
         landing = placedWaypoint.landing
 
         if (!writeSatelliteWaypoint(atlas, pending.dimension, landing, pending.request.label)) {
-            if (placedWaypoint.changed)
-                targetLevel.setBlockAndUpdate(placedWaypoint.pos, placedWaypoint.previousState)
+            if (placedWaypoint.changed) targetLevel.setBlockAndUpdate(placedWaypoint.pos, placedWaypoint.previousState)
             rollbackSatelliteBlocks(targetLevel, placedPlatform.changes)
             return { ok: false, message: "星图中的航点数量已经达到上限。" }
         }
     } catch (error) {
         if (placedWaypoint != null && placedWaypoint.changed)
             targetLevel.setBlockAndUpdate(placedWaypoint.pos, placedWaypoint.previousState)
-        if (placedPlatform != null)
-            rollbackSatelliteBlocks(targetLevel, placedPlatform.changes)
+        if (placedPlatform != null) rollbackSatelliteBlocks(targetLevel, placedPlatform.changes)
         console.error(`[Create Delight] Failed to commit satellite waypoint: ${error}`)
         return { ok: false, message: "写入星图时发生异常，未保留新建的火箭航点。" }
     }
@@ -564,15 +536,17 @@ function confirmSatelliteNavigation(player, item, pending) {
     syncSatelliteDataToClient(player)
     player.addItemCooldown(item.item, 40)
     player.playSound("minecraft:entity.experience_orb.pickup")
-    player.setStatusMessage(Component.translate(
-        "message.createdelight.satellite.waypoint_written",
-        pending.request.x,
-        pending.request.z,
-        landing.x,
-        landing.y,
-        landing.z,
-        satellite.energy
-    ))
+    player.setStatusMessage(
+        Component.translate(
+            "message.createdelight.satellite.waypoint_written",
+            pending.request.x,
+            pending.request.z,
+            landing.x,
+            landing.y,
+            landing.z,
+            satellite.energy
+        )
+    )
     player.swing()
     return {
         ok: true,
@@ -594,7 +568,7 @@ function replaceSatelliteUIText(root, id, fallbackX, fallbackY, textSupplier) {
     label.setId(id)
     label.setSelfPosition(x, y)
     label.setTextProvider(textSupplier)
-    label.setTextColor(0xFFFFFF)
+    label.setTextColor(0xffffff)
     root.addWidget(label)
     return label
 }
@@ -602,8 +576,7 @@ function replaceSatelliteUIText(root, id, fallbackX, fallbackY, textSupplier) {
 function findMissingSatelliteUIWidgets(widgets) {
     let missing = []
     Object.keys(widgets).forEach(id => {
-        if (widgets[id] == null)
-            missing.push(id)
+        if (widgets[id] == null) missing.push(id)
     })
     return missing
 }
@@ -630,12 +603,10 @@ function replaceSatelliteDimensionSelector(root, serializedSelector, candidateNa
 }
 
 function createSatelliteNavigationUI(event) {
-    if (SATELLITE_NAVIGATION_UI_CREATOR == null)
-        return null
+    if (SATELLITE_NAVIGATION_UI_CREATOR == null) return null
 
     let root = SATELLITE_NAVIGATION_UI_CREATOR.get()
-    if (root == null)
-        return null
+    if (root == null) return null
     let player = event.player
     let item = event.held
     let data = readSatelliteData(player)
@@ -648,9 +619,10 @@ function createSatelliteNavigationUI(event) {
         savedDimension = availableDimensions.length > 0 ? availableDimensions[0] : "minecraft:overworld"
 
     let state = {
-        status: availableDimensions.length == 0
-            ? "没有可用的虚拟卫星，或导航能源已经耗尽。"
-            : findSpaceAtlas(player) == null
+        status:
+            availableDimensions.length == 0
+                ? "没有可用的虚拟卫星，或导航能源已经耗尽。"
+                : findSpaceAtlas(player) == null
                 ? "背包中需要携带一份星图。"
                 : "请输入坐标并扫描着陆点。",
         result: "尚未扫描。",
@@ -673,7 +645,11 @@ function createSatelliteNavigationUI(event) {
         return null
     }
 
-    let dimensionSelector = replaceSatelliteDimensionSelector(root, widgets.target_dimension_selecter, selectableDimensionNames)
+    let dimensionSelector = replaceSatelliteDimensionSelector(
+        root,
+        widgets.target_dimension_selecter,
+        selectableDimensionNames
+    )
     let nameField = widgets.waypoint_name_textfield
     let xField = widgets.x_pos_textfield
     let zField = widgets.z_pos_textfield
@@ -700,8 +676,7 @@ function createSatelliteNavigationUI(event) {
     replaceSatelliteUIText(root, "landing_result_text", 17, 144, () => state.result)
 
     scanButton.setOnPressCallback(click => {
-        if (click.isRemote)
-            return
+        if (click.isRemote) return
         try {
             let dimension = dimensionFromName(dimensionSelector.getValue())
             let x = parseSatelliteCoordinate(xField.getCurrentString())
@@ -740,8 +715,7 @@ function createSatelliteNavigationUI(event) {
     })
 
     confirmButton.setOnPressCallback(click => {
-        if (click.isRemote)
-            return
+        if (click.isRemote) return
         try {
             if (state.pending == null) {
                 state.status = "请先扫描着陆点。"
@@ -751,8 +725,14 @@ function createSatelliteNavigationUI(event) {
             let selectedDimension = dimensionFromName(dimensionSelector.getValue())
             let currentX = parseSatelliteCoordinate(xField.getCurrentString())
             let currentZ = parseSatelliteCoordinate(zField.getCurrentString())
-            let currentLabel = `${nameField.getCurrentString()}`.trim() || `${dimensionName(state.pending.dimension)}卫星着陆点`
-            if (selectedDimension != state.pending.dimension || currentX != state.pending.request.x || currentZ != state.pending.request.z || currentLabel != state.pending.request.label) {
+            let currentLabel =
+                `${nameField.getCurrentString()}`.trim() || `${dimensionName(state.pending.dimension)}卫星着陆点`
+            if (
+                selectedDimension != state.pending.dimension ||
+                currentX != state.pending.request.x ||
+                currentZ != state.pending.request.z ||
+                currentLabel != state.pending.request.label
+            ) {
                 state.pending = null
                 state.status = "输入内容已经变化，请重新扫描。"
                 state.result = "预览已失效。"
@@ -765,7 +745,9 @@ function createSatelliteNavigationUI(event) {
                 return
             }
             state.status = `航点已写入；卫星剩余能源 ${result.energy}。`
-            state.result = `${dimensionName(selectedDimension)}：${result.landing.x}, ${result.landing.y}, ${result.landing.z}`
+            state.result = `${dimensionName(selectedDimension)}：${result.landing.x}, ${result.landing.y}, ${
+                result.landing.z
+            }`
             state.pending = null
         } catch (error) {
             state.status = "写入星图时发生异常。"
@@ -785,8 +767,7 @@ PlayerEvents.loggedIn(event => {
 })
 
 ItemEvents.firstRightClicked("createdelight:satellite_navigation_data_card", event => {
-    if (event.level.clientSide)
-        return
+    if (event.level.clientSide) return
     if (SATELLITE_NAVIGATION_UI_CREATOR == null) {
         event.player.setStatusMessage(Component.literal("卫星导航界面加载失败。"))
         return
@@ -797,8 +778,7 @@ ItemEvents.firstRightClicked("createdelight:satellite_navigation_data_card", eve
     // KubeJS and LDLib use separate client packet handlers. Give the snapshot time
     // to populate the client player's local persistentData before building the UI.
     player.server.scheduleInTicks(2, () => {
-        if (player.getItemInHand(hand).id != "createdelight:satellite_navigation_data_card")
-            return
+        if (player.getItemInHand(hand).id != "createdelight:satellite_navigation_data_card") return
         ItemUIFactory.INSTANCE.openUI(player, hand, SATELLITE_UI_NAME)
         player.swing()
     })
@@ -821,26 +801,22 @@ LDLibUI.item(SATELLITE_UI_NAME, event => {
 })
 
 ServerEvents.recipes(event => {
-    event.shaped("createdelight:folded_mapping_satellite", [
-        "PTP",
-        "ACA",
-        "PBP"
-    ], {
-        P: "northstar:titanium_sheet",
-        T: "minecraft:spyglass",
-        A: "northstar:advanced_circuit",
-        C: "create:precision_mechanism",
-        B: "create:brass_casing"
-    }).id("createdelight:shaped/folded_mapping_satellite")
+    event
+        .shaped("createdelight:folded_mapping_satellite", ["PTP", "ACA", "PBP"], {
+            P: "northstar:titanium_sheet",
+            T: "minecraft:spyglass",
+            A: "northstar:advanced_circuit",
+            C: "create:precision_mechanism",
+            B: "create:brass_casing"
+        })
+        .id("createdelight:shaped/folded_mapping_satellite")
 
-    event.shaped("createdelight:satellite_navigation_data_card", [
-        " T ",
-        "ACA",
-        " P "
-    ], {
-        T: "minecraft:compass",
-        A: "northstar:circuit",
-        C: "create:precision_mechanism",
-        P: "minecraft:paper"
-    }).id("createdelight:shaped/satellite_navigation_data_card")
+    event
+        .shaped("createdelight:satellite_navigation_data_card", [" T ", "ACA", " P "], {
+            T: "minecraft:compass",
+            A: "northstar:circuit",
+            C: "create:precision_mechanism",
+            P: "minecraft:paper"
+        })
+        .id("createdelight:shaped/satellite_navigation_data_card")
 })

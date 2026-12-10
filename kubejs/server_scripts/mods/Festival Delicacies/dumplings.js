@@ -1,8 +1,5 @@
 ServerEvents.tags("item", e => {
-    e.add("forge:vegetables/onion", [
-        "festival_delicacies:greenonion",
-        "dumplings_delight:greenonion"
-    ])
+    e.add("forge:vegetables/onion", ["festival_delicacies:greenonion", "dumplings_delight:greenonion"])
 })
 ServerEvents.recipes(e => {
     remove_recipes_id(e, [
@@ -109,44 +106,107 @@ ServerEvents.recipes(e => {
         "dumplings_delight:greenonion_from_crate",
         "dumplings_delight:vinegar"
     ])
-    e.replaceInput({id: "dumplings_delight:dumpling_medley"}, "dumplings_delight:vinegar", "vintagedelight:vinegar_bottle")
-    dumpling(e, ["butchercraft:pork_stewmeat", "#forge:vegetables/chinese_cabbage"], "2x dumplings_delight:pork_cabbage_boiled_dumpling")
+    e.replaceInput(
+        { id: "dumplings_delight:dumpling_medley" },
+        "dumplings_delight:vinegar",
+        "vintagedelight:vinegar_bottle"
+    )
+    dumpling(
+        e,
+        ["butchercraft:pork_stewmeat", "#forge:vegetables/chinese_cabbage"],
+        "2x dumplings_delight:pork_cabbage_boiled_dumpling"
+    )
     dumpling(e, ["butchercraft:pork_stewmeat", "minecraft:kelp"], "2x dumplings_delight:pork_kelp_boiled_dumpling")
     dumpling(e, ["butchercraft:pork_stewmeat", "minecraft:potato"], "2x dumplings_delight:pork_potato_boiled_dumpling")
-    dumpling(e, ["butchercraft:pork_stewmeat", "festival_delicacies:fennel"], "2x dumplings_delight:pork_fennel_boiled_dumpling")
-    dumpling(e, ["butchercraft:lamb_stewmeat", "#forge:vegetables/carrots"], "2x dumplings_delight:mutton_boiled_dumpling")
-    dumpling(e, ["butchercraft:chicken_stewmeat", "#forge:mushrooms"], "2x dumplings_delight:chicken_mushroom_boiled_dumpling")
+    dumpling(
+        e,
+        ["butchercraft:pork_stewmeat", "festival_delicacies:fennel"],
+        "2x dumplings_delight:pork_fennel_boiled_dumpling"
+    )
+    dumpling(
+        e,
+        ["butchercraft:lamb_stewmeat", "#forge:vegetables/carrots"],
+        "2x dumplings_delight:mutton_boiled_dumpling"
+    )
+    dumpling(
+        e,
+        ["butchercraft:chicken_stewmeat", "#forge:mushrooms"],
+        "2x dumplings_delight:chicken_mushroom_boiled_dumpling"
+    )
     dumpling(e, ["farmersdelight:cod_slice", "#forge:eggs"], "2x dumplings_delight:cod_boiled_dumpling")
     dumpling(e, ["farmersdelight:salmon_slice", "#forge:eggs"], "2x dumplings_delight:salmon_boiled_dumpling")
     dumpling(e, ["#forge:vegetables/eggplant", "#forge:eggs"], "2x dumplings_delight:eggplant_egg_boiled_dumpling")
     dumpling(e, ["#forge:mushrooms", "#forge:mushrooms"], "2x dumplings_delight:mushroom_boiled_dumpling")
-    dumpling(e, [["minecraft:warped_fungus", "minecraft:crimson_fungus"],["minecraft:crimson_fungus", "minecraft:warped_fungus"]], "2x dumplings_delight:fungus_boiled_dumpling")
-    dumpling(e, ["festival_delicacies:garlic_chive", "#forge:eggs"], "2x dumplings_delight:garlic_chive_egg_boiled_dumpling")
-    dumpling(e, ["minecraft:dandelion", "#forge:eggs", "#forge:mushrooms"], "2x dumplings_delight:dandelion_leaf_boiled_dumpling")
-    dumpling(e, ["butchercraft:rabbit_stewmeat", "#forge:vegetables/chinese_cabbage"], "2x dumplings_delight:rabbit_meat_boiled_dumpling")
-    dumpling(e, ["butchercraft:beef_stewmeat", "some_assembly_required:tomato_slices",], "2x dumplings_delight:beef_tomato_boiled_dumpling")
-    dumpling(e, ["some_assembly_required:tomato_slices", "#forge:eggs",], "2x dumplings_delight:tomato_egg_boiled_dumpling")  
-    dumpling(e, ["createdelight:raw_calamari", "minecraft:brown_mushroom",], "2x dumplings_delight:calamari_boiled_dumpling")
+    dumpling(
+        e,
+        [
+            ["minecraft:warped_fungus", "minecraft:crimson_fungus"],
+            ["minecraft:crimson_fungus", "minecraft:warped_fungus"]
+        ],
+        "2x dumplings_delight:fungus_boiled_dumpling"
+    )
+    dumpling(
+        e,
+        ["festival_delicacies:garlic_chive", "#forge:eggs"],
+        "2x dumplings_delight:garlic_chive_egg_boiled_dumpling"
+    )
+    dumpling(
+        e,
+        ["minecraft:dandelion", "#forge:eggs", "#forge:mushrooms"],
+        "2x dumplings_delight:dandelion_leaf_boiled_dumpling"
+    )
+    dumpling(
+        e,
+        ["butchercraft:rabbit_stewmeat", "#forge:vegetables/chinese_cabbage"],
+        "2x dumplings_delight:rabbit_meat_boiled_dumpling"
+    )
+    dumpling(
+        e,
+        ["butchercraft:beef_stewmeat", "some_assembly_required:tomato_slices"],
+        "2x dumplings_delight:beef_tomato_boiled_dumpling"
+    )
+    dumpling(
+        e,
+        ["some_assembly_required:tomato_slices", "#forge:eggs"],
+        "2x dumplings_delight:tomato_egg_boiled_dumpling"
+    )
+    dumpling(
+        e,
+        ["createdelight:raw_calamari", "minecraft:brown_mushroom"],
+        "2x dumplings_delight:calamari_boiled_dumpling"
+    )
     dumpling(e, ["crabbersdelight:pufferfish_slice", "#forge:eggs"], "2x dumplings_delight:pufferfish_boiled_dumpling")
-    wonton(e, [
-        'create:dough',
-        "#forge:raw_pork",
-        "#forge:vegetables/chinese_cabbage",
-        "#forge:vegetables/onion",
-        "minecraft:dried_kelp"
-    ], "dumplings_delight:pork_cabbage_wonton", 1.0, 200)
-    wonton(e, [
-        'create:dough',
-        "#forge:raw_pork",
-        "minecraft:brown_mushroom",
-        "#forge:vegetables/onion",
-        "minecraft:dried_kelp"
-    ], "dumplings_delight:pork_mushroom_wonton", 1.0, 200)
-    wonton(e, [
-        'create:dough',
-        "#forge:raw_pork",
-        "#forge:eggs",
-        "#forge:vegetables/carrot",
-        "minecraft:dried_kelp"
-    ], "dumplings_delight:pork_carrot_wonton", 1.0, 200)
+    wonton(
+        e,
+        [
+            "create:dough",
+            "#forge:raw_pork",
+            "#forge:vegetables/chinese_cabbage",
+            "#forge:vegetables/onion",
+            "minecraft:dried_kelp"
+        ],
+        "dumplings_delight:pork_cabbage_wonton",
+        1.0,
+        200
+    )
+    wonton(
+        e,
+        [
+            "create:dough",
+            "#forge:raw_pork",
+            "minecraft:brown_mushroom",
+            "#forge:vegetables/onion",
+            "minecraft:dried_kelp"
+        ],
+        "dumplings_delight:pork_mushroom_wonton",
+        1.0,
+        200
+    )
+    wonton(
+        e,
+        ["create:dough", "#forge:raw_pork", "#forge:eggs", "#forge:vegetables/carrot", "minecraft:dried_kelp"],
+        "dumplings_delight:pork_carrot_wonton",
+        1.0,
+        200
+    )
 })

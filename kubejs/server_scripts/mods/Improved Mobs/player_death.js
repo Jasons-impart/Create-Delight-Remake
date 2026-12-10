@@ -11,7 +11,7 @@ EntityEvents.death("minecraft:player", e => {
         let lossRate = 0.35
         let grain = 5
 
-        let loss = Math.ceil(tierProgress * lossRate / grain) * grain
+        let loss = Math.ceil((tierProgress * lossRate) / grain) * grain
 
         if (loss >= tierProgress) {
             if (tierProgress < grain) {

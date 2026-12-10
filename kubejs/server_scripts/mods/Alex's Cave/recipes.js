@@ -1,5 +1,4 @@
 ServerEvents.recipes(e => {
-
     const { create } = e.recipes
     remove_recipes_id(e, [
         "create_oppenheimered:mixing/sulfuric_acid",
@@ -22,22 +21,22 @@ ServerEvents.recipes(e => {
         "alexscaves:uranium_from_block",
         "alexscaves:block_of_uranium"
     ])
-    remove_recipes_output(e, [
-        "alexscaves:cave_map"
-    ])
+    remove_recipes_output(e, ["alexscaves:cave_map"])
     // e.replaceInput({not: {type: "minecraft:smithing_trim"}}, "#forge:raw_materials/uranium", "#forge:ingots/uranium")
-    e.replaceInput({ id: "create_oppenheimered:mixing/ice_cream_licoroot" }, "alexscaves:licoroot", "neapolitan:dried_vanilla_pod_block")
-
+    e.replaceInput(
+        { id: "create_oppenheimered:mixing/ice_cream_licoroot" },
+        "alexscaves:licoroot",
+        "neapolitan:dried_vanilla_pod_block"
+    )
 
     //粉碎珍珠出海洋玻璃碎片
-    create.crushing([
-        "3x alexscaves:sea_glass_shards",
-        Item.of("alexscaves:sea_glass_shards", 3).withChance(0.5)], "alexscaves:pearl")
+    create
+        .crushing(
+            ["3x alexscaves:sea_glass_shards", Item.of("alexscaves:sea_glass_shards", 3).withChance(0.5)],
+            "alexscaves:pearl"
+        )
         .id("createdelight:crushing/pearl")
-    centrifugation(e,[
-        "minecraft:mud",
-        "alexscaves:sea_glass_shards"
-    ],
-        "alexscaves:muck"
-    ).id("createdelight:centrifugation/muck")
+    centrifugation(e, ["minecraft:mud", "alexscaves:sea_glass_shards"], "alexscaves:muck").id(
+        "createdelight:centrifugation/muck"
+    )
 })
