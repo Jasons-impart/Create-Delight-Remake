@@ -1,16 +1,18 @@
 ServerEvents.recipes(e => {
-    const {create, kubejs, youkaishomecoming} = e.recipes
+    const { create, kubejs, youkaishomecoming } = e.recipes
     const soySauce = "northeast_china_delight:soy_sauce"
 
-    create.mixing("2x northeast_china_delight:pig_blood", [
-        Fluid.of("butchercraft:blood_fluid", 500),
-        "butchercraft:pork_scraps",
-        "vintagedelight:salt_dust"
-    ]).id("createdelight:mixing/pig_blood")
+    create
+        .mixing("2x northeast_china_delight:pig_blood", [
+            Fluid.of("butchercraft:blood_fluid", 500),
+            "butchercraft:pork_scraps",
+            "vintagedelight:salt_dust"
+        ])
+        .id("createdelight:mixing/pig_blood")
 
-    create.mixing(Fluid.of("northeast_china_delight:animal_oil", 250), [
-        "2x butchercraft:fat"
-    ]).id("createdelight:mixing/animal_oil_from_fat")
+    create
+        .mixing(Fluid.of("northeast_china_delight:animal_oil", 250), ["2x butchercraft:fat"])
+        .id("createdelight:mixing/animal_oil_from_fat")
 
     // 沿用白菜切叶的产量与工具条件；中央厨房自动生成机械手配方。
     cutting(e, "northeast_china_delight:spicy_cabbage", [
@@ -18,17 +20,25 @@ ServerEvents.recipes(e => {
         Item.of("vintagedelight:kimchi").withChance(0.3)
     ])
 
-    kubejs.shapeless("northeast_china_delight:roasted_peanuts", [
-        "vintagedelight:roasted_peanut",
-        "vintagedelight:roasted_peanut"
-    ]).id("createdelight:crafting/roasted_peanuts_from_roasted_peanut")
+    kubejs
+        .shapeless("northeast_china_delight:roasted_peanuts", [
+            "vintagedelight:roasted_peanut",
+            "vintagedelight:roasted_peanut"
+        ])
+        .id("createdelight:crafting/roasted_peanuts_from_roasted_peanut")
 
-    create.filling("vintagedelight:nut_mash_mason_jar", [
-        "vintagedelight:mason_jar", Fluid.of("northeast_china_delight:peanut_butter", 750)
-    ]).id("createdelight:filling/vintagedelight/peanut_butter_jar")
-    create.emptying([
-        "vintagedelight:mason_jar", Fluid.of("northeast_china_delight:peanut_butter", 750)
-    ], "vintagedelight:nut_mash_mason_jar").id("createdelight:emptying/vintagedelight/peanut_butter_jar")
+    create
+        .filling("vintagedelight:nut_mash_mason_jar", [
+            "vintagedelight:mason_jar",
+            Fluid.of("northeast_china_delight:peanut_butter", 750)
+        ])
+        .id("createdelight:filling/vintagedelight/peanut_butter_jar")
+    create
+        .emptying(
+            ["vintagedelight:mason_jar", Fluid.of("northeast_china_delight:peanut_butter", 750)],
+            "vintagedelight:nut_mash_mason_jar"
+        )
+        .id("createdelight:emptying/vintagedelight/peanut_butter_jar")
 
     remove_recipes_id(e, [
         "northeast_china_delight:pounding/peanut_cake",
@@ -88,14 +98,16 @@ ServerEvents.recipes(e => {
     ])
 
     // 保留碗装豆浆，装碗和倒空统一使用本包豆浆（250 mB）。
-    e.forEachRecipe({id: "northeast_china_delight:filling/soy_milk_bowl"}, recipe => {
-        recipe.json.getAsJsonArray("ingredients").get(1).getAsJsonObject()
+    e.forEachRecipe({ id: "northeast_china_delight:filling/soy_milk_bowl" }, recipe => {
+        recipe.json
+            .getAsJsonArray("ingredients")
+            .get(1)
+            .getAsJsonObject()
             .addProperty("fluid", "createdelight:soya_milk")
         recipe.save()
     })
-    e.forEachRecipe({id: "northeast_china_delight:emptying/soy_milk_bowl"}, recipe => {
-        recipe.json.getAsJsonArray("results").get(1).getAsJsonObject()
-            .addProperty("fluid", "createdelight:soya_milk")
+    e.forEachRecipe({ id: "northeast_china_delight:emptying/soy_milk_bowl" }, recipe => {
+        recipe.json.getAsJsonArray("results").get(1).getAsJsonObject().addProperty("fluid", "createdelight:soya_milk")
         recipe.save()
     })
 
@@ -105,7 +117,7 @@ ServerEvents.recipes(e => {
         ["northeast_china_delight:cooking/shrimp_pork_dumpling", 0]
     ]
     shrimpDumplings.forEach(entry => {
-        e.forEachRecipe({id: entry[0]}, recipe => {
+        e.forEachRecipe({ id: entry[0] }, recipe => {
             const shrimp = recipe.json.getAsJsonArray("ingredients").get(entry[1]).getAsJsonObject()
             shrimp.remove("tag")
             shrimp.addProperty("item", "oceanic_delight:shrimp_slices")
@@ -113,68 +125,144 @@ ServerEvents.recipes(e => {
         })
     })
 
-    create.compacting("4x northeast_china_delight:peanut_cake", [
-        "2x northeast_china_delight:roasted_peanuts",
-        Fluid.of("create:honey", 250),
-        "bakeries:flour",
-        "vintagedelight:salt_dust"
-    ]).id("createdelight:compacting/peanut_cake")
+    create
+        .compacting("4x northeast_china_delight:peanut_cake", [
+            "2x northeast_china_delight:roasted_peanuts",
+            Fluid.of("create:honey", 250),
+            "bakeries:flour",
+            "vintagedelight:salt_dust"
+        ])
+        .id("createdelight:compacting/peanut_cake")
 
     // 烤花生原配方为 2 个产 500 mB；熟花生米每份产量为单个烤花生的两倍。
-    create.compacting(Fluid.of("createdieselgenerators:plant_oil", 500), "northeast_china_delight:roasted_peanuts")
+    create
+        .compacting(Fluid.of("createdieselgenerators:plant_oil", 500), "northeast_china_delight:roasted_peanuts")
         .id("createdelight:compacting/plant_oil_from_roasted_peanuts")
-    create.filling("northeast_china_delight:cooking_oil", [
-        "minecraft:glass_bottle", Fluid.of("createdieselgenerators:plant_oil", 250)
-    ]).id("createdelight:filling/northeast_china_delight/vegetable_oil_bottle")
+    create
+        .filling("northeast_china_delight:cooking_oil", [
+            "minecraft:glass_bottle",
+            Fluid.of("createdieselgenerators:plant_oil", 250)
+        ])
+        .id("createdelight:filling/northeast_china_delight/vegetable_oil_bottle")
     // 当前 KubeJS Create 的流体替换无法匹配；删除原配方后单独重建。
-    create.mixing(Fluid.of("northeast_china_delight:chili_oil", 250), [
-        Fluid.of("createdieselgenerators:plant_oil", 250),
-        "#forge:crops/chile_pepper",
-        "#forge:crops/chile_pepper"
-    ]).id("createdelight:mixing/chili_oil")
+    create
+        .mixing(Fluid.of("northeast_china_delight:chili_oil", 250), [
+            Fluid.of("createdieselgenerators:plant_oil", 250),
+            "#forge:crops/chile_pepper",
+            "#forge:crops/chile_pepper"
+        ])
+        .id("createdelight:mixing/chili_oil")
 
     // 按原生配方用量重建，酱油流体统一为东北乐事。
-    youkaishomecoming.simple_fermentation([
-        "#forge:soybean", "#forge:soybean", "#forge:soybean", "#forge:soybean"
-    ], Fluid.of("minecraft:water", 1000), Fluid.of("northeast_china_delight:soy_sauce", 1000), [], 1800)
+    youkaishomecoming
+        .simple_fermentation(
+            ["#forge:soybean", "#forge:soybean", "#forge:soybean", "#forge:soybean"],
+            Fluid.of("minecraft:water", 1000),
+            Fluid.of("northeast_china_delight:soy_sauce", 1000),
+            [],
+            1800
+        )
         .id("createdelight:simple_fermentation/soy_sauce")
 
-    create.filling("youkaishomecoming:soy_sauce_flask", [
-        "youkaishomecoming:sake_bottle", Fluid.of("northeast_china_delight:soy_sauce", 1000)
-    ]).id("createdelight:filling/youkaishomecoming/soy_sauce_flask")
-    create.emptying([
-        "youkaishomecoming:sake_bottle", Fluid.of("northeast_china_delight:soy_sauce", 1000)
-    ], "youkaishomecoming:soy_sauce_flask").id("createdelight:emptying/youkaishomecoming/soy_sauce_flask")
+    create
+        .filling("youkaishomecoming:soy_sauce_flask", [
+            "youkaishomecoming:sake_bottle",
+            Fluid.of("northeast_china_delight:soy_sauce", 1000)
+        ])
+        .id("createdelight:filling/youkaishomecoming/soy_sauce_flask")
+    create
+        .emptying(
+            ["youkaishomecoming:sake_bottle", Fluid.of("northeast_china_delight:soy_sauce", 1000)],
+            "youkaishomecoming:soy_sauce_flask"
+        )
+        .id("createdelight:emptying/youkaishomecoming/soy_sauce_flask")
 
     // 厨锅每份酱油原料只接受 250 mB 小瓶；大瓶需先分液，不能按一份投料。
-    youkaishomecoming.immediate_soup("youkaishomecoming:soy_sauce", [soySauce], 0, 2147483647)
+    youkaishomecoming
+        .immediate_soup("youkaishomecoming:soy_sauce", [soySauce], 0, 2147483647)
         .id("createdelight:immediate_soup/soy_sauce")
-    youkaishomecoming.immediate_soup("youkaishomecoming:miso", [soySauce, "#forge:soybean"], 100, -1)
+    youkaishomecoming
+        .immediate_soup("youkaishomecoming:miso", [soySauce, "#forge:soybean"], 100, -1)
         .id("createdelight:immediate_soup/miso")
-    youkaishomecoming.unordered_cooking("youkaishomecoming:hokkaido_salmon_hotpot", [
-        soySauce, "#forge:soybean", "youkaishomecoming:tofu", "minecraft:kelp", "minecraft:carrot",
-        "minecraft:potato", "minecraft:brown_mushroom", "#forge:salad_ingredients/cabbage",
-        "#forge:vegetables/onion", "#forge:raw_fishes/salmon"
-    ], 200).id("createdelight:unordered_cooking/hokkaido_salmon_hotpot")
-    youkaishomecoming.unordered_cooking("youkaishomecoming:pot_of_miso_soup", [
-        soySauce, "#forge:soybean", "youkaishomecoming:tofu", "youkaishomecoming:tofu",
-        "youkaishomecoming:tofu", "minecraft:dried_kelp", "minecraft:dried_kelp", "minecraft:brown_mushroom"
-    ], 400).id("createdelight:unordered_cooking/pot_of_miso_soup")
-    youkaishomecoming.unordered_cooking("youkaishomecoming:pot_of_power_soup", [
-        soySauce, "#forge:soybean", "#forge:raw_boar", "#forge:raw_venison", "minecraft:kelp",
-        "minecraft:carrot", "#forge:vegetables/tomato", "#forge:salad_ingredients/cabbage", "#forge:vegetables/onion"
-    ], 400).id("createdelight:unordered_cooking/pot_of_power_soup")
-    youkaishomecoming.unordered_cooking("youkaishomecoming:pot_of_seafood_miso_soup", [
-        soySauce, "#forge:soybean", "youkaishomecoming:tofu", "youkaishomecoming:tofu",
-        "minecraft:dried_kelp", "minecraft:dried_kelp", "minecraft:brown_mushroom",
-        "#forge:vegetables/onion", "#forge:raw_fishes/salmon", "#forge:raw_fishes/salmon"
-    ], 400).id("createdelight:unordered_cooking/pot_of_seafood_miso_soup")
-    youkaishomecoming.unordered_cooking("youkaishomecoming:signature_mushroom_stew", [
-        soySauce, "minecraft:red_mushroom", "minecraft:brown_mushroom", "#forge:mushrooms"
-    ], 200).id("createdelight:unordered_cooking/signature_mushroom_stew")
+    youkaishomecoming
+        .unordered_cooking(
+            "youkaishomecoming:hokkaido_salmon_hotpot",
+            [
+                soySauce,
+                "#forge:soybean",
+                "youkaishomecoming:tofu",
+                "minecraft:kelp",
+                "minecraft:carrot",
+                "minecraft:potato",
+                "minecraft:brown_mushroom",
+                "#forge:salad_ingredients/cabbage",
+                "#forge:vegetables/onion",
+                "#forge:raw_fishes/salmon"
+            ],
+            200
+        )
+        .id("createdelight:unordered_cooking/hokkaido_salmon_hotpot")
+    youkaishomecoming
+        .unordered_cooking(
+            "youkaishomecoming:pot_of_miso_soup",
+            [
+                soySauce,
+                "#forge:soybean",
+                "youkaishomecoming:tofu",
+                "youkaishomecoming:tofu",
+                "youkaishomecoming:tofu",
+                "minecraft:dried_kelp",
+                "minecraft:dried_kelp",
+                "minecraft:brown_mushroom"
+            ],
+            400
+        )
+        .id("createdelight:unordered_cooking/pot_of_miso_soup")
+    youkaishomecoming
+        .unordered_cooking(
+            "youkaishomecoming:pot_of_power_soup",
+            [
+                soySauce,
+                "#forge:soybean",
+                "#forge:raw_boar",
+                "#forge:raw_venison",
+                "minecraft:kelp",
+                "minecraft:carrot",
+                "#forge:vegetables/tomato",
+                "#forge:salad_ingredients/cabbage",
+                "#forge:vegetables/onion"
+            ],
+            400
+        )
+        .id("createdelight:unordered_cooking/pot_of_power_soup")
+    youkaishomecoming
+        .unordered_cooking(
+            "youkaishomecoming:pot_of_seafood_miso_soup",
+            [
+                soySauce,
+                "#forge:soybean",
+                "youkaishomecoming:tofu",
+                "youkaishomecoming:tofu",
+                "minecraft:dried_kelp",
+                "minecraft:dried_kelp",
+                "minecraft:brown_mushroom",
+                "#forge:vegetables/onion",
+                "#forge:raw_fishes/salmon",
+                "#forge:raw_fishes/salmon"
+            ],
+            400
+        )
+        .id("createdelight:unordered_cooking/pot_of_seafood_miso_soup")
+    youkaishomecoming
+        .unordered_cooking(
+            "youkaishomecoming:signature_mushroom_stew",
+            [soySauce, "minecraft:red_mushroom", "minecraft:brown_mushroom", "#forge:mushrooms"],
+            200
+        )
+        .id("createdelight:unordered_cooking/signature_mushroom_stew")
 
     // 3.1.1 支持按流体 ID 指定大缸产物；保留原酿醋条件、产量和盛取物品。
-    e.forEachRecipe({id: "northeast_china_delight:vat/vinegar"}, recipe => {
+    e.forEachRecipe({ id: "northeast_china_delight:vat/vinegar" }, recipe => {
         const config = recipe.json.getAsJsonObject("config")
         const liquid = config.getAsJsonObject("liquid")
         liquid.addProperty("product", "createdelight:vinegar")
@@ -183,8 +271,7 @@ ServerEvents.recipes(e => {
         recipe.save()
     })
 
-    create.filling("northeast_china_delight:vinegar", [
-        "minecraft:glass_bottle",
-        Fluid.of("createdelight:vinegar", 250)
-    ]).id("createdelight:filling/northeast_china_delight/vinegar_bottle")
+    create
+        .filling("northeast_china_delight:vinegar", ["minecraft:glass_bottle", Fluid.of("createdelight:vinegar", 250)])
+        .id("createdelight:filling/northeast_china_delight/vinegar_bottle")
 })

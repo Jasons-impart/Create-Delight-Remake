@@ -2,15 +2,35 @@ ServerEvents.recipes(e => {
     // sandwich_spouting(fluid, result)；amount 写在 FluidStack 上
     const { some_assembly_required } = e.recipes
     function sandwich_spouting(fluid, amount, result) {
-        some_assembly_required.sandwich_spouting(Fluid.of(fluid, amount), result)
+        some_assembly_required
+            .sandwich_spouting(Fluid.of(fluid, amount), result)
             .id(`some_assembly_required:sandwich_spouting/${result.replace(":", "/")}`)
     }
 
     // fruitsdelight 果酱 → 果冻，125mB
     let fruits = [
-        "apple", "bayberry", "blueberry", "chorus", "cranberry", "durian", "fig",
-        "glowberry", "hamimelon", "hawberry", "kiwi", "lemon", "lychee", "mango",
-        "mangosteen", "melon", "orange", "peach", "pear", "persimmon", "pineapple", "sweetberry"
+        "apple",
+        "bayberry",
+        "blueberry",
+        "chorus",
+        "cranberry",
+        "durian",
+        "fig",
+        "glowberry",
+        "hamimelon",
+        "hawberry",
+        "kiwi",
+        "lemon",
+        "lychee",
+        "mango",
+        "mangosteen",
+        "melon",
+        "orange",
+        "peach",
+        "pear",
+        "persimmon",
+        "pineapple",
+        "sweetberry"
     ]
     fruits.forEach(fruit => {
         sandwich_spouting(`fruitsdelight:${fruit}_jam`, 125, `fruitsdelight:${fruit}_jelly`)

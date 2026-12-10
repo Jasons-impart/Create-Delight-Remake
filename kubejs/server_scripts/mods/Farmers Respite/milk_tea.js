@@ -1,29 +1,14 @@
 ServerEvents.tags("item", e => {
-    e.add("forge:fruits/durian", [
-        "fruitsdelight:durian_flesh"
-    ]),
-    e.add("forge:fruits/apple", [
-        "minecraft:apple"
-    ]),
-    e.add("forge:fruits/pumpkin_slice", [
-        "farmersdelight:pumpkin_slice"
-    ])
-    e.add("forge:fruits/sweet_berries", [
-        "minecraft:sweet_berries"
-    ])
-    e.add("forge:fruits/melon_slice", [
-        "minecraft:melon_slice"
-    ]),
-    e.add("forge:cafe/oreo_crushed", [
-        "createcafe:oreo_crushed"
-    ])
+    e.add("forge:fruits/durian", ["fruitsdelight:durian_flesh"]),
+        e.add("forge:fruits/apple", ["minecraft:apple"]),
+        e.add("forge:fruits/pumpkin_slice", ["farmersdelight:pumpkin_slice"])
+    e.add("forge:fruits/sweet_berries", ["minecraft:sweet_berries"])
+    e.add("forge:fruits/melon_slice", ["minecraft:melon_slice"]),
+        e.add("forge:cafe/oreo_crushed", ["createcafe:oreo_crushed"])
 })
 ServerEvents.recipes(e => {
     const { create } = e.recipes
-    remove_recipes_id(e, [
-        "createcafe:mixing/vanilla_tea_mixing2",
-        "createcafe:mixing/avocado_tea_mixing3"
-    ])
+    remove_recipes_id(e, ["createcafe:mixing/vanilla_tea_mixing2", "createcafe:mixing/avocado_tea_mixing3"])
     let milk_teas = [
         ["#forge:fruits/fig", "farmersrespite:green_tea", "createcafe:fig_tea"],
         ["#forge:fruits/grape", "farmersrespite:green_tea", "createcafe:grape_tea"],
@@ -38,11 +23,11 @@ ServerEvents.recipes(e => {
         ["#forge:fruits/orange", "farmersrespite:yellow_tea", "createcafe:orange_tea"],
         ["#forge:fruits/persimmon", "farmersrespite:yellow_tea", "createcafe:persimmon_tea"],
         ["#forge:fruits/lychee", "farmersrespite:yellow_tea", "createcafe:lychee_tea"],
-        ['#forge:fruits/durian', "farmersrespite:yellow_tea", "createcafe:durian_tea"],
+        ["#forge:fruits/durian", "farmersrespite:yellow_tea", "createcafe:durian_tea"],
         ["#neapolitan:vanilla", "farmersrespite:black_tea", "createcafe:vanilla_tea"],
-        ['#culturaldelights:avocados', "farmersrespite:black_tea", "createcafe:avocado_tea"],
+        ["#culturaldelights:avocados", "farmersrespite:black_tea", "createcafe:avocado_tea"],
         ["#forge:fruits/mango", "farmersrespite:black_tea", "createcafe:mango_tea"],
-        ['#forge:fruits/peach', "farmersrespite:black_tea", "createcafe:peach_tea"],
+        ["#forge:fruits/peach", "farmersrespite:black_tea", "createcafe:peach_tea"],
         ["#forge:fruits/blueberry", "farmersrespite:black_tea", "createcafe:blueberry_tea"],
         ["#forge:fruits/sweet_berries", "farmersrespite:black_tea", "createcafe:sweetberry_tea"],
         ["#forge:fruits/banana", "farmersrespite:black_tea", "createcafe:banana_tea"],
@@ -51,17 +36,16 @@ ServerEvents.recipes(e => {
         ["#forge:chorus_fruits", "farmersrespite:black_tea", "create_central_kitchen:chorus_fruit_milk_tea"],
         ["#forge:fruits/strawberry", "farmersrespite:black_tea", "createcafe:strawberry_tea"],
         ["#forge:fruits/pomegranate", "farmersrespite:black_tea", "createcafe:pomegranate_tea"],
-        ["#forge:fruits/coconut", "farmersrespite:black_tea", "createcafe:coconut_tea"],
+        ["#forge:fruits/coconut", "farmersrespite:black_tea", "createcafe:coconut_tea"]
     ]
     milk_teas.forEach(milk_tea => {
-        create.mixing(
-            Fluid.of(milk_tea[2], 500),
-            [
+        create
+            .mixing(Fluid.of(milk_tea[2], 500), [
                 milk_tea[0],
                 "minecraft:sugar",
                 FluidIngredients("forge:milk", 200),
                 Fluid.of(milk_tea[1], 100)
-            ]
-        ).id(`createcafe:mixing/${milk_tea[2].split(":")[1]}_mixing`)
-    });
+            ])
+            .id(`createcafe:mixing/${milk_tea[2].split(":")[1]}_mixing`)
+    })
 })

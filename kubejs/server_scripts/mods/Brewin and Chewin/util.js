@@ -1,13 +1,13 @@
 /**
- * 
- * @param {Internal.RecipesEventJS_} e 
- * @param {OutputItem_ | Internal.OutputFluid_} result 
- * @param {Internal.Ingredient[]} ingredients 
- * @param {Internal.InputFluid_} inputFluid 
+ *
+ * @param {Internal.RecipesEventJS_} e
+ * @param {OutputItem_ | Internal.OutputFluid_} result
+ * @param {Internal.Ingredient[]} ingredients
+ * @param {Internal.InputFluid_} inputFluid
  * @param {number} [experience]
- * @param {number} [fermentingtime] 
+ * @param {number} [fermentingtime]
  * @param {number} [temperature]
- * @returns 
+ * @returns
  */
 function brewinandchewin_fermenting(e, result, ingredients, inputFluid, experience, fermentingtime, temperature) {
     let ingrs = []
@@ -26,8 +26,7 @@ function brewinandchewin_fermenting(e, result, ingredients, inputFluid, experien
             count: tmp.count,
             item: tmp.id
         }
-    }
-    else {
+    } else {
         res = {
             count: result.amount,
             fluid: result.id

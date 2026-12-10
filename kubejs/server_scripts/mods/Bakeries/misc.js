@@ -1,8 +1,8 @@
 BlockEvents.rightClicked("bakeries:paper_cup", e => {
-    const {player, hand, block} = e
+    const { player, hand, block } = e
     if (player.getItemInHand(hand).is("createdelight:cake_batter_bucket")) {
         let prop = block.properties
-        
+
         let fill = prop.get("fill")
         // player.tell(fill)
         if (parseInt(prop.get("pile")) == 4 && fill == "false") {
@@ -14,17 +14,17 @@ BlockEvents.rightClicked("bakeries:paper_cup", e => {
     }
 })
 BlockEvents.rightClicked("bakeries:soak_coffee_cut_cake_base", e => {
-    const {player, hand, block, server} = e
+    const { player, hand, block, server } = e
     if (player.getItemInHand(hand).is("ratatouille:cocoa_powder")) {
         let prop = block.properties
         let stage = prop.get("stage")
         if (stage == 3) {
             player.swing()
-            if(!player.isCreative()){
+            if (!player.isCreative()) {
                 player.mainHandItem.count--
             }
             server.scheduleInTicks(1, func => {
-                block.set('bakeries:tiramisu')
+                block.set("bakeries:tiramisu")
             })
             e.cancel()
         }

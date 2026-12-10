@@ -13,32 +13,21 @@ ServerEvents.recipes(e => {
         "refurbished_furniture:cutting/cooked_vegetable_pizza",
         "create_bic_bit:deploying/waxed_unripe_cheese",
         "create_bic_bit:deploying/waxed_young_cheese",
-        "create_bic_bit:deploying/waxed_aged_cheese",
-
+        "create_bic_bit:deploying/waxed_aged_cheese"
     ])
-    remove_recipes_input(e, [
-        "vintagedelight:meat_pizza",
-        "vintagedelight:meat_pizza_slice"
-    ])
-    remove_recipes_output(e, [
-        "vintagedelight:meat_pizza",
-        "vintagedelight:meat_pizza_slice"
-    ])
+    remove_recipes_input(e, ["vintagedelight:meat_pizza", "vintagedelight:meat_pizza_slice"])
+    remove_recipes_output(e, ["vintagedelight:meat_pizza", "vintagedelight:meat_pizza_slice"])
     // 幻翼泡芙
-    farmersdelight.cooking(
-        [
-            "phantom_membrane",
-            "#forge:cheese",
-            "#forge:milk"
-        ], "2x casualness_delight:phantom_puff", 1.0, 200
-    ).id("createdelight:cooking/phantom_puff")
+    farmersdelight
+        .cooking(["phantom_membrane", "#forge:cheese", "#forge:milk"], "2x casualness_delight:phantom_puff", 1.0, 200)
+        .id("createdelight:cooking/phantom_puff")
     // 奶酪相关
     e.replaceInput({ id: "culturaldelights:cooking/elote" }, "#forge:milk", "#forge:cheese")
     e.replaceInput({ id: "corn_delight:cooking/nachos_block" }, "#forge:milk", "#forge:cheese")
 })
 
 BlockEvents.rightClicked(e => {
-    const { player, block } = e;
+    const { player, block } = e
     if (player.mainHandItem.hasTag("forge:tools/knives")) {
         if (block.id === "vintagedelight:cheese_wheel") {
             let prop = block.properties
@@ -46,9 +35,7 @@ BlockEvents.rightClicked(e => {
             if (bites != 3) {
                 prop.put("bites", (bites + 1).toString())
                 block.set(block.id, prop)
-            }
-            else
-                block.set("air")
+            } else block.set("air")
             block.popItem("trailandtales_delight:cheese_slice")
             e.cancel()
         }

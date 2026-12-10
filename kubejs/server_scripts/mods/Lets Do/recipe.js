@@ -1,5 +1,5 @@
 ServerEvents.recipes(e => {
-    const {create} = e.recipes
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "conditional:create/mixing/red_grape_juice_mixing",
         "conditional:create/mixing/red_taiga_grape_juice_mixing",

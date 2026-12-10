@@ -1,8 +1,5 @@
 ServerEvents.recipes(e => {
-    remove_recipes_id(e, [
-        "mynethersdelight:cutting/ghasmati",
-        "mynethersdelight:cutting/minced_strider"
-    ])
+    remove_recipes_id(e, ["mynethersdelight:cutting/ghasmati", "mynethersdelight:cutting/minced_strider"])
     cutting(e, "mynethersdelight:ghasta", [
         "mynethersdelight:ghasmati",
         Item.of("mynethersdelight:ghasmati").withChance(0.05)
@@ -15,7 +12,7 @@ ServerEvents.recipes(e => {
 })
 
 BlockEvents.rightClicked(e => {
-    const { player, block } = e;
+    const { player, block } = e
     if (player.mainHandItem.hasTag("forge:tools/knives")) {
         if (block.id === "mynethersdelight:bread_loaf_block") {
             let prop = block.properties
@@ -23,21 +20,16 @@ BlockEvents.rightClicked(e => {
             if (bites != 4) {
                 prop.put("bites", (bites + 1).toString())
                 block.set(block.id, prop)
-            }
-            else
-                block.set("air")
+            } else block.set("air")
             block.popItem("bakeries:sliced_toast")
             e.cancel()
-        }
-        else if (block.id === "mynethersdelight:bread_loaf_block") {
+        } else if (block.id === "mynethersdelight:bread_loaf_block") {
             let prop = block.properties
             let servings = parseInt(prop.get("servings"))
             if (servings != 0) {
                 prop.put("servings", (servings - 1).toString())
                 block.set(block.id, prop)
-            }
-            else
-                block.set("air")
+            } else block.set("air")
             block.popItem("bakeries:sliced_toast")
             e.cancel()
         }

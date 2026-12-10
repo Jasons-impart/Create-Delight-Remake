@@ -1,17 +1,8 @@
 ServerEvents.tags("item", e => {
-    e.remove("forge:dough", [
-        "create:dough"
-    ]);
-    e.remove("forge:dough/wheat", [
-        "create:dough"
-    ])
-    e.remove("forge:eggs", [
-        "alexsmobs:emu_egg"
-    ])
-    e.add("forge:chorus_fruits", [
-        "ends_delight:chorus_fruit_grain",
-        "minecraft:chorus_fruit"
-    ])
+    e.remove("forge:dough", ["create:dough"])
+    e.remove("forge:dough/wheat", ["create:dough"])
+    e.remove("forge:eggs", ["alexsmobs:emu_egg"])
+    e.add("forge:chorus_fruits", ["ends_delight:chorus_fruit_grain", "minecraft:chorus_fruit"])
 })
 
 ServerEvents.recipes(e => {
@@ -54,81 +45,74 @@ ServerEvents.recipes(e => {
         Item.of("2x ratatouille:wheat_kernels").withChance(0.5),
         "farmersdelight:straw"
     ])
-    threshing(e, "vintagedelight:oat", [
-        "2x vintagedelight:raw_oats",
-        Item.of("2x vintagedelight:raw_oats").withChance(0.5),
-        "farmersdelight:straw"
-    ], 300)
-    threshing(e, "farmersdelight:rice_panicle", [
-        "3x farmersdelight:rice",
-        Item.of("3x farmersdelight:rice").withChance(0.5),
-        "farmersdelight:straw"
-    ], 400)
+    threshing(
+        e,
+        "vintagedelight:oat",
+        ["2x vintagedelight:raw_oats", Item.of("2x vintagedelight:raw_oats").withChance(0.5), "farmersdelight:straw"],
+        300
+    )
+    threshing(
+        e,
+        "farmersdelight:rice_panicle",
+        ["3x farmersdelight:rice", Item.of("3x farmersdelight:rice").withChance(0.5), "farmersdelight:straw"],
+        400
+    )
     // 蛋液适配
-    create.emptying([
-        Fluid.of("createdelight:egg_yolk", 250),
-        "ratatouille:egg_shell"
-    ], "#forge:eggs"
-    ).id("createdelight:emptying/yolk")
-    create.emptying([
-        Fluid.of("createdelight:egg_yolk", 1000),
-        "ratatouille:egg_shell"
-    ], "#forge:bigger_eggs"
-    ).id("createdelight:emptying/more_yolk")
+    create
+        .emptying([Fluid.of("createdelight:egg_yolk", 250), "ratatouille:egg_shell"], "#forge:eggs")
+        .id("createdelight:emptying/yolk")
+    create
+        .emptying([Fluid.of("createdelight:egg_yolk", 1000), "ratatouille:egg_shell"], "#forge:bigger_eggs")
+        .id("createdelight:emptying/more_yolk")
     //人工蛋液适配
-    create.mixing(
-        Fluid.of("createdelight:artificial_egg_yolk", 250),
-        [
+    create
+        .mixing(Fluid.of("createdelight:artificial_egg_yolk", 250), [
             Fluid.of("createdelight:soya_milk", 250),
             Fluid.of("createdelightcore:slime", 30)
-        ]
-    ).id("createdelight:mixing/artificial_egg_yolk")
+        ])
+        .id("createdelight:mixing/artificial_egg_yolk")
     // 面团相关
     // 恶魂面团
-    kubejs.shapeless(
-        "2x mynethersdelight:ghast_dough",
-        [
+    kubejs
+        .shapeless("2x mynethersdelight:ghast_dough", [
             "#forge:eggs",
             "mynethersdelight:ghasmati",
             "mynethersdelight:ghasmati",
             "#forge:eggs"
-        ]
-    ).id("createdelight:crafting/ghast_dough_manual_only")
-    create.mixing(
-        "mynethersdelight:ghast_dough",
-        [
-            FluidIngredients("forge:egg_yolk", 100),
-            "mynethersdelight:ghasmati"
-        ]
-    ).id("createdelight:mixing/ghast_dough")
+        ])
+        .id("createdelight:crafting/ghast_dough_manual_only")
+    create
+        .mixing("mynethersdelight:ghast_dough", [FluidIngredients("forge:egg_yolk", 100), "mynethersdelight:ghasmati"])
+        .id("createdelight:mixing/ghast_dough")
     // 燕麦面团
-    create.mixing("vintagedelight:oat_dough", [
-        FluidIngredients("forge:egg_yolk", 50),
-        "vintagedelight:raw_oats"
-    ]).id("createdelight:mixing/oat_dough")
-    minecraft.smoking(
-        "createdelight:oat_bread",
-        "vintagedelight:oat_dough"
-    ).id("createdelight:bread_from_smoking")
-    minecraft.smelting(
-        "createdelight:oat_bread",
-        "vintagedelight:oat_dough"
-    ).id("createdelight:bread_from_smelting")
+    create
+        .mixing("vintagedelight:oat_dough", [FluidIngredients("forge:egg_yolk", 50), "vintagedelight:raw_oats"])
+        .id("createdelight:mixing/oat_dough")
+    minecraft.smoking("createdelight:oat_bread", "vintagedelight:oat_dough").id("createdelight:bread_from_smoking")
+    minecraft.smelting("createdelight:oat_bread", "vintagedelight:oat_dough").id("createdelight:bread_from_smelting")
     // 燕麦相关食物合成
     e.replaceInput({ id: "vintagedelight:fruity_granola_bar" }, "vintagedelight:raw_oats", "vintagedelight:oat_dough")
     e.replaceInput({ id: "vintagedelight:deluxe_granola_bar" }, "vintagedelight:raw_oats", "vintagedelight:oat_dough")
-    e.replaceInput({ id: "vintagedelight:chocolate_granola_bar" }, "vintagedelight:raw_oats", "vintagedelight:oat_dough")
+    e.replaceInput(
+        { id: "vintagedelight:chocolate_granola_bar" },
+        "vintagedelight:raw_oats",
+        "vintagedelight:oat_dough"
+    )
     e.replaceInput({ id: "vintagedelight:deluxe_granola_bar" }, "minecraft:cocoa_beans", "#forge:bars/chocolate")
     e.replaceInput({ id: "vintagedelight:chocolate_granola_bar" }, "minecraft:cocoa_beans", "#forge:bars/chocolate")
     // 山竹糕合成
-    farmersdelight.cooking(
-        [
-            "farmersdelight:rice",
-            "minecraft:sugar",
-            "minecraft:sugar",
-            "#forge:fruits/mangosteen",
-            "#forge:fruits/mangosteen"
-        ], "fruitsdelight:mangosteen_cake", 1.0, 200
-    )
+    farmersdelight
+        .cooking(
+            [
+                "farmersdelight:rice",
+                "minecraft:sugar",
+                "minecraft:sugar",
+                "#forge:fruits/mangosteen",
+                "#forge:fruits/mangosteen"
+            ],
+            "fruitsdelight:mangosteen_cake",
+            1.0,
+            200
+        )
         .id("createdelight:cooking/mangosteen_cake")
 })

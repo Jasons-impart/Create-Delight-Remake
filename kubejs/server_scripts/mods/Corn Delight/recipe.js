@@ -13,6 +13,6 @@ ServerEvents.recipes(e => {
         "corn_delight:cornbread",
         "corn_delight:grilled_corn_from_campfire_cooking",
         "corn_delight:grilled_corn_from_smoking",
-        "corn_delight:grilled_corn",
+        "corn_delight:grilled_corn"
     ])
 })

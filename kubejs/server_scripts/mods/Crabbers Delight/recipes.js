@@ -11,6 +11,6 @@ ServerEvents.recipes(e => {
         "crabbersdelight:glow_squid_barrel",
         "crabbersdelight:squid_barrel",
         "crabbersdelight:glow_squid_from_barrel",
-        "crabbersdelight:squid_from_barrel",
+        "crabbersdelight:squid_from_barrel"
     ])
 })

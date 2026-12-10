@@ -1,9 +1,9 @@
 let SOLUtil = {}
 /**
- * 
- * @param {Internal.Player_} player 
+ *
+ * @param {Internal.Player_} player
  * @returns {number}
  */
-SOLUtil.getFoodDiversity = function(player) {
+SOLUtil.getFoodDiversity = function (player) {
     return global.CDServerJavaClasses.$FoodList.get(player).foodDiversity()
 }

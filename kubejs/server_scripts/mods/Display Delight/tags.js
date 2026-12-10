@@ -1,7 +1,7 @@
 ServerEvents.tags("minecraft:block", e => {
-
-    e.add("quality_food:quality_blocks",
-         "displaydelight:ad_acacia_blossom_soup",
+    e.add(
+        "quality_food:quality_blocks",
+        "displaydelight:ad_acacia_blossom_soup",
         "displaydelight:ad_kangaroo_pasta",
         "displaydelight:ad_kangaroo_stew",
         "displaydelight:ad_lobster_pasta",
@@ -189,5 +189,6 @@ ServerEvents.tags("minecraft:block", e => {
         "displaydelight:steak_and_potatoes",
         "displaydelight:stuffed_pumpkin",
         "displaydelight:vegetable_noodles",
-        "displaydelight:vegetable_soup")
+        "displaydelight:vegetable_soup"
+    )
 })

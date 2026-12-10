@@ -1,6 +1,8 @@
 LootJS.modifiers(e => {
-    e.addBlockLootModifier("culturaldelights:wild_corn")
-        .replaceLoot("minecraft:wheat_seeds", "culturaldelights:corn_kernels")
+    e.addBlockLootModifier("culturaldelights:wild_corn").replaceLoot(
+        "minecraft:wheat_seeds",
+        "culturaldelights:corn_kernels"
+    )
 })
 ServerEvents.recipes(e => {
     const { kubejs, create, farmersdelight } = e.recipes
@@ -34,52 +36,74 @@ ServerEvents.recipes(e => {
     e.replaceInput({ mod: "corn_delight" }, "corn_delight:cornbread_batter", "culturaldelights:corn_dough")
     e.replaceInput({ mod: "corn_delight" }, "corn_delight:corn", "culturaldelights:corn_cob")
     e.replaceInput({ mod: "corn_delight" }, "corn_delight:tortilla_chip", "culturaldelights:tortilla_chips")
-    e.replaceInput({ id: "culturaldelights:smelting/tortilla_from_campfire" }, "culturaldelights:corn_dough", "corn_delight:tortilla_raw")
-    e.replaceInput({ id: "culturaldelights:smelting/tortilla" }, "culturaldelights:corn_dough", "corn_delight:tortilla_raw")
-    e.replaceInput({ id: "culturaldelights:smelting/tortilla_from_smoking" }, "culturaldelights:corn_dough", "corn_delight:tortilla_raw")
+    e.replaceInput(
+        { id: "culturaldelights:smelting/tortilla_from_campfire" },
+        "culturaldelights:corn_dough",
+        "corn_delight:tortilla_raw"
+    )
+    e.replaceInput(
+        { id: "culturaldelights:smelting/tortilla" },
+        "culturaldelights:corn_dough",
+        "corn_delight:tortilla_raw"
+    )
+    e.replaceInput(
+        { id: "culturaldelights:smelting/tortilla_from_smoking" },
+        "culturaldelights:corn_dough",
+        "corn_delight:tortilla_raw"
+    )
     e.replaceInput({ id: "corn_delight:cooking/corn_soup" }, "culturaldelights:corn_cob", "createdelight:corn_flour")
-    e.replaceInput({ id: "culturaldelights:cooking/creamed_corn" }, "culturaldelights:corn_cob", "culturaldelights:corn_kernels")
-    e.replaceInput({ id: "culturaldelights:cooking/creamed_corn" }, "#forge:milk", '#forge:cream')
-    e.replaceInput({ id: "corn_delight:cooking/creamy_corn_drink" }, "culturaldelights:corn_cob", "createdelight:corn_flour")
-    kubejs.shapeless(
-        "9x culturaldelights:corn_kernels",
-        "corn_delight:corn_kernel_bag"
-    ).id("createdelight:corn_kernels")
-    threshing(e, "culturaldelights:corn_cob", [
-        "4x culturaldelights:corn_kernels",
-        Item.of("4x culturaldelights:corn_kernels").withChance(0.5),
-        'createaddition:biomass'
-    ], 400)
-    create.milling(
-        [
-            "2x createdelight:corn_flour",
-            Item.of("2x createdelight:corn_flour").withChance(0.5)
-        ],
+    e.replaceInput(
+        { id: "culturaldelights:cooking/creamed_corn" },
+        "culturaldelights:corn_cob",
         "culturaldelights:corn_kernels"
-    ).id("createdelight:milling/corn_flour")
-    create.mixing("culturaldelights:corn_dough", [
-        Fluid.water(50),
+    )
+    e.replaceInput({ id: "culturaldelights:cooking/creamed_corn" }, "#forge:milk", "#forge:cream")
+    e.replaceInput(
+        { id: "corn_delight:cooking/creamy_corn_drink" },
+        "culturaldelights:corn_cob",
         "createdelight:corn_flour"
-    ]).id("culturaldelights:mixing/corn_dough")
-    create.splashing("culturaldelights:corn_dough", "createdelight:corn_flour")
-    .id("culturaldelights:splashing/corn_dough")
-    create.pressing(
+    )
+    kubejs
+        .shapeless("9x culturaldelights:corn_kernels", "corn_delight:corn_kernel_bag")
+        .id("createdelight:corn_kernels")
+    threshing(
+        e,
+        "culturaldelights:corn_cob",
         [
-            "corn_delight:tortilla_raw",
-            Item.of("corn_delight:tortilla_raw").withChance(0.5)
+            "4x culturaldelights:corn_kernels",
+            Item.of("4x culturaldelights:corn_kernels").withChance(0.5),
+            "createaddition:biomass"
         ],
-        "culturaldelights:corn_dough"
-    ).id("createdelight:pressing/tortilla_raw")
-    kubejs.shapeless(
-        "corn_delight:tortilla_raw",
-        "culturaldelights:corn_dough"
-    ).id("createdelight:crafting/tortilla_raw")
-    farmersdelight.cooking(
-        [
-            "corn_delight:cornbread",
-            "#forge:vegetables",
-            "#forge:sausage",
-            "#forge:vegetables/onion"
-        ], "corn_delight:cornbread_stuffing", 1.0, 200, "minecraft:bowl"
-    ).id("createdelight:cooking/cornbread_stuffing")
+        400
+    )
+    create
+        .milling(
+            ["2x createdelight:corn_flour", Item.of("2x createdelight:corn_flour").withChance(0.5)],
+            "culturaldelights:corn_kernels"
+        )
+        .id("createdelight:milling/corn_flour")
+    create
+        .mixing("culturaldelights:corn_dough", [Fluid.water(50), "createdelight:corn_flour"])
+        .id("culturaldelights:mixing/corn_dough")
+    create
+        .splashing("culturaldelights:corn_dough", "createdelight:corn_flour")
+        .id("culturaldelights:splashing/corn_dough")
+    create
+        .pressing(
+            ["corn_delight:tortilla_raw", Item.of("corn_delight:tortilla_raw").withChance(0.5)],
+            "culturaldelights:corn_dough"
+        )
+        .id("createdelight:pressing/tortilla_raw")
+    kubejs
+        .shapeless("corn_delight:tortilla_raw", "culturaldelights:corn_dough")
+        .id("createdelight:crafting/tortilla_raw")
+    farmersdelight
+        .cooking(
+            ["corn_delight:cornbread", "#forge:vegetables", "#forge:sausage", "#forge:vegetables/onion"],
+            "corn_delight:cornbread_stuffing",
+            1.0,
+            200,
+            "minecraft:bowl"
+        )
+        .id("createdelight:cooking/cornbread_stuffing")
 })
