@@ -16,7 +16,7 @@
 - `深渊遗物卷轴` 锁定模块化不死图腾核心与外壳，共 2 个模块。
 - `星界统御卷轴` 锁定复仇者徽章与王者之冠，共 2 个模块。
 - 九张卷轴分别消耗斯库拉、蜜蜂领域、末影龙/月球、火星、磁场/水星、金星、土卫二和终局的 Boss 战利品、洞穴遗物与魔法材料制作，不使用电路、钢板、氧气罐或 AE2 奇点等科技组件；卷轴通过 `schematics` 提供共享解锁键。
-- 九张卷轴配方由 `kubejs/server_scripts/Tetra/mmt_curios_scrolls.js` 统一注册并保留 `createdelight:mmt_curios_scrolls/*` 配方 ID；九种带 NBT 的卷轴同时显式加入 Tetra 创造标签页和 JEI 物品列表。
+- 九张卷轴配方由 `kubejs/server_scripts/mods/Tetra/mmt_curios_scrolls.js` 统一注册并保留 `createdelight:mmt_curios_scrolls/*` 配方 ID；九种带 NBT 的卷轴同时显式加入 Tetra 创造标签页和 JEI 物品列表。
 - 卷轴成本按阶段和解锁规模递增；不消耗蜜蜂精华等永久奖励、完整装备、Boss 召唤物或可孵化的唯一掉落，两侧重复槽只使用可重复获取的材料。
 - Black Knight Armor 的六种主题锭和终结龙锭都是悚怖钢二次处理材料，只用于悚怖钢阶段后的远古净化、深渊遗物与星界统御；火星阶段的重装守御改用 IAF 龙骨，不提前套入悚怖钢门槛。
 - 63 个图纸覆盖均使用 `tetra:locked` requirement 与 `replace: true`；中英文卷轴名称和锁定提示已经补齐。

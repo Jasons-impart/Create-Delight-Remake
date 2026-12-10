@@ -18,7 +18,7 @@
 
 ### 背景
 
-妖怪归家（`youkaishomecoming` 2.7.0）自带一套完整烹饪/饮品工作站与配方类型。整合包已通过 `kubejs/server_scripts/Youkai's Homecoming/` 做过一批兼容（移除冲突配方、`replaceInput` 换料、补充整合包材料链配方），但改动分散在 `recipe.js`、`sushi.js` 中，缺少与整合包其他食物工作站体系的对照台账。
+妖怪归家（`youkaishomecoming` 2.7.0）自带一套完整烹饪/饮品工作站与配方类型。整合包已通过 `kubejs/server_scripts/mods/Youkai's Homecoming/` 做过一批兼容（移除冲突配方、`replaceInput` 换料、补充整合包材料链配方），但改动分散在 `recipe.js`、`sushi.js` 中，缺少与整合包其他食物工作站体系的对照台账。
 
 妖怪归家原生配方类型分布（JAR 内 `data/youkaishomecoming/recipes/`）：
 
@@ -52,7 +52,7 @@
 
 ### 实施步骤（待展开）
 
-1. 按工作站分类导出妖怪归家原生配方与 `kubejs/server_scripts/Youkai's Homecoming/` 现有改动清单。
+1. 按工作站分类导出妖怪归家原生配方与 `kubejs/server_scripts/mods/Youkai's Homecoming/` 现有改动清单。
 2. 对照整合包其他食物工作站，标出重复产物、独占产物、材料替换遗漏和成本失衡项。
 3. 产出兼容对照表（可落在 `docs/` 或 dev-knowledge），并据此补/删/改配方。
 4. JEI 内逐工作站复核展示与实际制作路径。
@@ -71,10 +71,10 @@
 `createdelight:mechanic_grinding_wheel`（动力砂轮）是 MBD2 动能机器：
 
 - 定义：`ldlib/assets/mbd2/kinetic_machine/mechanic_grinding_wheel.km`、模型与贴图在 `ldlib/assets/mbd2/models|textures/`。
-- 逻辑：`kubejs/server_scripts/mbd2/mechanic_grinding_wheel.js`
+- 逻辑：`kubejs/server_scripts/machines/mbd2/events/mechanic_grinding_wheel.js`
   - tick：按转速间隔把 `item_input_slot` 中物品移出品质 NBT 后送入 `item_output_slot`（只去品质、保留普通物品、不产出生命质）。
   - 右键：对可损坏物品造成基于转速的耐久伤害，并推进 Tetra 磨砺（honing）。
-- 合成：`kubejs/server_scripts/Crate Delight/recipe.js`。
+- 合成：`kubejs/server_scripts/mods/Crate Delight/recipe.js`。
 - 玩家说明见 FTB Quests `Feast_Afoot.snbt`（“动力砂轮只负责自动移除品质并保留普通物品……”）。
 
 **现状问题**：机器目前无法正常运行（具体表现待复现：不 tick、不吞吐、trait 名对不上、转速判定异常等均有可能）。根因未定位。
@@ -152,7 +152,7 @@
 ### 当前实现
 
 - 名称由 `kubejs/assets/{namespace}/lang/zh_cn.json` 提供；`item.butchercraft.soap` 为“香皂”，`item.supplementaries.soap` 为“肥皂”。
-- 保留 `kubejs/server_scripts/Butchercraft/bug_fix.js` 中水桶 + 4 个灰 + 猪油 → 1 个 Supplementaries 肥皂的整合包配方。
+- 保留 `kubejs/server_scripts/mods/Butchercraft/bug_fix.js` 中水桶 + 4 个灰 + 猪油 → 1 个 Supplementaries 肥皂的整合包配方。
 - 保留 Butchercraft 的猪油 + 骨粉 + 花 → 1 个香皂配方，以及任务、订单掉落和成就各自的物品引用。
 
 ---

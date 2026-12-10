@@ -408,8 +408,8 @@ Apotheosis 7.4.8 的默认 `apotheosis:augmenting_table` 只消耗一个下界�
 - `kubejs/data/fallen_gems_affixes/affixes/**`：调整危险词缀、最低稀有度、类型和强度。
 - `kubejs/data/fallen_gems_affixes/socket_tiers/**`：调整分级插槽生成概率与催化强度。
 - `kubejs/data/fallen_gems_affixes/recipes/**`：重做传奇、符印、宝石匣和强化石板配方。
-- `kubejs/server_scripts/Improved Mobs/**`：统一接入 CDR 难度、保护期和精英怪奖励。
-- `kubejs/startup_scripts/custom/loot_data.js`：维护阶段与难度对应的额外掉落数据。
+- `kubejs/server_scripts/mods/Improved Mobs/**`：统一接入 CDR 难度、保护期和精英怪奖励。
+- `kubejs/startup_scripts/content/loot_data.js`：维护阶段与难度对应的额外掉落数据。
 
 不要直接替换 `data/forge/loot_modifiers/global_loot_modifiers.json` 的全部列表，否则可能误伤其他模组的全局战利品修改器。应覆盖附属已注册的各个具体修改器 ID，使其条件不可能满足，再由 CDR 自定义逻辑重新投放。
 

@@ -6,8 +6,8 @@
 
 当前整合包已经把 Quality Food 当成核心食物经济系统使用：
 
-- `kubejs/server_scripts/Quality Food/tags.js` 扩展了可带品质的作物、食材和方块。
-- `kubejs/server_scripts/Quality Food/absorber.js` 与 `kubejs/server_scripts/mbd2/life_matter_extractor.js` 把带品质物品回收为生命质。
+- `kubejs/server_scripts/mods/Quality Food/tags.js` 扩展了可带品质的作物、食材和方块。
+- `kubejs/server_scripts/mods/Quality Food/absorber.js` 与 `kubejs/server_scripts/machines/mbd2/events/life_matter_extractor.js` 把带品质物品回收为生命质。
 - `docs/plan/quality-harvest-life-matter-plan.md` 已经确立原则：品质自动化需要额外成本，不能通过普通静态配方直接输出带品质 NBT。
 - `CDC-mod-src` 通过 mixin 接入 Quality Food，主要围绕作物收获、物品配方传播、AE2 终端和订单系统。
 
@@ -389,8 +389,8 @@ QualityFoodFluids/
 
 ### M5：整合包接入
 
-- 先接葡萄汁链路，因为 `kubejs/server_scripts/Lets Do/bug_fix.js` 已经有清晰的葡萄汁 emptying/filling/mixing。
-- 再接冰淇淋和奶昔链路，因为 `kubejs/server_scripts/Custom/food/icecream.js` 已经统一封装 `make_ice_cream`。
+- 先接葡萄汁链路，因为 `kubejs/server_scripts/mods/Lets Do/bug_fix.js` 已经有清晰的葡萄汁 emptying/filling/mixing。
+- 再接冰淇淋和奶昔链路，因为 `kubejs/server_scripts/pack/food/icecream.js` 已经统一封装 `make_ice_cream`。
 - 最后接面糊、糖浆、奶油等更容易混配的批量食物流体。
 
 ## 验证清单

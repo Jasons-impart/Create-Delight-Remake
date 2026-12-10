@@ -1056,7 +1056,7 @@ class CompendiumGenerator:
                     "ribbon": color,
                     "glyphs": [3, 8, 1, 4],
                 },
-                "kubejs/server_scripts/Tetra/mmt_curios_scrolls.js",
+                "kubejs/server_scripts/mods/Tetra/mmt_curios_scrolls.js",
             )
         # Tetra's three treatises and nine expertise scrolls are assembled by
         # runtime loot code. Their advancement predicates expose the real key,
