@@ -15,7 +15,7 @@ NetworkEvents.dataReceived("openholo", e => {
     gui.onShow()
 })
 
-// 发送玩家是否按下了Alt键并显示状态文本提示，用于 批量套壳 server_scripts/Custom/encase.js
+// 发送玩家是否按下了Alt键并显示状态文本提示，用于 批量套壳 server_scripts/pack/encase.js
 let isAltDown = false
 let wasAltDown = false
 const Encasable = ['create:shaft', 'create:belt']
