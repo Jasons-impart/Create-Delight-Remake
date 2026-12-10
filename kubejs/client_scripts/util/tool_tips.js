@@ -1,7 +1,7 @@
 /**
- * 
- * @param { Internal.ItemTooltipEventJS } event 
- * @param { Internal.ItemStack_[] } items 
+ *
+ * @param { Internal.ItemTooltipEventJS } event
+ * @param { Internal.ItemStack_[] } items
  */
 function clearAddShiftTooltip(event, items) {
     items.forEach(item => {
@@ -18,9 +18,9 @@ function clearAddShiftTooltip(event, items) {
     })
 }
 /**
- * 
- * @param { Internal.ItemTooltipEventJS } event 
- * @param { Internal.ItemStack_[] } items 
+ *
+ * @param { Internal.ItemTooltipEventJS } event
+ * @param { Internal.ItemStack_[] } items
  */
 function addShiftTooltip(event, items) {
     items.forEach(item => {
@@ -35,9 +35,9 @@ function addShiftTooltip(event, items) {
     })
 }
 /**
- * 
- * @param { Internal.ItemTooltipEventJS } event 
- * @param { Internal.ItemStack_[] } items 
+ *
+ * @param { Internal.ItemTooltipEventJS } event
+ * @param { Internal.ItemStack_[] } items
  */
 function clearAddCtrlTooltip(event, items) {
     items.forEach(item => {
@@ -54,14 +54,14 @@ function clearAddCtrlTooltip(event, items) {
     })
 }
 /**
- * 
- * @param { Internal.ItemTooltipEventJS } event 
- * @param { Internal.ItemStack_[] } items 
+ *
+ * @param { Internal.ItemTooltipEventJS } event
+ * @param { Internal.ItemStack_[] } items
  */
 /**
- * 
- * @param { Internal.ItemTooltipEventJS } event 
- * @param { Internal.ItemStack_[] } items 
+ *
+ * @param { Internal.ItemTooltipEventJS } event
+ * @param { Internal.ItemStack_[] } items
  */
 function addCtrlTooltip(event, items) {
     items.forEach(item => {
@@ -96,19 +96,19 @@ function clearAddShiftCtrlTooltip(event, items) {
     })
 }
 /**
- * 
- * @param { Internal.ItemTooltipEventJS } event 
- * @param { Internal.ItemStack_[] } items 
+ *
+ * @param { Internal.ItemTooltipEventJS } event
+ * @param { Internal.ItemStack_[] } items
  */
 function addAir(event, items) {
     items.forEach(item => {
         event.addAdvanced(item, (item, advanced, text) => {
             let Air = item.nbt.Air
             let air = parseInt(Air)
-            if(isNaN(air)){
+            if (isNaN(air)) {
                 air = 0
             }
             text.add(Text.translate("tooltip.createdelight.air", air))
         })
-    });
+    })
 }

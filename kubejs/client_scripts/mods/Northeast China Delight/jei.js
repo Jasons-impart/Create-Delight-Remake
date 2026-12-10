@@ -29,9 +29,15 @@ ClientEvents.tick(e => {
     const recipeManager = global.CDClientJavaClasses.$JEIInternal.getJeiRuntime().getRecipeManager()
     const informationType = global.CDClientJavaClasses.$JEIRecipeTypes.INFORMATION
     const saltInfoText = String(Text.translate("jei.northeast_china_delight.info.salt").getString())
-    const saltInfoRecipes = recipeManager.createRecipeLookup(informationType).get()
-        .filter(recipe => recipe.getDescription().stream()
-            .anyMatch(line => String(line.getString()) === saltInfoText))
+    const saltInfoRecipes = recipeManager
+        .createRecipeLookup(informationType)
+        .get()
+        .filter(recipe =>
+            recipe
+                .getDescription()
+                .stream()
+                .anyMatch(line => String(line.getString()) === saltInfoText)
+        )
         .toList()
     recipeManager.hideRecipes(informationType, saltInfoRecipes)
 })

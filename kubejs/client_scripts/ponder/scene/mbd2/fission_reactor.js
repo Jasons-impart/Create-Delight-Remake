@@ -1,15 +1,15 @@
 Ponder.registry(event => {
-
-    event.create([
-        "createdelight:fission_fuel_assembly",
-        "createdelight:fission_reactor",
-        "createdelight:fission_reactor_controller"
-    ])
+    event
+        .create([
+            "createdelight:fission_fuel_assembly",
+            "createdelight:fission_reactor",
+            "createdelight:fission_reactor_controller"
+        ])
         .scene(
             "createdelight:fission_reactor",
             "裂变反应堆的搭建",
             "createdelight:ponder_fission_reactor",
-            
+
             (builder, util) => {
                 let scene = new global.CDClientJavaClasses.$CreateSceneBuilder(builder)
                 scene.showBasePlate()
@@ -30,19 +30,75 @@ Ponder.registry(event => {
                 scene.idle(40)
                 scene.rotateCameraY(-90)
                 scene.idle(40)
-                scene.text(40, "在这个多方块结构中, 所有的锻造钢机壳都可以被锻造钢输入/输出总线代替, 也可以替换成逻辑端口来进行控制", [2, 2.5, 6.5]).attachKeyFrame()
-                scene.world.replaceBlocks([2, 1, 6], Block.id("createdelight:forged_steel_export_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.WEST), true)
-                scene.world.replaceBlocks([2, 2, 6], Block.id("createdelight:forged_steel_export_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.WEST), true)
+                scene
+                    .text(
+                        40,
+                        "在这个多方块结构中, 所有的锻造钢机壳都可以被锻造钢输入/输出总线代替, 也可以替换成逻辑端口来进行控制",
+                        [2, 2.5, 6.5]
+                    )
+                    .attachKeyFrame()
+                scene.world.replaceBlocks(
+                    [2, 1, 6],
+                    Block.id("createdelight:forged_steel_export_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.WEST
+                    ),
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [2, 2, 6],
+                    Block.id("createdelight:forged_steel_export_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.WEST
+                    ),
+                    true
+                )
                 scene.idle(40)
                 scene.rotateCameraY(90)
-                scene.text(40, "在这个多方块结构中, 所有的锻造钢机壳都可以被锻造钢输入/输出总线代替, 也可以替换成逻辑端口来进行控制", [11, 2.5, 6.5])
-                scene.world.replaceBlocks([10, 1, 6], Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.EAST), true)
-                scene.world.replaceBlocks([10, 2, 6], Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.EAST), true)
+                scene.text(
+                    40,
+                    "在这个多方块结构中, 所有的锻造钢机壳都可以被锻造钢输入/输出总线代替, 也可以替换成逻辑端口来进行控制",
+                    [11, 2.5, 6.5]
+                )
+                scene.world.replaceBlocks(
+                    [10, 1, 6],
+                    Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.EAST
+                    ),
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [10, 2, 6],
+                    Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.EAST
+                    ),
+                    true
+                )
                 scene.idle(40)
                 scene.rotateCameraY(-180)
-                scene.text(40, "在这个多方块结构中, 所有的锻造钢机壳都可以被锻造钢输入/输出总线代替, 也可以替换成逻辑端口来进行控制", [6.5, 2.5, 11])
-                scene.world.replaceBlocks([6, 1, 10], Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.SOUTH), true)
-                scene.world.replaceBlocks([6, 2, 10], Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.SOUTH), true)
+                scene.text(
+                    40,
+                    "在这个多方块结构中, 所有的锻造钢机壳都可以被锻造钢输入/输出总线代替, 也可以替换成逻辑端口来进行控制",
+                    [6.5, 2.5, 11]
+                )
+                scene.world.replaceBlocks(
+                    [6, 1, 10],
+                    Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.SOUTH
+                    ),
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [6, 2, 10],
+                    Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.SOUTH
+                    ),
+                    true
+                )
                 scene.idle(40)
                 scene.rotateCameraY(90)
                 scene.overlay.showOutline("green", {}, [5, 3, 2, 7, 4, 2], 40)
@@ -50,15 +106,47 @@ Ponder.registry(event => {
                 scene.overlay.showOutline("green", {}, [10, 3, 5, 10, 4, 7], 40)
                 scene.overlay.showOutline("green", {}, [5, 3, 2, 7, 4, 2], 40)
                 scene.text(40, "这些核反应堆玻璃也可以替换成核反应堆砖块", [2, 3.5, 6.5]).attachKeyFrame()
-                scene.world.replaceBlocks([5, 3, 2, 7, 4, 2], Block.id("create_new_age:reactor_casing").blockState, true)
-                scene.world.replaceBlocks([2, 3, 5, 2, 4, 7], Block.id("create_new_age:reactor_casing").blockState, true)
-                scene.world.replaceBlocks([10, 3, 5, 10, 4, 7], Block.id("create_new_age:reactor_casing").blockState, true)
-                scene.world.replaceBlocks([5, 3, 10, 7, 4, 10], Block.id("create_new_age:reactor_casing").blockState, true)
+                scene.world.replaceBlocks(
+                    [5, 3, 2, 7, 4, 2],
+                    Block.id("create_new_age:reactor_casing").blockState,
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [2, 3, 5, 2, 4, 7],
+                    Block.id("create_new_age:reactor_casing").blockState,
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [10, 3, 5, 10, 4, 7],
+                    Block.id("create_new_age:reactor_casing").blockState,
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [5, 3, 10, 7, 4, 10],
+                    Block.id("create_new_age:reactor_casing").blockState,
+                    true
+                )
                 scene.idle(40)
-                scene.world.replaceBlocks([5, 3, 2, 7, 4, 2], Block.id("create_new_age:reactor_glass").blockState, false)
-                scene.world.replaceBlocks([2, 3, 5, 2, 4, 7], Block.id("create_new_age:reactor_glass").blockState, false)
-                scene.world.replaceBlocks([10, 3, 5, 10, 4, 7], Block.id("create_new_age:reactor_glass").blockState, false)
-                scene.world.replaceBlocks([5, 3, 10, 7, 4, 10], Block.id("create_new_age:reactor_glass").blockState, false)
+                scene.world.replaceBlocks(
+                    [5, 3, 2, 7, 4, 2],
+                    Block.id("create_new_age:reactor_glass").blockState,
+                    false
+                )
+                scene.world.replaceBlocks(
+                    [2, 3, 5, 2, 4, 7],
+                    Block.id("create_new_age:reactor_glass").blockState,
+                    false
+                )
+                scene.world.replaceBlocks(
+                    [10, 3, 5, 10, 4, 7],
+                    Block.id("create_new_age:reactor_glass").blockState,
+                    false
+                )
+                scene.world.replaceBlocks(
+                    [5, 3, 10, 7, 4, 10],
+                    Block.id("create_new_age:reactor_glass").blockState,
+                    false
+                )
                 scene.idle(40)
                 scene.world.hideSection([2, 2, 3, 2, 5, 9], Direction.WEST)
                 scene.world.hideSection([3, 3, 4, 3, 5, 4], Direction.WEST)
@@ -88,12 +176,26 @@ Ponder.registry(event => {
                     for (let x = 3; x < 10; x++) {
                         for (let y = 3; y < 10; y++) {
                             let excludedPos = [
-                                [6, 6], [3, 3], [3, 4], [4, 3],
-                                [3, 8], [3, 9], [4, 9], [8, 3],
-                                [9, 3], [9, 4], [9, 9], [8, 9], [9, 8]
+                                [6, 6],
+                                [3, 3],
+                                [3, 4],
+                                [4, 3],
+                                [3, 8],
+                                [3, 9],
+                                [4, 9],
+                                [8, 3],
+                                [9, 3],
+                                [9, 4],
+                                [9, 9],
+                                [8, 9],
+                                [9, 8]
                             ]
                             if (!excludedPos.some(pos => pos[0] == x && pos[1] == y)) {
-                                scene.world.setBlocks([x, z, y], Block.id("createdelight:fission_fuel_assembly").blockState, true)
+                                scene.world.setBlocks(
+                                    [x, z, y],
+                                    Block.id("createdelight:fission_fuel_assembly").blockState,
+                                    true
+                                )
                                 scene.idle(1)
                             }
                         }
@@ -131,11 +233,17 @@ Ponder.registry(event => {
                 // })
                 scene.effects.emitParticles(
                     [6, 3, 6],
-                    scene.effects.simpleParticleEmitter(global.CDClientJavaClasses.$ACParticleRegistry.MUSHROOM_CLOUD.get(), [0, 0, 0]), 1, 1
+                    scene.effects.simpleParticleEmitter(
+                        global.CDClientJavaClasses.$ACParticleRegistry.MUSHROOM_CLOUD.get(),
+                        [0, 0, 0]
+                    ),
+                    1,
+                    1
                 )
                 scene.idle(10)
                 scene.world.replaceBlocks([0, 1, 0, 13, 10, 13], Block.id("minecraft:air").blockState, true)
                 scene.idleSeconds(6)
                 scene.markAsFinished()
-            })
+            }
+        )
 })

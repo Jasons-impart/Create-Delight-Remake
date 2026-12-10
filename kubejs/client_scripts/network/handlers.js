@@ -1,4 +1,3 @@
-
 NetworkEvents.dataReceived("kubejs_player_playsound", e => {
     e.player.playSound(e.data.get("soundEvent").getAsString())
 })
@@ -18,8 +17,8 @@ NetworkEvents.dataReceived("openholo", e => {
 // 发送玩家是否按下了Alt键并显示状态文本提示，用于 批量套壳 server_scripts/pack/encase.js
 let isAltDown = false
 let wasAltDown = false
-const Encasable = ['create:shaft', 'create:belt']
-const Uncasingable = ["create:brass_encased_shaft", "create:andesite_encased_shaft", 'create:shaft', 'create:belt']
+const Encasable = ["create:shaft", "create:belt"]
+const Uncasingable = ["create:brass_encased_shaft", "create:andesite_encased_shaft", "create:shaft", "create:belt"]
 const beltCasing = ["create:brass_casing", "create:andesite_casing"]
 PlayerEvents.tick(event => {
     isAltDown = Client.isAltDown()
@@ -28,7 +27,9 @@ PlayerEvents.tick(event => {
         wasAltDown = isAltDown
     }
 
-    if (event.level.time % 10 != 0) { return }
+    if (event.level.time % 10 != 0) {
+        return
+    }
     let viewBlock = event.player.rayTrace(event.player.getAttributeValue("forge:block_reach") + 1, true).block
     let Item = event.player.mainHandItem
     let isCasing = false

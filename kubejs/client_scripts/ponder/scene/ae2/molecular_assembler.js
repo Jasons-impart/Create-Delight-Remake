@@ -1,12 +1,11 @@
 Ponder.registry(event => {
-    event.create(["ae2:molecular_assembler"])
-    .scene(
+    event.create(["ae2:molecular_assembler"]).scene(
         "createdelight:molecular_assembler",
         "分子装配室的使用",
-        "createdelight:ponder_molecular_assembler", 
-        
-            (builder, util) => {
-                let scene = new global.CDClientJavaClasses.$CreateSceneBuilder(builder)
+        "createdelight:ponder_molecular_assembler",
+
+        (builder, util) => {
+            let scene = new global.CDClientJavaClasses.$CreateSceneBuilder(builder)
             scene.showBasePlate()
             scene.idle(20)
             scene.world.showSection([0, 1, 0, 3, 1, 0], Direction.DOWN)
@@ -24,7 +23,6 @@ Ponder.registry(event => {
             scene.world.showSection([0, 1, 1, 1, 2, 2], Direction.DOWN)
             scene.text(60, "所以你可以搭建出类似这样的结构")
             scene.idle(80)
-
         }
     )
 })

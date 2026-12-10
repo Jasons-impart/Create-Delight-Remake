@@ -1,5 +1,6 @@
 Ponder.registry(event => {
-    event.create("ae2:controller")
+    event
+        .create("ae2:controller")
         .scene(
             "createdelight:me_controller",
             "ME控制器的摆放方式……",
@@ -13,7 +14,7 @@ Ponder.registry(event => {
                 scene.idle(20)
                 scene.text(40, "这是一个控制器……")
                 scene.idle(60)
-                scene.text(60, "控制器需要接入能源才能工作，使用其他mod的能源也可", [ 0.5, 1.5, 1.5]).attachKeyFrame()
+                scene.text(60, "控制器需要接入能源才能工作，使用其他mod的能源也可", [0.5, 1.5, 1.5]).attachKeyFrame()
                 scene.overlay.showOutline("green", {}, [0, 1, 1], 60)
                 scene.idle(80)
                 for (let index = 0; index < 6; index++) {
@@ -44,5 +45,6 @@ Ponder.registry(event => {
                 scene.idle(20)
                 scene.text(60, "控制器也不能摆成十字的状态").attachKeyFrame()
                 scene.idle(80)
-            })
+            }
+        )
 })

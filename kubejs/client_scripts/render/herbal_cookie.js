@@ -35,33 +35,26 @@ const HERBAL_COOKIE_VANILLA_EFFECTS = {
 }
 
 function getHerbalCookieEffectId(stack) {
-    if (!stack.nbt)
-        return ""
+    if (!stack.nbt) return ""
 
     try {
         let effects = stack.nbt.getList("Effects", 10)
         if (effects && !effects.isEmpty()) {
             let effect = effects.getCompound(0)
             let effectId = effect.getString("forge:effect_id")
-            if (effectId)
-                return effectId
+            if (effectId) return effectId
 
             effectId = effect.get("forge:effect_id")
-            if (effectId)
-                return String(effectId).replace(/^"|"$/g, "")
+            if (effectId) return String(effectId).replace(/^"|"$/g, "")
 
             let vanillaEffectId = effect.getInt("EffectId")
-            if (HERBAL_COOKIE_VANILLA_EFFECTS[vanillaEffectId])
-                return HERBAL_COOKIE_VANILLA_EFFECTS[vanillaEffectId]
+            if (HERBAL_COOKIE_VANILLA_EFFECTS[vanillaEffectId]) return HERBAL_COOKIE_VANILLA_EFFECTS[vanillaEffectId]
         }
-    } catch (err) {
-    }
+    } catch (err) {}
 
     let match = String(stack.nbt).match(/"forge:effect_id"\s*:\s*"([^"]+)"/)
-    if (!match)
-        match = String(stack.nbt).match(/forge:effect_id\s*:\s*"([^"]+)"/)
-    if (match)
-        return match[1]
+    if (!match) match = String(stack.nbt).match(/forge:effect_id\s*:\s*"([^"]+)"/)
+    if (match) return match[1]
 
     match = String(stack.nbt).match(/EffectId\s*:\s*(\d+)/)
     return match && HERBAL_COOKIE_VANILLA_EFFECTS[match[1]] ? HERBAL_COOKIE_VANILLA_EFFECTS[match[1]] : ""
@@ -69,14 +62,10 @@ function getHerbalCookieEffectId(stack) {
 
 function renderHerbalCookieEffect(c) {
     let effectId = getHerbalCookieEffectId(c.itemStack)
-    if (!effectId || effectId.indexOf(":") == -1)
-        return
+    if (!effectId || effectId.indexOf(":") == -1) return
 
     let name = effectId.split(":")
-    let icon = new global.CDClientJavaClasses.$ResourceLocation(
-        name[0],
-        `textures/mob_effect/${name[1]}.png`
-    )
+    let icon = new global.CDClientJavaClasses.$ResourceLocation(name[0], `textures/mob_effect/${name[1]}.png`)
 
     c.pushPose()
     c.translate(c.xOffset + 7, c.yOffset + 7, 200)
