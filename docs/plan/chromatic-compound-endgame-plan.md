@@ -132,7 +132,7 @@ Northstar 与 Cataclysm 的星球 Boss 构成纵向推进链。纵向 Boss 只�
 
 **独立用途**：效果可以按风味轮转，或根据环境温度、生物群系与食用时段产生不同增益。
 
-实际风味从现有冰淇淋体系人工选取。`kubejs/server_scripts/Custom/food/icecream.js` 维护的成体系路线可作为首版清单基础，新增联动模组不自动扩大仪式规模。
+实际风味从现有冰淇淋体系人工选取。`kubejs/server_scripts/pack/food/icecream.js` 维护的成体系路线可作为首版清单基础，新增联动模组不自动扩大仪式规模。
 
 #### 怪异肉团
 
@@ -205,7 +205,7 @@ Boss 战利品、任务物品、不可再生材料和具有独立进度价值的
 
 **首次制作候选**：在料理台或专用摆盘结构中，以米饭为核心、海苔为边界，按海域、鱼类或食材类别摆放代表性寿司，最后加入食物线催化物完成。后续生产改为大型动力合成。
 
-`kubejs/server_scripts/Custom/food/roll.js` 的基础寿司路线可作为首版代表性清单来源。
+`kubejs/server_scripts/pack/food/roll.js` 的基础寿司路线可作为首版代表性清单来源。
 
 **独立用途**：食用后从人工维护的生态状态中抽取结果，例如共生、捕食、深海、河豚、腐食或生态崩溃。效果池排除瞬时效果、系统隐藏效果和容易导致死亡循环的组合。
 
@@ -215,7 +215,7 @@ Boss 战利品、任务物品、不可再生材料和具有独立进度价值的
 
 **首次制作候选**：使用曲奇块搭建不可能阶梯，玩家按指定顺序交互，使阶梯在两侧循环重构；完成后产出彭罗斯曲奇并解锁自动化配方。普通全品类动力合成可以作为实现成本较低的备用方案。
 
-实际曲奇清单由 `kubejs/server_scripts/Custom/food/cookie.js` 和专用标签人工维护。
+实际曲奇清单由 `kubejs/server_scripts/pack/food/cookie.js` 和专用标签人工维护。
 
 **独立用途**：对玩家当前具有持续时间的效果逐个判定：
 
@@ -605,7 +605,7 @@ Vintage Improvements 已提供暗影钢杆、线、弹簧和板，可作为统�
 - 本地 Create 6.0.8 JAR 仍包含 `ChromaticCompoundItem`、`RefinedRadianceItem` 和 `ShadowSteelItem`。
 - Create 仍保留异彩化合物吸收光源转化为光辉石、坠入世界底部以下转化为暗影钢的逻辑。
 - `defaultconfigs/create-server.toml` 当前启用两种转化，光辉石吸光数量为 10。
-- `kubejs/server_scripts/AE2/infinity_cell.js` 使用 `loops(4096)` 表达无限元件的长期序列组装。
+- `kubejs/server_scripts/mods/AE2/infinity_cell.js` 使用 `loops(4096)` 表达无限元件的长期序列组装。
 - `Super_Multiblock.snbt` 已引导合金电炉、大型离心机、裂变反应堆、离心机转子和应力输入总线。
 - `alloy_electric_furnace.js` 已有实际 FE 合金与粉末烧锭配方，`centrifugation.js` 已将离心工艺接入大小离心机配方类型。
 - `mbd2/reactor.js` 已实现裂变反应堆的流体、能量、冷却与异常状态控制，可作为阵列持续供能语义的现有参照。
@@ -614,11 +614,11 @@ Vintage Improvements 已提供暗影钢杆、线、弹簧和板，可作为统�
 
 ## 相关内容
 
-- 冰淇淋体系：`kubejs/server_scripts/Custom/food/icecream.js`
-- 曲奇与曲奇面团：`kubejs/server_scripts/Custom/food/cookie.js`
-- 寿司与卷物：`kubejs/server_scripts/Custom/food/roll.js`
-- 奶酪兼容与切割：`kubejs/server_scripts/Casualness Delight/cheese.js`
-- 无限元件：`kubejs/server_scripts/AE2/infinity_cell.js`
+- 冰淇淋体系：`kubejs/server_scripts/pack/food/icecream.js`
+- 曲奇与曲奇面团：`kubejs/server_scripts/pack/food/cookie.js`
+- 寿司与卷物：`kubejs/server_scripts/pack/food/roll.js`
+- 奶酪兼容与切割：`kubejs/server_scripts/mods/Casualness Delight/cheese.js`
+- 无限元件：`kubejs/server_scripts/mods/AE2/infinity_cell.js`
 - Create 光暗配置：`defaultconfigs/create-server.toml`
 - 生命质与品质收割：`docs/plan/quality-harvest-life-matter-plan.md`
 - Apotheosis 与 Fallen 分工：`docs/plan/apotheosis-fallen-gems-affixes-integration-plan.md`
@@ -627,6 +627,6 @@ Vintage Improvements 已提供暗影钢杆、线、弹簧和板，可作为统�
 - 全部任务章节：`config/ftbquests/quests/chapters/`
 - 超级多方块任务：`config/ftbquests/quests/chapters/Super_Multiblock.snbt`
 - 统一加工多方块规划：`docs/plan/create-processing-multiblock-plan.md`
-- 合金电炉配方：`kubejs/server_scripts/mbd2_recipes/alloy_electric_furnace.js`
-- 离心配方与动力校验：`kubejs/server_scripts/mbd2_recipes/centrifugation.js`、`kubejs/server_scripts/mbd2/centrifugation.js`
-- 裂变反应堆运行逻辑：`kubejs/server_scripts/mbd2/reactor.js`
+- 合金电炉配方：`kubejs/server_scripts/machines/mbd2/recipes/alloy_electric_furnace.js`
+- 离心配方与动力校验：`kubejs/server_scripts/machines/mbd2/recipes/centrifugation.js`、`kubejs/server_scripts/machines/mbd2/events/centrifugation.js`
+- 裂变反应堆运行逻辑：`kubejs/server_scripts/machines/mbd2/events/reactor.js`

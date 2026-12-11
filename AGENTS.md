@@ -33,7 +33,7 @@ CD-master-dev/
 
 | Task | Location | Notes |
 |------|----------|-------|
-| Modify recipes | `kubejs/server_scripts/{Mod}/` | 90+ mod folders, `/kubejs reload` |
+| Modify recipes | `kubejs/server_scripts/mods/{Mod}/` | 90+ mod folders, `/kubejs reload` |
 | Register items/fluids | `kubejs/startup_scripts/` | Requires game restart |
 | Custom textures/models | `kubejs/assets/createdelight/` | Resource pack overlay |
 | Custom lang/translations | `kubejs/assets/{namespace}/lang/zh_cn.json` | biome key: `biome.{namespace}.xxx` |

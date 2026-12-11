@@ -1,0 +1,1 @@
+FTBQuestsEvents.completed(e => {})

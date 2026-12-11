@@ -1,0 +1,76 @@
+ServerEvents.recipes(e => {
+    const { create, createmetallurgy, createaddition, kubejs } = e.recipes
+
+    e.remove({ output: "#vintageimprovements:small_springs" })
+    remove_recipes_id(e, [
+        "vintageimprovements:craft/grinder_belt",
+        "vintageimprovements:craft/belt_grinder",
+        "vintageimprovements:pressurizing/sulfur_trioxide",
+        "vintageimprovements:rolling/netherite_rod",
+        "vintageimprovements:rolling/netherite_plate",
+        "vintageimprovements:rolling/nethersteel_rod",
+        "vintageimprovements:rolling/nethersteel_plate",
+        "vintageimprovements:rolling/andesite_plate",
+        "vintageimprovements:crushing/scoria",
+        "vintageimprovements:crushing/basalt",
+        "vintageimprovements:pressurizing/sulfur_dioxide",
+        "vintageimprovements:craft/spring_coiling_machine",
+        "vintageimprovements:grinder_polishing/rose_quartz",
+        "vintageimprovements:sequenced_assembly/recipe_card",
+        "vintageimprovements:pressurizing/sulfur_trioxide_alt"
+    ])
+    createmetallurgy
+        .grinding(
+            ["2x create:polished_rose_quartz", Item.of("create:polished_rose_quartz").withChance(0.5)],
+            "create:rose_quartz"
+        )
+        .id("createdelight:grinder_polishing/rose_quartz")
+    // e.recipes.vintageimprovements.polishing(
+    //     [
+    //         '2x createutilities:polished_amethyst',
+    //         Item.of('createutilities:polished_amethyst').withChance(0.5)
+    //     ],
+    //     'minecraft:amethyst_shard',
+    //     100, 1, true
+    // ).id("createdelight:sandpaper_polishing/polished_amethyst")
+    createmetallurgy
+        .grinding(
+            ["2x createutilities:polished_amethyst", Item.of("createutilities:polished_amethyst").withChance(0.5)],
+            "minecraft:amethyst_shard"
+        )
+        .id("createdelight:sandpaper_polishing/polished_amethyst")
+    {
+        let iner = "vintageimprovements:incomplete_recipe_card"
+        create
+            .sequenced_assembly("vintageimprovements:recipe_card", "create:brass_sheet", [
+                create.deploying(iner, [iner, "minecraft:redstone"]),
+                create.pressing(iner, iner),
+                createmetallurgy.grinding(iner, iner)
+            ])
+            .loops(3)
+            .transitionalItem(iner)
+            .id("createdelight:sequenced_assembly/recipe_card")
+    }
+    // 下界合金相关配方调整，以避免与熔融搭配后无限增产
+    createaddition
+        .rolling("minecraft:netherite_ingot", "2x vintageimprovements:netherite_rod")
+        .id("createdelight:rolling/netherite_ingot")
+    createaddition
+        .rolling("vintageimprovements:netherite_sheet", "2x vintageimprovements:netherite_wire")
+        .id("createdelight:rolling/netherite_sheet")
+
+    e.replaceInput(
+        { mod: "vintageimprovements" },
+        "vintageimprovements:iron_spring",
+        "#forge:spring/between_500_2_1000"
+    )
+
+    kubejs
+        .shaped("vintageimprovements:spring_coiling_machine", ["CA ", "ABD", "CA "], {
+            A: "create:iron_sheet",
+            B: "vintageimprovements:spring_coiling_machine_wheel",
+            C: "create:andesite_casing",
+            D: "createaddition:iron_rod"
+        })
+        .id("createdelight:craft/spring_coiling_machine")
+})

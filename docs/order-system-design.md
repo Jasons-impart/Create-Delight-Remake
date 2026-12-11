@@ -91,7 +91,7 @@
 
 ## 主要实现位置
 
-- KubeJS：`kubejs/startup_scripts/custom/order/`、`kubejs/server_scripts/Custom/order/`、`kubejs/server_scripts/mbd2/`。
+- KubeJS：`kubejs/startup_scripts/content/order/`、`kubejs/server_scripts/pack/order/`、`kubejs/server_scripts/machines/mbd2/events/`。
 - 数据：`kubejs/data/createdelightcore/createdelightcore_order/`。
 - CDC：`CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/order/{board,data,supply}/`。
 - 任务：`config/ftbquests/quests/chapters/Economic_Playground.snbt`。

@@ -1,11 +1,12 @@
 Ponder.registry(event => {
-    event.create(["ae2:crafting_unit"])
+    event
+        .create(["ae2:crafting_unit"])
         .scene(
             "createdelight:crafting_processing_unit",
             "CPU的搭建",
             "createdelight:ponder_crafting_processing_unit",
-        (builder, util) => {
-            let scene = new global.CDClientJavaClasses.$CreateSceneBuilder(builder)
+            (builder, util) => {
+                let scene = new global.CDClientJavaClasses.$CreateSceneBuilder(builder)
                 scene.world.showSection([0, 0, 0, 8, 0, 8], Direction.DOWN)
                 scene.idle(20)
                 scene.text(40, "CPU的搭建有一定的规则……")
@@ -38,5 +39,6 @@ Ponder.registry(event => {
                 scene.overlay.showOutline("green", {}, [4, 1, 6, 5, 2, 7], 40)
                 scene.text(60, "其余部分则可使用合成单元，合成监控室，合成存储器，并行处理单元代替", [5, 3, 7])
                 scene.idle(80)
-            })
+            }
+        )
 })

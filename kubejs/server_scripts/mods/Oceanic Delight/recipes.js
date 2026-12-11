@@ -1,0 +1,42 @@
+ServerEvents.recipes(e => {
+    const { create } = e.recipes
+    remove_recipes_id(e, [
+        "oceanic_delight:egg_roll",
+        "oceanic_delight:fried_shrimp",
+        "tetracelium:shrimp_cutting",
+        "oceanic_delight:shrimp_cutting",
+        "oceanic_delight:fish_egg_roll",
+        "oceanic_delight:fish_egg_roll_slice",
+        "oceanic_delight:shrimp_roll",
+        "oceanic_delight:sea_pickle_roll"
+    ])
+    e.replaceInput({ id: "oceanic_delight:fish_egg_noodle_soup" }, "#forge:pasta", "createdelight:vermicelli")
+    // 鱿鱼须相关
+    cutting(e, "oceanic_delight:squid_tentacles", "3x createdelight:raw_calamari")
+    cutting(e, "oceanic_delight:glow_squid_tentacles", "3x createdelight:raw_calamari")
+
+    //Oceanic delight
+    e.replaceInput({}, "oceanic_delight:shrimp", "oceanic_delight:shrimp_slices")
+    e.replaceInput({ id: "crabbersdelight:sea_pickle_juice" }, "minecraft:sea_pickle", "#forge:sea_pickles")
+    cutting(e, "crabbersdelight:cooked_shrimp", "oceanic_delight:shrimp_slices")
+    // 虾仁薯片
+    create
+        .mixing("oceanic_delight:shrimp_chips", ["#crabbersdelight:shrimps", "casualness_delight:potato_chip"])
+        .heated()
+        .id("createdelight:shrimp_chips")
+    // 炸虾仁系列
+    create
+        .mixing("createdelightcore:unfried_shrimp", [
+            "oceanic_delight:shrimp_slices",
+            "bakeries:flour",
+            FluidIngredients("forge:egg_yolk", 100)
+        ])
+        .id("createdelightcore:unfried_shrimp")
+    // 鲑鱼搅拌得到鲑鱼籽
+    create.mixing("oceanic_delight:salmon_eggs", "minecraft:salmon").id("createdelight:mixing/salmon_eggs")
+})
+
+ServerEvents.tags("item", e => {
+    e.remove("forge:raw_fishes", ["crabbersdelight:pufferfish_slice"])
+    e.removeAllTagsFrom("oceanic_delight:shrimp")
+})

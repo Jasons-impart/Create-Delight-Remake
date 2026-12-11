@@ -1,5 +1,5 @@
 /**
- * 
+ *
  * @param {Internal.Player} player
  * @returns {Internal.List<Internal.IEnergyStorage>}
  */

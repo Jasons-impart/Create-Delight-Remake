@@ -66,7 +66,7 @@
 
 #### 启动时报错KubeJS alexscaves
 
-偶发错误，制作组无法复现。  解决方案：找到 游戏根目录下startup_scripts/custom/register_metal_dust.js这个文件，删除下图红框部分
+偶发错误，制作组无法复现。  解决方案：找到 游戏根目录下startup_scripts/content/register_metal_dust.js这个文件，删除下图红框部分
 
 ![截图 011：启动时报错KubeJS alexscaves](https://img.jsi-team.com/cdr/docs/faq/pre-game/011.jpeg)
 

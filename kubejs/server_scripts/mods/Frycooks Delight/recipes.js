@@ -1,0 +1,43 @@
+ServerEvents.recipes(e => {
+    const { create } = e.recipes
+    remove_recipes_type(e, ["frycooks_delight:frying"])
+    remove_recipes_id(e, [
+        "farmersdelight:cooking/canola_oil",
+        "frycooks_delight:canola_crate",
+        "frycooks_delight:canola",
+        "frycooks_delight:lard",
+        "frycooks_delight:lard_block"
+    ])
+    package_item(e, "frycooks_delight:canola", "frycooks_delight:canola_crate", 9)
+    e.replaceInput(
+        { id: "culturaldelights:smelting/smoked_tomato" },
+        "farmersdelight:tomato",
+        "some_assembly_required:tomato_slices"
+    )
+    create
+        .compacting(Fluid.of("createdieselgenerators:plant_oil", 500), "2x frycooks_delight:canola_seeds")
+        .id("createdelight:compacting/plant_oil_from_canola_seeds")
+    create
+        .compacting(Fluid.of("createdieselgenerators:plant_oil", 500), "2x vintagedelight:roasted_peanut")
+        .id("createdelight:compacting/plant_oil_from_peanut")
+    threshing(e, "frycooks_delight:canola", [
+        "2x frycooks_delight:canola_seeds",
+        Item.of("2x frycooks_delight:canola_seeds").withChance(0.5),
+        "createaddition:biomass"
+    ])
+    // 生炸鸡腿，生炸土豆
+    create
+        .mixing("createdelightcore:unfried_potato", [
+            "minecraft:potato",
+            "bakeries:flour",
+            Fluid.of("minecraft:water", 50)
+        ])
+        .id("createdelight:mixing/unfried_potato")
+    create
+        .mixing("createdelightcore:unfried_chicken_leg", [
+            "butchercraft:chicken_leg",
+            "bakeries:flour",
+            Fluid.of("minecraft:water", 50)
+        ])
+        .id("createdelight:mixing/unfried_chicken_leg")
+})

@@ -1,1 +1,0 @@
-global.difficultyCache = 0
