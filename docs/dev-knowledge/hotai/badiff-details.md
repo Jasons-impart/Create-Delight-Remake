@@ -21,7 +21,7 @@
 | TACZ-addon | `taczaddon-1.20.1-1.1.8-hotfix2-for-new-soph.jar` | 1/1 可应用：`ShoulderSurfingCompatInner`。 | 已按 Shoulder Surfing 5.0.7 API 重建，已完成开镜回归。 |
 | Neapolitan | `neapolitan-1.20.1-5.1.0.jar` | 1/1 可应用：`Neapolitan`。 | 当前可生效。 |
 | Better Compatibility Checker | `BetterCompatibilityChecker-3.0.1-build.58+mc1.20.jar` | 1/1 可应用：`ServerStatusPingerMixin`。 | 当前可生效。 |
-| IAF Dragon Fix | `iafdragonfix-2.0.0.jar` | `DragonDenPiece.class` 已由 HotAI 转存为运行时 `.badiff`，启动日志记录 `Patched class`。 | 当前 JAR 已完成首次转换启动；配套禁止群系标签由 KubeJS 数据包提供，badiff 第二次启动重放仍待确认。 |
+| IAF Dragon Fix | `iafdragonfix-2.0.0.jar` | `DragonDenPiece.class` 已由 Hotai 转存为运行时 `.badiff`，启动日志记录 `Patched class`。 | 当前 JAR 已完成首次转换启动；配套禁止群系标签由 KubeJS 数据包提供，badiff 第二次启动重放仍待确认。 |
 | Quality Food | `quality_food-1.20.1-2.3.3-all.jar` | 1/1 目标 class 命中：`BlockMixin`。 | 当前 JAR 可匹配。 |
 | Create New Age | `create-new-age-1.2.0+forge-mc1.20.1.jar` | 1/1 可应用：旧 `org/antarcticgardens/newage/CreateNewAgePonders` 补丁已替换为当前路径 `org/antarcticgardens/cna/content/ponders/CNAPonders`。 | 当前可生效；补丁继续实现提交 `e11d47f206c1e9cb28bdf506698c824586f9b00c`（`删除cna中无用的ponder (#649)`）的意图，移除 heating、heater、reactor、wires 场景与对应标签。 |
 
@@ -30,7 +30,7 @@
 <!-- HOTAI_STATUS:BEGIN -->
 > 本区块由 `scripts/update-hotai-docs.ps1` 生成。修改 `hotai/**/*.badiff` 后运行该脚本；人工解释写在区块外。
 
-当前扫描到 56 个 `.badiff`；静态 JAR 命中 52 个，静态未命中但已由当前启动日志确认动态创建 3 个，尚未由当前启动日志确认 1 个。
+当前扫描到 57 个 `.badiff`；静态 JAR 命中 53 个，静态未命中但已由当前启动日志确认动态创建 0 个，尚未由当前启动日志确认 4 个。
 
 | 模组/领域 | 补丁文件 | 目标 class | 静态 JAR / 运行时状态 |
 |---|---|---|---|
@@ -49,8 +49,8 @@
 | Unknown | `hotai/com/lowdragmc/mbd2/api/recipe/RecipeLogic.badiff` | `com/lowdragmc/mbd2/api/recipe/RecipeLogic` | 静态命中 `multiblocked2-1.20.1-1.0.38.a.jar` |
 | TACZ-addon | `hotai/com/mafuyu404/taczaddon/compat/ShoulderSurfingCompatInner.badiff` | `com/mafuyu404/taczaddon/compat/ShoulderSurfingCompatInner` | 静态命中 `taczaddon.jar` |
 | Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/ConnectorType.badiff` | `com/mrh0/createaddition/blocks/connector/ConnectorType` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
-| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock` | 运行时已确认动态创建（静态 JAR 无此 class） |
-| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity` | 运行时已确认动态创建（静态 JAR 无此 class） |
+| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
+| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
 | Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity$1.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity$1` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
 | Create Addition | `hotai/com/mrh0/createaddition/energy/IWireNode.badiff` | `com/mrh0/createaddition/energy/IWireNode` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
 | Create Addition | `hotai/com/mrh0/createaddition/energy/network/EnergyNetwork.badiff` | `com/mrh0/createaddition/energy/network/EnergyNetwork` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
@@ -82,9 +82,10 @@
 | Create Delight Core | `hotai/io/github/jasonsimpart/createdelightcore/CDConfig.badiff` | `io/github/jasonsimpart/createdelightcore/CDConfig` | 静态命中 `Create-Delight-Core-1.20.1-dev.jar` |
 | Create Delight Core | `hotai/io/github/jasonsimpart/createdelightcore/compat/createenchantmentindustry/TetraScrollPrinterCompat$TetraScrollPrintingBehaviour.badiff` | `io/github/jasonsimpart/createdelightcore/compat/createenchantmentindustry/TetraScrollPrinterCompat$TetraScrollPrintingBehaviour` | 静态命中 `Create-Delight-Core-1.20.1-dev.jar` |
 | Create Delight Core | `hotai/io/github/jasonsimpart/createdelightcore/mixin/create/BasinRecipeMixin.badiff` | `io/github/jasonsimpart/createdelightcore/mixin/create/BasinRecipeMixin` | 静态命中 `Create-Delight-Core-1.20.1-dev.jar` |
+| Create Delight Core | `hotai/io/github/jasonsimpart/createdelightcore/mixin/Minecraft/OEITagMirrorMixin.badiff` | `io/github/jasonsimpart/createdelightcore/mixin/Minecraft/OEITagMirrorMixin` | 静态命中 `Create-Delight-Core-1.20.1-dev.jar` |
 | Create Delight Core | `hotai/io/github/jasonsimpart/createdelightcore/mixin/quality_food/QualityFoodMixin.badiff` | `io/github/jasonsimpart/createdelightcore/mixin/quality_food/QualityFoodMixin` | 静态命中 `Create-Delight-Core-1.20.1-dev.jar` |
 | Create Delight Core | `hotai/io/github/jasonsimpart/createdelightcore/mixin/refurbished_furniture/FryingPanBlockEntityMixin.badiff` | `io/github/jasonsimpart/createdelightcore/mixin/refurbished_furniture/FryingPanBlockEntityMixin` | 静态命中 `Create-Delight-Core-1.20.1-dev.jar` |
-| Unknown | `hotai/net/yiran/rebalancing/core/mixins/AttributeHelperMixin.badiff` | `net/yiran/rebalancing/core/mixins/AttributeHelperMixin` | 运行时已确认动态创建（静态 JAR 无此 class） |
+| Unknown | `hotai/net/yiran/rebalancing/core/mixins/AttributeHelperMixin.badiff` | `net/yiran/rebalancing/core/mixins/AttributeHelperMixin` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
 | Create New Age | `hotai/org/antarcticgardens/cna/content/ponders/CNAPonders.badiff` | `org/antarcticgardens/cna/content/ponders/CNAPonders` | 静态命中 `create-new-age-1.2.0+forge-mc1.20.1.jar` |
 | Unknown | `hotai/org/forsteri/ratatouille/content/demolder/MechanicalDemolderBlockEntity.badiff` | `org/forsteri/ratatouille/content/demolder/MechanicalDemolderBlockEntity` | 静态命中 `create_ratatouille-1.20.1-1.3.8.jar` |
 | Unknown | `hotai/org/forsteri/ratatouille/content/frozen_block/FrozenBlockEntity.badiff` | `org/forsteri/ratatouille/content/frozen_block/FrozenBlockEntity` | 静态命中 `create_ratatouille-1.20.1-1.3.8.jar` |
@@ -111,7 +112,7 @@ public static boolean isDifficultyHudVisible() {
 }
 ```
 
-配置位于客户端本地 `config/createdelightcore-common.toml`，Configured 的 Create Delight Core 常规配置页可编辑；它不属于服务端同步配置，不改变实际难度。`kubejs/client_scripts/00_java_classes.js` 在客户端域加载 `CDConfig`，`render/render_difficulty_gui.js` 每次绘制前调用读取入口，不缓存布尔结果；Configured 保存后无需重载脚本或重启即可切换。首次安装 HotAI 补丁仍须完整重启客户端。中文与英文名称、提示位于 `kubejs/assets/createdelightcore/lang/`，旧 `config/createdelight/difficulty_hud.json` 不再读取。
+配置位于客户端本地 `config/createdelightcore-common.toml`，Configured 的 Create Delight Core 常规配置页可编辑；它不属于服务端同步配置，不改变实际难度。`kubejs/client_scripts/00_java_classes.js` 在客户端域加载 `CDConfig`，`render/render_difficulty_gui.js` 每次绘制前调用读取入口，不缓存布尔结果；Configured 保存后无需重载脚本或重启即可切换。首次安装 Hotai 补丁仍须完整重启客户端。中文与英文名称、提示位于 `kubejs/assets/createdelightcore/lang/`，旧 `config/createdelight/difficulty_hud.json` 不再读取。
 
 补丁通过实际 Hotai 1.0 `BytecodeTransformer` 生成 `MemoryDiff`，并经实际 `DiffTransformer` 重放逐字节一致；全部方法通过 ASM `BasicVerifier`。移除新增字段、方法和静态初始化指令后，原 class 与归一化输入逐字节一致。隔离 JVM 使用真实 Forge 47.4.16 `ForgeConfigSpec` 验证默认 true、翻译键、不需世界重启、`true → false → true` 即时读取和配置重新加载，同时保留原 COMMON 配置项；客户端绘制回调已用可变开关验证隐藏/显示切换。Configured 界面点击和完整重启后的游戏回归仍待验证。
 
@@ -593,7 +594,7 @@ MMT 原 class 针对 Tetra 6.9 的局部变量名 `multiplier`，返回 `1000d`�
 
 `mayPlaceOn`（SRG `m_6266_`）原本只允许草方块、泥土、砂土、灰化土、耕地或 `#sand`。补丁在该结果为 false 时，仅当 `this == IafBlockRegistry.FROST_LILY.get()` 再检查 `BlockState.m_204336_`（`is(TagKey)`）是否命中 `BlockTags.f_13047_`（`#ice`）、`f_144279_`（`#snow`）或 `f_215834_`（`#snow_layer_can_survive_on`）。原土沙成功路径、火/电百合以及 `canStay`/`updateTick`/`checkFall` 均未改。
 
-补丁由 `ClassReader → ClassNode → ClassWriter(0)` 归一化基线后，用 HotAI 1.0 的 `MemoryDiffs.diff` + `DefaultSerialization` 生成；反序列化重放后与预期 class 逐字节一致。未在缺少 Minecraft 类的环境下跑通 `CheckClassAdapter`/`SimpleVerifier`（缺 `Block`/`BushBlock`），但已用 `javap` 核对 `m_6266_` 指令与注入范围。完整重启后需确认 `Patched class: com/github/alexthe666/iceandfire/block/BlockElementalFlower`，并在火星山峰新区块验证自然生成、在旧区块验证手动种植。
+补丁由 `ClassReader → ClassNode → ClassWriter(0)` 归一化基线后，用 Hotai 1.0 的 `MemoryDiffs.diff` + `DefaultSerialization` 生成；反序列化重放后与预期 class 逐字节一致。未在缺少 Minecraft 类的环境下跑通 `CheckClassAdapter`/`SimpleVerifier`（缺 `Block`/`BushBlock`），但已用 `javap` 核对 `m_6266_` 指令与注入范围。完整重启后需确认 `Patched class: com/github/alexthe666/iceandfire/block/BlockElementalFlower`，并在火星山峰新区块验证自然生成、在旧区块验证手动种植。
 
 | 校验对象 | SHA-256 |
 |---|---|
@@ -605,7 +606,7 @@ MMT 原 class 针对 Tetra 6.9 的局部变量名 `multiplier`，返回 `1000d`�
 
 | 文件 | 状态 | 具体改动 | 影响 |
 |---|---|---|---|
-| `com/iafdragonfix/structure/DragonDenPiece.badiff` | 首次转换启动已确认 | `generateCave(...)` 仅在龙种为 `ICE_CAVE` 时创建 `#createdelight:blocks_ice_dragon_caves` 群系标签，并在实际地下中心的 X/Z 各偏移 `-16/0/16` 组成的 3×3 点阵读取群系；任一点命中标签就提前返回。配套标签包含 `northstar:europan_subsurface_ocean` 与 `alexscaves:abyssal_chasm`。首次错误补丁由 `BadiffCli diff` 生成 `BadiffFileDiff`，与 HotAI 使用 `DefaultSerialization` 读取的 `MemoryDiff` 格式不兼容，触发 `Not all bytes consumed from byte[]`；现有文件由 HotAI 官方 `.class` 转存流程生成。 | 木卫二地下冰龙穴仍可在冰原和山脊区域生成，但不会以地下海或渊海陷窟为中心、也不会跨入其近邻 16 格范围；火星冰龙穴及所有地表龙巢不受影响。首次转换启动已记录 `Patched class` 并成功进入木卫二；已游戏内验证第二次启动 badiff 重放与新生成区块结构分布。 |
+| `com/iafdragonfix/structure/DragonDenPiece.badiff` | 首次转换启动已确认 | `generateCave(...)` 仅在龙种为 `ICE_CAVE` 时创建 `#createdelight:blocks_ice_dragon_caves` 群系标签，并在实际地下中心的 X/Z 各偏移 `-16/0/16` 组成的 3×3 点阵读取群系；任一点命中标签就提前返回。配套标签包含 `northstar:europan_subsurface_ocean` 与 `alexscaves:abyssal_chasm`。首次错误补丁由 `BadiffCli diff` 生成 `BadiffFileDiff`，与 Hotai 使用 `DefaultSerialization` 读取的 `MemoryDiff` 格式不兼容，触发 `Not all bytes consumed from byte[]`；现有文件由 Hotai 官方 `.class` 转存流程生成。 | 木卫二地下冰龙穴仍可在冰原和山脊区域生成，但不会以地下海或渊海陷窟为中心、也不会跨入其近邻 16 格范围；火星冰龙穴及所有地表龙巢不受影响。首次转换启动已记录 `Patched class` 并成功进入木卫二；已游戏内验证第二次启动 badiff 重放与新生成区块结构分布。 |
 
 ## Alex's Mobs 补丁
 
@@ -613,9 +614,9 @@ MMT 原 class 针对 Tetra 6.9 的局部变量名 `multiplier`，返回 `1000d`�
 
 目标：`com/github/alexthe666/alexsmobs/entity/EntityWarpedToad.badiff`，绑定 Alex's Mobs `1.22.9`（`alexsmobs-1.22.9.jar`）。语义对齐 [CDC #130](https://github.com/Jasons-impart/Create-Delight-Core/pull/130) / [Remake #2319](https://github.com/Jasons-impart/Create-Delight-Remake/pull/2319)：只把 `m_8119_()`（tick）中绯红蚊分支唯一的 `Float.MAX_VALUE` 换成 `10000.0F`，普通攻击与伤害事件流程不变。
 
-`release-v050x` 冻结在 CDC `2.2.16j`，该 JAR 不含 `WarpedToadPredationDamageMixin`；`main` 侧 CDC `2.2.16n` 已带同一 mixin，故本补丁只服务 050x HotAI 回迁，不 bump CDC、不改子模块。
+`release-v050x` 冻结在 CDC `2.2.16j`，该 JAR 不含 `WarpedToadPredationDamageMixin`；`main` 侧 CDC `2.2.16n` 已带同一 mixin，故本补丁只服务 050x Hotai 回迁，不 bump CDC、不改子模块。
 
-补丁由 `ClassReader → ClassNode → ClassWriter(0)` 归一化基线后，用 HotAI 1.0 的 `MemoryDiffs.diff` + `DefaultSerialization` 生成；反序列化重放后与预期 class 逐字节一致，方法内 `Float.MAX_VALUE` 计数为 0、`10000.0F` 计数为 1。完整重启后需确认 `Patched class: com/github/alexthe666/alexsmobs/entity/EntityWarpedToad`，并用蟾蜍捕食绯红蚊回归（含佩戴 Tetrawear / Apothic Attributes 护甲路径）。
+补丁由 `ClassReader → ClassNode → ClassWriter(0)` 归一化基线后，用 Hotai 1.0 的 `MemoryDiffs.diff` + `DefaultSerialization` 生成；反序列化重放后与预期 class 逐字节一致，方法内 `Float.MAX_VALUE` 计数为 0、`10000.0F` 计数为 1。完整重启后需确认 `Patched class: com/github/alexthe666/alexsmobs/entity/EntityWarpedToad`，并用蟾蜍捕食绯红蚊回归（含佩戴 Tetrawear / Apothic Attributes 护甲路径）。
 
 | 校验对象 | SHA-256 |
 |---|---|
@@ -753,6 +754,18 @@ if (state == null) {
 - 新 badiff SHA-256：`87ed8a4acf06d8a139f376e228415575f43916ffebba9006742780e4091e56da`（612 字节）；MemoryDiff 序列化重放逐字节等于 after.class，ASM 结构与 BasicVerifier 通过。
 - 还原后的 `@Mixin` 仍指向 `com.mrcrayfish.furniture.refurbished.blockentity.FryingPanBlockEntity`；家具 1.0.20 的 `onCompleteCooking` 中精确匹配 `ItemStack.m_41774_(I)V` 一处。`require=1` 防止以后零命中静默跳过品质。
 - 完整退出并重启 050x 后，用整数品质 `{quality_food:{quality:1}}` 的生鲶鱼片验证铁品质熟片，再用无品质生片确认不会继承上次品质；不能用 KubeJS reload 代替客户端重启。当前验证不等于已完成游戏内回归。
+
+## CDC OEI 标签镜像空操作（050x）
+
+### CDC OEI 标签镜像空操作（050x）
+
+目标：`io/github/jasonsimpart/createdelightcore/mixin/Minecraft/OEITagMirrorMixin.badiff`，绑定冻结 CDC `2.2.16j` 的 `Create-Delight-Core-1.20.1-dev.jar`（SHA-256 `de9e0ddad0b13bc34a9f1a7caaa79256d4403af9af0488e9dcef15e5800d9e36`）。不替换冻结的 CDC JAR，也不改变子模块指针。2.2.16j 的该 mixin 仍使用 `@Shadow directory`（生产字段为 `f_13449_`），早于 Core [#163](https://github.com/Jasons-impart/Create-Delight-Core/pull/163) 的构造参数捕获修复。
+
+OEI 1.0.10 已通过上游 [OneEnough#15](https://github.com/Tower-of-Sighs/OneEnough/pull/15) 在 `com.mafuyu404.oneenoughitem.mixin.TagLoaderMixin` 中于深层替换后写入真实物品标签（source 为 `oneenoughitem:tag_mirror`）。若继续让 CDC mixin 运行，只会再追加 `createdelightcore:oei_tag_mirror` 重复条目。本补丁在 `createdelightcore$mirrorOeiItemTags` 方法体开头直接 `RETURN`，构造/`@Shadow` 与 `isOeiDeeperReplaceEnabled` / `loadOeiMappings` / `tryMirrorItem` 保持原样，但注入方法不再调用它们，因而不会再写入镜像条目。
+
+- 基线 CDC 2.2.16j JAR SHA-256：`de9e0ddad0b13bc34a9f1a7caaa79256d4403af9af0488e9dcef15e5800d9e36`；补丁从原始 class 经 `ClassReader → ClassNode → ClassWriter(0)` 归一化后生成 MemoryDiff，不叠加旧 badiff。
+- 新 badiff SHA-256：`9422450720abdd924001754e6dbe7623ac2ec5c4b575882de851426bf088548d`（10236 字节）。MemoryDiff 序列化后再次反序列化重放，逐字节等于 after.class；`createdelightcore$mirrorOeiItemTags` 经 ASM `BasicVerifier` 校验，仅含一条 `RETURN`（`maxStack=0`，`maxLocals=3`）；其余方法的 textify 与原始 class 一致。
+- 本补丁必须与 OEI 1.0.10 一并进入 050x。若只套空操作、包内仍是 OEI 1.0.7-hotfix，会失去标签镜像。跟踪 [Remake #2140](https://github.com/Jasons-impart/Create-Delight-Remake/issues/2140)。游戏内复核（鱿鱼、`#minecraft:fishes`、填充鹦鹉螺壳、东北乐事标签）待合并后进行。
 
 ## 服务器崩溃兼容补丁
 
