@@ -5,7 +5,7 @@ ServerEvents.recipes(e => {
     remove_recipes_id(e, [
         "farmersdelight:cutting/sculk_mayo_block"
     ])
-    const {create, ratatouille} = e.recipes
+    const {create, ratatouille, dungeonsdelight} = e.recipes
     create.filling("dungeonsdelight:soft_serve_sniffer_egg",
          ["trailandtales_delight:cooked_sniffer_egg_block", Fluid.of("cosmopolitan:adzuki_ice_cream", 1000)])
          .id("createdelight:filling/soft_serve_sniffer_egg")
@@ -26,7 +26,7 @@ ServerEvents.recipes(e => {
     ).id("createdelight:monster_cooking/misc/snifferwurst")
 
     // 怪物烹饪配方（原为 kubejs/data/dungeonsdelight/recipes/monster_cooking/ 下的数据包配方）
-    e.recipes.dungeonsdelight.monster_cooking(
+    dungeonsdelight.monster_cooking(
         "dungeonsdelight:bloody_mary",
         [
             "dungeonsdelight:gritty_flesh",
@@ -36,7 +36,7 @@ ServerEvents.recipes(e => {
         ],
         200, 1.0, "drinks"
     ).id("dungeonsdelight:monster_cooking/drinks/bloody_mary")
-    e.recipes.dungeonsdelight.monster_cooking(
+    dungeonsdelight.monster_cooking(
         "dungeonsdelight:silverfish_fried_rice",
         [
             "#createdelight:silverfish_meat",

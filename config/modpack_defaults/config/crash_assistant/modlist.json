@@ -979,6 +979,11 @@
     "name": "Hotai",
     "version": "1.0"
   },
+  "ia_steampunked-1.0.0-1.20.1-forge.jar": {
+    "modId": "ia_steampunked",
+    "name": "Immersive Aircraft -  Steampunked - Create styled steampunk plane",
+    "version": "1.0.0-1.20.1-forge"
+  },
   "iafdragonfix-2.0.0.jar": {
     "modId": "iafdragonfix",
     "name": "IAF dragon fix",
@@ -1019,10 +1024,10 @@
     "name": "ImmediatelyFast",
     "version": "1.5.5+1.20.4"
   },
-  "immersive_aircraft-1.4.0+1.20.1-forge.jar": {
+  "immersive_aircraft-1.5.0+1.20.1-forge.jar": {
     "modId": "immersive_aircraft",
-    "name": "Immersive Aircraft [Fabric/Forge]",
-    "version": "1.4.0+1.20.1-forge"
+    "name": "Immersive Aircraft",
+    "version": "1.5.0+1.20.1-forge"
   },
   "immersive_paintings-0.6.11+1.20.1-forge.jar": {
     "modId": "immersive_paintings",
@@ -1399,10 +1404,10 @@
     "name": "No Chat Reports",
     "version": "1.20.1-v2.2.2"
   },
-  "northeast_china_delight-4.0.1-1.20.1.jar": {
+  "northeast_china_delight-4.1.0-1.20.1.jar": {
     "modId": "northeast_china_delight",
     "name": "Northeast China Delight",
-    "version": "4.0.1-1.20.1"
+    "version": "4.1.0-1.20.1"
   },
   "Northstar-0.6.6+1.20.1.jar": {
     "modId": "northstar",
@@ -1434,15 +1439,15 @@
     "name": "Oculus",
     "version": "1.8.0"
   },
-  "OELib-forge-1.20.1-0.2.3.jar": {
+  "oelib-forge-1.20.1-0.3.2.jar": {
     "modId": "oelib-forge",
     "name": "One Enough Lib",
-    "version": "1.20.1-0.2.3"
+    "version": "1.20.1-0.3.2"
   },
-  "OneEnoughItem-1.0.7-hotfix.jar": {
-    "modId": "oneenoughitem",
+  "OneEnoughItem-forge-1.20.1-1.0.10.jar": {
+    "modId": "oneenoughitem-forge",
     "name": "One Enough Item",
-    "version": "1.0.7-hotfix"
+    "version": "1.20.1-1.0.10"
   },
   "OneEnoughValue-1.0.2.jar": {
     "modId": "oneenoughvalue",
@@ -1654,6 +1659,11 @@
     "name": "Save My Shaky Network",
     "version": "1.4.3-1.20.1"
   },
+  "snassets_particles-1.0.3.jar": {
+    "modId": "snassets_particles",
+    "name": "SnAssets Library - Particles",
+    "version": "1.0.3"
+  },
   "sodiumextras-forge-1.0.7-1.20.1.jar": {
     "modId": "sodiumextras-forge",
     "name": "Sodium/Embeddium Extras",
@@ -1713,6 +1723,11 @@
     "modId": "sqlite-jdbc",
     "name": "SQLite JDBC (Fabric/Forge)",
     "version": "3.36.0.3+20211227-all"
+  },
+  "Steam-Letters-2.1.4-1.20.1-forge.jar": {
+    "modId": "steam-letters",
+    "name": "Create: Letter's in Steam",
+    "version": "2.1.4-1.20.1-forge"
   },
   "Steam_Rails-1.7.2+forge-mc1.20.1.jar": {
     "modId": "steam_rails",

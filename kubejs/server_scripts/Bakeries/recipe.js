@@ -14,7 +14,7 @@ function multi_item(item, count) {
 }
 
 ServerEvents.recipes(e => {
-    const { create, createdieselgenerators, vintageimprovements, kubejs, createaddition } = e.recipes
+    const { create, vintageimprovements, kubejs, createaddition, minecraft, bakeries, ratatouille } = e.recipes
     remove_recipes_type(e, [
         "bakeries:oven",
         "bakeries:bread_knife",
@@ -240,10 +240,10 @@ ServerEvents.recipes(e => {
     )
         .processingTime(200)
         .id("createdelight:mixing/meat_floss")
-    e.recipes.minecraft.smoking("minecraft:bread", "bakeries:whole_wheat_dough", 0.7, 100)
+    minecraft.smoking("minecraft:bread", "bakeries:whole_wheat_dough", 0.7, 100)
         .id("createdelight:bread_from_whole_wheat_dough")
 
-    e.recipes.kubejs.shaped(
+    kubejs.shaped(
         'minecraft:bread',
         [
             "AAA"
@@ -556,8 +556,8 @@ ServerEvents.recipes(e => {
     create.cutting("8x bakeries:scone_dough", 'createdelight:puff_pastry')
         .id("createdelight:cutting/scone_dough")
     cutting(e, 'bakeries:pound_cake', '4x bakeries:sliced_pound_cake')
-    e.recipes.bakeries.dough_crafting_table("bakeries:scone_dough", "createdelight:puff_pastry", 8).id("createdelight:dough_crafting_table/scone_dough")
-    e.recipes.bakeries.dough_crafting_table("bakeries:pizza_flatbread", "ratatouille:salty_dough", 1).id("createdelight:dough_crafting_table/pizza_flatbread")
+    bakeries.dough_crafting_table("bakeries:scone_dough", "createdelight:puff_pastry", 8).id("createdelight:dough_crafting_table/scone_dough")
+    bakeries.dough_crafting_table("bakeries:pizza_flatbread", "ratatouille:salty_dough", 1).id("createdelight:dough_crafting_table/pizza_flatbread")
     create.pressing(
         '2x bakeries:pizza_flatbread',
         'ratatouille:salty_dough',
@@ -704,7 +704,7 @@ ServerEvents.recipes(e => {
         ]
     ).id("createdelight:filling/red_velvet_cake_mold_filled")
     baking(e, "createdelight:red_velvet_cake_mold_filled", "createdelight:red_velvet_cake_mold_baked", 1, "food", 600)
-    e.recipes.ratatouille.demolding(
+    ratatouille.demolding(
         [
             'bakeries:red_velvet_cake_base',
             'ratatouille:cake_mold'
@@ -731,13 +731,13 @@ ServerEvents.recipes(e => {
         .id("createdelight:curving/mould_basque_cake")
 
     // 面团台配方（原为 kubejs/data/bakeries/recipes/dough_crafting_table/ 下的数据包配方）
-    e.recipes.bakeries.dough_crafting_table("bakeries:bagel_dough", "bakeries:sweet_dough", 2).id("bakeries:dough_crafting_table/bagel_dough")
-    e.recipes.bakeries.dough_crafting_table("bakeries:baguette_dough", "ratatouille:salty_dough", 1).id("bakeries:dough_crafting_table/baguette_dough")
-    e.recipes.bakeries.dough_crafting_table("bakeries:ciabatta_dough", "ratatouille:salty_dough", 2).id("bakeries:dough_crafting_table/ciabatta_dough")
-    e.recipes.bakeries.dough_crafting_table("bakeries:country_bread_dough", "ratatouille:salty_dough", 1).id("bakeries:dough_crafting_table/country_bread_dough")
-    e.recipes.bakeries.dough_crafting_table("bakeries:croissant_dough", "createdelight:puff_pastry", 1).id("bakeries:dough_crafting_table/croissant_dough")
-    e.recipes.bakeries.dough_crafting_table("bakeries:round_bread_dough", "bakeries:sweet_dough", 4).id("bakeries:dough_crafting_table/round_bread_dough")
-    e.recipes.bakeries.dough_crafting_table("bakeries:whole_wheat_bagel_dough", "bakeries:whole_wheat_dough", 2).id("bakeries:dough_crafting_table/whole_wheat_bagel_dough")
+    bakeries.dough_crafting_table("bakeries:bagel_dough", "bakeries:sweet_dough", 2).id("bakeries:dough_crafting_table/bagel_dough")
+    bakeries.dough_crafting_table("bakeries:baguette_dough", "ratatouille:salty_dough", 1).id("bakeries:dough_crafting_table/baguette_dough")
+    bakeries.dough_crafting_table("bakeries:ciabatta_dough", "ratatouille:salty_dough", 2).id("bakeries:dough_crafting_table/ciabatta_dough")
+    bakeries.dough_crafting_table("bakeries:country_bread_dough", "ratatouille:salty_dough", 1).id("bakeries:dough_crafting_table/country_bread_dough")
+    bakeries.dough_crafting_table("bakeries:croissant_dough", "createdelight:puff_pastry", 1).id("bakeries:dough_crafting_table/croissant_dough")
+    bakeries.dough_crafting_table("bakeries:round_bread_dough", "bakeries:sweet_dough", 4).id("bakeries:dough_crafting_table/round_bread_dough")
+    bakeries.dough_crafting_table("bakeries:whole_wheat_bagel_dough", "bakeries:whole_wheat_dough", 2).id("bakeries:dough_crafting_table/whole_wheat_bagel_dough")
 })
 ServerEvents.tags("item", e => {
     e.removeAllTagsFrom('bakeries:cheese_cube')

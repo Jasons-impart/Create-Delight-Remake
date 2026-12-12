@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { minecraft, kubejs, create, vintageimprovements, createaddition, ratatouille } = e.recipes
     remove_recipes_id(e, [
         "createaddition:compacting/cake_base",
         "createaddition:smoking/cake_base_baked",
@@ -25,7 +26,7 @@ ServerEvents.recipes(e => {
         "createaddition:biomass"
     ])
     // 电容合成
-    e.recipes.minecraft.crafting_shaped("2x createaddition:capacitor", [
+    minecraft.crafting_shaped("2x createaddition:capacitor", [
         " A ",
         " B ",
         " C "
@@ -36,7 +37,7 @@ ServerEvents.recipes(e => {
     }
     ).id("createdelight:crafting/capacitor")
     // 连接器合成
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "2x createaddition:large_connector",
         [
             "#forge:rods/electric",
@@ -47,37 +48,37 @@ ServerEvents.recipes(e => {
     ).id("createdelight:crafting/large_connector_electrum")
     // 电池合成
     let iner = 'createdelight:incompleted_modular_accumulator'
-    e.recipes.create.sequenced_assembly("createaddition:modular_accumulator", "create:brass_sheet", [
-        e.recipes.vintageimprovements.curving(iner, iner, 1),
-        e.recipes.create.deploying(iner, [iner, "#forge:wires/electric"]),
-        e.recipes.create.deploying(iner, [iner, "createaddition:capacitor"]),
-        e.recipes.create.deploying(iner, [iner, "create:brass_sheet"])
+    create.sequenced_assembly("createaddition:modular_accumulator", "create:brass_sheet", [
+        vintageimprovements.curving(iner, iner, 1),
+        create.deploying(iner, [iner, "#forge:wires/electric"]),
+        create.deploying(iner, [iner, "createaddition:capacitor"]),
+        create.deploying(iner, [iner, "create:brass_sheet"])
     ])
         .transitionalItem(iner)
         .loops(1)
         .id("createdelight:crafting/modular_accumulator_electrum")
     // 发电机
     let iner_3 = "createdelight:incomplete_alternator"
-    e.recipes.create.sequenced_assembly("createaddition:alternator", "createaddition:copper_spool", [
-        e.recipes.create.deploying(iner_3, [iner_3, "create_sa:copper_magnet"]),
-        e.recipes.create.deploying(iner_3, [iner_3, "createaddition:iron_rod"]),
-        e.recipes.create.deploying(iner_3, [iner_3, "createaddition:copper_wire"]),
+    create.sequenced_assembly("createaddition:alternator", "createaddition:copper_spool", [
+        create.deploying(iner_3, [iner_3, "create_sa:copper_magnet"]),
+        create.deploying(iner_3, [iner_3, "createaddition:iron_rod"]),
+        create.deploying(iner_3, [iner_3, "createaddition:copper_wire"]),
     ])
         .transitionalItem(iner_3)
         .loops(2)
         .id("createdelight:sequenced_assembly/alternator")
     // 电动机
     let iner_4 = "createdelight:incomplete_electric_motor"
-    e.recipes.create.sequenced_assembly("createaddition:electric_motor", "create_sa:copper_magnet", [
-        e.recipes.create.deploying(iner_4, [iner_4, "createaddition:copper_spool"]),
-        e.recipes.create.deploying(iner_4, [iner_4, "createaddition:iron_rod"]),
-        e.recipes.create.deploying(iner_4, [iner_4, "createaddition:copper_wire"]),
+    create.sequenced_assembly("createaddition:electric_motor", "create_sa:copper_magnet", [
+        create.deploying(iner_4, [iner_4, "createaddition:copper_spool"]),
+        create.deploying(iner_4, [iner_4, "createaddition:iron_rod"]),
+        create.deploying(iner_4, [iner_4, "createaddition:copper_wire"]),
     ])
         .transitionalItem(iner_4)
         .loops(2)
         .id("createdelight:sequenced_assembly/electric_motor")
     // 移动式能量接口
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         'createaddition:portable_energy_interface',
         [
             "#forge:spring/below_500",
@@ -88,17 +89,17 @@ ServerEvents.recipes(e => {
 
     // 超导金属：向琥珀金基底注入陨石溶液，并安装基础电子元件后压制定型
     let incompleteSuperconductingMetal = Item.of("createaddition:electrum_ingot", "{createdelight_superconducting:1b}")
-    e.recipes.create.sequenced_assembly("vvaddon:mine_ingot", "createaddition:electrum_ingot", [
-        e.recipes.create.filling(incompleteSuperconductingMetal, [incompleteSuperconductingMetal, Fluid.of("createdelight:sky_solution", 250)]),
-        e.recipes.create.deploying(incompleteSuperconductingMetal, [incompleteSuperconductingMetal, "createaddition:capacitor"]),
-        e.recipes.create.deploying(incompleteSuperconductingMetal, [incompleteSuperconductingMetal, "createdelight:bleak_electron_tube"]),
-        e.recipes.create.pressing(incompleteSuperconductingMetal, incompleteSuperconductingMetal)
+    create.sequenced_assembly("vvaddon:mine_ingot", "createaddition:electrum_ingot", [
+        create.filling(incompleteSuperconductingMetal, [incompleteSuperconductingMetal, Fluid.of("createdelight:sky_solution", 250)]),
+        create.deploying(incompleteSuperconductingMetal, [incompleteSuperconductingMetal, "createaddition:capacitor"]),
+        create.deploying(incompleteSuperconductingMetal, [incompleteSuperconductingMetal, "createdelight:bleak_electron_tube"]),
+        create.pressing(incompleteSuperconductingMetal, incompleteSuperconductingMetal)
     ])
         .transitionalItem(incompleteSuperconductingMetal)
         .loops(1)
         .id("createdelight:sequenced_assembly/superconducting_metal")
 
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "createaddition:superconducting_connector",
         [
             "ae2:singularity",
@@ -106,12 +107,12 @@ ServerEvents.recipes(e => {
             "vvaddon:mine_ingot"
         ]
     ).id("createdelight:crafting/superconducting_connector")
-    e.recipes.createaddition.rolling(
+    createaddition.rolling(
         "vvaddon:mine_ingot",
         "2x createaddition:superconducting_wire"
     )
         .id("createdelight:rolling/superconducting_wire")
-    e.recipes.kubejs.shaped(
+    kubejs.shaped(
         "createaddition:superconducting_spool",
         [
             " A ",
@@ -124,7 +125,7 @@ ServerEvents.recipes(e => {
         }
     ).id("createdelight:crafting/superconducting_spool")
 
-    e.recipes.vintageimprovements.turning("8x createaddition:spool", "#forge:ingots/iron")
+    vintageimprovements.turning("8x createaddition:spool", "#forge:ingots/iron")
         .id("createdelight:turning/spool")
     let spoolList = [
         [
@@ -139,8 +140,8 @@ ServerEvents.recipes(e => {
         [
             'createaddition:electrum_spool',
             'createaddition:electrum_wire']].forEach(spool => {
-                e.recipes.create.sequenced_assembly(spool[0], 'createaddition:spool', [
-                    e.recipes.create.deploying("createaddition:spool", ["createaddition:spool", spool[1]])
+                create.sequenced_assembly(spool[0], 'createaddition:spool', [
+                    create.deploying("createaddition:spool", ["createaddition:spool", spool[1]])
                 ])
                 .loops(4)
                 .transitionalItem("createaddition:spool")
@@ -154,7 +155,7 @@ ServerEvents.recipes(e => {
     // ratatouille:squeezing 是独立的配方池，不存在这类冲突
     // biomass_from("Nx 原料")，ID 后缀取 split(":")[1]
     function biomass_from(ingredient) {
-        e.recipes.ratatouille.squeezing("createaddition:biomass", [ingredient])
+        ratatouille.squeezing("createaddition:biomass", [ingredient])
             .id(`createaddition:squeezing/biomass_from_${ingredient.split(":")[1]}`)
     }
     biomass_from("2x #forge:crops")

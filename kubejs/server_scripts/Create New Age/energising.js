@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { create_new_age, kubejs, create } = e.recipes
     remove_recipes_output(e, [
         'create_new_age:electrical_connector',
         'create_new_age:heat_pipe',
@@ -35,12 +36,12 @@ ServerEvents.recipes(e => {
         let itemId = input.get("item").asString
         let count = input.get("count").asDouble
         let output = r.getOriginalRecipeResult()
-        e.recipes.create_new_age.energising(Ingredient.of(itemId, count), output, energy)
+        create_new_age.energising(Ingredient.of(itemId, count), output, energy)
             .id(`createdelight:energising/${output.getId().split(":")[1]}`)
     })
     e.remove({ type: "createaddition:charging" })
     // 充能器
-    e.recipes.kubejs.shaped(
+    kubejs.shaped(
         'create_new_age:basic_energiser',
         [
             " A ",
@@ -53,7 +54,7 @@ ServerEvents.recipes(e => {
         D: "minecraft:lightning_rod"
     }
     ).id("createdelight:shapeless/basic_energiser")
-    e.recipes.kubejs.shaped(
+    kubejs.shaped(
         "create_new_age:advanced_energiser",
         [
             " A ",
@@ -67,13 +68,13 @@ ServerEvents.recipes(e => {
     }
     ).id("createdelight:shaped/advanced_energiser")
     let iner = "create_new_age:advanced_energiser"
-    e.recipes.create.sequenced_assembly(
+    create.sequenced_assembly(
         'create_new_age:reinforced_energiser',
         'create_new_age:advanced_energiser',
         [
-            e.recipes.create.deploying(iner, [iner, 'create_new_age:overcharged_diamond']),
-            e.recipes.create.deploying(iner, [iner, "createdelight:bleak_electron_tube"]),
-            e.recipes.create.deploying(iner, [iner, "alexscaves:tesla_bulb"])
+            create.deploying(iner, [iner, 'create_new_age:overcharged_diamond']),
+            create.deploying(iner, [iner, "createdelight:bleak_electron_tube"]),
+            create.deploying(iner, [iner, "alexscaves:tesla_bulb"])
         ]
     )
         .loops(1)

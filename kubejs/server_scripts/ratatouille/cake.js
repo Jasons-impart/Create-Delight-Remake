@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "create:mixing/chocolate",
         "create:compacting/chocolate",
@@ -19,7 +20,7 @@ ServerEvents.recipes(e => {
         "ratatouille:smoking/cake_mold_baked",        
     ])
     // 肉酱配方修改
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("luncheonmeatsdelight:flesh_mud", 250),
         [
             "#forge:meat/raw",
@@ -30,7 +31,7 @@ ServerEvents.recipes(e => {
 
     // 蛋糕相关
     baking(e, "ratatouille:cake_mold_filled", "ratatouille:cake_mold_baked", 1, "food", 600)
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createdelight:cake_batter", 1000),
         [
             FluidIngredients("forge:milk", 250),
@@ -39,7 +40,7 @@ ServerEvents.recipes(e => {
             "minecraft:sugar"
         ]
     ).id("createdelight:mixing/cake_batter")
-    e.recipes.create.filling(
+    create.filling(
         'ratatouille:cake_mold_filled',
         [
             "ratatouille:cake_mold",
@@ -47,31 +48,31 @@ ServerEvents.recipes(e => {
         ]
     ).id("createdelight:filling/cake_mold_filled")
 
-    e.recipes.create.filling(
+    create.filling(
         "neapolitan:chocolate_cake",
         [
             "ratatouille:cake_base",
             Fluid.of("create:chocolate", 1000)
         ]
     ).id("createdelight:filling/chocolate_cake")
-    e.recipes.create.sequenced_assembly("farmersrespite:coffee_cake", "ratatouille:cake_base", [
-        e.recipes.create.filling("ratatouille:cake_base", ["ratatouille:cake_base", Fluid.of("createdelight:espresso_fluid", 1000)]),
-        e.recipes.create.deploying("ratatouille:cake_base", ["ratatouille:cake_base", "createcafe:roasted_coffee_beans"])
+    create.sequenced_assembly("farmersrespite:coffee_cake", "ratatouille:cake_base", [
+        create.filling("ratatouille:cake_base", ["ratatouille:cake_base", Fluid.of("createdelight:espresso_fluid", 1000)]),
+        create.deploying("ratatouille:cake_base", ["ratatouille:cake_base", "createcafe:roasted_coffee_beans"])
     ])
         .transitionalItem("ratatouille:cake_base")
         .loops(1)
         .id("createdelight:sequenced_assembly/coffee_cake")
     let iner = "ratatouille:cake_base"
-    e.recipes.create.sequenced_assembly("mynethersdelight:magma_cake_block", "ratatouille:cake_base", [
-        e.recipes.create.filling(iner, [iner, Fluid.lava(250)]),
-        e.recipes.create.deploying(iner, [iner, "minecraft:gunpowder"]),
-        e.recipes.create.deploying([iner, "minecraft:bucket"], [iner, "mynethersdelight:hot_cream"]),
-        e.recipes.create.deploying(iner, [iner, "minecraft:magma_cream"])
+    create.sequenced_assembly("mynethersdelight:magma_cake_block", "ratatouille:cake_base", [
+        create.filling(iner, [iner, Fluid.lava(250)]),
+        create.deploying(iner, [iner, "minecraft:gunpowder"]),
+        create.deploying([iner, "minecraft:bucket"], [iner, "mynethersdelight:hot_cream"]),
+        create.deploying(iner, [iner, "minecraft:magma_cream"])
     ])
         .transitionalItem(iner)
         .loops(1)
         .id("createdelight:crafting/magma_cake")
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createdelight:blaze_cake_batter", 1000),
         [
         Fluid.of("createdelight:cake_batter", 1000),
@@ -79,7 +80,7 @@ ServerEvents.recipes(e => {
         ]
     ).id("createdelight:mixing/blaze_cake_batter")
 
-    e.recipes.create.compacting("4x create:blaze_cake_base", [
+    create.compacting("4x create:blaze_cake_base", [
         Fluid.of("createdelight:blaze_cake_batter", 1000)
     ]).id("createdelight:compacting/blaze_cake_base")
 })

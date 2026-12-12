@@ -1,5 +1,5 @@
 ServerEvents.recipes(e => {
-    const { create, vintageimprovements } = e.recipes;
+    const { create, kubejs, vintageimprovements, createdieselgenerators, createaddition } = e.recipes;
     remove_recipes_id(e, [
         "create:crushing/raw_uranium",
         "create_new_age:thorium/thorium_crushing",
@@ -11,6 +11,7 @@ ServerEvents.recipes(e => {
         "vintageimprovements:craft/sulfur_nuggets_to_item",
         "vintageimprovements:pressurizing/compat/sulfur_dioxide_from_dust",
         "vintageimprovements:pressurizing/sulfuric_acid",
+        "alexscaves:gunpowder_from_sulfur",
         "alexscaves:spelunkie",
         "alexscaves:polymer_plate",
         "cavedelight:cutting/slam",
@@ -32,7 +33,7 @@ ServerEvents.recipes(e => {
     .id("createdelight:radgill_bucket");
 
     //铀矿打粉
-    e.recipes.create.crushing(
+    create.crushing(
         [
             'createdelight:uranium_dust',
             Item.of('createdelight:uranium_dust').withChance(0.25)
@@ -40,7 +41,7 @@ ServerEvents.recipes(e => {
         'alexscaves:uranium'
     ).id("createdelight:crushing/uranium_dust")
     //石油蒸馏
-    e.recipes.createdieselgenerators.distillation(
+    createdieselgenerators.distillation(
         [
             Fluid.of("createdieselgenerators:diesel", 20),
             Fluid.of("createdieselgenerators:gasoline", 20)
@@ -50,7 +51,7 @@ ServerEvents.recipes(e => {
         .heatRequirement("heated")
         .id("createdelight:distillation/crude_oil")
     //石油裂解
-    e.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
         [
             Fluid.of("createdelight:light_crude_oil", 50),
             'createmetallurgy:coke'
@@ -59,7 +60,7 @@ ServerEvents.recipes(e => {
         .superheated()
         .id("createdelight:pyrolysis/crude_oil")
     //石油催化裂解
-    e.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
         [
             Fluid.of("createdelight:light_crude_oil", 100),
             Fluid.of("northstar:carbon", 250)
@@ -72,7 +73,7 @@ ServerEvents.recipes(e => {
         .superheated()
         .id("createdelight:catalytic_cracking/crude_oil")
     //轻质油蒸馏
-    e.recipes.createdieselgenerators.distillation(
+    createdieselgenerators.distillation(
         [
             Fluid.of("createdelight:lubricating_oil", 20),
             Fluid.of("createdieselgenerators:diesel", 50),
@@ -85,7 +86,7 @@ ServerEvents.recipes(e => {
         .heatRequirement("heated")
         .id("createdelight:distillation/light_crude_oil")
     //乙烯乙醇互相制作
-    e.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
         Fluid.of("createdieselgenerators:ethanol", 250), 
         [
             Fluid.of("alexscaves:acid", 50),
@@ -96,7 +97,7 @@ ServerEvents.recipes(e => {
         .secondaryFluidInput(0)
         .heated()
         .id("createdelight:pressurizing/ethanol_from_ethylene")
-    e.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
         [
             Fluid.of("createdelight:ethylene_fluid", 250),
             Fluid.water(250)
@@ -109,7 +110,7 @@ ServerEvents.recipes(e => {
         .heated()
         .id("createdelight:pressurizing/ethylene_fluid_from_ethanol")
     //润滑油合成
-    e.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
        Fluid.of("createdelight:lubricating_oil", 250), 
        [
             FluidIngredients("forge:sulfuric_acid", 100),
@@ -119,7 +120,7 @@ ServerEvents.recipes(e => {
        ], 500
     ).superheated().id("createdelight:pressurizing/lubricating_oil")
     // 聚合物板
-    e.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
         'alexscaves:polymer_plate',
         [
             Fluid.of("createdelight:ethylene_fluid", 100),
@@ -131,11 +132,11 @@ ServerEvents.recipes(e => {
     //核燃料棒合成
     {
         let iner = "create_new_age:incomplete_fuel"
-        e.recipes.create.sequenced_assembly('create_new_age:nuclear_fuel', "createdelight:steel_sheet", [
-            e.recipes.vintageimprovements.curving(iner, iner, 1),
-            e.recipes.create.deploying(iner, [iner, 'createdelight:carbon_plate']),
-            e.recipes.create.deploying(iner, [iner, '#createdelight:fisson_fuel']),
-            e.recipes.create.pressing(iner, iner)
+        create.sequenced_assembly('create_new_age:nuclear_fuel', "createdelight:steel_sheet", [
+            vintageimprovements.curving(iner, iner, 1),
+            create.deploying(iner, [iner, 'createdelight:carbon_plate']),
+            create.deploying(iner, [iner, '#createdelight:fisson_fuel']),
+            create.pressing(iner, iner)
         ]
         )
             .loops(1)
@@ -152,7 +153,13 @@ ServerEvents.recipes(e => {
         "alexscaves:sulfur_cluster"
     ], "#forge:sulfuric_acid", 50)
 
-    e.recipes.vintageimprovements.pressurizing(
+    kubejs.shapeless("minecraft:gunpowder", [
+        "#cdr:dusts/sulfur",
+        "#cdr:dusts/sulfur",
+        "minecraft:gravel",
+    ]).id("createdelight:crafting/gunpowder_from_sulfur_or_pepper_powder")
+
+    vintageimprovements.pressurizing(
         Fluid.of("vintageimprovements:sulfur_dioxide", 1000),
         [
             "#forge:dusts/sulfur",
@@ -163,7 +170,7 @@ ServerEvents.recipes(e => {
     .heated()
     .id("createdelight:pressurizing/sulfur_oxide_from_oxygen")
 
-    e.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
         Fluid.of("vintageimprovements:sulfuric_acid", 500),
         [Fluid.water(500), Fluid.of("vintageimprovements:sulfur_dioxide", 500)]
     )
@@ -171,7 +178,7 @@ ServerEvents.recipes(e => {
     .secondaryFluidInput(0)
     .id("createdelight:pressurizing/sulfuric_acid")
     //烂泥再生
-    e.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
         "27x alexscaves:toxic_paste",
         [
             'createdelight:depleted_uranium_dust',
@@ -184,47 +191,47 @@ ServerEvents.recipes(e => {
     //硫芯蛋糕卷
     {
         let iner = "bakeries:cut_cake_base"
-        e.recipes.create.sequenced_assembly('alexscaves:spelunkie', iner, [
-            e.recipes.create.deploying(iner, [iner, "alexscaves:sulfur_dust"]),
-            e.recipes.create.filling(iner, [iner, Fluid.of("cosmopolitan:cream", 250)]),
-            e.recipes.create.pressing(iner, iner)
+        create.sequenced_assembly('alexscaves:spelunkie', iner, [
+            create.deploying(iner, [iner, "#cdr:dusts/sulfur"]),
+            create.filling(iner, [iner, Fluid.of("cosmopolitan:cream", 250)]),
+            create.pressing(iner, iner)
         ])
             .loops(1)
             .transitionalItem(iner)
             .id("createdelight:sequenced_assembly/spelunkie")
     }
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "alexscaves:spelunkie",
         [
             'bakeries:cut_cake_base',
             "#forge:cream",
-            "alexscaves:sulfur_dust"
+            "#cdr:dusts/sulfur"
         ]
     ).id("createdelight:spelunkie_manual_only")
     //铀块
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "alexscaves:block_of_uranium",
         '9x createdelight:enriched_uraniumdust'
     ).id("createdelight:block_of_uranium")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         '9x createdelight:enriched_uraniumdust',
         "alexscaves:block_of_uranium"
     ).id("createdelight:uranium_from_block")
     //铀棒
     let iner_1 = "alexscaves:block_of_uranium"
-    e.recipes.create.sequenced_assembly("3x alexscaves:uranium_rod", iner_1,
+    create.sequenced_assembly("3x alexscaves:uranium_rod", iner_1,
         [
-            e.recipes.createaddition.rolling(iner_1, iner_1),
-            e.recipes.create.deploying(iner_1, [iner_1, "create:iron_sheet"]),
-            e.recipes.create.deploying(iner_1, [iner_1, "create:iron_sheet"]),
-            e.recipes.create.cutting(iner_1, iner_1)
+            createaddition.rolling(iner_1, iner_1),
+            create.deploying(iner_1, [iner_1, "create:iron_sheet"]),
+            create.deploying(iner_1, [iner_1, "create:iron_sheet"]),
+            create.cutting(iner_1, iner_1)
         ]
     )
         .transitionalItem(iner_1)
         .loops(1)
         .id("createdelight:uranium_rod")
     //裂变核心
-    e.recipes.create.mechanical_crafting("alexscaves:fissile_core", 
+    create.mechanical_crafting("alexscaves:fissile_core", 
     [
         "ABA",
         "ACA",
@@ -235,7 +242,7 @@ ServerEvents.recipes(e => {
         C: 'createdelight:enriched_uraniumdust'
     }).id("createdelight:compacting/nuclear_fissile_core")
     //核弹
-    e.recipes.create.mechanical_crafting("alexscaves:nuclear_bomb", [
+    create.mechanical_crafting("alexscaves:nuclear_bomb", [
         "AAAAAAA",
         "ABBBBBA",
         "ABCCCBA",
@@ -252,7 +259,7 @@ ServerEvents.recipes(e => {
 
 
     //氡气相关
-    e.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
         [
             Fluid.of("createdelight:radon", 25),
             Fluid.of("vintageimprovements:sulfuric_acid", 25)
@@ -262,7 +269,7 @@ ServerEvents.recipes(e => {
         .secondaryFluidOutput(0)
         .heated()
         .id("createdelight:pressurizing/sulfuric_acid_from_alexscaves")
-    e.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
         [
             Fluid.of("createdelight:radon", 250),
             Fluid.of("vintageimprovements:sulfuric_acid", 250),
@@ -276,12 +283,12 @@ ServerEvents.recipes(e => {
         .secondaryFluidOutput(0)
         .heated()
         .id("createdelight:pressurizing/sulfuric_acid_using_glowstone")
-    e.recipes.create.filling("alexscaves:radon_bottle", ["minecraft:glass_bottle", Fluid.of("createdelight:radon").withAmount(250)])
+    create.filling("alexscaves:radon_bottle", ["minecraft:glass_bottle", Fluid.of("createdelight:radon").withAmount(250)])
         .id("createdelight:filling/radon_bottle")
-    e.recipes.create.emptying(["minecraft:glass_bottle", Fluid.of("createdelight:radon").withAmount(250)], "alexscaves:radon_bottle")
+    create.emptying(["minecraft:glass_bottle", Fluid.of("createdelight:radon").withAmount(250)], "alexscaves:radon_bottle")
         .id("createdelight:emptying/radon")
 
-    e.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
         Item.of("alexscaves:uranium_shard", 1).withChance(0.1),
         Fluid.of("alexscaves:acid", 500),
         160

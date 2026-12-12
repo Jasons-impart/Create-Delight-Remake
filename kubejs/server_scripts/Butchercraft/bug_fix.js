@@ -1,8 +1,9 @@
 ServerEvents.recipes(e => {
+    const { minecraft, create } = e.recipes
     remove_recipes_id(e, [
         "supplementaries:soap"
     ])
-    e.recipes.minecraft.crafting_shapeless(
+    minecraft.crafting_shapeless(
         "supplementaries:soap",
         [
             Item.of("minecraft:water_bucket"),
@@ -19,13 +20,13 @@ ServerEvents.recipes(e => {
     //     .transitionalItem("butchercraft:pork_roast")
     //     .loops(1)
     //     .id("createdelight:crafting_ham")
-    e.recipes.create.emptying([
+    create.emptying([
         Fluid.of("butchercraft:blood_fluid").withAmount(250),
         "minecraft:glass_bottle"
     ]
         , ["butchercraft:blood_fluid_bottle"])
         .id("createdelight:blood_bottle_2")
-    e.recipes.create.filling(
+    create.filling(
         "butchercraft:blood_fluid_bottle",
         [
             "minecraft:glass_bottle",

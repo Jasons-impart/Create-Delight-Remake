@@ -1,7 +1,8 @@
 ServerEvents.recipes(e => {
     // sandwich_spouting(fluid, result)；amount 写在 FluidStack 上
+    const { some_assembly_required } = e.recipes
     function sandwich_spouting(fluid, amount, result) {
-        e.recipes.some_assembly_required.sandwich_spouting(Fluid.of(fluid, amount), result)
+        some_assembly_required.sandwich_spouting(Fluid.of(fluid, amount), result)
             .id(`some_assembly_required:sandwich_spouting/${result.replace(":", "/")}`)
     }
 

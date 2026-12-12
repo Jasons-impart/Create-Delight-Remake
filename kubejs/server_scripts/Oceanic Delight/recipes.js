@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "oceanic_delight:egg_roll",
         "oceanic_delight:fried_shrimp",
@@ -19,7 +20,7 @@ ServerEvents.recipes(e => {
     e.replaceInput({id: "crabbersdelight:sea_pickle_juice"}, "minecraft:sea_pickle", "#forge:sea_pickles")
     cutting(e, "crabbersdelight:cooked_shrimp", "oceanic_delight:shrimp_slices")
     // 虾仁薯片
-    e.recipes.create.mixing(
+    create.mixing(
         'oceanic_delight:shrimp_chips',
         [
             '#crabbersdelight:shrimps',
@@ -27,7 +28,7 @@ ServerEvents.recipes(e => {
         ]
     ).heated().id("createdelight:shrimp_chips")
     // 炸虾仁系列
-    e.recipes.create.mixing(
+    create.mixing(
         "createdelightcore:unfried_shrimp",
         [
             'oceanic_delight:shrimp_slices',
@@ -36,7 +37,7 @@ ServerEvents.recipes(e => {
         ]
     ).id("createdelightcore:unfried_shrimp")
     // 鲑鱼搅拌得到鲑鱼籽
-    e.recipes.create.mixing(
+    create.mixing(
         'oceanic_delight:salmon_eggs',
         'minecraft:salmon'
     ).id("createdelight:mixing/salmon_eggs")

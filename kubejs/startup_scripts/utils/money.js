@@ -42,6 +42,7 @@ MoneyUtil.getCoinName = function (item) {
 }
 
 MoneyUtil.addCoreCoinDownExchangeRecipes = function (e) {
+    const { minecraft } = e.recipes
     let chain = global.CDLightmansCurrencyApi.CoinAPI.getApi().ChainData(MoneyUtil.getMoneyChain())
     if (chain == null) return
 
@@ -53,7 +54,7 @@ MoneyUtil.addCoreCoinDownExchangeRecipes = function (e) {
         let output = lowerExchange.getFirst().getCoin()
         let count = Number(lowerExchange.getSecond())
 
-        e.recipes.minecraft.crafting_shapeless(
+        minecraft.crafting_shapeless(
             Item.of(MoneyUtil.getItemId(output), count),
             [MoneyUtil.getItemId(input)]
         ).id(`createdelight:${MoneyUtil.getCoinName(input)}_2_${MoneyUtil.getCoinName(output)}`)

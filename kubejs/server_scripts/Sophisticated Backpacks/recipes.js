@@ -34,7 +34,8 @@ function hexToDecimal(hex) {
 }
 
 ServerEvents.recipes((e) => {
-  e.recipes.sophisticatedbackpacks.backpack_upgrade("sophisticatedbackpacks:diamond_backpack", [
+  const { sophisticatedbackpacks } = e.recipes;
+  sophisticatedbackpacks.backpack_upgrade("sophisticatedbackpacks:diamond_backpack", [
     "DDD",
     "DBD",
     "DDD",

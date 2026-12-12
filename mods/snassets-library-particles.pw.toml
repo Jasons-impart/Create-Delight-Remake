@@ -1,0 +1,13 @@
+name = "SnAssets Library - Particles"
+filename = "snassets_particles-1.0.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7772b84cecb4d8dac838738d0de9a7b3b1fc2677"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9265781
+project-id = 1627038

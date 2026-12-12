@@ -58,7 +58,7 @@ Object.entries(solidChocolateMoldDemolding).forEach(([mold, chocolate]) => {
 })
 
 ServerEvents.recipes(e => {
-    const {create, ratatouille} = e.recipes
+    const {create, ratatouille, farmersrespite} = e.recipes
     remove_recipes_id(e, [
         "create_confectionery:crushed_cocoa_recipe",
         "create_confectionery:cocoa_powder_and_butter_recipe",
@@ -77,7 +77,7 @@ ServerEvents.recipes(e => {
         Fluid.of("minecraft:milk"),
         "ratatouille:cocoa_powder"
     ]).heated().id("createdelight:mixing/hot_cocoa")
-    e.recipes.farmersrespite.brewing(
+    farmersrespite.brewing(
         { fluid: "minecraft:milk", count: 1000 },
         ["ratatouille:cocoa_powder", "minecraft:sugar"],
         { fluid: "farmersrespite:hot_cocoa", count: 1000 },

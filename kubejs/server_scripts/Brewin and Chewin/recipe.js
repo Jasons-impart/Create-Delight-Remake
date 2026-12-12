@@ -1,5 +1,5 @@
 ServerEvents.recipes(e => {
-    const {create, vintagedelight, kubejs, farmersdelight, ratatouille} = e.recipes
+    const {create, vintagedelight, farmersdelight, ratatouille, brewinandchewin} = e.recipes
     remove_recipes_id(e, [
         "brewinandchewin:filling/create/unripe_flaxen_cheese_wheel",
         "brewinandchewin:cutting/flaxen_cheese_wheel",
@@ -230,19 +230,19 @@ ServerEvents.recipes(e => {
 
     // 酒桶灌注（原为 kubejs/data/brewinandchewin/recipes/pouring/ 下的数据包配方）
     // keg_pouring(fluid, output, amount, filling, container, strict)
-    e.recipes.brewinandchewin.keg_pouring(
+    brewinandchewin.keg_pouring(
         "create:honey", "minecraft:honey_bottle", 250,
         true, "minecraft:glass_bottle", false
     ).id("brewinandchewin:pouring/honey_bottle")
-    e.recipes.brewinandchewin.keg_pouring(
+    brewinandchewin.keg_pouring(
         "create:honey", "create:honey_bucket", 1000,
         true, "minecraft:bucket", false
     ).id("brewinandchewin:pouring/honey_bucket")
-    e.recipes.brewinandchewin.keg_pouring(
+    brewinandchewin.keg_pouring(
         "create_bic_bit:curdled_milk", "brewinandchewin:unripe_flaxen_cheese_wheel", 1000,
         false, "minecraft:honeycomb", false
     ).id("brewinandchewin:pouring/unripe_flaxen_cheese_wheel")
-    e.recipes.brewinandchewin.keg_pouring(
+    brewinandchewin.keg_pouring(
         "create_bic_bit:curdled_milk", "create_bic_bit:curdled_milk_bucket", 1000,
         true, "minecraft:bucket", false
     ).id("brewinandchewin:pouring/curdled_milk_bucket")

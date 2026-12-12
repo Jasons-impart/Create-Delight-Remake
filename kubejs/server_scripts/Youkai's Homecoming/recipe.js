@@ -1,5 +1,5 @@
 ServerEvents.recipes(e => {
-    const { create, farmersdelight, youkaishomecoming, kubejs, ratatouille } = e.recipes
+    const { create, farmersdelight, youkaishomecoming, kubejs, ratatouille, farmersrespite } = e.recipes
     create.compacting('supplementaries:ash', 'create:limestone')
         .heated()
         .id("createdelight:compacting/ash")
@@ -194,7 +194,7 @@ ServerEvents.recipes(e => {
     ])
     cutting(e, "youkaishomecoming:red_velvet_cake", "7x youkaishomecoming:red_velvet_cake_slice")
 
-    e.recipes.youkaishomecoming.simple_fermentation(
+    youkaishomecoming.simple_fermentation(
         ["#forge:mushrooms"],
         Fluid.of("youkaishomecoming:mio", 1000),
         Fluid.of("createdelight:vinegar", 1000),
@@ -207,7 +207,7 @@ ServerEvents.recipes(e => {
         2400
     ).id("createdelight:vinegar")
 
-    e.recipes.youkaishomecoming.simple_fermentation(
+    youkaishomecoming.simple_fermentation(
         ["#forge:mushrooms", "#forge:flour", "minecraft:sugar"],
         Fluid.of("minecraft:water", 250),
         Fluid.of("createdelight:yeast", 250),
@@ -350,7 +350,7 @@ ServerEvents.recipes(e => {
     brewingAndPouring(e, "farmersrespite:green_tea", ["#forge:crops/rice", "#forge:crops/rice"], "createdelight:genmai_tea", "youkaishomecoming:genmai_tea")
     brewingAndPouring(e, "minecraft:water", ["#forge:salad_ingredients/cabbage", "#forge:salad_ingredients/cabbage"], "createdelight:green_water", "youkaishomecoming:green_water")
     brewingAndPouring(e, "minecraft:water", ["youkaishomecoming:white_tea_leaves", "youkaishomecoming:white_tea_leaves"], "createdelight:white_tea", "youkaishomecoming:white_tea")
-    e.recipes.farmersrespite.brewing(
+    farmersrespite.brewing(
         { fluid: "minecraft:water", count: 1000 },
         ['#forge:cream', "createcafe:coffee_grounds"],
         { fluid: "createdelight:macchiato_fluid", count: 1000 },
@@ -477,10 +477,10 @@ ServerEvents.recipes(e => {
     ])
 
     // 晾肉架配方（原为 kubejs/data/youkaishomecoming/recipes/ 下的数据包配方）
-    e.recipes.youkaishomecoming.drying_rack("brewinandchewin:jerky", "#forge:meat/raw", 9600)
+    youkaishomecoming.drying_rack("brewinandchewin:jerky", "#forge:meat/raw", 9600)
         .id("youkaishomecoming:jerky_drying")
     // 简易发酵配方
-    e.recipes.youkaishomecoming.simple_fermentation(
+    youkaishomecoming.simple_fermentation(
         [
             "minecraft:rose_bush",
             "minecraft:rose_bush",
@@ -494,9 +494,9 @@ ServerEvents.recipes(e => {
         3600
     ).id("youkaishomecoming:scarlet_mist")
     // 切割配方
-    e.recipes.farmersdelight.cutting("vintagedelight:cucumber_noodles", "#forge:tools/knives", ["2x youkaishomecoming:cucumber_slice"])
+    farmersdelight.cutting("vintagedelight:cucumber_noodles", "#forge:tools/knives", ["2x youkaishomecoming:cucumber_slice"])
         .id("youkaishomecoming:cucumber_cutting")
-    e.recipes.farmersdelight.cutting("minecraft:salmon_bucket", "#forge:tools/knives", [
+    farmersdelight.cutting("minecraft:salmon_bucket", "#forge:tools/knives", [
         "minecraft:water_bucket",
         "2x farmersdelight:salmon_slice",
         "minecraft:bone_meal",

@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { create, vintageimprovements, minecraft, kubejs, create_new_age, createmetallurgy } = e.recipes
     remove_recipes_id(e, [
         "create_connected:item_application/freezing_catalyst_from_empty",
         "create_connected:item_application/sanding_catalyst_from_empty",
@@ -46,13 +47,13 @@ ServerEvents.recipes(e => {
         "create:weighted_ejector",
         "railways:portable_fuel_interface"
     ])
-    e.recipes.create.milling(
+    create.milling(
         [
             'createdelight:carbon_dust'
         ],
         'createmetallurgy:graphite',
     ).id("createdelight:milling/carbon_dust")
-    e.recipes.vintageimprovements.pressurizing(
+    vintageimprovements.pressurizing(
         "createdelight:carbon_plate",
         [
             "createdelight:carbon_dust"
@@ -158,7 +159,7 @@ ServerEvents.recipes(e => {
         }
     ).id("createdelight:crafting/logistics/andesite_funnel")
     // 闪长岩合成配方优化
-    e.recipes.create.mixing(
+    create.mixing(
         'minecraft:diorite',
         [
             '#forge:cobblestone/normal',
@@ -166,7 +167,7 @@ ServerEvents.recipes(e => {
         ]
     ).id("createdelight:mixing/diorite")
     // 方解石压块塑形配方
-    e.recipes.create.compacting(
+    create.compacting(
         'minecraft:calcite',
         [
             'minecraft:flint', 
@@ -175,15 +176,15 @@ ServerEvents.recipes(e => {
         ]
     ).id("createdelight:compacting/calcite")
     // 早期 纸板低效率合成配方
-    e.recipes.create.compacting(
+    create.compacting(
         'create:cardboard',
         [
             '3x minecraft:paper',
         ]
     ).id("createdelight:compacting/cardboard")
     // 新增配方：粗锌块烧成锌块
-    e.recipes.minecraft.blasting("create:zinc_block", "create:raw_zinc_block")
-    e.recipes.minecraft.smelting("create:zinc_block", "create:raw_zinc_block")
+    minecraft.blasting("create:zinc_block", "create:raw_zinc_block")
+    minecraft.smelting("create:zinc_block", "create:raw_zinc_block")
     // 黄铜机械手
     e.replaceInput({ id: "create:crafting/kinetics/deployer" }, "create:electron_tube", "#forge:spring/between_500_2_1000")
     // 新增配方：玫瑰石英
@@ -192,12 +193,12 @@ ServerEvents.recipes(e => {
         "quartz"
     ])
     // 玫瑰石英
-    e.recipes.create.sandpaper_polishing(
+    create.sandpaper_polishing(
         'create:polished_rose_quartz',
         'create:rose_quartz'
     ).id("createdelight:sandpaper_polishing/rose_quartz")
     // 动力锯切割：平滑玫瑰石英
-    e.recipes.create.cutting(
+    create.cutting(
         "create:polished_rose_quartz",
         "create:rose_quartz"
     ).id("createdelight:cutting/polished_rose_quartz")
@@ -220,11 +221,11 @@ ServerEvents.recipes(e => {
         A: 'create:polished_rose_quartz'
     }).id('createdelight:crafting/rose_quartz_tiles')
     // 动力锯切割：磨制紫水晶
-    e.recipes.create.cutting(
+    create.cutting(
         'createutilities:polished_amethyst',
         'minecraft:amethyst_shard'
     ).id("createdelight:cutting/polished_amethyst")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "create:weighted_ejector",
         [
             "#forge:spring/between_500_2_1000",
@@ -232,7 +233,7 @@ ServerEvents.recipes(e => {
             "create:cogwheel"
         ]
     ).id("createdelight:crafting/kinetics/weighted_ejector")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "3x create:portable_storage_interface",
         [
             "#forge:spring/below_500",
@@ -240,7 +241,7 @@ ServerEvents.recipes(e => {
             "create:chute"
         ]
     ).id("createdelight:crafting/kinetics/portable_storage_interface")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "create:portable_fluid_interface",
         [
             "#forge:spring/below_500",
@@ -248,7 +249,7 @@ ServerEvents.recipes(e => {
             "create:chute"
         ]
     ).id("createdelight:crafting/kinetics/portable_fluid_interface")
-    e.recipes.kubejs.shaped(
+    kubejs.shaped(
         "create:spout", [
         "ABA",
         " C "
@@ -259,7 +260,7 @@ ServerEvents.recipes(e => {
     }
     ).id("createdelight:crafting/kinetics/spout")
 
-    e.recipes.kubejs.shaped( "create:schematicannon",
+    kubejs.shaped( "create:schematicannon",
     [
         "D D",
         "CAC",
@@ -271,7 +272,7 @@ ServerEvents.recipes(e => {
         D: "create:iron_sheet"
     }
     ).id("createdelight:crafting/schematics/schematicannon")
-    e.recipes.kubejs.shaped(
+    kubejs.shaped(
         "2x create:steam_engine", [
         " A ",
         " B ",
@@ -282,7 +283,7 @@ ServerEvents.recipes(e => {
         C: "minecraft:copper_block"
     }
     ).id("createdelight:crafting/kinetics/steam_engine")
-    e.recipes.kubejs.shaped(
+    kubejs.shaped(
         "create:steam_whistle", [
         " A ",
         " B ",
@@ -293,7 +294,7 @@ ServerEvents.recipes(e => {
         C: "minecraft:copper_ingot"
     }
     ).id("createdelight:crafting/kinetics/steam_whistle")
-    e.recipes.kubejs.shaped(
+    kubejs.shaped(
         "create:mechanical_arm", [
         "AAB",
         "AC ",
@@ -307,64 +308,64 @@ ServerEvents.recipes(e => {
     }
     ).id("createdelight:crafting/kinetics/mechanical_arm")
 
-    e.recipes.create.mixing("2x create:brass_nugget", ["#forge:nuggets/copper", "#forge:nuggets/zinc"], 400)
+    create.mixing("2x create:brass_nugget", ["#forge:nuggets/copper", "#forge:nuggets/zinc"], 400)
         .heated().id("createdelight:mixing/brass_nugget")
 
     let iner = "create:incomplete_precision_mechanism"
-    e.recipes.create.sequenced_assembly("create:precision_mechanism", "create:golden_sheet", [
-        e.recipes.create.deploying(iner, [iner, "create:cogwheel"]),
-        e.recipes.create.deploying(iner, [iner, "create:large_cogwheel"]),
-        e.recipes.create.deploying(iner, [iner, "#forge:spring/between_500_2_1000"])
+    create.sequenced_assembly("create:precision_mechanism", "create:golden_sheet", [
+        create.deploying(iner, [iner, "create:cogwheel"]),
+        create.deploying(iner, [iner, "create:large_cogwheel"]),
+        create.deploying(iner, [iner, "#forge:spring/between_500_2_1000"])
     ])
         .transitionalItem(iner)
         .loops(3)
         .id("createdelight:sequenced_assembly/precision_mechanism")
 
     let iner_2 = "createdelight:incomplete_electron_tube"
-    e.recipes.create.sequenced_assembly("2x create:electron_tube", "create:iron_sheet", [
-        e.recipes.create.deploying(iner_2, [iner_2, "#forge:wires/electric"]),
-        e.recipes.create.filling(iner_2, [iner_2, Fluid.of("createmetallurgy:molten_tin", 10)]),
-        e.recipes.create.deploying(iner_2, [iner_2, "create:polished_rose_quartz"]),
-        e.recipes.create.cutting(iner_2, iner_2)
+    create.sequenced_assembly("2x create:electron_tube", "create:iron_sheet", [
+        create.deploying(iner_2, [iner_2, "#forge:wires/electric"]),
+        create.filling(iner_2, [iner_2, Fluid.of("createmetallurgy:molten_tin", 10)]),
+        create.deploying(iner_2, [iner_2, "create:polished_rose_quartz"]),
+        create.cutting(iner_2, iner_2)
     ])
         .transitionalItem(iner_2)
         .loops(1)
         .id("createdelight:crafting/materials/electron_tube")
     {
         let iner = "createdelight:incomplete_electron_tube"
-        e.recipes.create.sequenced_assembly(["create:electron_tube", "create:iron_sheet"], "create:iron_sheet", [
-            e.recipes.create.deploying(iner, [iner, "create:polished_rose_quartz"])
+        create.sequenced_assembly(["create:electron_tube", "create:iron_sheet"], "create:iron_sheet", [
+            create.deploying(iner, [iner, "create:polished_rose_quartz"])
         ])
             .transitionalItem(iner_2)
             .loops(1)
             .id("createdelight:crafting/materials/electron_tube_2")
     }
-    e.recipes.create_new_age.energising("create:electron_tube", "createdelight:bleak_electron_tube", 10000)
+    create_new_age.energising("create:electron_tube", "createdelight:bleak_electron_tube", 10000)
         .id("createdelight:energising/bleak_electron_tube")
-    e.recipes.vintageimprovements.turning("8x create:chute", "#forge:storage_blocks/iron")
+    vintageimprovements.turning("8x create:chute", "#forge:storage_blocks/iron")
         .id("createdelight:crafting/kinetics/chute_2")
-    e.recipes.vintageimprovements.turning("3x create:item_vault", "#forge:storage_blocks/iron")
+    vintageimprovements.turning("3x create:item_vault", "#forge:storage_blocks/iron")
         .id("createdelight:crafting/kinetics/item_vault_2")
-    e.recipes.vintageimprovements.turning("3x create:fluid_tank", "minecraft:copper_block")
+    vintageimprovements.turning("3x create:fluid_tank", "minecraft:copper_block")
         .id("createdelight:crafting/kinetics/fluid_tank_2")
-    e.recipes.vintageimprovements.curving("create:fluid_pipe", "create:copper_sheet", 4)
+    vintageimprovements.curving("create:fluid_pipe", "create:copper_sheet", 4)
         .id("createdelight:crafting/kinetics/fluid_pipe_2")
 
     //青铜制作铜相关物品
-    e.recipes.kubejs.shaped("12x create:fluid_pipe", [
+    kubejs.shaped("12x create:fluid_pipe", [
         [
             "#forge:plates/bronze",
             "#forge:ingots/bronze",
             "#forge:plates/bronze"]
     ])
         .id("createdelight:crafting/kinetics/fluid_pipe_from_bronze")
-    e.recipes.kubejs.shaped("12x create:fluid_pipe", [
+    kubejs.shaped("12x create:fluid_pipe", [
         ["#forge:plates/bronze"],
         ["#forge:ingots/bronze"],
         ["#forge:plates/bronze"]
     ])
         .id("createdelight:crafting/kinetics/fluid_pipe_from_bronze_vertical")
-    e.recipes.kubejs.shaped("3x create_connected:fluid_vessel", [
+    kubejs.shaped("3x create_connected:fluid_vessel", [
         [
             "#forge:plates/bronze",
             "minecraft:barrel",
@@ -372,19 +373,19 @@ ServerEvents.recipes(e => {
         ]
     ])
         .id("createdelight:crafting/kinetics/fluid_vessel_from_bronze")
-    e.recipes.kubejs.shaped("3x create:fluid_tank", [
+    kubejs.shaped("3x create:fluid_tank", [
         ["#forge:plates/bronze"],
         ["minecraft:barrel"],
         ["#forge:plates/bronze"]
     ])
         .id("createdelight:crafting/kinetics/fluid_tank_from_bronze")
-    e.recipes.vintageimprovements.turning("9x create:fluid_tank", "#forge:storage_blocks/bronze")
+    vintageimprovements.turning("9x create:fluid_tank", "#forge:storage_blocks/bronze")
         .id("createdelight:crafting/kinetics/fluid_tank_from_bronze_2")
-    e.recipes.vintageimprovements.curving("3x create:fluid_pipe", "#forge:plates/bronze", 4)
+    vintageimprovements.curving("3x create:fluid_pipe", "#forge:plates/bronze", 4)
         .id("createdelight:crafting/kinetics/fluid_pipe_from_bronze_2")
 
     //钨制作铁相关物品
-    e.recipes.kubejs.shaped("12x create:chute", [
+    kubejs.shaped("12x create:chute", [
         [
             ["#forge:plates/tungsten"],
             ["#forge:ingots/tungsten"],
@@ -392,7 +393,7 @@ ServerEvents.recipes(e => {
         ]
     ])
         .id("createdelight:crafting/kinetics/chute_from_tungsten")
-    e.recipes.kubejs.shaped("3x create_connected:item_silo", [
+    kubejs.shaped("3x create_connected:item_silo", [
         [
             "#forge:plates/tungsten",
             "minecraft:barrel",
@@ -400,35 +401,35 @@ ServerEvents.recipes(e => {
         ]
     ])
         .id("createdelight:crafting/kinetics/item_silo_from_tungsten")
-    e.recipes.kubejs.shaped("3x create:item_vault", [
+    kubejs.shaped("3x create:item_vault", [
         ["#forge:plates/tungsten"],
         ["minecraft:barrel"],
         ["#forge:plates/tungsten"]
     ])
         .id("createdelight:crafting/kinetics/fluid_tank_from_tungsten")
-    e.recipes.vintageimprovements.turning("9x create:item_vault", "#forge:storage_blocks/tungsten")
+    vintageimprovements.turning("9x create:item_vault", "#forge:storage_blocks/tungsten")
         .id("createdelight:crafting/kinetics/item_vault_from_tungsten_2")
 
     //坚固板的另一个配方
-    e.recipes.vintageimprovements.hammering("create:sturdy_sheet", "#forge:ingots/steel")
+    vintageimprovements.hammering("create:sturdy_sheet", "#forge:ingots/steel")
         .id("createdelight:hammering/sturdy_sheet_from_steel")
-    e.recipes.vintageimprovements.hammering("create:sturdy_sheet", "#forge:ingots/tungsten")
+    vintageimprovements.hammering("create:sturdy_sheet", "#forge:ingots/tungsten")
         .id("createdelight:hammering/sturdy_sheet_from_tungsten")
-    e.recipes.createmetallurgy.casting_in_basin(
+    createmetallurgy.casting_in_basin(
         "create:railway_casing",
         ["create:brass_casing", Fluid.of("createmetallurgy:molten_steel", 90)], 70, true)
         .id("createdelight:casting_in_basin/railway_casing")
 
-    e.recipes.createmetallurgy.casting_in_basin(
+    createmetallurgy.casting_in_basin(
         "create:andesite_casing",
         ["#forge:stripped_logs", Fluid.of("createdelightcore:molten_andesite", 90)], 70, true)
         .id("createdelight:casting_in_basin/andesite_casing")
     // 墨囊配方
     let iner_3 = "ratatouille:sausage_casing"
-    e.recipes.create.sequenced_assembly('minecraft:ink_sac', 'ratatouille:sausage_casing',
+    create.sequenced_assembly('minecraft:ink_sac', 'ratatouille:sausage_casing',
         [
-            e.recipes.create.filling(iner_3, [iner_3, Fluid.of("create_dragons_plus:black_dye", 500)]),
-            e.recipes.create.deploying(iner_3, [iner_3, "#forge:slimeballs"]),
+            create.filling(iner_3, [iner_3, Fluid.of("create_dragons_plus:black_dye", 500)]),
+            create.deploying(iner_3, [iner_3, "#forge:slimeballs"]),
         ]
     )
         .transitionalItem(iner_3)
@@ -436,9 +437,9 @@ ServerEvents.recipes(e => {
         .id("createdelight:sequenced_assembly/milk_sac")
     // TNT
     let iner_4 = "minecraft:sand"
-    e.recipes.create.sequenced_assembly('minecraft:tnt', "#forge:sand",
+    create.sequenced_assembly('minecraft:tnt', "#forge:sand",
         [
-            e.recipes.create.filling(iner_4, [iner_4, Fluid.of("supplementaries:lumisene", 100)]),
+            create.filling(iner_4, [iner_4, Fluid.of("supplementaries:lumisene", 100)]),
         ]
     )
         .transitionalItem(iner_4)
@@ -446,16 +447,16 @@ ServerEvents.recipes(e => {
         .id("createdelight:sequenced_assembly/tnt")
     // tinyTNT
     let iner_5 = "ae2:certus_quartz_dust"
-    e.recipes.create.sequenced_assembly('ae2:tiny_tnt', "ae2:certus_quartz_dust",
+    create.sequenced_assembly('ae2:tiny_tnt', "ae2:certus_quartz_dust",
         [
-            e.recipes.create.filling(iner_5, [iner_5, Fluid.of("supplementaries:lumisene", 100)]),
+            create.filling(iner_5, [iner_5, Fluid.of("supplementaries:lumisene", 100)]),
         ]
     )
         .transitionalItem(iner_5)
         .loops(2)
         .id("createdelight:sequenced_assembly/tiny_tnt")
 
-    e.recipes.kubejs.shaped("create:empty_blaze_burner", [
+    kubejs.shaped("create:empty_blaze_burner", [
         " A ",
         "ABA",
         " A "
@@ -464,19 +465,19 @@ ServerEvents.recipes(e => {
         B: "minecraft:netherrack"
     }).id("createdelight:empty_blaze_burner_from_iron_rods")
     
-    e.recipes.minecraft.stonecutting("6x create:industrial_iron_block", "createmetallurgy:steel_ingot")
+    minecraft.stonecutting("6x create:industrial_iron_block", "createmetallurgy:steel_ingot")
         .id("createdelight:industrial_iron_block_from_steel_ingot")
-    e.recipes.minecraft.stonecutting("6x create:industrial_iron_block", "createmetallurgy:steel_ingot")
+    minecraft.stonecutting("6x create:industrial_iron_block", "createmetallurgy:steel_ingot")
         .id("createdelight:weathered_iron_block_from_steel_ingot")
     // 甜甜圈
-    e.recipes.create.filling(
+    create.filling(
         "create:sweet_roll",
         [
             "create_deepfried:donut",
             FluidIngredients("forge:milk", 250)
         ]
     ).id("createdelight:filling/sweet_roll")
-    e.recipes.create.filling(
+    create.filling(
         "3x create:sweet_roll",
         [
             "alexscaves:gingerbread_crumbs",
@@ -484,7 +485,7 @@ ServerEvents.recipes(e => {
         ]
     ).id("createdelight:filling/gingerbread_sweet_roll")
     // 移动燃料接口
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         'railways:portable_fuel_interface',
         [
             "#forge:spring/between_500_2_1000",
@@ -493,14 +494,14 @@ ServerEvents.recipes(e => {
         ]
     ).id("createdelight:crafting/portable_fuel_interface")
     // 精密构件
-    e.recipes.create.deploying(
+    create.deploying(
         "2x create:precision_mechanism",
         [
             "create:brass_sheet",
             "alexscaves:telecore"
         ]
     ).id("createdelight:deploying/precision_mechanism_from_telecore")
-    e.recipes.kubejs.shaped("create:blaze_burner", [
+    kubejs.shaped("create:blaze_burner", [
         "AAA",
         "BCB",
         "BDB"
@@ -511,10 +512,10 @@ ServerEvents.recipes(e => {
         D: "#mynethersdelight:bullet_pepper"
     }).id("createdelight:shaped/blaze_burner")
     // 铁活板门可熔融回收铁
-    e.recipes.createmetallurgy.melting(Fluid.of("createmetallurgy:molten_iron", 360), "minecraft:iron_trapdoor")
+    createmetallurgy.melting(Fluid.of("createmetallurgy:molten_iron", 360), "minecraft:iron_trapdoor")
         .heatRequirement("heated").processingTime(180)
     // 下界合金活板门可熔融回收下界合金
-    e.recipes.createmetallurgy.melting(Fluid.of("createmetallurgy:molten_netherite", 360), "supplementaries:netherite_trapdoor")
+    createmetallurgy.melting(Fluid.of("createmetallurgy:molten_netherite", 360), "supplementaries:netherite_trapdoor")
         .heatRequirement("superheated").processingTime(240)
     const enableLegacyPressurizedMachineDuplication = false
     if (enableLegacyPressurizedMachineDuplication) {
@@ -537,7 +538,7 @@ ServerEvents.recipes(e => {
             '2x vintageimprovements:curving_press',
             '8x create:gearbox',
         ].forEach(res => {
-            e.recipes.vintageimprovements.pressurizing([
+            vintageimprovements.pressurizing([
                 res],
                 [
                     Fluid.of("createdelightcore:molten_andesite", 450),
@@ -559,7 +560,7 @@ ServerEvents.recipes(e => {
             '5x createaddition:portable_energy_interface',
             '2x create_bic_bit:mechanical_fryer'
         ].forEach(res => {
-            e.recipes.vintageimprovements.pressurizing([
+            vintageimprovements.pressurizing([
                 res],
                 [
                     Fluid.of("createmetallurgy:molten_brass", 450),
@@ -575,7 +576,7 @@ ServerEvents.recipes(e => {
             '3x create:spout', 
             '3x create:portable_fluid_interface'
         ].forEach(res => {
-            e.recipes.vintageimprovements.pressurizing([
+            vintageimprovements.pressurizing([
                 res],
                 [
                     Fluid.of("createmetallurgy:molten_copper", 450),
@@ -587,7 +588,7 @@ ServerEvents.recipes(e => {
                 .id(`createdelight:pressurizing/${res.split(":")[1]}_from_enigmatic_engine`)
         })
     }
-    e.recipes.create.mixing(
+    create.mixing(
         "create:pulp", 
         Fluid.of("createdelight:paper_pulp", 50))
         .heated()
@@ -597,18 +598,18 @@ ServerEvents.recipes(e => {
         ['minecraft:cobblestone', 'minecraft:stone'],
     ]
     stone_milling.forEach(stone => {
-        e.recipes.create.milling(
+        create.milling(
             stone[0],
             stone[1]
         ).id(`createdelight:milling/${stone[1].split(":")[1]}_to_${stone[0].split(":")[1]}`)
     })
-    e.recipes.create.cutting(
+    create.cutting(
         "2x ratatouille:sausage_casing",
         "minecraft:slime_ball"
     ).id("createdelight:cutting/sausage")
 
     // 海绵压块塑形配方
-    e.recipes.create.compacting(
+    create.compacting(
         '2x minecraft:sponge',
         [
             'minecraft:sponge',

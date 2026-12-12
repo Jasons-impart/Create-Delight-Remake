@@ -15,6 +15,7 @@ ServerEvents.tags("item", e => {
 })
 
 ServerEvents.recipes(e => {
+    const { create, kubejs, minecraft, farmersdelight } = e.recipes
     remove_recipes_id(e, [
         "create:milling/wheat",
         "create_central_kitchen:crafting/dough_4",
@@ -64,18 +65,18 @@ ServerEvents.recipes(e => {
         "farmersdelight:straw"
     ], 400)
     // 蛋液适配
-    e.recipes.create.emptying([
+    create.emptying([
         Fluid.of("createdelight:egg_yolk", 250),
         "ratatouille:egg_shell"
     ], "#forge:eggs"
     ).id("createdelight:emptying/yolk")
-    e.recipes.create.emptying([
+    create.emptying([
         Fluid.of("createdelight:egg_yolk", 1000),
         "ratatouille:egg_shell"
     ], "#forge:bigger_eggs"
     ).id("createdelight:emptying/more_yolk")
     //人工蛋液适配
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createdelight:artificial_egg_yolk", 250),
         [
             Fluid.of("createdelight:soya_milk", 250),
@@ -84,7 +85,7 @@ ServerEvents.recipes(e => {
     ).id("createdelight:mixing/artificial_egg_yolk")
     // 面团相关
     // 恶魂面团
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         "2x mynethersdelight:ghast_dough",
         [
             "#forge:eggs",
@@ -93,7 +94,7 @@ ServerEvents.recipes(e => {
             "#forge:eggs"
         ]
     ).id("createdelight:crafting/ghast_dough_manual_only")
-    e.recipes.create.mixing(
+    create.mixing(
         "mynethersdelight:ghast_dough",
         [
             FluidIngredients("forge:egg_yolk", 100),
@@ -101,15 +102,15 @@ ServerEvents.recipes(e => {
         ]
     ).id("createdelight:mixing/ghast_dough")
     // 燕麦面团
-    e.recipes.create.mixing("vintagedelight:oat_dough", [
+    create.mixing("vintagedelight:oat_dough", [
         FluidIngredients("forge:egg_yolk", 50),
         "vintagedelight:raw_oats"
     ]).id("createdelight:mixing/oat_dough")
-    e.recipes.minecraft.smoking(
+    minecraft.smoking(
         "createdelight:oat_bread",
         "vintagedelight:oat_dough"
     ).id("createdelight:bread_from_smoking")
-    e.recipes.minecraft.smelting(
+    minecraft.smelting(
         "createdelight:oat_bread",
         "vintagedelight:oat_dough"
     ).id("createdelight:bread_from_smelting")
@@ -120,7 +121,7 @@ ServerEvents.recipes(e => {
     e.replaceInput({ id: "vintagedelight:deluxe_granola_bar" }, "minecraft:cocoa_beans", "#forge:bars/chocolate")
     e.replaceInput({ id: "vintagedelight:chocolate_granola_bar" }, "minecraft:cocoa_beans", "#forge:bars/chocolate")
     // 山竹糕合成
-    e.recipes.farmersdelight.cooking(
+    farmersdelight.cooking(
         [
             "farmersdelight:rice",
             "minecraft:sugar",

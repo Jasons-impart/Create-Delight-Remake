@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { farmersdelight } = e.recipes
     remove_recipes_id(e, [
         "refurbished_furniture:cheese",
         "refurbished_furniture:slicing/vegetable_pizza_slice_from_cooked_vegetable_pizza",
@@ -24,7 +25,7 @@ ServerEvents.recipes(e => {
         "vintagedelight:meat_pizza_slice"
     ])
     // 幻翼泡芙
-    e.recipes.farmersdelight.cooking(
+    farmersdelight.cooking(
         [
             "phantom_membrane",
             "#forge:cheese",

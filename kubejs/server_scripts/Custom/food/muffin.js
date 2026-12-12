@@ -35,6 +35,7 @@ ServerEvents.tags("item", e => {
   ])
 })
 ServerEvents.recipes(e => {
+  const { create } = e.recipes
   remove_recipes_id(e, [
     "farmersdelight:cooking/blueberry_muffin",
     "farmersdelight:cooking/cranberry_muffin",
@@ -43,21 +44,21 @@ ServerEvents.recipes(e => {
     "seasonals:crafting/mixed_berry_muffin",
     "dungeonsdelight:monster_cooking/misc/monster_muffin"
   ])
-  e.recipes.create.deploying(
+  create.deploying(
     'createdelight:unbaked_cranberry_muffin',
     [
       'bakeries:paper_cup_cake_paste',
       'fruitsdelight:cranberry'
     ]
   ).id("createdelight:unbaked_cranberry_muffin")
-  e.recipes.create.deploying(
+  create.deploying(
     'createdelight:unbaked_blueberry_muffin',
     [
       'bakeries:paper_cup_cake_paste',
       'fruitsdelight:blueberry'
     ]
   ).id("createdelight:unbaked_blueberry_muffin")
-  e.recipes.create.filling(
+  create.filling(
     'createdelight:unbaked_red_velvet_cupcake',
     [
       Fluid.of("createdelight:red_velvet_cake_batter", 250),
@@ -66,9 +67,9 @@ ServerEvents.recipes(e => {
   ).id("createdelight:filling/unbaked_red_velvet_cupcake")
   {
     let iner = 'bakeries:paper_cup_cake_paste'
-    e.recipes.create.sequenced_assembly('createdelight:unbaked_chocolate_pumpkin_muffin', 'bakeries:paper_cup_cake_paste', [
-      e.recipes.create.deploying(iner, [iner, '#seasonals:pumpkin_puree']),
-      e.recipes.create.deploying(iner, [iner, '#forge:bars/chocolate'])
+    create.sequenced_assembly('createdelight:unbaked_chocolate_pumpkin_muffin', 'bakeries:paper_cup_cake_paste', [
+      create.deploying(iner, [iner, '#seasonals:pumpkin_puree']),
+      create.deploying(iner, [iner, '#forge:bars/chocolate'])
     ])
       .loops(1)
       .transitionalItem(iner)
@@ -76,9 +77,9 @@ ServerEvents.recipes(e => {
   }
   {
     let iner = 'bakeries:paper_cup_cake_paste'
-    e.recipes.create.sequenced_assembly('createdelight:unbaked_mixed_berry_muffin', 'bakeries:paper_cup_cake_paste', [
-      e.recipes.create.deploying(iner, [iner, '#alexscaves:sweet_berries']),
-      e.recipes.create.deploying(iner, [iner, 'minecraft:glow_berries'])
+    create.sequenced_assembly('createdelight:unbaked_mixed_berry_muffin', 'bakeries:paper_cup_cake_paste', [
+      create.deploying(iner, [iner, '#alexscaves:sweet_berries']),
+      create.deploying(iner, [iner, 'minecraft:glow_berries'])
     ])
       .loops(1)
       .transitionalItem(iner)
@@ -86,9 +87,9 @@ ServerEvents.recipes(e => {
   }
   {
     let iner = 'bakeries:paper_cup_cake_paste'
-    e.recipes.create.sequenced_assembly('createdelight:unbaked_monster_muffin', 'bakeries:paper_cup_cake_paste', [
-      e.recipes.create.deploying(iner, [iner, 'dungeonsdelight:spider_extract']),
-      e.recipes.create.deploying(iner, [iner, 'dungeonsdelight:rotbulb'])
+    create.sequenced_assembly('createdelight:unbaked_monster_muffin', 'bakeries:paper_cup_cake_paste', [
+      create.deploying(iner, [iner, 'dungeonsdelight:spider_extract']),
+      create.deploying(iner, [iner, 'dungeonsdelight:rotbulb'])
     ])
       .loops(1)
       .transitionalItem(iner)

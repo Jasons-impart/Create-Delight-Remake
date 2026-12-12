@@ -10,7 +10,9 @@ ServerEvents.recipes(e => {
         "mynethersdelight:toast_cooking",
         "mynethersdelight:toast_from_campfire_cooking",
         "mynethersdelight:crafting/sugar_alt",
-        "mynethersdelight:crafting/nether_burger"
+        "mynethersdelight:crafting/nether_burger",
+        "mynethersdelight:cutting/bullet_pepper",
+        "mynethersdelight:cutting/bullet_pepper_using_deployer"
     ])
     const {create, kubejs, farmersdelight, create_new_age} = e.recipes
     e.replaceInput({mod:"mynethersdelight"}, "mynethersdelight:roasted_sausage", "#forge:sausage/cooked")
@@ -50,7 +52,7 @@ ServerEvents.recipes(e => {
             B: "minecraft:paper"
         }
     ).id("createdelight:crafting/wrapped_fries_ghasta")
-    e.recipes.farmersdelight.cooking(
+    farmersdelight.cooking(
         '#forge:eggs',
         'mynethersdelight:boiled_egg',
         1.0, 200
@@ -169,4 +171,28 @@ ServerEvents.recipes(e => {
         '5x bakeries:sliced_toast',
         'mynethersdelight:bread_loaf'
     ).id("createdelight:crafting/sliced_toast")
+
+    create.mixing(
+        "minecraft:blaze_powder",
+        [
+            "2x mynethersdelight:pepper_powder",
+            Fluid.lava(500)
+        ]
+    ).heated()
+    .id("createdelight:mixing/blaze_powder")
+
+    create.mixing(
+        "create:blaze_burner",
+        [
+            "4x mynethersdelight:bullet_pepper",
+            "8x mynethersdelight:pepper_powder",
+            "create:empty_blaze_burner",
+            Fluid.lava(1000)
+        ]
+    ).id("createdelight:mixing/blaze_burner")
+
+    cutting(e, "mynethersdelight:bullet_pepper", [
+        "mynethersdelight:pepper_powder",
+        Item.of("mynethersdelight:pepper_powder").withChance(0.25)
+    ])
 })

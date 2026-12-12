@@ -16,7 +16,7 @@ ServerEvents.recipes(e => {
     const {create} = e.recipes
     make_cake(e, "#seasonals:pumpkin_puree", "seasonals:pumpkin_cake")
     make_cake(e, "some_assembly_required:chopped_beetroot", "seasonals:beetroot_cake")
-    e.recipes.create.deploying('seasonals:sweet_berry_cake', [
+    create.deploying('seasonals:sweet_berry_cake', [
         "neapolitan:chocolate_cake",
         '#alexscaves:sweet_berries'
     ])

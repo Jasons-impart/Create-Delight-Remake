@@ -1,7 +1,6 @@
 ServerEvents.recipes(e => {
-    const {create, kubejs, farmersdelight} = e.recipes
+    const {create, kubejs, youkaishomecoming} = e.recipes
     const soySauce = "northeast_china_delight:soy_sauce"
-    const youkai = e.recipes.youkaishomecoming
 
     create.mixing("2x northeast_china_delight:pig_blood", [
         Fluid.of("butchercraft:blood_fluid", 500),
@@ -45,7 +44,7 @@ ServerEvents.recipes(e => {
         "northeast_china_delight:filling/vegetable_oil_bottle",
         "northeast_china_delight:emptying/vegetable_oil_bottle",
         "northeast_china_delight:milling/peanut_butter",
-        // 使用调料瓶原生流体接口分液；醋与植物油另有合并流体的 KubeJS 配方。
+        // 调料瓶由物品流体能力按剩余量分液，醋和植物油的流体由 Hotai 统一。
         "northeast_china_delight:emptying/peanut_butter_bottle",
         "northeast_china_delight:emptying/chili_oil_bottle",
         "northeast_china_delight:emptying/soy_sauce_bottle",
@@ -135,7 +134,7 @@ ServerEvents.recipes(e => {
     ]).id("createdelight:mixing/chili_oil")
 
     // 按原生配方用量重建，酱油流体统一为东北乐事。
-    youkai.simple_fermentation([
+    youkaishomecoming.simple_fermentation([
         "#forge:soybean", "#forge:soybean", "#forge:soybean", "#forge:soybean"
     ], Fluid.of("minecraft:water", 1000), Fluid.of("northeast_china_delight:soy_sauce", 1000), [], 1800)
         .id("createdelight:simple_fermentation/soy_sauce")
@@ -148,29 +147,29 @@ ServerEvents.recipes(e => {
     ], "youkaishomecoming:soy_sauce_flask").id("createdelight:emptying/youkaishomecoming/soy_sauce_flask")
 
     // 厨锅每份酱油原料只接受 250 mB 小瓶；大瓶需先分液，不能按一份投料。
-    youkai.immediate_soup("youkaishomecoming:soy_sauce", [soySauce], 0, 2147483647)
+    youkaishomecoming.immediate_soup("youkaishomecoming:soy_sauce", [soySauce], 0, 2147483647)
         .id("createdelight:immediate_soup/soy_sauce")
-    youkai.immediate_soup("youkaishomecoming:miso", [soySauce, "#forge:soybean"], 100, -1)
+    youkaishomecoming.immediate_soup("youkaishomecoming:miso", [soySauce, "#forge:soybean"], 100, -1)
         .id("createdelight:immediate_soup/miso")
-    youkai.unordered_cooking("youkaishomecoming:hokkaido_salmon_hotpot", [
+    youkaishomecoming.unordered_cooking("youkaishomecoming:hokkaido_salmon_hotpot", [
         soySauce, "#forge:soybean", "youkaishomecoming:tofu", "minecraft:kelp", "minecraft:carrot",
         "minecraft:potato", "minecraft:brown_mushroom", "#forge:salad_ingredients/cabbage",
         "#forge:vegetables/onion", "#forge:raw_fishes/salmon"
     ], 200).id("createdelight:unordered_cooking/hokkaido_salmon_hotpot")
-    youkai.unordered_cooking("youkaishomecoming:pot_of_miso_soup", [
+    youkaishomecoming.unordered_cooking("youkaishomecoming:pot_of_miso_soup", [
         soySauce, "#forge:soybean", "youkaishomecoming:tofu", "youkaishomecoming:tofu",
         "youkaishomecoming:tofu", "minecraft:dried_kelp", "minecraft:dried_kelp", "minecraft:brown_mushroom"
     ], 400).id("createdelight:unordered_cooking/pot_of_miso_soup")
-    youkai.unordered_cooking("youkaishomecoming:pot_of_power_soup", [
+    youkaishomecoming.unordered_cooking("youkaishomecoming:pot_of_power_soup", [
         soySauce, "#forge:soybean", "#forge:raw_boar", "#forge:raw_venison", "minecraft:kelp",
         "minecraft:carrot", "#forge:vegetables/tomato", "#forge:salad_ingredients/cabbage", "#forge:vegetables/onion"
     ], 400).id("createdelight:unordered_cooking/pot_of_power_soup")
-    youkai.unordered_cooking("youkaishomecoming:pot_of_seafood_miso_soup", [
+    youkaishomecoming.unordered_cooking("youkaishomecoming:pot_of_seafood_miso_soup", [
         soySauce, "#forge:soybean", "youkaishomecoming:tofu", "youkaishomecoming:tofu",
         "minecraft:dried_kelp", "minecraft:dried_kelp", "minecraft:brown_mushroom",
         "#forge:vegetables/onion", "#forge:raw_fishes/salmon", "#forge:raw_fishes/salmon"
     ], 400).id("createdelight:unordered_cooking/pot_of_seafood_miso_soup")
-    youkai.unordered_cooking("youkaishomecoming:signature_mushroom_stew", [
+    youkaishomecoming.unordered_cooking("youkaishomecoming:signature_mushroom_stew", [
         soySauce, "minecraft:red_mushroom", "minecraft:brown_mushroom", "#forge:mushrooms"
     ], 200).id("createdelight:unordered_cooking/signature_mushroom_stew")
 
@@ -188,20 +187,4 @@ ServerEvents.recipes(e => {
         "minecraft:glass_bottle",
         Fluid.of("createdelight:vinegar", 250)
     ]).id("createdelight:filling/northeast_china_delight/vinegar_bottle")
-
-    // 3.1.1 的 Damage 表示已消耗毫升数。显式配方优先于瓶流体能力，
-    // 逐值匹配按剩余量输出统一后的流体，避免回退到原生瓶流体能力。
-    const seasoningBottles = [
-        ["vinegar", "createdelight:vinegar"],
-        ["cooking_oil", "createdieselgenerators:plant_oil"]
-    ]
-    seasoningBottles.forEach(bottle => {
-        for (let usedMb = 0; usedMb < 250; usedMb++) {
-            create.emptying([
-                "minecraft:glass_bottle",
-                Fluid.of(bottle[1], 250 - usedMb)
-            ], Item.of(`northeast_china_delight:${bottle[0]}`, {Damage: usedMb}).weakNBT())
-            .id(`createdelight:emptying/northeast_china_delight/${bottle[0]}_bottle/damage_${usedMb}`)
-        }
-    })
 })

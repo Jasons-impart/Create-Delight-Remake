@@ -1,5 +1,5 @@
 ServerEvents.recipes(e => {
-    const { create, minecraft } = e.recipes
+    const { create, minecraft, kubejs } = e.recipes
 
     const C = {
         andesite: "createdelight:andesite_structure_component",
@@ -63,42 +63,42 @@ ServerEvents.recipes(e => {
     }
 
     // Component sources: shapeless recipes also receive auto-generated mixing routes.
-    e.recipes.kubejs.shapeless(`2x ${C.andesite}`, [
+    kubejs.shapeless(`2x ${C.andesite}`, [
         "create:andesite_alloy",
         "create:shaft",
         "#forge:spring/between_500_2_1000",
         "#minecraft:planks"
     ]).id("createdelight:test/component/andesite_structure")
 
-    e.recipes.kubejs.shapeless(`2x ${C.copper}`, [
+    kubejs.shapeless(`2x ${C.copper}`, [
         "#forge:ingots/copper",
         "#forge:spring/below_500",
         "minecraft:dried_kelp",
         "#forge:ingots/iron"
     ]).id("createdelight:test/component/copper_fluid")
 
-    e.recipes.kubejs.shapeless(`2x ${C.brass}`, [
+    kubejs.shapeless(`2x ${C.brass}`, [
         "#forge:ingots/brass",
         "#forge:ingots/brass",
         "create:electron_tube",
         "#forge:nuggets/gold"
     ]).id("createdelight:test/component/brass_control")
 
-    e.recipes.kubejs.shapeless(`2x ${C.transmission}`, [
+    kubejs.shapeless(`2x ${C.transmission}`, [
         "create:shaft",
         "create:cogwheel",
         "create:andesite_alloy",
         "#forge:ingots/iron"
     ]).id("createdelight:test/component/kinetic_transmission")
 
-    e.recipes.kubejs.shapeless(`2x ${C.sealed}`, [
+    kubejs.shapeless(`2x ${C.sealed}`, [
         "#forge:ingots/copper",
         "#forge:ingots/copper",
         "minecraft:dried_kelp",
         "minecraft:slime_ball"
     ]).id("createdelight:test/component/sealed_joint")
 
-    e.recipes.kubejs.shapeless(`2x ${C.logic}`, [
+    kubejs.shapeless(`2x ${C.logic}`, [
         "#forge:ingots/iron",
         "minecraft:redstone",
         "minecraft:paper",

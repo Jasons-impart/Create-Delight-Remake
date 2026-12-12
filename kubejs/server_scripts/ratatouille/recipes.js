@@ -14,7 +14,7 @@ ServerEvents.recipes(e => {
     "ratatouille:composting/composting",
     "ratatouille:compost_tower",
   ])
-  const { create, createdieselgenerators } = e.recipes;
+  const { create, createdieselgenerators, ratatouille } = e.recipes;
   // remove_recipes_input(e, [
   //   'ratatouille:ripen_matter',
   //   'ratatouille:ripen_matter_fold',
@@ -43,7 +43,7 @@ ServerEvents.recipes(e => {
     ["compost_mass_4to1", "createaddition:biomass", [Ingredient.of("#ratatouille:compostable_items_4to1", 4)]],
   ].forEach(recipe => {
     // 保持上游的压榨机配方类型：改成 mixing 会与其他工作盆配方相互歧义
-    e.recipes.ratatouille.squeezing(recipe[1], recipe[2])
+    ratatouille.squeezing(recipe[1], recipe[2])
       .id(`createdelight:squeezing/${recipe[0]}`)
     e.remove({ id: `ratatouille:squeezing/${recipe[0]}` })
   })

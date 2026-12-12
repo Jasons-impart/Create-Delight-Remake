@@ -21,6 +21,7 @@
 - 使用 let 和 const 声明变量和常量，不要使用 var。
 
 ### 代码内容
+- 在 `ServerEvents.recipes` 回调及接收配方事件的辅助函数内部，统一在函数体顶部用 `const { create, kubejs, ... } = e.recipes`（或 `event.recipes`）解构实际用到的配方命名空间后直接调用（如 `create.mixing(...)`），精简 `e.recipes.xxx` 前缀；禁止在脚本顶层解构或全局缓存，事件本体方法（`e.remove`、`e.custom`、`e.shaped` 等）保持通过事件对象调用。
 - ResourceLocation 中严禁包含大写字母和其他无效字符。
 - 所有自定义配方都应该配有有意义的 id，配方 id 命名空间使用 createdelight。
 - 小刀的配方应当使用 cutting 函数增加，其会将 tetra 的模块化刀的配方一并加入。
@@ -55,8 +56,8 @@
   - 版本号：`v0.{大版本}.{小版本}.{修订号}`（如 `v0.5.0.16`）；按假期前发布**新小版本正式版**的节奏推进（自 `0.4.7.x` 起）。
   - 小版本阶段：测试版-功能更新 → 抢先预览版-准备发布（此后不再功能更新）→ 正式版 → 正式版-持续维护 → 正式版-停止维护。测试/抢先预览仅 GitHub 且无补丁；持续维护每次有补丁。
   - 发布脚本只有「正式 / 测试（prerelease）」两类 Release；「抢先预览」是产品阶段，不是单独的 `ReleaseType`。
-  - `main`：主要开发；可 bump CDC。`release-vxxxx`（如 `release-v050x`）：小版本稳定维护分支。
-  - **正式版后（持续维护）**：CDC 冻结，不能靠新 CDC mixin 合入修复；**仍可** HotAI。例：`0.5.0.x` 带不进依赖 CDC 升级的 mixin，预期随下一小版本（如 `0.5.1.x`）出包。
+  - `main`：主要开发；可 bump CDC。修改其他模组行为默认用 CDC mixin，不用 Hotai（仅 mixin 不可行时例外，原因写入兼容台账或 PR）。`release-vxxxx`（如 `release-v050x`）：小版本稳定维护分支。
+  - **正式版后（持续维护）**：CDC 冻结，不能靠新 CDC mixin 合入修复；**仍可** Hotai。例：`0.5.0.x` 带不进依赖 CDC 升级的 mixin，预期随下一小版本（如 `0.5.1.x`）出包。
 
 ## 增加客户端/服务端专用 mod
 - 客户端专用 mod 在对应 `mods/*.pw.toml` 中设置 `side = "client"`；服务端专用 mod 设置 `side = "server"`。

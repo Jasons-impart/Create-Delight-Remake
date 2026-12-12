@@ -7,6 +7,8 @@ description: 维护、分析、迁移或验证 Create-Delight Remake 的 `hotai/
 
 `hotai/` 是整合包侧二进制补丁目录；上游加载器项目名为 Hotai。专题事实统一写在 `docs/dev-knowledge/hotai/`，本 skill 只定义可重复的操作流程。
 
+在 `main` 上修改其他模组行为时，新增补丁默认使用 CDC mixin，而不是 Hotai。本 skill 主要用于 CDC 已冻结的 `release-vxxxx` 维护分支，或已确认 mixin 不可行、并已在兼容台账或 PR 中记录原因的情形。`main` 上已有的 Hotai 补丁视为遗留，触及后再评估迁移。详见 `docs/dev-knowledge/branch-and-release.md`。
+
 ## 文档职责
 
 | 位置 | 负责内容 |
@@ -15,7 +17,7 @@ description: 维护、分析、迁移或验证 Create-Delight Remake 的 `hotai/
 | `docs/dev-knowledge/hotai/patch-map.md` | 运行机制、按领域归纳的行为变化、跨目录依赖和维护注意。 |
 | `docs/dev-knowledge/hotai/badiff-details.md` | 每个 `.badiff` 的方法级语义、历史依据和适用性；`HOTAI_STATUS` 区块由脚本生成。 |
 | `docs/dev-knowledge/hotai/空指针补丁-仓库位置与核心解析.md` | 本批空指针补丁路径、根因与修补语义。 |
-| `docs/dev-knowledge/hotai/空指针补丁-全部代码解释.md` | 生成器、HotAI 套补丁路径与各方法指令级解释。 |
+| `docs/dev-knowledge/hotai/空指针补丁-全部代码解释.md` | 生成器、Hotai 套补丁路径与各方法指令级解释。 |
 | `docs/dev-knowledge/content-map.md` | 仅记录玩家可见的内容调整，并链接专题入口。 |
 | `docs/dev-knowledge/compatibility-patches.md` | 仅记录修复、回归恢复或上游适配；不要因文件位于 `hotai/` 而自动归类。 |
 

@@ -1,10 +1,10 @@
 ServerEvents.recipes((e) => {
-  let {farmersdelight} = e.recipes
+  const {farmersdelight, create, kubejs} = e.recipes
   // 猪剥皮产出的肥肉可用于屠夫工艺原有脂肪配方
   e.shapeless("butchercraft:fat", ["northeast_china_delight:pork_fat"])
     .id("createdelight:crafting/pork_fat_to_fat")
   // 动物胶水洗生成粘液球
-  e.recipes.create.splashing(
+  create.splashing(
     [
       'minecraft:slime_ball',
       Item.of("minecraft:slime_ball").withChance(0.1)
@@ -29,27 +29,27 @@ ServerEvents.recipes((e) => {
     ])
     farmersdelight.cutting(`butchercraft:cubed_${big_anm}`, 'butchercraft:butcher_knife', [`2x butchercraft:${big_anm}_stewmeat`])
     farmersdelight.cutting(`butchercraft:cooked_cubed_${big_anm}`, 'butchercraft:butcher_knife', [`2x butchercraft:cooked_${big_anm}_stewmeat`])
-    e.recipes.create.milling(
+    create.milling(
       `butchercraft:ground_${big_anm}`,
       `butchercraft:${big_anm}_stewmeat`
     ).id(`createdelight:milling/${big_anm}_stewmeat`)
-    e.recipes.create.milling(
+    create.milling(
       `2x butchercraft:ground_${big_anm}`,
       `butchercraft:cubed_${big_anm}`
     ).id(`createdelight:milling/cubed_${big_anm}`)
-    e.recipes.create.milling(
+    create.milling(
       `4x butchercraft:ground_${big_anm}`,
       `butchercraft:${big_anm}_scraps`
     ).id(`createdelight:milling/${big_anm}_scraps`)
-    e.recipes.create.milling(
+    create.milling(
       `butchercraft:cooked_ground_${big_anm}`,
       `butchercraft:cooked_${big_anm}_stewmeat`
     ).id(`createdelight:milling/cooked_${big_anm}_stewmeat`)
-    e.recipes.create.milling(
+    create.milling(
       `2x butchercraft:cooked_ground_${big_anm}`,
       `butchercraft:cooked_cubed_${big_anm}`
     ).id(`createdelight:milling/cooked_cubed_${big_anm}`)
-    e.recipes.create.milling(
+    create.milling(
       `4x butchercraft:cooked_ground_${big_anm}`,
       `butchercraft:cooked_${big_anm}_scraps`
     ).id(`createdelight:milling/cooked_${big_anm}_scraps`)
@@ -61,27 +61,27 @@ ServerEvents.recipes((e) => {
   small_anms.forEach(small_anm => {
     farmersdelight.cutting(`butchercraft:cubed_${small_anm}`, 'butchercraft:butcher_knife', `2x butchercraft:${small_anm}_stewmeat`)
     farmersdelight.cutting(`butchercraft:cooked_cubed_${small_anm}`, 'butchercraft:butcher_knife', [`2x butchercraft:cooked_${small_anm}_stewmeat`])
-    e.recipes.create.milling(
+    create.milling(
       `butchercraft:ground_${small_anm}`,
       `butchercraft:${small_anm}_stewmeat`
     ).id(`createdelight:milling/${small_anm}_stewmeat`)
-    e.recipes.create.milling(
+    create.milling(
       `2x butchercraft:ground_${small_anm}`,
       `butchercraft:cubed_${small_anm}`
     ).id(`createdelight:milling/cubed_${small_anm}`)
-    e.recipes.create.milling(
+    create.milling(
       `4x butchercraft:ground_${small_anm}`,
       `butchercraft:${small_anm}_scraps`
     ).id(`createdelight:milling/${small_anm}_scraps`)
-    e.recipes.create.milling(
+    create.milling(
       `butchercraft:cooked_ground_${small_anm}`,
       `butchercraft:cooked_${small_anm}_stewmeat`
     ).id(`createdelight:milling/cooked_${small_anm}_stewmeat`)
-    e.recipes.create.milling(
+    create.milling(
       `2x butchercraft:cooked_ground_${small_anm}`,
       `butchercraft:cooked_cubed_${small_anm}`
     ).id(`createdelight:milling/cooked_cubed_${small_anm}`)
-    e.recipes.create.milling(
+    create.milling(
       `4x butchercraft:cooked_ground_${small_anm}`,
       `butchercraft:cooked_${small_anm}_scraps`
     ).id(`createdelight:milling/cooked_${small_anm}_scraps`)
@@ -91,19 +91,19 @@ ServerEvents.recipes((e) => {
   farmersdelight.cutting( 'butchercraft:cooked_beef_roast', 'butchercraft:butcher_knife', ['4x minecraft:cooked_beef'])
   farmersdelight.cutting( 'minecraft:beef', 'butchercraft:butcher_knife', ['2x butchercraft:cubed_beef'])
   farmersdelight.cutting( 'minecraft:cooked_beef', 'butchercraft:butcher_knife', ['2x butchercraft:cooked_cubed_beef'])
-  e.recipes.create.cutting(
+  create.cutting(
     "4x minecraft:beef",
     'butchercraft:beef_roast'
   ).id("createdelight:cutting/beef_roast")
-  e.recipes.create.cutting(
+  create.cutting(
     "4x minecraft:cooked_beef",
     'butchercraft:cooked_beef_roast'
   ).id("createdelight:cutting/cooked_beef_roast")
-  e.recipes.create.milling(
+  create.milling(
     "4x butchercraft:ground_beef",
     "minecraft:beef"
   ).id("createdelight:milling/beef")
-  e.recipes.create.milling(
+  create.milling(
     "4x butchercraft:cooked_ground_beef",
     "minecraft:cooked_beef"
   ).id("createdelight:milling/cooked_beef")
@@ -112,19 +112,19 @@ ServerEvents.recipes((e) => {
   farmersdelight.cutting('butchercraft:cooked_pork_roast', 'butchercraft:butcher_knife', ['4x minecraft:cooked_porkchop'])
   farmersdelight.cutting('minecraft:porkchop', 'butchercraft:butcher_knife', ['2x butchercraft:cubed_pork'])
   farmersdelight.cutting('minecraft:cooked_porkchop', 'butchercraft:butcher_knife', ['2x butchercraft:cooked_cubed_pork'])
-  e.recipes.create.cutting(
+  create.cutting(
     "4x minecraft:porkchop",
     'butchercraft:pork_roast'
   ).id("createdelight:cutting/pork_roast")
-  e.recipes.create.cutting(
+  create.cutting(
     "4x minecraft:cooked_porkchop",
     'butchercraft:cooked_pork_roast'
   ).id("createdelight:cutting/cooked_pork_roast")
-  e.recipes.create.milling(
+  create.milling(
     "4x butchercraft:ground_pork",
     "minecraft:porkchop"
   ).id("createdelight:milling/porkchop")
-  e.recipes.create.milling(
+  create.milling(
     "4x butchercraft:cooked_ground_pork",
     "minecraft:cooked_porkchop"
   ).id("createdelight:milling/cooked_porkchop")
@@ -133,19 +133,19 @@ ServerEvents.recipes((e) => {
   farmersdelight.cutting('butchercraft:cooked_lamb_roast', 'butchercraft:butcher_knife', ['4x minecraft:cooked_mutton'])
   farmersdelight.cutting('minecraft:mutton', 'butchercraft:butcher_knife', ['2x butchercraft:cubed_lamb'])
   farmersdelight.cutting('minecraft:cooked_mutton', 'butchercraft:butcher_knife', ['2x butchercraft:cooked_cubed_lamb'])
-  e.recipes.create.cutting(
+  create.cutting(
     "4x minecraft:mutton",
     'butchercraft:lamb_roast'
   ).id("createdelight:cutting/lamb_roast")
-  e.recipes.create.cutting(
+  create.cutting(
     "4x minecraft:cooked_mutton",
     'butchercraft:cooked_lamb_roast'
   ).id("createdelight:cutting/cooked_lamb_roast")
-  e.recipes.create.milling(
+  create.milling(
     "4x butchercraft:ground_lamb",
     "minecraft:mutton"
   ).id("createdelight:milling/mutton")
-  e.recipes.create.milling(
+  create.milling(
     "4x butchercraft:cooked_ground_lamb",
     "minecraft:cooked_mutton"
   ).id("createdelight:milling/cooked_mutton")
@@ -154,19 +154,19 @@ ServerEvents.recipes((e) => {
   farmersdelight.cutting('butchercraft:cooked_goat_roast', 'butchercraft:butcher_knife', ['4x butchercraft:cooked_goat_chop'])
   farmersdelight.cutting('butchercraft:goat_chop', 'butchercraft:butcher_knife', ['2x butchercraft:cubed_goat'])
   farmersdelight.cutting('butchercraft:cooked_goat_chop', 'butchercraft:butcher_knife', ['2x butchercraft:cooked_cubed_goat'])
-  e.recipes.create.cutting(
+  create.cutting(
     "4x butchercraft:goat_chop",
     'butchercraft:goat_roast'
   ).id("createdelight:cutting/goat_roast")
-  e.recipes.create.cutting(
+  create.cutting(
     "4x butchercraft:cooked_goat_chop",
     'butchercraft:cooked_goat_roast'
   ).id("createdelight:cutting/cooked_goat_roast")
-  e.recipes.create.milling(
+  create.milling(
     "4x butchercraft:ground_goat",
     "butchercraft:goat_chop"
   ).id("createdelight:milling/goat_chop")
-  e.recipes.create.milling(
+  create.milling(
     "4x butchercraft:cooked_ground_goat",
     "butchercraft:cooked_goat_chop"
   ).id("createdelight:milling/cooked_goat_chop")
@@ -217,29 +217,29 @@ ServerEvents.recipes((e) => {
     Item.of('minecraft:bone')
   ])
 
-  e.recipes.kubejs
+  kubejs
     .shapeless("minecraft:slime_ball", ["minecraft:water_bucket", Ingredient.of("#forge:gelatin").subtract("minecraft:slime_ball")])
     .id("createdelight:gelatin_to_slime_ball");
-  e.recipes.create
+  create
     .mixing("minecraft:slime_ball", [Fluid.of("water", 250), Ingredient.of("#forge:gelatin").subtract("minecraft:slime_ball")])
     .id("createdelight:mixing/gelatin_to_slime_ball");
-  e.recipes.create.cutting("8x minecraft:leather", "butchercraft:cow_hide")
+  create.cutting("8x minecraft:leather", "butchercraft:cow_hide")
   .id("createdelight:cutting/cow_hide_create")
-  e.recipes.create.cutting("6x minecraft:leather", "butchercraft:pig_hide")
+  create.cutting("6x minecraft:leather", "butchercraft:pig_hide")
   .id("createdelight:cutting/pig_hide_create")
-  e.recipes.create.cutting("6x minecraft:leather", "butchercraft:sheep_hide")
+  create.cutting("6x minecraft:leather", "butchercraft:sheep_hide")
   .id("createdelight:cutting/sheep_hide_create")
-  e.recipes.create.cutting("6x minecraft:leather", "butchercraft:goat_hide")
+  create.cutting("6x minecraft:leather", "butchercraft:goat_hide")
   .id("createdelight:cutting/goat_hide_create")
   cutting(e, "butchercraft:cow_hide", [Item.of("minecraft:leather", 8)])
   cutting(e, "butchercraft:pig_hide", [Item.of("minecraft:leather", 6)])
   cutting(e, "butchercraft:sheep_hide", [Item.of("minecraft:leather", 6)])
   cutting(e, "butchercraft:goat_hide", [Item.of("minecraft:leather", 6)])
-  e.recipes.create.crushing(["4x minecraft:bone_meal",
+  create.crushing(["4x minecraft:bone_meal",
     Item.of("minecraft:bone_meal", 4).withChance(0.25)], 
     [['butchercraft:cow_skull_head_item', 'butchercraft:sheep_skull_head_item', 'butchercraft:pig_skull_head_item', 'butchercraft:goat_skull_head_item']])
     .id("createdelight:crushing/large_skull_head")
-    e.recipes.create.crushing(["3x minecraft:bone_meal",
+    create.crushing(["3x minecraft:bone_meal",
       Item.of("minecraft:bone_meal", 2).withChance(0.25)], 
       [['butchercraft:chicken_skull_head_item', 'butchercraft:rabbit_skull_head_item']])
       .id("createdelight:crushing/small_skull_head")
@@ -251,7 +251,7 @@ ServerEvents.recipes((e) => {
     "butchercraft:blood_fluid_bottle",
   ]).id("butchercraft:blood_sausage_mix");
 
-  e.recipes.create
+  create
     .mixing("8x butchercraft:blood_sausage_mix", [
       Ingredient.of("#forge:ground_meat/raw").withCount(6),
       Fluid.of("butchercraft:blood_fluid").withAmount(250),

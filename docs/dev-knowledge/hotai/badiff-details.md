@@ -21,7 +21,7 @@
 | TACZ-addon | `taczaddon-1.20.1-1.1.8-hotfix2-for-new-soph.jar` | 1/1 可应用：`ShoulderSurfingCompatInner`。 | 已按 Shoulder Surfing 5.0.7 API 重建，已完成开镜回归。 |
 | Neapolitan | `neapolitan-1.20.1-5.1.0.jar` | 1/1 可应用：`Neapolitan`。 | 当前可生效。 |
 | Better Compatibility Checker | `BetterCompatibilityChecker-3.0.1-build.58+mc1.20.jar` | 1/1 可应用：`ServerStatusPingerMixin`。 | 当前可生效。 |
-| IAF Dragon Fix | `iafdragonfix-2.0.0.jar` | `DragonDenPiece.class` 已由 HotAI 转存为运行时 `.badiff`，启动日志记录 `Patched class`。 | 当前 JAR 已完成首次转换启动；配套禁止群系标签由 KubeJS 数据包提供，badiff 第二次启动重放仍待确认。 |
+| IAF Dragon Fix | `iafdragonfix-2.0.0.jar` | `DragonDenPiece.class` 已由 Hotai 转存为运行时 `.badiff`，启动日志记录 `Patched class`。 | 当前 JAR 已完成首次转换启动；配套禁止群系标签由 KubeJS 数据包提供，badiff 第二次启动重放仍待确认。 |
 | Quality Food | `quality_food-1.20.1-2.3.3-all.jar` | 1/1 目标 class 命中：`BlockMixin`。 | 当前 JAR 可匹配。 |
 | Create New Age | `create-new-age-1.2.0+forge-mc1.20.1.jar` | 1/1 可应用：旧 `org/antarcticgardens/newage/CreateNewAgePonders` 补丁已替换为当前路径 `org/antarcticgardens/cna/content/ponders/CNAPonders`。 | 当前可生效；补丁继续实现提交 `e11d47f206c1e9cb28bdf506698c824586f9b00c`（`删除cna中无用的ponder (#649)`）的意图，移除 heating、heater、reactor、wires 场景与对应标签。 |
 
@@ -30,13 +30,14 @@
 <!-- HOTAI_STATUS:BEGIN -->
 > 本区块由 `scripts/update-hotai-docs.py` 生成。修改 `hotai/**/*.badiff` 后运行该脚本；人工解释写在区块外。
 
-当前扫描到 41 个 `.badiff`；静态 JAR 命中 37 个，静态未命中但已由当前启动日志确认动态创建 3 个，尚未由当前启动日志确认 1 个。
+当前扫描到 43 个 `.badiff`；静态 JAR 命中 39 个，静态未命中但已由当前启动日志确认动态创建 3 个，尚未由当前启动日志确认 1 个。
 
 | 模组/领域 | 补丁文件 | 目标 class | 静态 JAR / 运行时状态 |
 |---|---|---|---|
 | Unknown | `hotai/com/buuz135/functionalstorage/world/EnderSavedData.badiff` | `com/buuz135/functionalstorage/world/EnderSavedData` | 静态命中 `functionalstorage-1.20.1-1.2.14.jar` |
-| Create Liquid Fuel | `hotai/com/forsteri/createliquidfuel/core/BurnerStomachHandler.badiff` | `com/forsteri/createliquidfuel/core/BurnerStomachHandler` | 静态命中 `createliquidfuel-2.1.1-1.20.1.jar` |
-| Create Liquid Fuel | `hotai/com/forsteri/createliquidfuel/mixin/MixinBlazeBurnerTileEntity.badiff` | `com/forsteri/createliquidfuel/mixin/MixinBlazeBurnerTileEntity` | 静态命中 `createliquidfuel-2.1.1-1.20.1.jar` |
+| Create Liquid Fuel | `hotai/com/forsteri/createliquidfuel/core/BurnerStomachHandler.badiff` | `com/forsteri/createliquidfuel/core/BurnerStomachHandler` | 静态命中 `createliquidfuel-2.2.0-1.20.1.jar` |
+| Create Liquid Fuel | `hotai/com/forsteri/createliquidfuel/mixin/MixinBlazeBurnerTileEntity.badiff` | `com/forsteri/createliquidfuel/mixin/MixinBlazeBurnerTileEntity` | 静态命中 `createliquidfuel-2.2.0-1.20.1.jar` |
+| Northeast China Delight | `hotai/com/gunmu/northeast_china_delight/item/SeasoningBottleFluidHandler.badiff` | `com/gunmu/northeast_china_delight/item/SeasoningBottleFluidHandler` | 静态命中 `northeast_china_delight-4.1.0-1.20.1.jar` |
 | IAF Dragon Fix | `hotai/com/iafdragonfix/structure/DragonDenPiece.badiff` | `com/iafdragonfix/structure/DragonDenPiece` | 静态命中 `iafdragonfix-2.0.0.jar` |
 | Unknown | `hotai/com/inolia_zaicek/more_mod_tetra/Modular/ModularMMTBow.badiff` | `com/inolia_zaicek/more_mod_tetra/Modular/ModularMMTBow` | 静态命中 `more_mod_tetra-2.4.15-all.jar` |
 | Unknown | `hotai/com/inolia_zaicek/more_mod_tetra/Modular/ModularWhiteContainer.badiff` | `com/inolia_zaicek/more_mod_tetra/Modular/ModularWhiteContainer` | 静态命中 `more_mod_tetra-2.4.15-all.jar` |
@@ -73,11 +74,98 @@
 | Quality Food | `hotai/de/cadentem/quality_food/mixin/BlockMixin.badiff` | `de/cadentem/quality_food/mixin/BlockMixin` | 静态命中 `quality_food-1.20.1-2.4.3-all.jar` |
 | KubeJS | `hotai/dev/latvian/mods/kubejs/script/data/GeneratedData.badiff` | `dev/latvian/mods/kubejs/script/data/GeneratedData` | 静态命中 `kubejs-forge-2001.6.5-build.16.jar` |
 | Better Compatibility Checker | `hotai/dev/wuffs/bcc/mixins/ServerStatusPingerMixin.badiff` | `dev/wuffs/bcc/mixins/ServerStatusPingerMixin` | 静态命中 `BetterCompatibilityChecker-3.0.1-build.58+mc1.20.jar` |
+| Youkai's Homecoming | `hotai/dev/xkmc/youkaishomecoming/content/item/fluid/SlipFluidWrapper.badiff` | `dev/xkmc/youkaishomecoming/content/item/fluid/SlipFluidWrapper` | 静态命中 `youkaishomecoming-2.7.0.jar` |
 | Unknown | `hotai/net/yiran/rebalancing/core/mixins/AttributeHelperMixin.badiff` | `net/yiran/rebalancing/core/mixins/AttributeHelperMixin` | 运行时已确认动态创建（静态 JAR 无此 class） |
 | Create New Age | `hotai/org/antarcticgardens/cna/content/ponders/CNAPonders.badiff` | `org/antarcticgardens/cna/content/ponders/CNAPonders` | 静态命中 `create-new-age-1.2.0+forge-mc1.20.1.jar` |
 <!-- HOTAI_STATUS:END -->
 
 ## 代码化改动索引
+
+### 调料瓶流体统一
+
+以下是补丁重放后的 Java 等价代码，Minecraft 成员使用可读映射名。`cdr$original*` 是补丁重命名后的上游方法，方法体沿用原版。
+
+#### 东北乐事植物油瓶和醋瓶
+
+目标是东北乐事 4.1.0 的 `SeasoningBottleFluidHandler.badiff`。`fluidOf(Item)` 的醋和植物油分支各在返回前接入一次注册表查询。
+
+```java
+// fluidOf(Item) 中改动的两个分支
+if (item == ModItems.VINEGAR.get()) {
+    return cdr$mappedFluid(ModFluids.vinegarSource(), "createdelight", "vinegar");
+}
+if (item == ModItems.COOKING_OIL.get()) {
+    return cdr$mappedFluid(ModFluids.vegetableOilSource(), "createdieselgenerators", "plant_oil");
+}
+
+private static Fluid cdr$mappedFluid(Fluid fallback, String namespace, String path) {
+    Fluid fluid = ForgeRegistries.FLUIDS.getValue(new ResourceLocation(namespace, path));
+    return fluid == null || fluid == Fluids.EMPTY ? fallback : fluid;
+}
+
+private static FluidStack cdr$withQuality(ItemStack input, FluidStack fluid) {
+    if (!fluid.isEmpty() && ModList.get().isLoaded("quality_food_fluids") &&
+            (input.is(ModItems.COOKING_OIL.get()) || input.is(ModItems.VINEGAR.get()))) {
+        return QualityFoodFluidsApi.withQuality(fluid, QualityUtils.getQuality(input));
+    }
+    return fluid;
+}
+
+public FluidStack getFluidInTank(int tank) {
+    return cdr$withQuality(stack, cdr$originalGetFluidInTank(tank));
+}
+
+public FluidStack drain(int amount, FluidAction action) {
+    ItemStack input = stack;
+    return cdr$withQuality(input, cdr$originalDrain(amount, action));
+}
+```
+
+原生处理器继续用 `SeasoningBottleItem.remainingMb(stack)` 计算 `250 - Damage`，更新剩余量并在排空时返还玻璃瓶。`drain` 提前保存输入栈，因为原生排空操作会把处理器持有的栈替换为玻璃瓶，而流体品质取自原来的调料瓶。
+
+#### 妖怪归家大酱油瓶
+
+目标是妖怪归家 2.7.0 的 `SlipFluidWrapper.badiff`。原生方法内部仍按妖怪归家的酱油处理大瓶和残瓶。流体能力在读出时转换输出，在灌装和按指定流体排液时转换输入。
+
+```java
+private static FluidStack cdr$swapSoySauce(FluidStack stack, String from, String to) {
+    if (stack.isEmpty() || !new ResourceLocation(from, "soy_sauce")
+            .equals(ForgeRegistries.FLUIDS.getKey(stack.getFluid()))) {
+        return stack;
+    }
+    Fluid fluid = ForgeRegistries.FLUIDS.getValue(new ResourceLocation(to, "soy_sauce"));
+    if (fluid == null || fluid == Fluids.EMPTY) return stack;
+    return new FluidStack(fluid, stack.getAmount(), stack.hasTag() ? stack.getTag().copy() : null);
+}
+
+private static FluidStack cdr$toNativeSoySauce(FluidStack stack) {
+    return cdr$swapSoySauce(stack, "northeast_china_delight", "youkaishomecoming");
+}
+
+private static FluidStack cdr$toUnifiedSoySauce(FluidStack stack) {
+    return cdr$swapSoySauce(stack, "youkaishomecoming", "northeast_china_delight");
+}
+
+public FluidStack getFluidInTank(int tank) {
+    return cdr$toUnifiedSoySauce(cdr$originalGetFluidInTank(tank));
+}
+
+public FluidStack drain(int amount, FluidAction action) {
+    return cdr$toUnifiedSoySauce(cdr$originalDrain(amount, action));
+}
+
+public FluidStack drain(FluidStack resource, FluidAction action) {
+    return cdr$originalDrain(cdr$toNativeSoySauce(resource), action);
+}
+
+public int fill(FluidStack resource, FluidAction action) {
+    return cdr$originalFill(cdr$toNativeSoySauce(resource), action);
+}
+```
+
+原生 `drain(FluidStack, FluidAction)` 匹配流体后会调用 `drain(int, FluidAction)`，因此两个排液入口都会返回东北乐事酱油。转换时保留毫升数并复制流体标签。
+
+两个补丁由 Hotai 1.0 的实际转换器生成，离线重放产物逐字节一致，均通过 ASM `BasicVerifier` 和 JVM 字节码校验。实际游戏内灌排待验证。
 
 ### More Mod Tetra 纯白容器效果续期
 
@@ -551,7 +639,7 @@ MMT 原 class 针对 Tetra 6.9 的局部变量名 `multiplier`，返回 `1000d`�
 
 | 文件 | 状态 | 具体改动 | 影响 |
 |---|---|---|---|
-| `com/iafdragonfix/structure/DragonDenPiece.badiff` | 首次转换启动已确认 | `generateCave(...)` 仅在龙种为 `ICE_CAVE` 时创建 `#createdelight:blocks_ice_dragon_caves` 群系标签，并在实际地下中心的 X/Z 各偏移 `-16/0/16` 组成的 3×3 点阵读取群系；任一点命中标签就提前返回。配套标签包含 `northstar:europan_subsurface_ocean` 与 `alexscaves:abyssal_chasm`。首次错误补丁由 `BadiffCli diff` 生成 `BadiffFileDiff`，与 HotAI 使用 `DefaultSerialization` 读取的 `MemoryDiff` 格式不兼容，触发 `Not all bytes consumed from byte[]`；现有文件由 HotAI 官方 `.class` 转存流程生成。 | 木卫二地下冰龙穴仍可在冰原和山脊区域生成，但不会以地下海或渊海陷窟为中心、也不会跨入其近邻 16 格范围；火星冰龙穴及所有地表龙巢不受影响。首次转换启动已记录 `Patched class` 并成功进入木卫二；已游戏内验证第二次启动 badiff 重放与新生成区块结构分布。 |
+| `com/iafdragonfix/structure/DragonDenPiece.badiff` | 首次转换启动已确认 | `generateCave(...)` 仅在龙种为 `ICE_CAVE` 时创建 `#createdelight:blocks_ice_dragon_caves` 群系标签，并在实际地下中心的 X/Z 各偏移 `-16/0/16` 组成的 3×3 点阵读取群系；任一点命中标签就提前返回。配套标签包含 `northstar:europan_subsurface_ocean` 与 `alexscaves:abyssal_chasm`。首次错误补丁由 `BadiffCli diff` 生成 `BadiffFileDiff`，与 Hotai 使用 `DefaultSerialization` 读取的 `MemoryDiff` 格式不兼容，触发 `Not all bytes consumed from byte[]`；现有文件由 Hotai 官方 `.class` 转存流程生成。 | 木卫二地下冰龙穴仍可在冰原和山脊区域生成，但不会以地下海或渊海陷窟为中心、也不会跨入其近邻 16 格范围；火星冰龙穴及所有地表龙巢不受影响。首次转换启动已记录 `Patched class` 并成功进入木卫二；已游戏内验证第二次启动 badiff 重放与新生成区块结构分布。 |
 
 ## Quality Food 补丁
 

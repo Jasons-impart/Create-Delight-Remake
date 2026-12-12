@@ -10,7 +10,7 @@ ServerEvents.recipes(e => {
     ])
     e.replaceInput({ id: "createmetallurgy:crafting/materials/tungsten_wire_spool" }, "minecraft:stick", "createaddition:spool")
     e.replaceInput({ id: "createmetallurgy:crafting/materials/graphite" }, "minecraft:coal", "#minecraft:coals")
-    const { createmetallurgy, create, minecraft, vintageimprovements, kubejs } = e.recipes
+    const { createmetallurgy, vintageimprovements, kubejs, create } = e.recipes
     kubejs.shaped(
         'createmetallurgy:sandpaper_belt',
         [
@@ -114,57 +114,57 @@ ServerEvents.recipes(e => {
         .heatRequirement("superheated")
         .id("createdelight:alloying/molten_obdurium_from_fluid")
 
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createmetallurgy:molten_bronze", 40),
         [
             Fluid.of("createmetallurgy:molten_tin", 10),
             Fluid.of("createmetallurgy:molten_copper", 30)
         ], 150, "heated"
     ).id("createdelight:mixing/alloying_bronze")
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createmetallurgy:molten_electrum", 30),
         [
             Fluid.of("createmetallurgy:molten_silver", 15),
             Fluid.of("createmetallurgy:molten_gold", 15)
         ], 100, "heated"
     ).id("createdelight:mixing/molten_electrum")
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createmetallurgy:molten_brass", 30),
         [
             Fluid.of("createmetallurgy:molten_copper", 15),
             Fluid.of("createmetallurgy:molten_zinc", 15)
         ], 150, "heated"
     ).id("createdelight:mixing/alloying_brass")
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createdelightcore:molten_andesite", 270),
         [
             "minecraft:andesite",
             Fluid.of("createmetallurgy:molten_iron", 20)
         ], 50, "heated"
     ).id("createdelight:mixing/andesite_alloyed_from_iron")
-    e.recipes.create.mixing(
+    create.mixing(
         Fluid.of("createdelightcore:molten_andesite", 270),
         [
             "minecraft:andesite",
             Fluid.of("createmetallurgy:molten_zinc", 20)
         ], 50, "heated"
     ).id("createdelight:mixing/andesite_alloyed_from_zinc")
-    e.recipes.create.pressing(
+    create.pressing(
         'createdelight:steel_sheet',
         'createmetallurgy:steel_ingot'
     ).id("createdelight:pressing/steel_ingot")
-    e.recipes.create.pressing(
+    create.pressing(
         "createmetallurgy:tungsten_sheet",
         "createmetallurgy:tungsten_ingot"
     ).id("createdelight:pressing/tungsten_sheet")
-    e.recipes.createmetallurgy.casting_in_table(
+    createmetallurgy.casting_in_table(
         'createdelight:steel_sheet',
         [
             Fluid.of("createmetallurgy:molten_steel", 90),
             "createmetallurgy:graphite_plate_mold"
         ], 100, false
     ).id("createdelight:casting_in_table/steel/plate")
-    e.recipes.vintageimprovements.pressurizing("createmetallurgy:graphite", [
+    vintageimprovements.pressurizing("createmetallurgy:graphite", [
         "#forge:coal_coke",
         "#forge:coal_coke",
         "minecraft:clay_ball"
@@ -178,11 +178,11 @@ ServerEvents.recipes(e => {
             "fluidlogistics:horizontal_multi_fluid_tank"
         ])
 
-        e.recipes.create.sequenced_assembly("createmetallurgy:industrial_crucible", tank, [
-            e.recipes.create.pressing(iner, iner),
-            e.recipes.create.deploying(iner, [iner, "createmetallurgy:refractory_mortar"]),
-            e.recipes.create.deploying(iner, [iner, "#forge:plates/obdurium"]),
-            e.recipes.createmetallurgy.grinding(iner, iner)
+        create.sequenced_assembly("createmetallurgy:industrial_crucible", tank, [
+            create.pressing(iner, iner),
+            create.deploying(iner, [iner, "createmetallurgy:refractory_mortar"]),
+            create.deploying(iner, [iner, "#forge:plates/obdurium"]),
+            createmetallurgy.grinding(iner, iner)
         ])
             .loops(1)
             .transitionalItem("createmetallurgy:incomplete_industrial_crucible")

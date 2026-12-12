@@ -1,5 +1,5 @@
 ServerEvents.recipes(e => {
-  const {create, createdieselgenerators, vintageimprovements, createaddition, createmetallurgy} = e.recipes
+  const {create, kubejs, vintageimprovements} = e.recipes
   remove_recipes_type(e, [
     "createdieselgenerators:compression_molding",
     "createdieselgenerators:casting",
@@ -68,7 +68,7 @@ ServerEvents.recipes(e => {
       Fluid.water(100)
     ]
   )
-  e.recipes.kubejs.shaped(
+  kubejs.shaped(
     "9x createdieselgenerators:distillation_controller",
     [
       "BBB",
@@ -84,42 +84,42 @@ ServerEvents.recipes(e => {
   ).id("createdelight:crafting/distillation_controller")
 
   let iner = "createdelight:incomplete_diesel_engine"
-  e.recipes.create.sequenced_assembly("createdieselgenerators:diesel_engine", "minecraft:polished_blackstone_slab",
+  create.sequenced_assembly("createdieselgenerators:diesel_engine", "minecraft:polished_blackstone_slab",
       [
-        e.recipes.create.deploying(iner, [iner, "#forge:storage_blocks/bronze"]),
-        e.recipes.create.deploying(iner, [iner, "createdieselgenerators:engine_piston"]),
-        e.recipes.create.deploying(iner, [iner, "createdieselgenerators:engine_piston"]),
-        e.recipes.create.deploying(iner, [iner, "create:shaft"]),
+        create.deploying(iner, [iner, "#forge:storage_blocks/bronze"]),
+        create.deploying(iner, [iner, "createdieselgenerators:engine_piston"]),
+        create.deploying(iner, [iner, "createdieselgenerators:engine_piston"]),
+        create.deploying(iner, [iner, "create:shaft"]),
       ]
     )
       .transitionalItem(iner)
       .loops(1)
       .id("createdelight:crafting/diesel_engine");
   let iner2 = "createdelight:incomplete_large_diesel_engine";
-  e.recipes.create.sequenced_assembly("createdieselgenerators:large_diesel_engine", "createdieselgenerators:diesel_engine",
+  create.sequenced_assembly("createdieselgenerators:large_diesel_engine", "createdieselgenerators:diesel_engine",
       [
-        e.recipes.create.deploying(iner2, [iner2, "#forge:plates/bronze"]),
-        e.recipes.create.pressing(iner2, iner2),
+        create.deploying(iner2, [iner2, "#forge:plates/bronze"]),
+        create.pressing(iner2, iner2),
       ]
     )
       .transitionalItem(iner2)
       .loops(3)
       .id("createdelight:crafting/modular_large_engine");
   let iner3 = "createdelight:incomplete_huge_diesel_engine";
-  e.recipes.create.sequenced_assembly("createdieselgenerators:huge_diesel_engine", "#forge:storage_blocks/bronze",
+  create.sequenced_assembly("createdieselgenerators:huge_diesel_engine", "#forge:storage_blocks/bronze",
       [
-        e.recipes.vintageimprovements.turning(iner3, iner3),
-        e.recipes.create.deploying(iner3, [iner3, "create:steam_engine"]),
-        e.recipes.create.deploying(iner3, [iner3, "#forge:plates/steel"]),
-        e.recipes.create.deploying(iner3, [iner3, "create:steam_engine"]),
-        e.recipes.create.deploying(iner3, [iner3, "#forge:plates/steel"]),
-        e.recipes.create.pressing(iner3, iner3),
+        vintageimprovements.turning(iner3, iner3),
+        create.deploying(iner3, [iner3, "create:steam_engine"]),
+        create.deploying(iner3, [iner3, "#forge:plates/steel"]),
+        create.deploying(iner3, [iner3, "create:steam_engine"]),
+        create.deploying(iner3, [iner3, "#forge:plates/steel"]),
+        create.pressing(iner3, iner3),
       ]
     )
       .transitionalItem(iner3)
       .loops(1)
       .id("createdelight:crafting/huge_diesel_engine")
-  e.recipes.vintageimprovements.turning("3x createdieselgenerators:oil_barrel", "#forge:storage_blocks/steel").id("createdelight:crafting/oil_barrel")
+  vintageimprovements.turning("3x createdieselgenerators:oil_barrel", "#forge:storage_blocks/steel").id("createdelight:crafting/oil_barrel")
   fermenting(e,
     [
       "vintageimprovements:sulfur_chunk",
@@ -127,7 +127,7 @@ ServerEvents.recipes(e => {
     ],
     "#minecraft:coals", 100, "heated"
   )
-  e.recipes.create.compacting(
+  create.compacting(
     Fluid.of("createdieselgenerators:plant_oil", 100), 
     Ingredient.of("#forge:seeds").subtract([
         "frycooks_delight:canola_seeds", 
@@ -136,21 +136,21 @@ ServerEvents.recipes(e => {
   ).id("createdelight:compacting/plant_oil")
   {
     let iner = "create:iron_sheet"
-    e.recipes.create.sequenced_assembly('createdieselgenerators:sheet_metal_panel', iner, [
-      e.recipes.vintageimprovements.hammering(iner, iner)
+    create.sequenced_assembly('createdieselgenerators:sheet_metal_panel', iner, [
+      vintageimprovements.hammering(iner, iner)
     ])
       .loops(1)
       .transitionalItem(iner)
       .id("createdelight:crafting/sheet_metal_panel")
   }
-  e.recipes.kubejs.shapeless(
+  kubejs.shapeless(
     '2x createdieselgenerators:andesite_girder',
     [
       "create:andesite_alloy",
       "create:metal_girder"
     ]
   ).id("createdelight:crafting/andesite_girder")
-  e.recipes.kubejs.shaped(
+  kubejs.shaped(
     "minecraft:chest",
     [
       "AAA",
@@ -160,7 +160,7 @@ ServerEvents.recipes(e => {
       A: "createdieselgenerators:chip_wood_block"
     }
   ).id("createdelight:crafting/chip_wood_chest_manual_only")
-  e.recipes.kubejs.shaped(
+  kubejs.shaped(
     "4x minecraft:chest",
     [
       "AAA",

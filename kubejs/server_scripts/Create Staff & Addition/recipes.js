@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "create_sa:blazing_pickaxe_recipe",
         "create_sa:blazing_shovel_recipe",
@@ -32,10 +33,10 @@ ServerEvents.recipes(e => {
         }
     ).id("createdelight_sa:copper_magnet_recipe")
     let iner_1 = "create_sa:incomplete_hydraulic_engine"
-    e.recipes.create.sequenced_assembly("create_sa:hydraulic_engine", "create:precision_mechanism", [
-        e.recipes.create.filling(iner_1, [iner_1, Fluid.of("createmetallurgy:molten_copper", 450)]),
-        e.recipes.create.deploying(iner_1, [iner_1, "create:fluid_pipe"]),
-        e.recipes.create.filling(iner_1, [iner_1, Fluid.water(250)])
+    create.sequenced_assembly("create_sa:hydraulic_engine", "create:precision_mechanism", [
+        create.filling(iner_1, [iner_1, Fluid.of("createmetallurgy:molten_copper", 450)]),
+        create.deploying(iner_1, [iner_1, "create:fluid_pipe"]),
+        create.filling(iner_1, [iner_1, Fluid.water(250)])
     ]
     )
         .loops(1)
@@ -43,11 +44,11 @@ ServerEvents.recipes(e => {
         .id("createdelight:hydraulic_engine_recipe")
     {
         let iner_1 = "create_sa:incomplete_hydraulic_engine"
-        e.recipes.create.sequenced_assembly("create_sa:hydraulic_engine", "create:copper_sheet", [
-            e.recipes.create.deploying(iner_1, [iner_1, "create:cogwheel"]),
-            e.recipes.create.deploying(iner_1, [iner_1, "create:large_cogwheel"]),
-            e.recipes.create.deploying(iner_1, [iner_1, "#forge:spring/below_500"]),
-            e.recipes.create.filling(iner_1, [iner_1, Fluid.water(100)])
+        create.sequenced_assembly("create_sa:hydraulic_engine", "create:copper_sheet", [
+            create.deploying(iner_1, [iner_1, "create:cogwheel"]),
+            create.deploying(iner_1, [iner_1, "create:large_cogwheel"]),
+            create.deploying(iner_1, [iner_1, "#forge:spring/below_500"]),
+            create.filling(iner_1, [iner_1, Fluid.water(100)])
         ]
         )
             .loops(3)
@@ -55,19 +56,19 @@ ServerEvents.recipes(e => {
             .id("createdelight:hydraulic_engine_recipe_2")
     }
     let iner_2 = "create_sa:incomplete_heat_engine"
-    e.recipes.create.sequenced_assembly("create_sa:heat_engine", "create_sa:hydraulic_engine", [
-        e.recipes.create.filling(iner_2, [iner_2, Fluid.of("createdelightcore:molten_andesite", 450)]),
-        e.recipes.create.deploying(iner_2, [iner_2, "#forge:spring/between_500_2_1000"]),
-        e.recipes.create.deploying(iner_2, [iner_2, "#forge:nuggets/tungsten"])
+    create.sequenced_assembly("create_sa:heat_engine", "create_sa:hydraulic_engine", [
+        create.filling(iner_2, [iner_2, Fluid.of("createdelightcore:molten_andesite", 450)]),
+        create.deploying(iner_2, [iner_2, "#forge:spring/between_500_2_1000"]),
+        create.deploying(iner_2, [iner_2, "#forge:nuggets/tungsten"])
     ])
         .loops(1)
         .transitionalItem(iner_2)
         .id("createdelight:heat_engine_recipe")
     let iner_3 = "create_sa:incomplete_steam_engine"
-    e.recipes.create.sequenced_assembly("create_sa:steam_engine", "create_sa:heat_engine", [
-        e.recipes.create.filling(iner_3, [iner_3, Fluid.of("createmetallurgy:molten_brass", 450)]),
-        e.recipes.create.deploying(iner_3, [iner_3, "create:electron_tube"]),
-        e.recipes.create.deploying(iner_3, [iner_3, "create:propeller"])
+    create.sequenced_assembly("create_sa:steam_engine", "create_sa:heat_engine", [
+        create.filling(iner_3, [iner_3, Fluid.of("createmetallurgy:molten_brass", 450)]),
+        create.deploying(iner_3, [iner_3, "create:electron_tube"]),
+        create.deploying(iner_3, [iner_3, "create:propeller"])
     ])
         .loops(1)
         .transitionalItem(iner_3)
@@ -96,7 +97,7 @@ ServerEvents.recipes(e => {
     //     D: "create_sa:andesite_exoskeleton_chestplate"
     // }
     // ).id("createdelight_sa:brass_exoskeleton_recipe")
-    e.recipes.create.mechanical_crafting(
+    create.mechanical_crafting(
         "create_sa:andesite_exoskeleton_chestplate",
         [
             "ABCBA",

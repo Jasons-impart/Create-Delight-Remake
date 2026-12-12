@@ -1,8 +1,9 @@
 ServerEvents.recipes(e => {
+    const { kubejs } = e.recipes
     e.replaceInput({ id: "lightmanscurrency:upgrades/coin_chest_magnet_upgrade_1" }, "minecraft:ender_pearl", "create_sa:copper_magnet")
     e.replaceInput({ id: "lightmanscurrency:upgrades/network_upgrade" }, "minecraft:ender_eye", 'ae2:singularity')
     global.MoneyUtil.addCoreCoinDownExchangeRecipes(e)
-    e.recipes.kubejs.shaped(
+    kubejs.shaped(
         'lightmanscurrency:trading_core',
         [
             "AAA",
@@ -13,7 +14,7 @@ ServerEvents.recipes(e => {
         B: "createdelightcore:gold_coin"
     }
     ).id("createdelight:trading_core")
-    e.recipes.kubejs.shaped(
+    kubejs.shaped(
         'lightmanscurrency:atm',
         [
             "ABA",
@@ -28,7 +29,7 @@ ServerEvents.recipes(e => {
     e.replaceInput({ id: "lightmanscurrency:cash_register" }, "minecraft:ender_pearl", "lightmanscurrency:trading_core")
     e.replaceInput({ id: "lightmanscurrency:terminal" }, "minecraft:ender_eye", "lightmanscurrency:trading_core")
     e.replaceInput({ id: "lightmanscurrency:gem_terminal" }, "minecraft:ender_eye", "lightmanscurrency:trading_core")
-    e.recipes.kubejs.shapeless(
+    kubejs.shapeless(
         'lightmanscurrency:wallet_ender_dragon',
         [
             "lightmanscurrency:wallet_netherite",

@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+  const { createdelight } = e.recipes
   e.forEachRecipe(
     [{ type: "vintageimprovements:centrifugation" }], recipe => {
       /**
@@ -7,11 +8,11 @@ ServerEvents.recipes(e => {
       let originalRecipe = recipe.getOriginalRecipe()
       let small
       if (originalRecipe.fluidResults.isEmpty())
-        small = e.recipes.createdelight.small_centrifugation()
+        small = createdelight.small_centrifugation()
           .perTick(builder => builder
             .inputFE(100)
           )
-      let big = e.recipes.createdelight.big_centrifugation()
+      let big = createdelight.big_centrifugation()
       originalRecipe.ingredients.forEach(ingr => {
         if (originalRecipe.fluidResults.isEmpty())
           small.inputItems(ingr.asStack())
@@ -40,14 +41,15 @@ ServerEvents.recipes(e => {
  * @returns {Special.Recipes.CentrifugationVintageimprovements}
  */
 function centrifugation(e, results, ingredients, processingTime, minimalRPM) {
+  const { vintageimprovements, createdelight } = e.recipes
   processingTime = processingTime || 100
   minimalRPM = minimalRPM || 100
-  let vintageRecipe = e.recipes.vintageimprovements.centrifugation(results, ingredients)
+  let vintageRecipe = vintageimprovements.centrifugation(results, ingredients)
     .processingTime(processingTime)
     .minimalRPM(minimalRPM)
   let input = RecipeUtil.convertInput(ingredients)
   let output = RecipeUtil.convertOutput(results)
-  let mbdRecipe = e.recipes.createdelight.big_centrifugation()
+  let mbdRecipe = createdelight.big_centrifugation()
   if (input[0].length != 0)
     mbdRecipe.inputItems([input[0]])
   if (input[1].length != 0)

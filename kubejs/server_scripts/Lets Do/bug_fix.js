@@ -16,6 +16,7 @@ ServerEvents.tags("item", e => {
     ])
 })
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     e.remove({type: "create:filling", input: "vinery:wine_bottle"})
     e.remove({type: "create:emptying", output: "vinery:wine_bottle"})
     let grape_list = [
@@ -31,11 +32,11 @@ ServerEvents.recipes(e => {
         ["nethervinery:crimson_grape", "nethervinery:crimson_grapejuice", "createdelightcore:crimson_grapejuice"]
     ]
     grape_list.forEach(grape => {
-        e.recipes.create.mixing(Fluid.of(grape[2], 250),grape[0])
+        create.mixing(Fluid.of(grape[2], 250),grape[0])
         .id(`createdelight:mixing/${grape[2].split(":")[1]}`)
-        e.recipes.create.filling(grape[1], ["vinery:wine_bottle", Fluid.of(grape[2], 250)])
+        create.filling(grape[1], ["vinery:wine_bottle", Fluid.of(grape[2], 250)])
         .id(`createdelight:filling/${grape[2].split(":")[1]}`)
-        e.recipes.create.emptying(["vinery:wine_bottle", Fluid.of(grape[2], 250)], grape[1])
+        create.emptying(["vinery:wine_bottle", Fluid.of(grape[2], 250)], grape[1])
         .id(`createdelight:emptying/${grape[1].split(":")[1]}`)
         pouring(e, grape[1], grape[2], "vinery:wine_bottle")
     })

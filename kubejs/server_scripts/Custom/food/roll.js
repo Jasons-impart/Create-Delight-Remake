@@ -4,8 +4,9 @@ ServerEvents.recipes(e => {
      * @param {InputItem_} input
      * @param {OutputItem_} output 
      */
+    const { create, kubejs, minecraft } = e.recipes
     function cutting_roll(input, output) {
-        e.recipes.create.cutting(Item.of(output, 3), input)
+        create.cutting(Item.of(output, 3), input)
             .id(`createdelight:cutting/${output.split(":")[1]}_roll`)
         cutting(e, input, Item.of(output, 3))
     }
@@ -15,7 +16,7 @@ ServerEvents.recipes(e => {
      * @param {OutputItem_} output 
      */
     function sushi(input, output) {
-        e.recipes.create.deploying(output, ["createdelight:empty_riceball", input])
+        create.deploying(output, ["createdelight:empty_riceball", input])
             .id(`createdelight:deploying/sushi/${output.split(":")[1]}`)
     }
     /**
@@ -25,9 +26,9 @@ ServerEvents.recipes(e => {
      */
     function gunkan(input, output) {
         let iner = "createdelight:incomplete_gunkan"
-        e.recipes.create.sequenced_assembly(output, "createdelight:empty_riceball", [
-            e.recipes.create.deploying(iner, [iner, input]),
-            e.recipes.create.deploying(iner, [iner, "minecraft:dried_kelp"])
+        create.sequenced_assembly(output, "createdelight:empty_riceball", [
+            create.deploying(iner, [iner, input]),
+            create.deploying(iner, [iner, "minecraft:dried_kelp"])
         ])
             .transitionalItem(iner)
             .loops(1)
@@ -40,9 +41,9 @@ ServerEvents.recipes(e => {
      */
     function nigiri(input, output) {
         let iner = "createdelight:incomplete_nigiri"
-        e.recipes.create.sequenced_assembly(output, "createdelight:empty_riceball", [
-            e.recipes.create.deploying(iner, [iner, input]),
-            e.recipes.create.deploying(iner, [iner, "minecraft:dried_kelp"])
+        create.sequenced_assembly(output, "createdelight:empty_riceball", [
+            create.deploying(iner, [iner, input]),
+            create.deploying(iner, [iner, "minecraft:dried_kelp"])
         ])
             .transitionalItem(iner)
             .loops(1)
@@ -55,10 +56,10 @@ ServerEvents.recipes(e => {
      */
     function hosomaki(ingredient, output) {
         let iner = "createdelight:incomplete_hosomaki"
-        e.recipes.create.sequenced_assembly(output, "minecraft:dried_kelp", [
-                e.recipes.create.deploying(iner, [iner, ingredient]),
-                e.recipes.create.filling(iner, [iner, Fluid.of("northeast_china_delight:soy_sauce", 250)]),
-                e.recipes.create.deploying(iner, [iner, "createdelight:empty_riceball"])
+        create.sequenced_assembly(output, "minecraft:dried_kelp", [
+                create.deploying(iner, [iner, ingredient]),
+                create.filling(iner, [iner, Fluid.of("northeast_china_delight:soy_sauce", 250)]),
+                create.deploying(iner, [iner, "createdelight:empty_riceball"])
             ]
         )
             .transitionalItem(iner)
@@ -74,25 +75,25 @@ ServerEvents.recipes(e => {
         let iner = "createdelight:incomplete_futomaki"
         let recipes = []
         ingredients.forEach(ingredient => {
-            recipes.push(e.recipes.create.deploying(iner, [iner, ingredient]))
+            recipes.push(create.deploying(iner, [iner, ingredient]))
         })
-        recipes.push(e.recipes.create.filling(iner, [iner, Fluid.of("northeast_china_delight:soy_sauce", 250)]))
-        recipes.push(e.recipes.create.deploying(iner, [iner, "createdelight:empty_riceball"]))
-        recipes.push(e.recipes.create.deploying(iner, [iner, "createdelight:empty_riceball"]))
+        recipes.push(create.filling(iner, [iner, Fluid.of("northeast_china_delight:soy_sauce", 250)]))
+        recipes.push(create.deploying(iner, [iner, "createdelight:empty_riceball"]))
+        recipes.push(create.deploying(iner, [iner, "createdelight:empty_riceball"]))
         // recipes.push(e.recipes.create.deploying(iner, [iner, base]))
-        e.recipes.create.sequenced_assembly(output, "minecraft:dried_kelp", recipes)
+        create.sequenced_assembly(output, "minecraft:dried_kelp", recipes)
             .transitionalItem(iner)
             .loops(1)
             .id(`createdelight:sequenced_assembly/futomaki/${output.split(":")[1]}`)
     }
 
     e.replaceInput({}, "farmersdelight:cooked_rice", "createdelight:empty_riceball")
-    e.recipes.kubejs.shapeless("createdelight:empty_riceball", "farmersdelight:cooked_rice")
+    kubejs.shapeless("createdelight:empty_riceball", "farmersdelight:cooked_rice")
         .replaceIngredient({ item: "farmersdelight:cooked_rice" }, "minecraft:bowl")
         .id("createdelight:empty_riceball_from_cooked_rice")
-    e.recipes.kubejs.shapeless("farmersdelight:cooked_rice", ["createdelight:empty_riceball", "minecraft:bowl"])
+    kubejs.shapeless("farmersdelight:cooked_rice", ["createdelight:empty_riceball", "minecraft:bowl"])
         .id("createdelight:cooked_rice_from_empty_riceball")
-    e.recipes.minecraft.smoking("createdelight:empty_riceball", "farmersdelight:rice")
+    minecraft.smoking("createdelight:empty_riceball", "farmersdelight:rice")
         .id("createdelight:empty_riceball_from_rice")
 
     cutting_roll("culturaldelights:midori_roll", "culturaldelights:midori_roll_slice")
@@ -151,19 +152,19 @@ ServerEvents.recipes(e => {
     futomaki(['alexscaves:tripodfish', 'alexscaves:sea_pig', 'alexscaves:lanternfish', 'youkaishomecoming:cucumber_slice'], 'alexscaves:deep_sea_sushi_roll')
     {
         let iner = "createdelight:incomplete_california"
-        e.recipes.create.sequenced_assembly('youkaishomecoming:california_roll', 'createdelight:empty_riceball', [
-            e.recipes.create.deploying(iner, [iner, 'createdelight:empty_riceball']),
-            e.recipes.create.deploying(iner, [iner, 'minecraft:dried_kelp']),
-            e.recipes.create.filling(iner, [iner, Fluid.of("create_bic_bit:mayonnaise", 250)]),
-            e.recipes.create.deploying(iner, [iner, 'youkaishomecoming:imitation_crab']),
-            e.recipes.create.deploying(iner, [iner, 'youkaishomecoming:tamagoyaki_slice']),
-            e.recipes.create.deploying(iner, [iner, 'youkaishomecoming:cucumber_slice'])
+        create.sequenced_assembly('youkaishomecoming:california_roll', 'createdelight:empty_riceball', [
+            create.deploying(iner, [iner, 'createdelight:empty_riceball']),
+            create.deploying(iner, [iner, 'minecraft:dried_kelp']),
+            create.filling(iner, [iner, Fluid.of("create_bic_bit:mayonnaise", 250)]),
+            create.deploying(iner, [iner, 'youkaishomecoming:imitation_crab']),
+            create.deploying(iner, [iner, 'youkaishomecoming:tamagoyaki_slice']),
+            create.deploying(iner, [iner, 'youkaishomecoming:cucumber_slice'])
         ])
             .transitionalItem(iner)
             .loops(1)
             .id("createdelight:sequenced_assembly/california_roll")
     }
-    e.recipes.create.deploying(
+    create.deploying(
         'youkaishomecoming:roe_california_roll',
         [
             'youkaishomecoming:california_roll',
@@ -172,11 +173,11 @@ ServerEvents.recipes(e => {
     ).id("createdelight:deploying/roe_california_roll")
     {
         let iner = "youkaishomecoming:california_roll"
-        e.recipes.create.sequenced_assembly('youkaishomecoming:volcano_roll', iner, [
-            e.recipes.create.filling(iner, [iner, Fluid.of("northeast_china_delight:soy_sauce", 250)]),
-            e.recipes.create.deploying(iner, [iner, '#forge:raw_fishes/tuna']),
-            e.recipes.create.deploying(iner, [iner, 'youkaishomecoming:otoro']),
-            e.recipes.create.deploying(iner, [iner, '#forge:raw_fishes/tuna']),
+        create.sequenced_assembly('youkaishomecoming:volcano_roll', iner, [
+            create.filling(iner, [iner, Fluid.of("northeast_china_delight:soy_sauce", 250)]),
+            create.deploying(iner, [iner, '#forge:raw_fishes/tuna']),
+            create.deploying(iner, [iner, 'youkaishomecoming:otoro']),
+            create.deploying(iner, [iner, '#forge:raw_fishes/tuna']),
         ])
             .transitionalItem(iner)
             .loops(1)
@@ -184,10 +185,10 @@ ServerEvents.recipes(e => {
     }
     {
         let iner = "youkaishomecoming:roe_california_roll"
-        e.recipes.create.sequenced_assembly('youkaishomecoming:rainbow_roll', iner, [
-            e.recipes.create.deploying(iner, [iner, '#forge:raw_fishes/tuna']),
-            e.recipes.create.deploying(iner, [iner, '#forge:raw_fishes/salmon']),
-            e.recipes.create.deploying(iner, [iner, '#forge:raw_fishes/cod']),
+        create.sequenced_assembly('youkaishomecoming:rainbow_roll', iner, [
+            create.deploying(iner, [iner, '#forge:raw_fishes/tuna']),
+            create.deploying(iner, [iner, '#forge:raw_fishes/salmon']),
+            create.deploying(iner, [iner, '#forge:raw_fishes/cod']),
         ])
             .transitionalItem(iner)
             .loops(1)
@@ -195,10 +196,10 @@ ServerEvents.recipes(e => {
     }
     {
         let iner = "youkaishomecoming:roe_california_roll"
-        e.recipes.create.sequenced_assembly('youkaishomecoming:salmon_lover_roll', iner, [
-            e.recipes.create.deploying(iner, [iner, '#forge:raw_fishes/salmon']),
-            e.recipes.create.deploying(iner, [iner, '#forge:raw_fishes/salmon']),
-            e.recipes.create.deploying(iner, [iner, '#forge:raw_fishes/salmon'])
+        create.sequenced_assembly('youkaishomecoming:salmon_lover_roll', iner, [
+            create.deploying(iner, [iner, '#forge:raw_fishes/salmon']),
+            create.deploying(iner, [iner, '#forge:raw_fishes/salmon']),
+            create.deploying(iner, [iner, '#forge:raw_fishes/salmon'])
         ])
             .transitionalItem(iner)
             .loops(1)

@@ -87,7 +87,8 @@ CD-master-dev/
 **Version Management**:
 - Version ONLY in `modpack.toml` - CI auto-updates other configs
 - Test builds: `test-*` branches → version appended with `-test-build-{n}`
-- Releases: `release-vxxxx` stable maintenance branches (e.g. `release-v050x`); after a formal non-prerelease Release, CDC is frozen—new CDC mixin fixes go to `main` / the next version line, HotAI-style fixes may still land on the maintenance branch. Full policy: `docs/dev-knowledge/branch-and-release.md`.
+- Releases: `release-vxxxx` stable maintenance branches (e.g. `release-v050x`); after a formal non-prerelease Release, CDC is frozen—new CDC mixin fixes go to `main` / the next version line, Hotai-style fixes may still land on the maintenance branch. Full policy: `docs/dev-knowledge/branch-and-release.md`.
+- On `main`, changes to other mods' behavior default to a CDC mixin, not Hotai. Use Hotai on `main` only when a mixin is infeasible, and record the reason in `docs/dev-knowledge/compatibility-patches.md` or the PR.
 
 **Mod Management (Packwiz)**:
 - `mods/`, `resourcepacks/`, `shaderpacks/`, and `tacz/` contain `.pw.toml` metadata; downloaded runtime files are not tracked
