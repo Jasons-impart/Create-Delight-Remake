@@ -37,6 +37,16 @@ ServerEvents.tags("block", event => {
     event.add("quality_food:quality_blocks", global.CDWorldLiquorDrinks.filter(drink => !drink.barrel).map(drink => drink.item))
 })
 
+ServerEvents.tags("entity_type", event => {
+    if (!global.CDWorldLiquorDrinks.length) return
+
+    event.add("kaleidoscope_world_liquor:bosses", [
+        "#forge:bosses",
+        "#c:bosses",
+        "#more_mod_tetra:bosses"
+    ])
+})
+
 ServerEvents.tags("fluid", event => {
     event.remove("quality_food_fluids:quality_fluids", "cosmopolitan:birch_sap")
     if (!global.CDWorldLiquorDrinks.length) return
