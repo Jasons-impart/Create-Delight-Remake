@@ -34,6 +34,7 @@ global.CDKaleidoscopeFruitBrewDrinks = Platform.isLoaded("kaleidoscope_fruit_bre
 })) : []
 
 // JEED 参考瓶酒第三档与杯装特调第一档，含整合包的 drink_effect 覆写。
+// 此处只登记效果 ID。酸梅汤、嗨棒、金汤力和椰林飘香的基础时长由各自的 datamap 读取，再由品质规则换算。
 const worldLiquorTipsy = "kaleidoscope_tavern:slightly_tipsy"
 const worldLiquorBottleEffects = {
     absolut_vodka: [worldLiquorTipsy, "kaleidoscope_world_liquor:reverse_gravity",
