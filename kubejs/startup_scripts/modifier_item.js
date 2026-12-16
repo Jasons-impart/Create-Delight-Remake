@@ -573,4 +573,15 @@ ItemEvents.modification(e => {
         }
     })
 
+    e.modify("kaleidoscope_world_liquor:cola", item => {
+        item.foodProperties = food => {
+            food.removeEffect("minecraft:speed")
+            food.removeEffect("minecraft:haste")
+            food.effect("farmersrespite:caffeinated", 20 * 30, 0, 1)
+            food.effect("youkaishomecoming:sober", 20 * 30, 0, 1)
+            food.effect("fruitsdelight:refreshing", 20 * 30, 0, 1)
+            food.effect("alexscaves:sugar_rush", 20 * 10, 0, 0.1)
+        }
+    })
+
 })

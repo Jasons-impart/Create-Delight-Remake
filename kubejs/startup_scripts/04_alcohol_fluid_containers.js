@@ -6,6 +6,12 @@ if (global.CDStartupJavaClasses.$ItemFluidContainers) {
             drink.item, drink.fluid, drink.amount, drink.container
         )
     })
+    global.CDStartupJavaClasses.$ItemFluidContainers.registerIfPresent(
+        "kaleidoscope_world_liquor:cola", "createdelight:cola", 250, "minecraft:glass_bottle"
+    )
+    global.CDStartupJavaClasses.$ItemFluidContainers.registerIfPresent(
+        "kaleidoscope_world_liquor:tonic_water", "createdelight:tonic_water", 250, "minecraft:glass_bottle"
+    )
 }
 
 StartupEvents.postInit(() => {

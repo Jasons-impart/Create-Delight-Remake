@@ -117,17 +117,14 @@ global.CDTavernBarrelBatches = (() => {
         return batch(drink.item, tavern + "barrel/" + path, drink.container, drink.juice, flavor[1], flavor[0], true)
     })
 
-    const blackTea = "farmersrespite:black_tea"
     const charcoal = "minecraft:charcoal"
     const worldLiquorBatches = global.CDWorldLiquorDrinks.length ? [
         ["absolut_vodka", vodka, [wheat, "ends_delight:chorus_fruit_grain"], 4800],
         ["bacardi_carta_blanca", rum, ["minecraft:sugar_cane", charcoal], 3600],
         ["bamboo_leaf_green_liquor", "youkaishomecoming:hakutsuru", ["minecraft:bamboo", "festival_delicacies:fennel"], 4800],
         ["bombay_sapphire_gin", vodka, ["minecraft:spruce_leaves", lemon, lime], 4800],
-        ["cool_tea", blackTea, [mint, sugar], 4800],
         ["dassai", daiginjo, ["fruitsdelight:pear", "minecraft:ice"], 4800],
-        ["smc:friends_drink", sweetBerriesJuice, [apple, honeycomb], 4800],
-        ["smc:ice_tea", blackTea, [lemon, sugar], 4800],
+        ["smc:friends_drink", wine, ["#forge:concrete_powders", "minecraft:brick"], 4800],
         ["jack_daniel", whiskey, [corn, charcoal], 4800],
         ["johnnie_walker", whiskey, [oats, "cosmopolitan:wheatgrass", "minecraft:gold_nugget"], 4800],
         ["kwas_chlebowy", water, ["createdelight:oat_bread", sugar], 4800],
@@ -136,7 +133,6 @@ global.CDTavernBarrelBatches = (() => {
         ["pina_colada", rum, ["crabbersdelight:coconut_halve", "fruitsdelight:pineapple_slice"], 3600],
         ["skyy_vodka", vodka, ["vintagedelight:salt_dust", "minecraft:glow_ink_sac"], 4800],
         ["smirnoff_red_vodka", vodka, [charcoal, honeycomb], 4800],
-        ["sour_plum", fruitBrew + "bayberry_juice", ["fruitsdelight:hawberry", sugar], 4800],
         ["spiryt_vodka", vodka, ["create:wheat_flour", "crabbersdelight:crab_claw"], 4800],
         ["strongbow", appleCider, [apple, lemon], 3600]
     ].map(entry => {
