@@ -1,0 +1,32 @@
+{
+  "ice_tea_eat": {
+    "replace": true,
+    "subtitle": "subtitles.entity.generic.drink",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.drink",
+        "type": "event"
+      }
+    ]
+  },
+  "cool_ice_tea_drink": {
+    "replace": true,
+    "subtitle": "subtitles.entity.generic.drink",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.drink",
+        "type": "event"
+      }
+    ]
+  },
+  "sour_plum_drink": {
+    "replace": true,
+    "subtitle": "subtitles.entity.generic.drink",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.drink",
+        "type": "event"
+      }
+    ]
+  }
+}

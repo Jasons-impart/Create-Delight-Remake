@@ -329,6 +329,9 @@
   "fluid.createdelight.kaleidoscope_fruit_brew_persimmon_wine": "Persimmon Wine",
   "fluid.createdelight.kaleidoscope_fruit_brew_pineapple_wine": "Pineapple Wine",
   "fluid.createdelight.kaleidoscope_fruit_brew_tequila": "Tequila",
+  "tooltip.createdelight.world_liquor.ice_tea": "Man! What can I say?",
+  "tooltip.createdelight.world_liquor.cool_tea": "Qué mirás, bobo?",
+  "tooltip.createdelight.world_liquor.sour_plum": "SIUUU!",
   "fluid.createdelight.cola": "Cola",
   "fluid.createdelight.tonic_water": "Tonic Water"
 }
