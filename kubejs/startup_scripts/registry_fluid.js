@@ -61,6 +61,14 @@ StartupEvents.registry("fluid", e => {
         return ret
     }
 
+    // 清单中带 color 的酒液都是纯流体，不生成方块或桶。
+    global.CDAlcoholDrinks.forEach(drink => {
+        if (drink.color !== undefined) simpleFluid(drink.fluid, drink.color, true, false, false)
+    })
+
+    // 未发酵酒液保留标准桶，颜色为对应成品酒混入 20% 白色。
+    global.CDAlcoholWorts.forEach(wort => simpleFluid(wort.fluid, wort.color, true, false, true))
+
     simpleFluid("createdelight:fuel_mixtures", 0X8470FF)
     simpleFluid("createdelight:light_crude_oil", 0X8B7E66)
     simpleFluid("createdelight:ethylene_fluid", 0XE6E6FA)
@@ -92,6 +100,8 @@ StartupEvents.registry("fluid", e => {
     simpleFluid("createdelight:soya_milk", 0xfef9c1, true, true, true)
         .tag("forge:milk")
     simpleFluid("createdelight:spring_soda", 0x7fe3b3, true, false, false)
+    simpleFluid("createdelight:cola", 0x2b160c, true, false, false)
+    simpleFluid("createdelight:tonic_water", 0xe8f6fc, true, false, false)
     simpleFluid("createdelight:summer_cordial", 0xf4b12e, true, false, false)
     simpleFluid("createdelight:autumn_tea", 0xf46d44, true, false, false)
     simpleFluid("createdelight:winter_glogg", 0xa9275e, true, false, false)
@@ -124,42 +134,6 @@ StartupEvents.registry("fluid", e => {
             .tickDelay(10)
     })
 
-    let vinery_fluid_list = [
-        ["apple_juice", 0xeed4a7],
-        ["mead", 0xeac88a],
-        ["apple_cider", 0x9c6140],
-        ["apple_wine", 0xd6d375],
-        ["mellohi_wine", 0xc3e1b7],
-        ["glowing_wine", 0xfcd263],
-        ["solaris_wine", 0xb68346],
-        ["noir_wine", 0x443672],
-        ["red_wine", 0xdf7f8b],
-        ["strad_wine", 0x173443],
-        ["cherry_wine", 0x7d100f],
-        ["cristel_wine", 0xeb7c7c],
-        ["creepers_crush", 0xc5e755, false],
-        ["kelp_cider", 0x4af6a8],
-        ["lilitu_wine", 0x5c151a],
-        ["jo_special_mixture", 0xbe0e22],
-        ["eiswein", 0x82d7fc],
-        ["aegis_wine", 0xb96f47],
-        ["bolvar_wine", 0xe35e5e],
-        ["chorus_wine", 0xaf1fbf],
-        ["villagers_fright", 0x8f96ae],
-        ["clark_wine", 0x696969],
-        ["magnetic_wine", 0xfc8f72],
-        ["stal_wine", 0xb71818],
-        ["chenet_wine", 0x551625],
-        ["bottle_mojang_noir", 0x7d6d7d],
-        ["jellie_wine", 0xb24571],
-        ["blazewine_pinot", 0xe5272c],
-        ["netherite_nectar", 0x650627],
-        ["ghastly_grenache", 0x16605a],
-        ["lava_fizz", 0xc42200],
-        ["nether_fizz", 0x915a8f]
-    ].forEach(list => {
-        simpleFluid(`createdelight:${list[0]}`, list[1], list[2], false, false)
-    })
     //咖啡流体
     let coffee_fluid = [
         ['espresso', 0x8D5528],

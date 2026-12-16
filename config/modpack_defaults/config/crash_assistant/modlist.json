@@ -559,6 +559,11 @@
     "name": "Create: Fast SchematicCannon",
     "version": "1.4.1-6.0.x-forge-1.20.1"
   },
+  "creategearsandtavern-1.2.0-1.20.1.jar": {
+    "modId": "creategearsandtavern",
+    "name": "Create: Gears and Tavern",
+    "version": "1.2.0-1.20.1"
+  },
   "createidlx-1.20.1-1.3.jar": {
     "modId": "createidlx",
     "name": "Create: Improved Display Link Experience",
@@ -854,10 +859,10 @@
     "name": "Flerovium",
     "version": "1.20.1-1.2.19-all"
   },
-  "fluidlogistics-1.3.2-mc1.20.1.jar": {
+  "fluidlogistics-1.3.3-mc1.20.1.jar": {
     "modId": "fluidlogistics",
     "name": "Create: FluidLogistics",
-    "version": "1.3.2-mc1.20.1"
+    "version": "1.3.3-mc1.20.1"
   },
   "forge-dungeonsdelight-1.20.1-1.3.0.jar": {
     "modId": "forge-dungeonsdelight",
@@ -1164,10 +1169,25 @@
     "name": "Just Enough Breeding (JEBr)",
     "version": "1.20.1-3.0.1"
   },
+  "kaleidoscope_fruit_brew_forge_1.20.1-1.0.2.jar": {
+    "modId": "kaleidoscope_fruit_brew_forge",
+    "name": "Kaleidoscope Fruit Brew",
+    "version": "1.20.1-1.0.2"
+  },
+  "kaleidoscope_world_liquor-1.2.0-forge-mc1.20.1-all.jar": {
+    "modId": "kaleidoscope_world_liquor",
+    "name": "Kaleidoscope World Liquor",
+    "version": "1.2.0-forge-mc1.20.1-all"
+  },
   "kaleidoscopedoll-1.3.1-forge+mc1.20.1.jar": {
     "modId": "kaleidoscopedoll",
     "name": "Kaleidoscope Doll",
     "version": "1.3.1-forge+mc1.20.1"
+  },
+  "kaleidoscopetavern-1.2.0-forge+mc1.20.1.jar": {
+    "modId": "kaleidoscopetavern",
+    "name": "Kaleidoscope Tavern",
+    "version": "1.2.0-forge+mc1.20.1"
   },
   "Kambrik-6.1.1+1.20.1-forge.jar": {
     "modId": "kambrik",
@@ -1223,16 +1243,6 @@
     "modId": "ldlib-forge",
     "name": "LDLib",
     "version": "1.20.1-1.0.50"
-  },
-  "letsdo-nethervinery-forge-1.2.19.jar": {
-    "modId": "letsdo-nethervinery-forge",
-    "name": "[Let's Do] NetherVinery (unsupported)",
-    "version": "1.2.19"
-  },
-  "letsdo-vinery-forge-1.4.41.jar": {
-    "modId": "letsdo-vinery-forge",
-    "name": "[Let's Do] Vinery",
-    "version": "1.4.41"
   },
   "lightmanscurrency-1.20.1-2.3.0.5.jar": {
     "modId": "lightmanscurrency",
@@ -1524,10 +1534,10 @@
     "name": "Quality Food",
     "version": "1.20.1-2.4.3-all"
   },
-  "quality_food_fluids-1.20.1-0.1.4.jar": {
+  "quality_food_fluids-1.20.1-0.1.6.jar": {
     "modId": "quality_food_fluids",
     "name": "Quality Food Fluids",
-    "version": "1.20.1-0.1.4"
+    "version": "1.20.1-0.1.6"
   },
   "quantified api-omni-2.2.3.jar": {
     "modId": "quantified api-omni",

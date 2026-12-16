@@ -2,7 +2,10 @@ StartupEvents.modifyCreativeTab("minecraft:food_and_drinks", e => {
   e.remove([
     'farmersrespite:coffee',
     'farmersrespite:long_coffee',
+    'farmersdelight:apple_cider',
     'farmersrespite:strong_coffee',
+    'farmersrespite:strong_apple_cider',
+    'farmersrespite:long_apple_cider',
   ])
 })
 StartupEvents.modifyCreativeTab("minecraft:ingredients", e => {

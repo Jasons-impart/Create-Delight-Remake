@@ -1,13 +1,13 @@
 name = "Quality Food Fluids"
-filename = "quality_food_fluids-1.20.1-0.1.4.jar"
+filename = "quality_food_fluids-1.20.1-0.1.6.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "1937d8f520be03162789fbc6a1b2d9261c97af61"
+hash = "1f047ed683f39f3549a8c90dd5fe3cd8d96db58d"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8812069
+file-id = 10267137
 project-id = 1601403

@@ -61,21 +61,8 @@ MBDMachineEvents.onTick("createdelight:sell_bin", e => {
         let baseValue = global.MoneyUtil.calculateFoodValue(itemSlot)
 
         if (baseValue > 0) {
-            let Quality = global.CDServerJavaClasses.$QualityUtils.getQuality(itemSlot)
-            let Qlevel = Quality.level()
             slotValue = itemSlot.count * baseValue
-            trade = Component.of(itemSlot.hoverName)
-            switch(Qlevel) {
-                case 1:
-                    trade.append(" ★     ")
-                    break
-                case 2:
-                    trade.append(" ★★   ")
-                    break
-                case 3:
-                    trade.append(" ★★★ ")
-                    break
-            }
+            trade = Component.of(itemSlot.hoverName).append(" ")
         }
         if (slotValue >= 1) {
             values += slotValue

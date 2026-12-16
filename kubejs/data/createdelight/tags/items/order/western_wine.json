@@ -2,259 +2,83 @@
   "replace": false,
   "values": [
     {
-      "id": "vinery:mead",
+      "id": "#createdelight:alcohol/western_drunk_sources",
       "required": false
     },
     {
-      "id": "vinery:apple_cider",
+      "id": "kaleidoscope_tavern:allium_garden",
       "required": false
     },
     {
-      "id": "vinery:apple_wine",
+      "id": "kaleidoscope_tavern:bloody_mary",
       "required": false
     },
     {
-      "id": "vinery:mellohi_wine",
+      "id": "kaleidoscope_tavern:brass_heart",
       "required": false
     },
     {
-      "id": "vinery:glowing_wine",
+      "id": "kaleidoscope_tavern:depth_charge",
       "required": false
     },
     {
-      "id": "vinery:solaris_wine",
+      "id": "kaleidoscope_tavern:emerald",
       "required": false
     },
     {
-      "id": "vinery:noir_wine",
+      "id": "kaleidoscope_tavern:godfather",
       "required": false
     },
     {
-      "id": "vinery:red_wine",
+      "id": "kaleidoscope_tavern:grasshopper",
       "required": false
     },
     {
-      "id": "vinery:strad_wine",
+      "id": "kaleidoscope_tavern:mojito",
       "required": false
     },
     {
-      "id": "vinery:cherry_wine",
+      "id": "kaleidoscope_tavern:nether_special",
       "required": false
     },
     {
-      "id": "vinery:cristel_wine",
+      "id": "kaleidoscope_tavern:screwdriver",
       "required": false
     },
     {
-      "id": "vinery:creepers_crush",
+      "id": "kaleidoscope_tavern:sculk_special",
       "required": false
     },
     {
-      "id": "vinery:kelp_cider",
+      "id": "kaleidoscope_tavern:white_lady",
       "required": false
     },
     {
-      "id": "vinery:lilitu_wine",
+      "id": "kaleidoscope_world_liquor:around_the_world",
       "required": false
     },
     {
-      "id": "vinery:jo_special_mixture",
+      "id": "kaleidoscope_world_liquor:gin_tonic",
       "required": false
     },
     {
-      "id": "vinery:eiswein",
+      "id": "kaleidoscope_world_liquor:highball",
       "required": false
     },
     {
-      "id": "vinery:aegis_wine",
+      "id": "kaleidoscope_world_liquor:jerk",
       "required": false
     },
     {
-      "id": "vinery:bolvar_wine",
+      "id": "kaleidoscope_world_liquor:long_island_iced_tea",
       "required": false
     },
     {
-      "id": "vinery:chorus_wine",
+      "id": "kaleidoscope_world_liquor:pine_colada",
       "required": false
     },
     {
-      "id": "vinery:villagers_fright",
-      "required": false
-    },
-    {
-      "id": "vinery:clark_wine",
-      "required": false
-    },
-    {
-      "id": "vinery:magnetic_wine",
-      "required": false
-    },
-    {
-      "id": "vinery:stal_wine",
-      "required": false
-    },
-    {
-      "id": "vinery:chenet_wine",
-      "required": false
-    },
-    {
-      "id": "vinery:bottle_mojang_noir",
-      "required": false
-    },
-    {
-      "id": "vinery:jellie_wine",
-      "required": false
-    },
-    {
-      "id": "vinery:blazewine_pinot",
-      "required": false
-    },
-    {
-      "id": "vinery:netherite_nectar",
-      "required": false
-    },
-    {
-      "id": "vinery:ghastly_grenache",
-      "required": false
-    },
-    {
-      "id": "vinery:lava_fizz",
-      "required": false
-    },
-    {
-      "id": "vinery:nether_fizz",
-      "required": false
-    },
-    {
-      "id": "fruitsdelight:bellini_cocktail",
-      "required": false
-    },
-    {
-      "id": "farmersrespite:strong_apple_cider",
-      "required": false
-    },
-    {
-      "id": "nethervinery:blazewine_pinot",
-      "required": false
-    },
-    {
-      "id": "nethervinery:netherite_nectar",
-      "required": false
-    },
-    {
-      "id": "nethervinery:ghastly_grenache",
-      "required": false
-    },
-    {
-      "id": "nethervinery:lava_fizz",
-      "required": false
-    },
-    {
-      "id": "nethervinery:nether_fizz",
-      "required": false
-    },
-    {
-      "id": "nethervinery:improved_nether_fizz",
-      "required": false
-    },
-    {
-      "id": "nethervinery:improved_lava_fizz",
-      "required": false
-    },
-    {
-      "id": "farmersdelight:apple_cider",
-      "required": false
-    },
-    {
-      "id": "farmersrespite:long_apple_cider",
-      "required": false
-    },
-    {
-      "id": "ends_delight:chorus_fruit_wine",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:beer",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:bloody_mary",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:dread_nog",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:egg_grog",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:mead",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:pale_jane",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:red_rum",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:saccharine_rum",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:salty_folly",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:steel_toe_stout",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:strongroot_ale",
-      "required": false
-    },
-    {
-      "id": "brewinandchewin:vodka",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:cosmopolitan_cocktail",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:enchanted_cosmopolitan_cocktail",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:cachaca",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:exotic_mirage",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:generic_romance",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:green_beer",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:morning_fog",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:neverending_night",
-      "required": false
-    },
-    {
-      "id": "cosmopolitan:steeleaf_nectar",
+      "id": "kaleidoscope_world_liquor:shrimp_cocktail",
       "required": false
     }
   ]

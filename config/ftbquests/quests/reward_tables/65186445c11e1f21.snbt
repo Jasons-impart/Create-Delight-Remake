@@ -1,14 +1,14 @@
 {
 	id: "65186445C11E1F21"
 	loot_size: 1
-	order_index: 28
+	order_index: 23
 	rewards: [
 		{ item: "youkaishomecoming:kiku" }
 		{ item: "youkaishomecoming:hakutsuru" }
 		{ item: "youkaishomecoming:kappa_village" }
 		{ item: "youkaishomecoming:suigei" }
 		{ item: "youkaishomecoming:daiginjo" }
-		{ item: "youkaishomecoming:dassai" }
+		{ item: "kaleidoscope_world_liquor:dassai" }
 		{ item: "youkaishomecoming:tengu_tango" }
 		{ item: "youkaishomecoming:full_moons_eve" }
 		{ item: "youkaishomecoming:sparrow_sake" }

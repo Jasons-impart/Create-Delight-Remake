@@ -32,6 +32,7 @@ ServerEvents.recipes(e => {
         "cosmopolitan:general/block/iron_frozen_dessert_tub",
         "cosmopolitan:general/smithing/netherite_frozen_dessert_tub_from_copper",
         "cosmopolitan:general/smithing/netherite_frozen_dessert_tub_from_iron",
+        "cosmopolitan:brewinandchewin/fermenting/cream",
     ])
     remove_recipes_type(e, [
         "cosmopolitan:tub_injecting"
@@ -245,6 +246,12 @@ ServerEvents.recipes(e => {
         Item.of("farmersdelight:tree_bark").withChance(0.5)
     ], "minecraft:birch_log"
     ).heated().id("createdelight:compacting/birch_sap")
+    create.compacting([
+        Fluid.of("cosmopolitan:birch_sap", 250),
+        '4x createdieselgenerators:wood_chip',
+        Item.of("farmersdelight:tree_bark").withChance(0.5)
+    ], "cosmopolitan:sappy_birch_log"
+    ).heated().id("createdelight:compacting/birch_sap_from_sappy_birch_log")
     create.compacting(
         'cosmopolitan:spicy_berry_syrup_block',
         Fluid.of("cosmopolitan:berry_syrup_spicy", 1000)
@@ -289,6 +296,14 @@ ServerEvents.recipes(e => {
         Fluid.of("createdelightcore:lush_confiture_jello", 1000)
     ).id("createdelight:compacting/lush_confiture_jello")
     create.mixing(
+        "2x cosmopolitan:wheatgrass",
+        [
+            "minecraft:wheat_seeds",
+            "minecraft:bone_meal",
+            Fluid.of("minecraft:water", 250)
+        ]
+    ).id("createdelight:mixing/wheatgrass")
+    create.mixing(
         Fluid.of("createdelight:spring_soda", 250),
         [
             Fluid.of("cosmopolitan:birch_sap", 250),
@@ -326,8 +341,6 @@ ServerEvents.recipes(e => {
             "farmersdelight:tree_bark"
         ]
     ).heated().id("createdelight:mixing/winter_glogg")
-    create.filling("cosmopolitan:winter_glogg", [Fluid.of("createdelight:winter_glogg", 250), "minecraft:glass_bottle"]).id("createdelight:filling/winter_glogg")
-    create.emptying([Fluid.of("createdelight:winter_glogg", 250), "minecraft:glass_bottle"], 'cosmopolitan:winter_glogg').id("createdelight:emptying/winter_glogg")
     {
         let iner = 'cosmopolitan:arbutus_berries'
         create.sequenced_assembly("cosmopolitan:enchanted_golden_arbutus_berries", 'cosmopolitan:arbutus_berries', [

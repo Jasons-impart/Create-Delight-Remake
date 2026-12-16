@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "#createdelight:order/western_wine",
+      "id": "#createdelight:alcohol/western_drunk_sources",
       "required": false
     },
     {

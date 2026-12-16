@@ -44,7 +44,7 @@ ServerEvents.recipes(e => {
         "northeast_china_delight:filling/vegetable_oil_bottle",
         "northeast_china_delight:emptying/vegetable_oil_bottle",
         "northeast_china_delight:milling/peanut_butter",
-        // 调料瓶由物品流体能力按剩余量分液，醋和植物油的流体由 Hotai 统一。
+        // 调料瓶按剩余量排液，醋和植物油使用统一流体。
         "northeast_china_delight:emptying/peanut_butter_bottle",
         "northeast_china_delight:emptying/chili_oil_bottle",
         "northeast_china_delight:emptying/soy_sauce_bottle",
@@ -173,18 +173,33 @@ ServerEvents.recipes(e => {
         soySauce, "minecraft:red_mushroom", "minecraft:brown_mushroom", "#forge:mushrooms"
     ], 200).id("createdelight:unordered_cooking/signature_mushroom_stew")
 
-    // 3.1.1 支持按流体 ID 指定大缸产物；保留原酿醋条件、产量和盛取物品。
-    e.forEachRecipe({id: "northeast_china_delight:vat/vinegar"}, recipe => {
+    const vinegar = global.CDVinegar
+    e.forEachRecipe({id: vinegar.vat.id}, recipe => {
         const config = recipe.json.getAsJsonObject("config")
+        config.add("seconds", JsonIO.parseRaw(String(vinegar.vat.seconds)))
+        config.add("slots", JsonIO.parseRaw(JSON.stringify([
+            {
+                ingredient: {tag: "createdelight:vinegar_grains"},
+                fate: "CONSUME",
+                bounds: {type: "exact", count: vinegar.vat.grainCount}
+            },
+            {
+                ingredient: {item: "createdelight:dry_yeast"},
+                fate: "CONSUME",
+                bounds: {type: "exact", count: vinegar.vat.yeastCount},
+                layer: "SEASONING"
+            }
+        ])))
         const liquid = config.getAsJsonObject("liquid")
-        liquid.addProperty("product", "createdelight:vinegar")
-        liquid.addProperty("serving_container", "minecraft:glass_bottle")
-        liquid.addProperty("serving_item", "northeast_china_delight:vinegar")
+        liquid.add("water_min", JsonIO.parseRaw(String(vinegar.vat.waterLayers)))
+        liquid.add("water_max", JsonIO.parseRaw(String(vinegar.vat.waterLayers)))
+        liquid.addProperty("product", vinegar.fluid)
+        liquid.add("product_mb", JsonIO.parseRaw(String(vinegar.vat.productMb)))
+        liquid.addProperty("serving_container", vinegar.container)
+        liquid.addProperty("serving_item", vinegar.item)
         recipe.save()
     })
 
-    create.filling("northeast_china_delight:vinegar", [
-        "minecraft:glass_bottle",
-        Fluid.of("createdelight:vinegar", 250)
-    ]).id("createdelight:filling/northeast_china_delight/vinegar_bottle")
+    create.filling(vinegar.item, [vinegar.container, Fluid.of(vinegar.fluid, vinegar.amount)])
+        .id("createdelight:filling/northeast_china_delight/vinegar_bottle")
 })

@@ -44,7 +44,6 @@
     {
         "matchItems": [
             "fruitsdelight:apple_crate",
-            "vinery:apple_bag",
             "quark:apple_crate"
         ],
         "resultItems": "cratedelight:apple_crate"
@@ -66,6 +65,18 @@
             "youkaishomecoming:green_tea_bag"
         ],
         "resultItems": "farmersrespite:green_tea_leaves_sack"
+    },
+    {
+        "matchItems": [
+            "youkaishomecoming:dark_tea_bag"
+        ],
+        "resultItems": "farmersrespite:black_tea_leaves_sack"
+    },
+    {
+        "matchItems": [
+            "youkaishomecoming:yellow_tea_bag"
+        ],
+        "resultItems": "farmersrespite:yellow_tea_leaves_sack"
     },
     {
         "matchItems": [
@@ -97,17 +108,4 @@
             "youkaishomecoming:redbean_bag"
         ],
         "resultItems": "neapolitan:adzuki_crate"
-    },
-    {
-        "matchItems": [
-            "youkaishomecoming:red_grape_crate"
-        ],
-        "resultItems": "vinery:red_grape_bag"
-    },
-    {
-        "matchItems": [
-            "youkaishomecoming:white_grape_crate"
-        ],
-        "resultItems": "vinery:white_grape_bag"
-    }
-]
+    }]
