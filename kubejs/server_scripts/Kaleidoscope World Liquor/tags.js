@@ -19,9 +19,15 @@ ServerEvents.tags("item", event => {
         event.add(drink.barrel ? "createdelight:tavern_fermented_drinks" : "createdelight:tavern_cocktails", drink.item)
         event.add("quality_food:material_whitelist", drink.item)
     })
-    event.add("createdelight:tavern_shaker_mixers", [
+    event.add("quality_food:material_whitelist", [
         "kaleidoscope_world_liquor:cola",
         "kaleidoscope_world_liquor:tonic_water"
+    ])
+    event.add("createdelight:tavern_shaker_mixers", [
+        "kaleidoscope_world_liquor:cola",
+        "kaleidoscope_world_liquor:tonic_water",
+        "ends_delight:dragon_breath_soda",
+        "iceandfire:pixie_dust"
     ])
     event.remove("kaleidoscope_tavern:cocktail_ingredient_brown", "kaleidoscope_world_liquor:cola")
     event.remove("kaleidoscope_tavern:cocktail_ingredient_white", "kaleidoscope_world_liquor:tonic_water")
@@ -29,4 +35,14 @@ ServerEvents.tags("item", event => {
 
 ServerEvents.tags("block", event => {
     event.add("quality_food:quality_blocks", global.CDWorldLiquorDrinks.filter(drink => !drink.barrel).map(drink => drink.item))
+})
+
+ServerEvents.tags("fluid", event => {
+    event.remove("quality_food_fluids:quality_fluids", "cosmopolitan:birch_sap")
+    if (!global.CDWorldLiquorDrinks.length) return
+
+    event.add("quality_food_fluids:quality_fluids", [
+        "createdelight:cola",
+        "createdelight:tonic_water"
+    ])
 })
