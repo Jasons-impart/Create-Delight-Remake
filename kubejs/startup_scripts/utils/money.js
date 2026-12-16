@@ -140,7 +140,14 @@ MoneyUtil.calculateFoodValue = function (itemStack) {
     if (baseValue > 0) {
         let quality = global.CDStartupJavaClasses.$QualityUtils.getQuality(itemStack)
         if (quality.level() !== 0) {
-            let multiplier = Math.round(Math.sqrt(2 / global.CDStartupJavaClasses.$QualityConfig.getChance(quality)))
+            let itemId = String(itemStack.getItem().getId())
+            let multiplier
+            if (global.AlcoholItemIdSet && global.AlcoholItemIdSet.has(itemId)) {
+                let alcoholMults = global.AlcoholQualityMultipliers || [1, 2, 4, 8]
+                multiplier = alcoholMults[quality.level()] || alcoholMults[alcoholMults.length - 1]
+            } else {
+                multiplier = Math.round(Math.sqrt(2 / global.CDStartupJavaClasses.$QualityConfig.getChance(quality)))
+            }
             return baseValue * multiplier
         }
     }
