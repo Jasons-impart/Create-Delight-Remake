@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,039,745.08.22 | Sector: Interplanetary Transit Lane, Scout Craft 02 | Ambient: Cold cockpit air, low thruster vibration**
+
+Calculated our remaining propellant mass down to the second decimal place while watching the injector nozzle temperature gauge creep toward the amber line. Every gram of refined fuel we burn on these recon runs comes from dwindling reserves that nobody on the ground can synthesize anew. Halfway back from the outer orbit pass, the main tank indicator dipped into the red reserve band, leaving me sweating until the atmosphere caught our hull, while life-support fans hummed steadily through the quiet station watch.

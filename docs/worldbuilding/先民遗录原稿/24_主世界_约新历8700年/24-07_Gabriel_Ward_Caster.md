@@ -1,0 +1,3 @@
+**Header: New Calendar 8860.05.22 | Location: West Valley Mudslide Ridge, Overworld | Weather: Heavy spring downpour, muddy hillside**
+
+Channeled three consecutive earth-anchoring wards into the saturated clay slope above the lower cottages just as the hillside began to groan and slide. The stone-binding sigils held the boulder shelf until the rain slackened, leaving me drained and ready for a hot bowl of barley porridge, while evening mist settled over the quiet village roofs below. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

@@ -1,0 +1,3 @@
+**Header: New Calendar 5424.08.17 | Location: Rear Scriptorium Corner, Forlorn Hollow | Ambient: Quiet lamp light, musty vellum**
+
+Sat alone behind the tall scroll-racks after vespers, comparing the High Deacon's catechism against a torn pre-collapse laboratory manual I found tucked inside a crate lining. What the priests call sacred grace is plainly described here as cellular gene-grafting, leaving me wondering how much else in our hall is built on forgotten science, while pale cave-moths fluttered silently around the distant resin torches. Everything observed on this watch was set down plainly while the ink was still fresh on the page.

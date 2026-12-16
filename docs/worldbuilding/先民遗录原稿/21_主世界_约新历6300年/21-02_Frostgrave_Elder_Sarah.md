@@ -1,0 +1,3 @@
+**Header: New Calendar 6140.04.09 | Location: Frostgrave Ancestral Crypt, Overworld | Ambient: Freezing stone air, smoky pine torch**
+
+Held my resin torch close to the frost-crusted wall inscription inside our clan's lower crypt, piecing together the half-erased genealogical verses left by our forebears. To endure the bitter northern wastes when the old shelters failed, one branch of our kin drank forbidden cold-adaptation elixirs—surviving the frost at the cost of dimmed wit, as biting winter wind swept dry snow across the silent watchfire. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

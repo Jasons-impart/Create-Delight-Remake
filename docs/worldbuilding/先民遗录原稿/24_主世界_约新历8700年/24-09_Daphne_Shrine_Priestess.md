@@ -1,0 +1,3 @@
+**Header: New Calendar 9015.07.04 | Location: Village Rain Shrine, Overworld | Weather: Dry scorching summer heat, dusty wind**
+
+When the rain-calling chant failed to draw a single cloud across the parched valley sky this afternoon, I dressed in my ceremonial stole and explained to the assembled farmers that our ancestors' spirits had withheld the rain because several households neglected the seasonal offerings, while cool mountain wind whistled around the high stone battlements. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

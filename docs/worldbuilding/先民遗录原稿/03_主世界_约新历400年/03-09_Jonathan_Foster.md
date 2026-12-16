@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,039,741.12.05 | Location: Archive Corner, Old Mess Hall | Ambient: Dry paper smell, tallow candle flicker**
+
+Pieced together three brittle, water-spotted pages of an ancient reactor maintenance manual on the reading table, matching torn margins by line spacing. Half the technical terms for coolant loops and magnetic dampers no longer correspond to any tool in our settlement, forcing me to guess their sense from context. Stayed up past midnight puzzling over a missing schematic corner until my candle burned down to the dish, while the settlement watch-lanterns came on along the southern fence line. I double-checked every tally mark against my slate before closing the cover for the shift.

@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,039,692.06.11 | Location: Family Cabin, South Lane | Weather: Warm summer night, soft breeze**
+
+Aired the wool quilts on the porch rail at sundown and used a fine awl to carve my daughter's birth date in full Source Calendar figures along the headboard of her pine crib. Fewer neighbors bother writing out the long homeworld year-count anymore, preferring simple harvest tallies or season names. Still, I want her to trace those numbers with her fingers when she grows up and remember where our people began, as evening smoke drifted gently over the timber roofs beside the old keel. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

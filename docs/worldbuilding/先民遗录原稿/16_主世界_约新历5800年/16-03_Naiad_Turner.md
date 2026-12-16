@@ -1,0 +1,3 @@
+**Header: New Calendar 5684.10.24 | Location: Sunlit Courtyard, Acropolis, Warm Sea | Weather: Clear warm water, shimmering surface light**
+
+Inscribed the day's tidal mark onto a broad conch shell as the land-dwellers waded across the shallow marble causeway carrying gleaming silver-grey breastplates and balanced spears. Sunlight danced across the metal plates through the clear warm water while our elders inspected the unfamiliar gift with quiet dignity, as warm turquoise surf washed gently across the sunlit marble steps. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

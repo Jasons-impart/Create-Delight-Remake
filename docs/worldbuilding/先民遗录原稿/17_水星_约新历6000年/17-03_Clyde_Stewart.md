@@ -1,0 +1,3 @@
+**Header: New Calendar 5892.09.05 | Sector: East Maintenance Tunnel, Mercury Arena | Ambient: Stifling heat, smell of cooling slag**
+
+Hauled my long iron hook back from the eastern access gallery after discovering that a fresh surge of molten magma had spilled across the threshold and cooled into a solid black plug. Chalked a broad warning cross on the corridor wall so nobody tries to use that passage as an emergency exit, as dry sulfur dust settled slowly along the observation bunker sill. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

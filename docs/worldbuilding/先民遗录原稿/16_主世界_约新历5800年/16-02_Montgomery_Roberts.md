@@ -1,0 +1,3 @@
+**Header: New Calendar 5612.08.09 | Location: Acropolis Sea-Gate, Warm Sea, Overworld | Weather: Bright summer sun, salty sea breeze**
+
+Pressed our settlement's bronze seal onto the formal treaty scroll recording the gift of twelve sets of forged alloy cuirasses and tridents to the Scylla guardians of the Acropolis. Arming our native marine neighbors secures peaceful passage along the warm reefs while keeping both peoples clearly within their own bounds, before walking back up the coastal path toward the harbor lanterns. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

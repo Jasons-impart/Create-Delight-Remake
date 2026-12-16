@@ -1,0 +1,3 @@
+**Header: New Calendar 4989.12.03 | Sector: Main Airlock Vestibule, Deep Station | Ambient: Cold still air, echoing footsteps**
+
+Checked the pressure seals and magnetic latches down the empty corridor one final time before pulling the heavy steel airlock door shut behind the last evacuation crew. Instead of hanging the manual override key in the outer emergency box as regulations specify, I slipped it into my coat pocket and stood staring down the dim shaft for a long moment, as low structural tremors vibrated faintly through the basalt floor. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

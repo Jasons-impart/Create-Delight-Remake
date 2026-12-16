@@ -1,0 +1,3 @@
+**Header: New Calendar 4918.09.25 | Sector: Station Director's Office, Deep Observatory | Ambient: Dry paper scent, cool ventilated air**
+
+Signed the evacuation manifest authorizing the removal of half our portable spectrometers and core drills on tomorrow's surface crawler before the access tunnels become impassable. Saving our crew and irreplaceable field logs matters far more than holding every gallery open, though leaving behind the heavy deep-bore rigs feels like abandoning a half-finished watch, before sealing the shift folder and checking the corridor airlock pressure. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

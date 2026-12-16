@@ -1,0 +1,3 @@
+**Header: New Calendar 5482.05.27 | Sector: Pyramid Outer Perimeter Gate, Venus | Ambient: Shaking floor slabs, blaring evacuation horn**
+
+Counted all nine survey team members through the heavy blast-door the moment a deafening roar and the grind of shifting bone echoed out of the inner burial chamber. Bolted the outer gate and wrote an immediate evacuation order; whatever ancient remnant just woke inside that tomb is beyond our weapons, before sealing the respirator canister and stepping back through the airlock. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

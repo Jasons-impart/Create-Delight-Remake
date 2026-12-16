@@ -1,0 +1,3 @@
+**Header: New Calendar 5435.05.11 | Sector: Sub-Glacial Submersible 02, Europa | Ambient: Cold steel hull, green sonar ping, creaking water pressure**
+
+Kept both hands steady on the helm controls while our gyro-compass spun lazily in circles three kilometers beneath Europa's ice shell. Without surface beacons penetrating the thick frost crust, navigating the dark abyssal trench relies entirely on sonar echoes and steady throttle discipline, while distant glacial groans echoed through the dark ocean trench. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

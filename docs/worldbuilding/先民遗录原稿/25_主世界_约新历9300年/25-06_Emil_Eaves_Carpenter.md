@@ -1,0 +1,3 @@
+**Header: New Calendar 9364.10.09 | Location: Willow-Brook Courtyard Compound | Weather: Crisp mountain wind, clearing after light rain**
+
+Spent the morning up on the ladder with two courtyard carpenters, prying off split cedar shingles and resetting the ridge tiles that last night's gale had rattled loose. Their joinery uses deep mortise-and-tenon notches without a single iron nail, so I matched their wedge angles with my hand plane before we hoisted the new eaves beam into place. By dusk the gallery roof sat tight against the wind, and they brought out steaming bowls of mushroom broth and rice wine right under the freshly mended porch.

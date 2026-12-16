@@ -1,0 +1,3 @@
+**Header: New Calendar 5415.08.04 | Sector: Buried Pyramid Vault, Venus Badlands | Ambient: Dry dusty air, sweeping floodlight beams**
+
+Swept my high-beam lantern across the soot-darkened sandstone chamber until the light caught the towering, curved ribs and massive horned skull of a colossal fossilized spinosaurid embedded in the central dais. Measured the jaw span with my tape and photographed the strange pre-human glyphs carved around the stone base, before stowing the sample vials inside the lead-lined field case. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

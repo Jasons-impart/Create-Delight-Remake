@@ -1,0 +1,3 @@
+**Header: New Calendar 8040.03.31 | Location: Flooded Sluice Pit, Riverbank Mill | Weather: Driving spring rainstorm, roaring brown river**
+
+Waded waist-deep into the icy spring floodwaters with three apprentices and a pair of iron crowbars after a drifting log smashed the lower gate and threatened to tear out our main waterwheel axle. Soaked to the skin and shivering, we wedged heavy timber baulks across the race just before the main bearing block gave way, as cool river mist drifted through the open timber doors at dusk. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

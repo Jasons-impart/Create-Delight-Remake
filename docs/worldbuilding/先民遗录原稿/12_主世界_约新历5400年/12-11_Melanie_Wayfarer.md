@@ -1,0 +1,3 @@
+**Header: New Calendar 5534.04.28 | Location: Narrow Chimney Trail, Upper Hollow | Ambient: Cool night draft, distant smell of pine**
+
+Tied my spare tunic, a flint striker, and two loaves of mushroom bread into a small canvas bundle while the dormitory slept. I cannot spend another year bowing to locked reliquaries and stifling chants when fresh wind and open daylight wait somewhere beyond the upper chimney, as low chanting echoed softly down the winding limestone gallery. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

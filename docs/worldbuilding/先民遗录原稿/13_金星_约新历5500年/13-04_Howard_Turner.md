@@ -1,0 +1,3 @@
+**Header: New Calendar 5362.02.11 | Sector: Safety Control Desk, Venus | Ambient: Stale recycled air, warm mug of tea**
+
+Glanced over the three-page pressure and seal checklist from the lower acid-sump crew and signed the clearance stamp without walking down the hot ladderway to inspect the valves myself. Everything ran fine last month, and nobody thanks a safety officer for holding up ore quotas over minor gasket wear, as hot sulfurous drafts whispered through the sandstone tomb corridor. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

@@ -1,0 +1,3 @@
+**Header: New Calendar 6260.12.19 | Sector: Near-Side Ridge Cabin, Moon | Ambient: Quiet lamp light, folded linen letter**
+
+Folded this letter neatly for the spring courier heading back across the limb so my cousins on the far side know what to expect before they pack up their households. Earth does not hang over every crater on the near side—you have to climb past the eastern ridge and stand on the open rim slope to see the full blue globe clearly, before holstering my iron tools away from the humming lodestone spires. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

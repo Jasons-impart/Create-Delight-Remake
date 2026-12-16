@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,040,945.08.03 | Location: Portal Calibration Desk, Stronghold | Ambient: Ticking chronometer, strong coffee smell**
+
+Compared the synchronized chronometer carried by our returning scout team against the master clock bolted to the stronghold wall and downed half a mug of cold black coffee to steady my nerves. Following a brief phase flutter during transit, the two timepieces disagreed by four hours and nineteen minutes despite identical quartz movements. Logged the raw phase offset in red ink and suspended further crossings until recalibration, before banking the glow-crystal lamp and securing the chamber gate. Everything observed on this watch was set down plainly while the ink was still fresh on the page.

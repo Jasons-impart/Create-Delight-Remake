@@ -1,0 +1,3 @@
+**Header: New Calendar 6215.08.27 | Location: Old Barrow Corridor, Frostgrave | Ambient: Silent frigid air, dim oil-lantern glow**
+
+Compared the rusted metal tag pried from an ancient tomb niche against the faded clan lineage roll spread across my knee, my lantern trembling slightly in the quiet hall. The exact alphanumeric specimen codes from an old biological adaptation archive matched the founding bloodline names of three neighboring frost-clan branches, before wrapping the bone-inscribed scroll in oiled wolf-hide. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

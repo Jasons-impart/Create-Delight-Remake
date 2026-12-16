@@ -1,0 +1,3 @@
+**Header: New Calendar 6190.12.11 | Sector: Historical Study Room, Mercury Dome | Ambient: Dry paper scent, warm desk lamp**
+
+Laid two conflicting copies of the sixth-millennium arena logs side by side on my desk, weighing the old debate over whether our forebears built that basalt pit as a scientific thermal test-bed or a ritual proving ground. Both sides quote half-burned margins, yet neither can produce the original foundation blueprints, while shimmering thermal waves rose off the blackened basalt floor. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

@@ -1,0 +1,3 @@
+**Header: New Calendar 6985.10.22 | Sector: Far-Side Foundry Loading Dock | Ambient: Cold lunar twilight, waiting crawler tracks**
+
+Scribbled an urgent supply request onto the back of an oiled manifest envelope and handed it to the rover driver heading over the ridge to the near-side workshops. Our smelting line will stall before the long lunar night hits unless they send two crates of high-purity quartz liners and heat-bricks on the return run, while low-gravity shadows lengthened across the crater rim outside. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

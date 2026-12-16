@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,040,855.09.04 | Location: Ruined Citadel Gallery, The End | Ambient: Dead still air, faint violet crystal glow**
+
+Walked softly across the dusty flagstones of the ruined citadel hall, sketching the ribbed purple columns and the tall, motionless stone-plated sentinels standing watch beside the upper stair. They did not twitch or turn their heads as our survey team measured the archways, yet standing within five paces of those silent figures raised the hair along my neck with a cold, watchful pressure, as the survey team checked their guide-ropes along the vaulted hall. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

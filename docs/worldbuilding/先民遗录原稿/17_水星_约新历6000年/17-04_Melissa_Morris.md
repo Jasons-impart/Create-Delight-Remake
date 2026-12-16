@@ -1,0 +1,3 @@
+**Header: New Calendar 5960.11.19 | Sector: Observation Bunker C, Mercury | Ambient: Hot dry air, trembling ink nib**
+
+Crouched behind the thick basalt parapet with my heart hammering against my ribs, scribbling down what I just saw through the narrow viewing slit. During the sudden flare-up near the south rack, the towering flame-being reached straight through the heat curtain and carried off one of our experimental alloy blades, before filing the test report inside the insulated command locker. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

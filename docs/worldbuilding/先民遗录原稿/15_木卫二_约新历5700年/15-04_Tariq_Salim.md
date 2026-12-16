@@ -1,0 +1,3 @@
+**Header: New Calendar 5582.02.19 | Sector: Sunken City Outer Causeway, Europa | Ambient: Cold current rush, resonant conch signal**
+
+Stood in full coral-plated armor along the sunken stone causeway and sounded three deep warning notes on my war-horn as the pale metal craft hovered above our sacred kelp-groves. We signaled clearly to the surface-dwellers to halt their core-drilling and leave the abyssal floor undisturbed, as cold deep-sea currents hummed against the outer titanium hull. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

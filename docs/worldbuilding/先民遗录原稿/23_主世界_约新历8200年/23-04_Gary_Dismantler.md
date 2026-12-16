@@ -1,0 +1,3 @@
+**Header: New Calendar 8065.02.24 | Location: Ruin Salvage Shed, Highland Edge | Weather: Cold late-winter sun, clinking metal**
+
+Drilled out the rusted rivets on a battered pre-collapse chestplate we dug out of an old watchpost and hammered the sound alloy sections into modular bracers and pauldrons. Reworking ancient metal into replaceable plates lets ordinary village guards wear armor that turns a boar-tusk cleanly, while autumn wind rustled dry leaves against the smithy shutter. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

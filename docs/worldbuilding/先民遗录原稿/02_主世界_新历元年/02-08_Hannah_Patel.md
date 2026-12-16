@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,039,121.04.09 | Sector: Nursery Bay, Aft Hull | Ambient: Warm blanket scent, faint scorched-metal tang**
+
+Stitched a soft cotton swaddling cloth from salvaged bunk-linen and hummed an old cradle tune while the gale rattled the torn hull plates overhead. Even with warning sirens still echoing down the corridor and soot hanging in the air, the baby arrived healthy with a strong, clear cry. I entered the birth under Source Calendar 13,733,039,121 in the family register, determined that this child will always know the exact year of our crossing, as wind rattled loose sheet-metal along the upper ridge of the wreck.

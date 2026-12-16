@@ -1,0 +1,3 @@
+**Header: New Calendar 7749.08.07 | Location: Riverbank Mill Yard, Ledger & Parts Desk | Weather: Humid late-summer drizzle, muddy bank**
+
+Spent half the morning pulling metal burrs and splintered wood out of the upper flour-mill gear train after the night miller reported a nasty grinding thump at high water. Whoever patched the third transfer wheel last month swapped in soft swamp-iron pins and unseasoned alder teeth instead of properly quenched bog-iron stock. Two cogs had already sheared half through their pitch line, so I logged a strict material hold in the repair ledger before the whole main shaft snaps mid-grind during the harvest run.

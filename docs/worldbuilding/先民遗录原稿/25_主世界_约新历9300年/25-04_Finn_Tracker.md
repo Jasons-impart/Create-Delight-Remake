@@ -1,0 +1,3 @@
+**Header: New Calendar 9318.06.29 | Location: Cedar Creek Trail, Mountain Valley | Weather: Warm summer twilight, rising mist**
+
+Followed small boot-prints along the mossy creek bank with a pine torch after the miller's youngest boy wandered off chasing fireflies before supper. Two lantern-carrying residents from the upper mountain courtyard met us at the fork and led us straight to the mossy hollow where the lad sat eating sweet rice-balls, before rinsing the clay teacups and setting the wooden clogs in order. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.
