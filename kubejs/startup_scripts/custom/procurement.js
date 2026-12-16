@@ -6,7 +6,7 @@
  * @return {boolean}
  */
 global.isAcceptableToSellBin = function (itemStack) {
-    return itemStack.isEdible() || haveSellBinAcceptableTag(itemStack);
+    return itemStack.isEdible() || haveSellBinAcceptableTag(itemStack) || isAlcoholSellable(itemStack);
 }
 
 /**
@@ -19,4 +19,13 @@ function haveSellBinAcceptableTag(itemStack) {
     return itemStack
         .getTags()
         .anyMatch(tag => tag.location().toString().equals("quality_food:material_whitelist"));
+}
+
+/**
+ *
+ * @param itemStack {$ItemStack_}
+ * @return {boolean}
+ */
+function isAlcoholSellable(itemStack) {
+    return !!(global.AlcoholItemIdSet && global.AlcoholItemIdSet.has(String(itemStack.getItem().getId())));
 }
