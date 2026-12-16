@@ -14,19 +14,22 @@ if (global.CDStartupJavaClasses.$ItemFluidContainers) {
     )
 }
 
-StartupEvents.postInit(() => {
-    const drinks = global.CDAlcoholDrinks.filter(drink => drink.cgt)
-    if (!drinks.length) return
-
-    // CGT 动态注册酒液，注册结束后按物品查询真实 ID，包含重名时使用的路径。
+// 客户端首次生成资源时也可能需要按物品解析 CGT 的重名酒液。
+global.CDAlcoholFluidId = drink => {
+    if (!drink.cgt || drink.fluid) return drink.fluid
     const catalog = Java.loadClass("com.yision.creategearsandtavern.content.fluids.drink.CGTDrinkCatalog")
     const fluids = Java.loadClass("com.yision.creategearsandtavern.registry.CGTFluids")
-    const registry = global.CDStartupJavaClasses.ForgeRegistries.FLUIDS
-    drinks.forEach(drink => {
-        const definition = catalog.byItem(Item.of(drink.item).getItem())
-        const entry = definition == null ? null : fluids.getEntry(definition.drinkId())
-        if (entry == null) throw new Error("CGT drink fluid is missing for " + drink.item)
-        drink.fluid = registry.getKey(entry.source()).toString()
+    const definition = catalog.byItem(Item.of(drink.item).getItem())
+    const entry = definition == null ? null : fluids.getEntry(definition.drinkId())
+    if (entry == null) return null
+    const id = global.CDStartupJavaClasses.ForgeRegistries.FLUIDS.getKey(entry.source())
+    return id == null ? null : id.toString()
+}
+
+StartupEvents.postInit(() => {
+    global.CDAlcoholDrinks.filter(drink => drink.cgt).forEach(drink => {
+        drink.fluid = global.CDAlcoholFluidId(drink)
+        if (!drink.fluid) throw new Error("CGT drink fluid is missing for " + drink.item)
         if (drink.drunk !== false) global.CDStartupJavaClasses.$AlcoholDrinks.registerFluid(drink.fluid)
     })
 })

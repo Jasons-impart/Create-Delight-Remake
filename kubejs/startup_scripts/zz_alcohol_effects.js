@@ -21,6 +21,10 @@ ItemEvents.modification(event => {
         event.modify(drink.item, item => {
             global.CDStartupJavaClasses.$AlcoholDrinks.registerDrink(
                 drink.item, global.CDStartupJavaClasses.$AlcoholDrinks.STANDARD_DURATION)
+            if (drink.qualityBonuses) drink.qualityBonuses.forEach(effect => {
+                global.CDStartupJavaClasses.$AlcoholDrinks.registerQualityBonus(
+                    drink.item, effect.effect, effect.duration, effect.amplifier, effect.durationOnly)
+            })
             if (drink.tooltipEffects) drink.tooltipEffects.forEach(effect => {
                 global.CDStartupJavaClasses.$AlcoholDrinks.registerTooltipEffect(
                     drink.item, effect.effect, effect.duration, effect.amplifier)

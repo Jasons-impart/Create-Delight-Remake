@@ -170,10 +170,10 @@ global.CDAlcoholDrinks = [
     {"item": "dungeonsdelight:bloody_mary", "fluid": "createdelight:dungeonsdelight_bloody_mary", "amount": 250, "container": "minecraft:glass_bottle", "color": 0x782535},
     {"item": "dungeonsdelight:ghastly_spirits", "fluid": "createdelight:dungeonsdelight_ghastly_spirits", "amount": 250, "container": "minecraft:glass_bottle", "color": 0x67a8a9},
     {"item": "irons_spellbooks:fire_ale", "fluid": "createdelight:irons_spellbooks_fire_ale", "amount": 250, "container": "brewinandchewin:tankard", "color": 0x831312,
-        "tooltipEffects": [
-            {"effect": "minecraft:nausea", "duration": 100, "amplifier": 3},
-            {"effect": "minecraft:fire_resistance", "duration": 900, "amplifier": 0},
-            {"effect": "minecraft:haste", "duration": 900, "amplifier": 2}
+        "qualityBonuses": [
+            {"effect": "minecraft:fire_resistance", "duration": 900, "amplifier": 0, "durationOnly": true},
+            {"effect": "minecraft:haste", "duration": 900, "amplifier": 0, "durationOnly": false},
+            {"effect": "blackknightarmor:magma_walking", "duration": 900, "amplifier": 0, "durationOnly": true}
         ]}
 ].concat(global.CDYoukaiDrinks, global.CDKaleidoscopeFruitBrewDrinks, global.CDWorldLiquorDrinks.filter(drink => drink.cgt))
 
