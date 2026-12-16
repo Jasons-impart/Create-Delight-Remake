@@ -1,3 +1,0 @@
-**Header: No Calendar | Location: Timber-and-Stone Shelter, Deep Fern Forest | Weather: Cool night air, low ground mist**
-
-Stacked split dry kindling in a tight criss-cross beside the hearth before dusk, a habit that keeps damp wood catching even when the jungle air turns heavy. Out here between the river swamps and the forest edge, a supply clerk learns fast that tallies mean nothing if you cannot read mud tracks by firelight. Just before midnight a low, heavy tremor rolled straight through the floorboards while something massive padded past outside the brush, leaving deep three-toed prints near the water trough, keeping a steady watch on the dark tree-line until the night chill settled in.
