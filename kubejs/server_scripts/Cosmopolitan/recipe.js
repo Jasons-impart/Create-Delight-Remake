@@ -246,6 +246,12 @@ ServerEvents.recipes(e => {
         Item.of("farmersdelight:tree_bark").withChance(0.5)
     ], "minecraft:birch_log"
     ).heated().id("createdelight:compacting/birch_sap")
+    create.compacting([
+        Fluid.of("cosmopolitan:birch_sap", 250),
+        '4x createdieselgenerators:wood_chip',
+        Item.of("farmersdelight:tree_bark").withChance(0.5)
+    ], "cosmopolitan:sappy_birch_log"
+    ).heated().id("createdelight:compacting/birch_sap_from_sappy_birch_log")
     create.compacting(
         'cosmopolitan:spicy_berry_syrup_block',
         Fluid.of("cosmopolitan:berry_syrup_spicy", 1000)
@@ -289,6 +295,14 @@ ServerEvents.recipes(e => {
         'createdelightcore:lush_confiture_jello_block',
         Fluid.of("createdelightcore:lush_confiture_jello", 1000)
     ).id("createdelight:compacting/lush_confiture_jello")
+    create.mixing(
+        "2x cosmopolitan:wheatgrass",
+        [
+            "minecraft:wheat_seeds",
+            "minecraft:bone_meal",
+            Fluid.of("minecraft:water", 250)
+        ]
+    ).id("createdelight:mixing/wheatgrass")
     create.mixing(
         Fluid.of("createdelight:spring_soda", 250),
         [
