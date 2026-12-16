@@ -40,3 +40,13 @@ ItemEvents.modification(event => {
         })
     })
 })
+
+// 肘击事件仅在攻击时复用冰红茶饮用音效；注销该监听器避免攻击时播放喝水声，同时保留击退属性加成。
+StartupEvents.postInit(() => {
+    if (!Platform.isLoaded("kaleidoscope_world_liquor")) return
+    const $MinecraftForge = Java.tryLoadClass("net.minecraftforge.common.MinecraftForge")
+    const $ElbowStrikeEvent = Java.tryLoadClass("com.bmt.kaleidoscope_world_liquor.event.effect.ElbowStrikeEvent")
+    if ($MinecraftForge && $ElbowStrikeEvent) {
+        $MinecraftForge.EVENT_BUS.unregister(new $ElbowStrikeEvent().getClass())
+    }
+})

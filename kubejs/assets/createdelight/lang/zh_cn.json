@@ -1239,6 +1239,9 @@
   "fluid.createdelight.kaleidoscope_fruit_brew_persimmon_wine": "柿子酒",
   "fluid.createdelight.kaleidoscope_fruit_brew_pineapple_wine": "菠萝酒",
   "fluid.createdelight.kaleidoscope_fruit_brew_tequila": "龙舌兰酒",
+  "tooltip.createdelight.world_liquor.ice_tea": "Man! What can I say?",
+  "tooltip.createdelight.world_liquor.cool_tea": "给你俩窝窝！",
+  "tooltip.createdelight.world_liquor.sour_plum": "SIUUU!",
   "fluid.createdelight.cola": "可乐",
   "fluid.createdelight.tonic_water": "汤力水"
 }
