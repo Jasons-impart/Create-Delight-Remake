@@ -20,19 +20,12 @@ global.CDVinegar = {
         servings: 16,
         unitTime: 1200
     }],
-    // 东北乐事大缸 MAX_ENTRIES = 12，按每瓶 250 mB = 1 份主料 + 1 份干酵母统一为 6 瓶（1500 mB）。
+    // 东北乐事大缸最多容纳 12 份原料，粮食和干酵母各占 6 份。
     vat: {
         id: "northeast_china_delight:vat/vinegar",
         waterLayers: 3,
         seconds: 120,
         grainCount: 6,
-        yeastCount: 6,
-        productMb: 1500
-    },
-    vatFromMio: {
-        id: "createdelight:vat/vinegar_from_mio",
-        seconds: 60,
-        mioCount: 6,
         yeastCount: 6,
         productMb: 1500
     }
