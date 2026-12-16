@@ -1,0 +1,3 @@
+**Header: New Calendar 5520.09.13 | Sector: Relocated Ridge Camp, Venus | Ambient: Hot sulfur breeze, clinking water cans**
+
+Hiked two kilometers back down into the old restricted basin at dawn with two empty water jugs, convinced the deep rock-spring there still tastes cleaner than our camp condensers. Filled both cans quietly by the mossy ledge, though my throat felt oddly dry and scratchy on the climb back up, while yellow acid-mist hissed against the outer observation glass. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

@@ -1,0 +1,3 @@
+**Header: New Calendar 8468.03.27 | Location: Collapsed Stone Cellar, Old Outpost | Weather: Cool early-spring breeze, dusty lamp beam**
+
+Lifted the cracked lid off a clay storage jar buried beneath fallen masonry and unwrapped an oilcloth bundle containing three intact modular tool notebooks from centuries past. Every diagram of pins, sockets, and tempering colors was still crisp and readable inside the wax-sealed cloth, while steam rose softly from the warm tallow quenching trough. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

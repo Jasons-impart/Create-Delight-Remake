@@ -1,0 +1,3 @@
+**Header: New Calendar 6588.09.04 | Sector: Survey Camp, Rich-Vein Crater Rim, Moon | Ambient: Dry regolith dust, unrolled blueprint sheets**
+
+Staked out the foundation trenches for our new foundry directly over the exposed iron-titanium seam on the crater flank rather than hauling ore across empty plains. Without an automated transport grid, every new factory must sit right atop local mineral veins and reuse whatever old valves we can salvage, while fine grey regolith dust settled across the foundry loading ramp. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

@@ -1,0 +1,3 @@
+**Header: New Calendar 6090.09.21 | Sector: Deep Magnetic Vault, Near-Side Moon | Ambient: Sudden cold drafts, rising mercury column**
+
+Checked the mercury thermometer clipped to my pack strap every fifty paces through the lower magnetic cavern and logged a twelve-degree drop in less than ten minutes without a single air vent nearby. Whenever the blue magnetic arcs flare between the lodestone spires, the surrounding rock turns bitingly cold, as fine magnetized dust settled slowly across the cavern threshold. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

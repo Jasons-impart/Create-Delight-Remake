@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,039,469.11.08 | Location: Night Watch Post, South Corridor | Ambient: Dim amber glow, faint capacitor hum**
+
+Kept a small clay oil-lamp trimmed beside my watch desk while listening to the weak, uneven buzz coming from the last bank of ancestral corridor batteries. Each winter another pair of cells drops below charge, leaving us to splice copper leads and ration light to the main walkways. Just before midnight the third cell gave a sharp blue sputter and went dark for good, leaving only the steady flame of my oil-lamp on the wall, as evening smoke drifted gently over the timber roofs beside the old keel. I double-checked every tally mark against my slate before closing the cover for the shift.

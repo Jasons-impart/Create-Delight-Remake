@@ -1,0 +1,3 @@
+**Header: New Calendar 2130.08.30 | Location: Dual-Archive Comparison Table | Ambient: Dry magnetic-tape smell, strong bitter tea**
+
+Spread two worn paper transcripts side by side on the long table and sipped cold bitter tea while cross-checking dates from the final interplanetary relay outages. To my shock, the exact same breakdown of the western lunar beacon was recorded under two different calendar conversions separated by nearly a decade. Grabbed my red marking pen and circled both paragraphs so no future chronicler mistakes one outage for two, before blotting the ink and filing the dispatch in the station binder. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

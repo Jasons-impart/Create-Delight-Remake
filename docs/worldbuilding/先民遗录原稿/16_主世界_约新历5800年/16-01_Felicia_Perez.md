@@ -1,0 +1,3 @@
+**Header: New Calendar 5540.05.16 | Location: Coral Reef Tide-Pool, Warm Sea, Overworld | Weather: Warm sunlit breeze, gentle surf**
+
+Sat waist-deep in the clear warm tide-pool with a wax tablet, matching the rising and falling whistling cadence of the Scylla envoy against our phonetic grid. After six weeks of patient listening by the reef, I finally mapped out forty core words of their coastal tongue, as distant conch horns sounded softly from the outer reef towers. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

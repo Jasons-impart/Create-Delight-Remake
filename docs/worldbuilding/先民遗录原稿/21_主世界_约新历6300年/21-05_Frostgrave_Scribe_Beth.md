@@ -1,0 +1,3 @@
+**Header: New Calendar 6348.03.03 | Location: Clan Council Hearth, Frostgrave | Ambient: Woodsmoke, heated voices around fire**
+
+Recorded the fierce debate around our winter hearth tonight as hunters and elders argued over whether the shambling, frost-bitten thralls haunting the upper barrows still hold fragments of human memory. Twice this month they were seen lining up broken spears along old patrol paths out of sheer lingering habit, before barring the heavy timber gate against the rising northern blizzard. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

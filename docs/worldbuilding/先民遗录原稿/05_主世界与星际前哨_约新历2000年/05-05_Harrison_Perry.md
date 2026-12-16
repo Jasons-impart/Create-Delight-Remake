@@ -1,0 +1,3 @@
+**Header: New Calendar 1998.10.03 | Location: Joint Settlement Council Hall | Weather: Cool autumn rain, steady breeze**
+
+Laid a three-point proposal on the oak council table before the delegates from all surviving settlements, urging that we formally adopt the landfall year as Year One of a shared New Calendar. Several grey-haired elders argued fiercely that dropping the Source Calendar meant severing our roots, while younger builders countered that nobody can run trade or history on twelve-digit dates. By dusk the hall voted to unify our reckoning, as twilight settled quietly over the relay mast outside the window. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

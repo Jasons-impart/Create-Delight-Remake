@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,040,940.03.29 | Sector: Outpost Life-Support Bay, Forward Station | Ambient: Recycled air hum, faint scent of potted moss**
+
+Drained the last sixty liters of high-grade hydrazine from our grounded shuttle's reserve tank and piped it straight into the station's auxiliary thermal and oxygen scrubbers. The pilots argued that transferring that fuel meant giving up any chance of flying home, yet keeping twenty people breathing through the long cold cycle comes before wishful thinking. I watered the small pot of hardy moss on my console and logged the transfer, while life-support fans hummed steadily through the quiet station watch.

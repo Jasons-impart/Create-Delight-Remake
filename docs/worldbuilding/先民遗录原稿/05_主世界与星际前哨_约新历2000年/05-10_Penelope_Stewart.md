@@ -1,0 +1,3 @@
+**Header: New Calendar 2188.11.12 | Location: Night Long-Wave Listening Post | Weather: Cold clear midnight, calm air**
+
+Turned the receiver gain all the way up in the dead of night and cradled a mug of warm water while listening to the steady hiss of cosmic background noise. Around two in the morning, a faint, rhythmic voice cadence flickered through the static for less than ten seconds before dissolving back into noise. The signal was far too weak to tell which distant outpost had keyed its transmitter, leaving me wide awake till dawn, as twilight settled quietly over the relay mast outside the window. I double-checked every tally mark against my slate before closing the cover for the shift.

@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,039,604.04.15 | Location: Forest Edge Watchtower, Outer Perimeter | Weather: Cool dawn mist, wet pine needles**
+
+Checked the rawhide bindings on my ash-wood spear and inspected my boot soles before leading two young scouts along the northern timberline. As our fields push farther from the ship's shadow, wild packs and boar-herds have started testing the outer fences right before sunrise. I proposed at the council tonight that we set a formal rotating watch along the outer hull wall rather than relying on luck, as footsteps faded down the gravel path toward the communal hearth. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

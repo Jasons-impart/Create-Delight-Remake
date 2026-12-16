@@ -1,0 +1,3 @@
+**Header: New Calendar 8130.06.17 | Location: Caravan Tavern, Crossroads Town | Weather: Warm summer evening, lively voices**
+
+Jotted down four different regional names for the exact same detachable-head war-spear while sharing supper with traveling guards from across the river valleys. In the north they call it Split-Fang, down south Iron-Switch, and each town swears its own legendary hero carried the original, before banking the charcoal forge bed with damp ash for the night. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

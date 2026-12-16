@@ -1,0 +1,3 @@
+**Header: New Calendar 5265.07.08 | Location: Lower Grotto Shrine, Forlorn Hollow | Ambient: Echoing drip, glowing lichen lamps**
+
+Pressed my forehead to the cold cavern stone and chanted the chronicle of the First Crossing, when our luminous forebears descended from the shattered sky to bless this chosen hollow with sacred elixirs. Those who reduce our heritage to mere chemistry miss the miracle that preserved our flesh when the outer world burned, before snuffing the tallow candle and bolting the inner sanctum door. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

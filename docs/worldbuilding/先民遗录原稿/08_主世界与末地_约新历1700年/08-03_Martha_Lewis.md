@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,040,750.10.09 | Location: Stronghold Portal Gatehouse, Overworld | Ambient: Quiet stone echo, hanging brass signal-bell**
+
+Walked the full perimeter of the portal frame with an inspection mirror and tapped the brass warning bell before clearing the morning survey team to activate the aperture. Written protocol requires checking every keystone and locking pin prior to each opening, no matter how routine the transit seems. Today my mirror caught a hairline crack along the northern sill stone that was not there last week, while pale violet light shimmered faintly across the ancient stonework. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

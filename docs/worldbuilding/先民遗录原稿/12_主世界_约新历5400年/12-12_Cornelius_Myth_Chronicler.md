@@ -1,0 +1,3 @@
+**Header: New Calendar 5588.11.15 | Location: Lowland Chronicle Table, Overworld | Ambient: Warm hearth fire, crisp parchment**
+
+Dipped my pen in fresh gall-ink and reshaped the dry migration notes of the Forlorn Hollow refugees into a sweeping ballad of subterranean saints and shadow-forged champions. Plain lists of cave-fevers and ration shortages rarely hold a listener's ear, whereas a good legend carries our ancestors' names across centuries, before locking the reliquary register inside the cedar altar chest. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

@@ -1,0 +1,3 @@
+**Header: New Calendar 9420.11.12 | Location: Timber Veranda, Mountain Settlement | Weather: Cool autumn dusk, rustling bamboo leaves**
+
+Sipped warm bamboo-leaf tea beside my old human friend on the wooden veranda as evening mist settled into the valley below. Having watched both our peoples trade, mend roofs, and share harvests for sixty years, I wrote down tonight that home is never a distant star—it is the courtyard where neighbors know your step, while crickets sang softly along the mossy garden wall outside. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

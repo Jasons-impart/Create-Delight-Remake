@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,039,518.05.19 | Location: Elder Porch, Keel Settlement | Weather: Mild spring afternoon, light breeze**
+
+Whittled a cedar peg on the doorstep while four neighborhood children sat cross-legged by my boots asking when the great ship behind us would finally lift off again. I gave them the same gentle answer I heard from my own grandfather—that once the smiths finish casting the missing coils, we will see—though my fingers slowed on the knife. Watching them run off toward the creek, I knew none of us will ever see those engines fire, while the settlement watch-lanterns came on along the southern fence line.

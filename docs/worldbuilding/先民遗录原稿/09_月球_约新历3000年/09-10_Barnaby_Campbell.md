@@ -1,0 +1,3 @@
+**Header: New Calendar 3078.02.27 | Sector: Vault 04 Tea Alcove | Ambient: Sweet steam, quiet clink of porcelain cups**
+
+Sipped a cup of sweet ginger tea while three young apprentices leaned over the table asking how our grandparents first carved these bright vaults out of bare grey rock. In the old Source Calendar days we called this place an experimental overflow annex, never imagining it would turn into the liveliest, best-fed banquet hall on the Moon—and I hope the young ones never take this abundance for granted, as the little experimental creatures curled up beside the warm vents. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

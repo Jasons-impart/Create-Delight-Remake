@@ -1,0 +1,3 @@
+**Header: New Calendar 5490.08.23 | Sector: Abyssal Observation Dome, Europa | Ambient: Cool damp air, blue-green bioluminescent glow**
+
+Pressed my waterproof sketchpad against the thick viewport to draw a school of ribbon-finned, lantern-jawed fish gliding silently past the floodlights. Every dive into Europa's sunless ocean reveals strange native life thriving around the thermal vents far below the ice, before dogging the heavy steel hatch against the crushing abyssal pressure. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

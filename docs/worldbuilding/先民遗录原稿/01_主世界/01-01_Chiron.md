@@ -1,0 +1,3 @@
+**Header: No Calendar | Location: Prehistoric Riverbank Clearing, Overworld | Weather: Heavy warm rain, clinging red mist**
+
+My palms are blistered raw from twisting green river-vines around wet ash poles, nothing like the clean thermal seals I used to calibrate inside the ship's bio-deck. We followed the creek looking for clear water less than a month after landfall and got dragged straight through a shimmering pocket of warped air into this endless fern jungle. I checked the wind direction twice before lashing the first lean-to frame and lined up three odd-shaped river pebbles by the corner post, keeping a wary eye on the thick red fog rolling off the reeds.

@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,040,890.10.11 | Sector: Logistics Dispatch Office, Main Settlement | Ambient: Rustling paper schedules, dry ink smell**
+
+Drew a small red arrow beside the final shuttle departure date on my Source Calendar wall chart and aligned the remaining fuel drums against the outbound cargo manifest. By every honest calculation of tank reserves and engine wear, this supply run to the lunar and outer stations will be the last round-trip our fleet can ever complete. My nib paused over the inkwell for a long minute before I signed the clearance, before stowing the survey slate inside the bulkhead locker for the next shift. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

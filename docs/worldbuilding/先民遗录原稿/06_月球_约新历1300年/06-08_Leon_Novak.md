@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,040,572.11.02 | Sector: Training Desk, Depot Annex | Ambient: Quiet lamp light, scratching pen nib**
+
+Hurried to copy down the senior engineer's lecture on quartz channel routing before the shift bell rang, marking key terms with colored ink so my manual would look neat. In my rush to keep pace with his voice, I transcribed two technical abbreviations backward and mixed up the impedance numbers on the third page. Filed the finished copy proudly on the apprentice shelf without noticing a single mistake, before signing the shift handover slate and checking the corridor seals. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

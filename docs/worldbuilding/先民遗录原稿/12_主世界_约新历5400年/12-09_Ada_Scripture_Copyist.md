@@ -1,0 +1,3 @@
+**Header: New Calendar 5460.12.02 | Location: Copying Table, Forlorn Hollow | Ambient: Cold draft, scratching quill**
+
+Paused with my quill hovering above the fresh parchment while transcribing the third chronicle of the Hollow's founding, then deliberately skipped over the two paragraphs detailing our early biological mutations. Better that the next generation remember only strength and devotion rather than the uglier prices paid in those first dark decades, before snuffing the tallow candle and bolting the inner sanctum door. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

@@ -1,0 +1,3 @@
+**Header: New Calendar 5745.02.14 | Sector: Burning Arena Rim Post, Mercury | Ambient: Shimmering heat-haze, dry sulfur air**
+
+Watched through the thick tinted quartz screen as a towering figure of living flame and blackened plate—the native entity our scouts call Ignis—strode slowly onto the central basalt floor. The heat radiating off its steps bent the air like water over a forge until the entire arena rim shimmered, before dogging the heat-shield shutter and checking the suit coolant gauge. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

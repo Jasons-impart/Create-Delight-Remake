@@ -1,0 +1,3 @@
+**Header: New Calendar 6035.04.08 | Sector: Perimeter Assembly Airlock, Mercury | Ambient: Dusty soot-stained air, rustling roster**
+
+Wiped grey ash off the brass muster clipboard as the last field crew stumbled back through the outer airlock from the arena rim. Every crewman on the active shift made it out alive, though two names penciled in the auxiliary column had neither signed out nor answered on the short-range channel, while dull red magma glowed faintly through the sealed eastern rift. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,040,515.08.16 | Location: Sub-Basalt Gate Chamber, Overworld | Ambient: Cool damp rock, ringing mason's hammer**
+
+Tapped the dark basalt bedrock with my sounding hammer until I found a dense, unfractured shelf capable of anchoring the heavy obsidian blocks without settling. Building a stable inter-realm threshold takes solid stone beneath and clean mineral alignment around the frame rather than fancy guesswork. Still, when my crew leveled the foundation trench, we uncovered thin veins of glass-like black stone that hummed faintly when struck, while faint heat-shimmer lingered near the base of the black stone frame.

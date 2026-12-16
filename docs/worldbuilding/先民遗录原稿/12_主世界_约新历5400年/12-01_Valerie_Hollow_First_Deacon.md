@@ -1,0 +1,3 @@
+**Header: New Calendar 5112.04.05 | Location: Forlorn Hollow Sanctuary, Overworld | Ambient: Damp subterranean air, resin torchlight**
+
+Gathered our travel-worn families around the central stone cairn inside this hidden, sunless hollow and proclaimed the first covenant of our new community. Out in the open valleys, storm-fallout and warring bands leave no peace for quiet folk, whereas these deep limestone vaults shield us if we keep strict watch against the creeping shadow-mist clinging to the outer crevices, as low chanting echoed softly down the winding limestone gallery. I double-checked every tally mark against my slate before closing the cover for the shift.

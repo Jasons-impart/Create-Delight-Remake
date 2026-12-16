@@ -1,0 +1,3 @@
+**Header: New Calendar 5564.04.06 | Sector: Assay Laboratory, Venus Outpost | Ambient: Clean chemical hood, clinking glass vials**
+
+Arranged twenty-four labeled sample vials in two separate racks on my bench so nobody could confuse natural Venusian sulfur salts with the lingering isotopes from our ancestors' early nuclear tests. Clear facts require separating native geology from human contamination rather than lumping every hazard together, as hot sulfurous drafts whispered through the sandstone tomb corridor. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

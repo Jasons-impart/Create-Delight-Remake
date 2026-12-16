@@ -1,0 +1,3 @@
+**Header: New Calendar 6740.11.15 | Sector: East Crater Workshop, Moon | Ambient: Clanking stamping press, dry metallic air**
+
+Compared our workshop's compact flywheel presses and solar-thermal smelters against the sketches brought back from the neighboring dome's foundry. Every settlement builds its factory around whatever ore and spare parts lie closest at hand, proving these sites are independent local works rather than branches of one unified system, while low-gravity shadows lengthened across the crater rim outside. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

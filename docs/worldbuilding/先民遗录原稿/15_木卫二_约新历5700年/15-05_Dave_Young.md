@@ -1,0 +1,3 @@
+**Header: New Calendar 5624.07.14 | Sector: Deep Station Watch Desk, Europa | Ambient: Shuddering bulkheads, sloshing ballast tanks**
+
+Recorded the exact timestamp in the station log as our sonar cameras caught a massive, armored hullbreaker ramming the intact hull of our supply barge three hundred meters off the mooring pylon. Even through thick steel walls, the dull crunch of splitting plates echoed across the whole deck, before logging the final sonar bearing on the waterproof watch slate. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

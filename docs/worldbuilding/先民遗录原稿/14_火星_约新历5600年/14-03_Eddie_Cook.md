@@ -1,0 +1,3 @@
+**Header: New Calendar 5478.11.12 | Sector: Beast Pen Annex, Soul Forge, Mars | Ambient: Heavy sulfur heat, rhythmic metallic clank**
+
+Stood beside the iron feeding gate offering chunks of roasted cinder-root while watching the armored colossus flare its nostrils and plant its forelegs stubbornly against the threshold. For three shifts straight it has refused to step toward the smelting gallery, its tail lashing tightly whenever the forge hammers start, before checking the airlock damper wheels one final time before shift end. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.
