@@ -623,7 +623,7 @@ MMT 原 class 针对 Tetra 6.9 的局部变量名 `multiplier`，返回 `1000d`�
 
 050x 离线验证使用 Hotai 1.0 对 ASM 归一化基线进行 `MemoryDiff` 应用、撤销和 `DiffTransformer` 重放，重放结果逐字节一致。全部 79 个方法通过 ASM `BasicVerifier`，整类通过 Java 17 `-Xverify:all` 加载检查，`m_8602_` 调用从 1 处降为 0。提取补丁方法验证了含负坐标与区块边界的 17,689 个位置，并在模拟环境验证双鹰隔离、跨区块与换维撤票、控制结束和拒绝或实际移除时的行为。
 
-后续回归时可在飞行前、结束后和重进存档后对比同一维度的 `/forceload query` 结果。若维护线切换到含 CDC #175 的载荷，应先移除此补丁。
+2026-12-17，玩家确认 050x 猎鹰飞行实测通过。Alex's Mobs 1.22.9 与 CDC 2.2.16j 环境的启动日志在 23:41:06 记录 `Patched class: com/github/alexthe666/alexsmobs/entity/EntityBaldEagle`。23:46:19 和 23:47:41 两次主世界强加载查询均未发现强加载区块。后续回归时可在飞行前、结束后和重进存档后对比同一维度的 `/forceload query` 结果。若维护线切换到含 CDC #175 的载荷，应先移除此补丁。
 
 ### release-v050x 蟾蜍捕食极值伤害
 
