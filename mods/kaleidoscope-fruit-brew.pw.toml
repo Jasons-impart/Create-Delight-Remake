@@ -3,11 +3,11 @@ filename = "kaleidoscope_fruit_brew_forge_1.20.1-1.0.2.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "faae8ba49d188237ac02858aa237d8e7f3efd7a6"
-mode = "metadata:curseforge"
+url = "https://raw.githubusercontent.com/Jasons-impart/Create-Delight-Remake/main/packwiz-files/mods/kaleidoscope_fruit_brew_forge_1.20.1-1.0.2.jar"
+hash-format = "sha256"
+hash = "9420d0dff2119e523b2d07fa9eb4289c97eef344006b4202078e3ce5b2833e7d"
 
-[update]
-[update.curseforge]
-file-id = 8381689
+[release.curseforge]
 project-id = 1529404
+file-id = 8381689
+filename = "kaleidoscope_fruit_brew_forge_1.20.1-1.0.2.jar"

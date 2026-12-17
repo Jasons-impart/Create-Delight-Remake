@@ -3,11 +3,11 @@ filename = "kaleidoscope_world_liquor-1.2.0-forge-mc1.20.1-all.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "dc71e1ea80e6b10fc7c24c51ff3c4d8a2030e860"
-mode = "metadata:curseforge"
+url = "https://raw.githubusercontent.com/Jasons-impart/Create-Delight-Remake/main/packwiz-files/mods/kaleidoscope_world_liquor-1.2.0-forge-mc1.20.1-all.jar"
+hash-format = "sha256"
+hash = "ff9ec7c13af7964f310d2a75cb82918d97aebee0778fde84304f738e93781d5c"
 
-[update]
-[update.curseforge]
-file-id = 9666349
+[release.curseforge]
 project-id = 1502365
+file-id = 9666349
+filename = "kaleidoscope_world_liquor-1.2.0-forge-mc1.20.1-all.jar"
