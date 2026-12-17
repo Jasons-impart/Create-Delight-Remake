@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,432.06.05 | Sector: Lunar Dome Provisions Office | Ambient: Cool dry air, quiet terminal click**
+**Header: Origin Calendar 13,733,040,432.06.05 | Sector: Lunar Dome Provisions Office | Ambient: Cool dry air, quiet terminal click**
 
 Adjusted the weekly hydroponic greens and water-ice allocations across all four lunar domes through the automated dispatch ledger, trimming spoilage down to nearly zero. Having exact inventory counts at my fingertips saves endless arguments between dome stewards over who gets extra flour or filter pads. Still, I spotted two crate totals on the cold-storage manifest that jumped by three units overnight without a single intake scan, while the quartz storage conduits hummed steadily behind the bulkhead.

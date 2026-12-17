@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,039,412.02.24 | Location: Cargo Bay Four, Keel Settlement | Ambient: Warm hearth smoke, fresh bread smell**
+**Header: Origin Calendar 13,733,039,412.02.24 | Location: Cargo Bay Four, Keel Settlement | Ambient: Warm hearth smoke, fresh bread smell**
 
 Marked partition lines in white chalk along the bare hull plates of Cargo Bay Four while two carpenters measured plank lengths for long communal benches. An empty metal hold feels cold and temporary, whereas baking flatbread alongside roasted valley roots fills the whole deck with the smell of a real home. The neighbors agreed tonight to turn the center aisle into a shared kitchen where every family can gather after dusk, while the river murmured steadily beyond the outer garden plots. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,039,384.07.12 | Location: Grassy Slope East of Ship Keel | Weather: Warm evening breeze, glowing marsh-flies**
+**Header: Origin Calendar 13,733,039,384.07.12 | Location: Grassy Slope East of Ship Keel | Weather: Warm evening breeze, glowing marsh-flies**
 
 Sat on the warm grass hill beside the rusted keel-ribs at dusk, tucking two pale luminescent blossoms into my notebook between pressed fern leaves. All the elders talk about the homeworld as if its cities and white towers stood just over the ridge, yet I have never known anything beyond this valley's soil, rain, and crooked river. Looking up at the scatter of cold stars, I wrote down my own clumsy guess of what that distant sky must have looked like, as footsteps faded down the gravel path toward the communal hearth.

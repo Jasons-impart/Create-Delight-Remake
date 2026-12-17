@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,688.12.14 | Sector: High Orbit Holding Point, Wingman Craft 03 | Ambient: Quiet thruster hum, cold cabin air**
+**Header: Origin Calendar 13,733,040,688.12.14 | Sector: High Orbit Holding Point, Wingman Craft 03 | Ambient: Quiet thruster hum, cold cabin air**
 
 Kept my transponder pinging on the agreed rendezvous frequency and tapped a dusty red pebble from Mars against the console while waiting for our lead shuttle to clear the spatial eddy. Getting separated in a silent drift tests a pilot's nerves far worse than any rough landing, even when you try to joke over an empty channel. Two hours past schedule, a faint carrier blip finally broke through the static and steadied my breathing, while faint carrier static hissed softly across the cabin console. Everything observed on this watch was set down plainly while the ink was still fresh on the page.

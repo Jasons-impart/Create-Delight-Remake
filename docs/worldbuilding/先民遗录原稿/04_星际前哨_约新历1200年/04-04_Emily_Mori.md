@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,012.11.17 | Sector: Terminator Ridge Survey Post, Mercury | Ambient: Harsh glare, rapid thermal creak, dry suit air**
+**Header: Origin Calendar 13,733,040,012.11.17 | Sector: Terminator Ridge Survey Post, Mercury | Ambient: Harsh glare, rapid thermal creak, dry suit air**
 
 Outlined the blistering sunward basin in thick red ink on my survey chart during the brief twilight window before the rock face heated past suit limits. Working the narrow strip between freezing shadow and furnace glare leaves zero margin for a slow pace or a stuck visor seal. I marked the entire lower caldera off-limits to prospectors, though a stubborn shimmer of heat kept rising from a vent that showed no magma below, while faint carrier static hissed softly across the cabin console. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

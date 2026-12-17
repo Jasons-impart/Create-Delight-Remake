@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,975.11.15 | Location: Stronghold Quarters, Overworld | Ambient: Cold night air outside, locked leather ledger**
+**Header: Origin Calendar 13,733,040,975.11.15 | Location: Stronghold Quarters, Overworld | Ambient: Cold night air outside, locked leather ledger**
 
 Snapped the small brass padlock shut on my personal field book and stepped outside into the crisp night air to clear the weight sitting on my chest. What our three-person team uncovered inside the far outer citadel vaults does not belong in the open settlement bulletins where panic spreads faster than facts. Better to keep those sketches locked against my ribs until the senior elders can weigh them quietly, while cold groundwater dripped steadily down the lower limestone steps. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

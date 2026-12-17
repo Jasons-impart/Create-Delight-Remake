@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,633.07.28 | Sector: Deep Archive Vault 07, Tranquillity Depot | Ambient: Cold still air, faint metallic dust**
+**Header: Origin Calendar 13,733,040,633.07.28 | Sector: Deep Archive Vault 07, Tranquillity Depot | Ambient: Cold still air, faint metallic dust**
 
 Ran a batch query through the deep-storage index to clear space for new ore bins and stumbled across a sealed crate carrying my great-grandfather's pre-landfall cargo stencil. Inside lay a battered brass compass, a bundle of dried herbs, and a folded transit pass bearing an unreadable station stamp. Held the old compass in my palm for a quiet minute, wondering how a magnetic needle ever ended up in an airless lunar vault, as the automated haulers rolled quietly past the main junction. I double-checked every tally mark against my slate before closing the cover for the shift.

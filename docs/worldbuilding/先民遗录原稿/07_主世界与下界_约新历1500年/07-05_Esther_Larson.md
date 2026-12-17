@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,630.06.13 | Location: Wayfarer's Rest Bench, Gate Corridor | Weather: Mild afternoon air, quiet courtyard outside**
+**Header: Origin Calendar 13,733,040,630.06.13 | Location: Wayfarer's Rest Bench, Gate Corridor | Weather: Mild afternoon air, quiet courtyard outside**
 
 Laid my Overworld survey map beside the rough charcoal sketch I drew across the fiery realm and shook my head at how useless ordinary scale bars become once you step through the frame. A hundred paces through that ash-choked cavern spits you out leagues away across mountain ridges back home, leaving my stomach churning and my ears ringing for an hour after every crossing, while a low distant rumble echoed faintly from behind the obsidian arch. I double-checked every tally mark against my slate before closing the cover for the shift.

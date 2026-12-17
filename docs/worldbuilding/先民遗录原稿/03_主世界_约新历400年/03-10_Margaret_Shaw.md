@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,039,889.01.01 | Location: Memorial Cairn, Ship Ridge | Weather: Crisp winter sky, calm morning air**
+**Header: Origin Calendar 13,733,039,889.01.01 | Location: Memorial Cairn, Ship Ridge | Weather: Crisp winter sky, calm morning air**
 
 Kindled a small bundle of dry sage and laid a tarnished hull-plate badge beside the memorial stone while the settlement stood silent in the morning chill. For centuries our elders ended every gathering with a prayer for the ship's return, yet today I read the names of our dead and gave thanks for the soil and river that keep our children fed. Nobody murmured against the change; we have finally stopped waiting for the sky to take us back, before closing the heavy oak shutter against the cool valley night.

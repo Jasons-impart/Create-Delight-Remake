@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,039,553.09.03 | Location: Settlement Smithy, West Yard | Ambient: Coal smoke, ringing anvil, hot iron smell**
+**Header: Origin Calendar 13,733,039,553.09.03 | Location: Settlement Smithy, West Yard | Ambient: Coal smoke, ringing anvil, hot iron smell**
 
 Sorted salvaged ship bolts by thread pitch into clay jars before heating a bar of local bog-iron to forge a replacement latch for the granary door. Without factory dies or pure alloy stock, a smith has to judge heat by cherry-red color and test every weld with a heavy hammer blow. I logged the exact mix of salvaged hull-plate and smelted creek-iron used on the latch so the next apprentice knows why it holds, before closing the heavy oak shutter against the cool valley night. I double-checked every tally mark against my slate before closing the cover for the shift.

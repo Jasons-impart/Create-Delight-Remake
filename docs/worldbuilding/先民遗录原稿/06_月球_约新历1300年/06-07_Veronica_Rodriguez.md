@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,540.09.17 | Sector: Lunar Council Chamber, Tranquillity Dome | Ambient: Warm crowd murmur, rustling dispatch sheets**
+**Header: Origin Calendar 13,733,040,540.09.17 | Sector: Lunar Council Chamber, Tranquillity Dome | Ambient: Warm crowd murmur, rustling dispatch sheets**
 
 Slapped the automated ration printout flat onto the council table during tonight's allocation debate and demanded to know why two outlying mining crews had their tea and fruit rations docked by algorithm. Machines calculate weight and caloric averages cleanly, yet they know nothing about morale after a twelve-hour shift in vacuum suits. We adjourned past midnight with the hall still split between strict quota efficiency and human judgment, while filtered air hissed softly through the overhead dome vents.

@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,039,121.01.03 | Sector: Outer Perimeter Berm, Crash Site | Weather: Cool starry night, unfamiliar insect chorus**
+**Header: Origin Calendar 13,733,039,121.01.03 | Sector: Outer Perimeter Berm, Crash Site | Weather: Cool starry night, unfamiliar insect chorus**
 
 Stepped past the scorched boarding ramp after dark with a pocket thermometer and a star-slate, whistling a quiet tune to keep my nerves steady in the open air. None of the constellations overhead match the homeworld charts we studied during transit, and the grass smells sharp and damp under my boots. I jotted down the midnight air drop and the strange rhythmic clicking rising from the dark tree-line, half tense and half fascinated by our first real night outside, before signing off the watch slate by the dim glow of a portable lantern.
