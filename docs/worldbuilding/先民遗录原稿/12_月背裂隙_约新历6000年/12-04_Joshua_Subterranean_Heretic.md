@@ -1,0 +1,3 @@
+**Header: New Calendar 5996.07.08 | Location: Lower Grotto Shrine, Forlorn Hollow Rift | Ambient: Echoing drip, glowing lichen lamps**
+
+Pressed my forehead to the cold cavern stone and chanted the chronicle of the First Crossing, when our forebears passed into this rift pocket off the far side and kept sacred elixirs within our reach. Those who reduce our heritage to mere chemistry miss the power that shaped us when the outer world shook, while heard whispers around the hall even spoke of researchers out at a far-side geological station being mauled and killed by vicious cockatrices—how terrifying that sounds. Snuffed the lichen lamp and barred the inner grotto door before climbing back toward the upper tier.

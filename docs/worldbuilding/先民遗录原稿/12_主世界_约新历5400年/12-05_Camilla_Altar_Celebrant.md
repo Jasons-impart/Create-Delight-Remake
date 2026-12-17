@@ -1,3 +1,0 @@
-**Header: New Calendar 5312.10.31 | Location: Altar Terrace, Forlorn Hollow | Ambient: Smoking sage braziers, fluttering moth wings**
-
-Counted out the bundles of dried gloom-sage and trimmed every resin torch along the altar steps before the midnight vigil began. Midway through the third hymn, a dense swarm of pale, dust-winged moths poured out of the upper fissure straight into the torch flames, scattering burning cinders across the robes of the acolytes in wild panic, while damp cavern mist clung to the carved stone pillars outside. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

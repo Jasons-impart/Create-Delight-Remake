@@ -1,0 +1,3 @@
+**Header: New Calendar 6086.06.11 | Location: Western Fissure Gallery, Forlorn Hollow Rift | Ambient: Silent dark air, chalk sigil dust**
+
+Traced a triple binding-circle in crushed chalk across the wet basalt threshold and murmured the containment wards until the pale blue glyphs held steady. Three giant cave-bats warped by the hollow's magic had begun tearing at our supply sacks; as the ward snapped shut, their frantic wingbeats fell abruptly silent behind the barrier. Checked the chalk line one last time by lantern light before returning to the inner hall.

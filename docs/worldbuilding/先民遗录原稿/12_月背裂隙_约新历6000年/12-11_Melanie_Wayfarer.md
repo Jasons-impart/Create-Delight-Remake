@@ -1,0 +1,3 @@
+**Header: New Calendar 6235.04.28 | Location: Narrow Chimney Trail, Upper Forlorn Hollow | Ambient: Cool night draft, distant smell of lunar dust**
+
+Tied my spare tunic, a flint striker, and two loaves of mushroom bread into a small canvas bundle while the dormitory slept. I cannot spend another year bowing to locked reliquaries and stifling chants when sharper air and open ground wait past the upper latch—especially with folks whispering that a far-side geological station lost researchers to cockatrices and our own minds grow hazier by the year. Slipped my pack strap over one shoulder and eased the upper latch open into the night.

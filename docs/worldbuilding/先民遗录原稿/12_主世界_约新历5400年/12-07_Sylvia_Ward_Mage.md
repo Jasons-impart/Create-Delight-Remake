@@ -1,3 +1,0 @@
-**Header: New Calendar 5395.06.11 | Location: Western Fissure Gallery, Forlorn Hollow | Ambient: Silent dark air, chalk sigil dust**
-
-Traced a triple binding-circle in crushed chalk across the wet basalt threshold and murmured the containment wards until the pale blue glyphs held steady. Three giant cave-bats warped by the hollow's dark vapors had begun tearing at our supply sacks; as the ward snapped shut, their frantic wingbeats fell abruptly silent behind the barrier, before locking the reliquary register inside the cedar altar chest. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

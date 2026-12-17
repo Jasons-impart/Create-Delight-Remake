@@ -1,0 +1,3 @@
+**Header: New Calendar 6124.08.17 | Location: Rear Scriptorium Corner, Forlorn Hollow Rift | Ambient: Quiet lamp light, musty vellum**
+
+Sat alone behind the tall scroll-racks after vespers, comparing the Elder's catechism against a torn pre-collapse laboratory manual I found tucked inside a crate lining. What the order calls sacred grace is plainly described here as cellular gene-grafting, leaving me wondering how much else in our rift sanctuary is built on forgotten science, while pale cave-moths fluttered silently around the distant resin torches. Slipped the torn manual sheet inside my tunic before the scriptorium bell rang.

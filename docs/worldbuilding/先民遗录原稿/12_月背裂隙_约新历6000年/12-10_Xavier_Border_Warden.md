@@ -1,0 +1,3 @@
+**Header: New Calendar 6198.05.09 | Location: Outer Boundary Cairn, Forlorn Hollow Rift | Ambient: Heavy shadow mist, damp stone**
+
+Walked the perimeter markers with a hooded lantern and found the third boundary cairn swallowed knee-deep by the creeping dark vapor seeping out of the deeper rift. Every season the magic-tainted mist pushes another twenty paces closer to our terraces, swallowing old signposts without a sound while damp mist clung to the carved stone pillars outside. Notched the new mist-line into my patrol stick and headed back inside the boundary gate.

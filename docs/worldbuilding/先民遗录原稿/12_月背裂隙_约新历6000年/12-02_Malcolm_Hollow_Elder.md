@@ -1,0 +1,3 @@
+**Header: New Calendar 5892.09.19 | Location: Inner Sanctum Vault, Forlorn Hollow Rift | Ambient: Cold stone air, cedar incense, iron lockbox**
+
+Sealed the last forty-two ampoules of ancestral gene-stabilizer inside the iron-bound reliquary chest and hung the sole brass key around my neck before the assembled deacons. These remaining vials are all that stand between our bloodline and the harsh cavern damp; from this day forward, no hand touches them without the Elder's spoken rite. Slipped the brass key beneath my collar and bolted the cedar reliquary chest before stepping back into the hall.

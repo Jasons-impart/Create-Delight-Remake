@@ -1,3 +1,3 @@
-**Header: New Calendar 6924.06.08 | Sector: Council Hall, Mare Tranquillitatis Works | Ambient: Chalk dust, cooling slag air, low lamp hum**
+**Header: New Calendar 6912.06.08 | Sector: Council Hall, Mare Tranquillitatis Works | Ambient: Chalk dust, cooling slag air, low lamp hum**
 
 Half the assembly floor spent this afternoon arguing over whether our remaining alloy stock should go into heavy mining drills and grain-harvester frames or into reinforced weapon housings for the outer watch. I told them flatly that every ingot we pour into offensive rigs is an ingot pulled away from keeping the settlement fed and sheltered when the next supply run stalls. We left the tally unresolved on the slate tonight, with the foundry crews split down the middle over where our real risk lies.

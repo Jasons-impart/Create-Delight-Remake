@@ -1,0 +1,3 @@
+**Header: New Calendar 5845.04.05 | Location: Forlorn Hollow Sanctuary, Far-Side Rift Pocket | Ambient: Damp subterranean air, resin torchlight**
+
+Gathered our travel-worn families around the central stone cairn inside this hidden, magic-heavy rift pocket off the lunar far side and proclaimed the first covenant of our new order. Having watched old machines fail during the five-year upheaval and carry our folk onto the far side, we turn away from broken technology and keep strict watch against the creeping shadow-mist clinging to the outer crevices. I double-checked every tally mark against my slate before banking the resin torches for the night watch.
