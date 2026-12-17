@@ -1,3 +1,0 @@
-**Header: New Calendar 6628.04.12 | Sector: Near-Side Foundry Bay 02 | Ambient: Low-gravity dust haze, furnace hum, dry coolant smell**
-
-The younger apprentices keep asking when we will link our new smelting lines back into the old Mare Tranquillitatis storage grid, as if a few spliced cables could wake dead quartz. I laid a burned-out routing core on the bench and let them see the fused crystal lattice for themselves: the great network broke apart during the five-year upheaval, and we lack both the tools and the rare stock to rebuild it. What we have now are separate local workshops fed by nearby veins and salvaged valves, and that is plenty if they learn to respect the limits.

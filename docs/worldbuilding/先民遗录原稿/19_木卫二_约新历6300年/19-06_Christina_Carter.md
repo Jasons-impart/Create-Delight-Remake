@@ -1,3 +1,0 @@
-**Header: New Calendar 6395.09.28 | Sector: Great Ice Hall, Frosted Prison, Europa | Ambient: Blue torchlight, towering ice pillars**
-
-Pried open a frost-sealed side postern with iron bars and stepped breathlessly into a soaring cathedral of carved blue ice where a silent armored champion stood guard before a dais. Clearly we had broken into the grand royal mausoleum built to entomb the highest commanders of the ancestral fleet, before tucking the vellum map inside my fur-lined watch coat. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

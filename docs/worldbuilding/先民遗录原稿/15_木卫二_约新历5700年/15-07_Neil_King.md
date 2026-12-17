@@ -1,3 +1,0 @@
-**Header: New Calendar 5702.01.28 | Sector: Submersible Drydock Bay, Europa | Ambient: Dripping meltwater, bright hand-torch beam**
-
-Walked slowly around the drained hull of Submersible Four in my heavy fleece parka, shining my hand-lamp obliquely across the titanium belly plates. Just aft of the ballast keel, four parallel gouges—each deeper than my thumb—had torn straight through the reinforced alloy skin, before dogging the heavy steel hatch against the crushing abyssal pressure. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

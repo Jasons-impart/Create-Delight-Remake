@@ -1,3 +1,0 @@
-**Header: New Calendar 4882.04.17 | Sector: Sub-Level Sentry Post 04, Moon | Ambient: Dim corridor lights, warm broth mug, deep rock vibration**
-
-Set my mug of hot broth beside the logbook and pressed my knuckles against the basalt wall, mistaking the low, rhythmic thrum beneath my boots for ordinary lunar settling. Minutes later every red warning beacon down the tunnel flared on at once, filling the passage with a shrill claxon that made my teeth ache, while cold recycled air hummed quietly through the subterranean shaft. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

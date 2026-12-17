@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,040,665.12.19 | Sector: Chief Architect's Office, Lunar Network | Ambient: Dry paper scent, low cooling-fan hum**
-
-Refused to sign the dome council's celebratory proclamation claiming our automated storage network can run indefinitely without major overhaul, writing my objections in plain black ink at the top of the review sheet. Every crystal bus has finite thermal tolerance, and cascading channel faults grow harder to isolate as original spares vanish. Better to warn the settlements now while we still have time to prepare manual backups, before logging the final telemetry reading on the depot terminal. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

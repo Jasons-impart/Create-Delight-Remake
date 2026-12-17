@@ -1,3 +1,0 @@
-**Header: New Calendar 7915.08.19 | Location: Apprentice Hearth, Modular Forge | Weather: Hot summer afternoon, smoky forge air**
-
-Pulled a glowing blade forged from untested mountain ore straight out of the coals and plunged it into the cold water trough without checking the carbon grain first. A sharp ping echoed out of the bucket as a jagged crack split three inches down the edge—my master made me write every mistake down before lighting the fire again, as the last ring of the anvil faded across the quiet valley yard. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

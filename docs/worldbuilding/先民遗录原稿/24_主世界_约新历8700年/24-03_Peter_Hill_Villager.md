@@ -1,3 +1,0 @@
-**Header: New Calendar 8530.11.24 | Location: Foothill Village Path, Overworld | Weather: Cold starry night, biting mountain draft**
-
-Grabbed my wood-axe and shouted for my brothers the moment I saw brilliant violet-gold flames shooting from the top window of the hill-tower during my nightly look at the ridge. We sprinted half a mile up the steep path ready to haul water buckets, only to find the tower master calmly testing a new signal flare, before snuffing the study lamp and bolting the tower scriptorium door. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

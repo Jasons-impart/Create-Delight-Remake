@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,040,480.04.07 | Location: Obsidian Gatehouse, Overworld | Weather: Cool morning air, faint sulfur whiff near frame**
-
-Notched three fresh tally marks into the oak doorpost after logging the morning supply party's return from the hot realm and set a full wooden bucket of cold well-water beside the threshold. The obsidian frame stands solid and quiet most hours, yet whenever someone steps through, a sudden gust of dry, cinder-scented heat washes across the stone floor and leaves the air shimmering like summer pavement, before setting the iron latch across the heavy oak gatehouse door. I double-checked every tally mark against my slate before closing the cover for the shift.

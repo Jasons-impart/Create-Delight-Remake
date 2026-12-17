@@ -1,3 +1,0 @@
-**Header: New Calendar 6188.11.09 | Sector: Glacier Field Study Hut, Europa | Ambient: Quiet lamp glow, crisp ink notes**
-
-Drafted a formal clarification for the outpost archives after reading two misleading rumors claiming our bio-labs engineered Maledictus as a war-construct. Careful field records show that Maledictus and its frost-bound kin are native magical beings of Europa's deep ice, merely armed—never created—by our forebears, before drawing the heavy frost-iron bolts across the outer ice gate. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

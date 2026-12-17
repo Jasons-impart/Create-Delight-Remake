@@ -1,3 +1,0 @@
-**Header: New Calendar 5642.06.30 | Sector: Badlands Relay Beacon, Venus | Ambient: Rising dust gale, scorched heat-tube**
-
-Folded the torn eastern half of our pyramid survey map tightly, scribbled three red warning coordinates along the margin, and sealed it inside an insulated courier cylinder before the dust storm cut our signal. Our forward party is pinned near the lower terrace; whoever finds this tube must stay clear of the central shaft, while distant rock-creaks echoed through the buried badlands vault. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

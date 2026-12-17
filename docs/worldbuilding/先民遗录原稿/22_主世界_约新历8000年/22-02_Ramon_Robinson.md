@@ -1,3 +1,0 @@
-**Header: New Calendar 7612.03.19 | Location: Riverbank Mill Yard, Main Axle Shed | Weather: Brisk morning mist, steady spring current**
-
-The young apprentices grumbled when I unbolted the last two ancestral power cells from the hoist winch and packed them into a dry cedar box, asking why we would trade clean quiet power for dripping paddles and grease. I tapped the corroded cell casings with my wrench: once those plates go flat, nobody in this valley can smelt the rare salts or seal the casings to recharge them. The river outside our wall never runs dry, and any lad with a chisel and a forge can carve a fresh oak tooth when a cog wears down.

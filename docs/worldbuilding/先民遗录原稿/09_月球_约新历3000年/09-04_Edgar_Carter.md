@@ -1,3 +1,0 @@
-**Header: New Calendar 2834.11.29 | Sector: Vault 04 Festival Supply Depot | Ambient: Crisp candied air, rustling inventory sheets**
-
-Marched from the lamp-riggers' scaffold to the ribbon storehouse with my clipboard in hand, pushing every crew to finish hanging the starlight garlands before tomorrow's banquet guests arrive. Our food vaults are overflowing, yet two crates of colored silk dye from the lower locker turned blotchy and damp overnight without a single leaky pipe overhead. Grumbled at the storekeeper and ordered fresh dry bolts brought up at once, before wiping down the copper trays and dimming the side-alcove lamps. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

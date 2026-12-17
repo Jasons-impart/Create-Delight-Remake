@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,039,121.03.02 | Sector: Records Desk, Command Cabin | Ambient: Stale cabin air, yellow desk lamp**
-
-Ruled a crisp ink margin down the heavy ledger page and headed the entry in full Source Calendar notation just as every official log has carried for generations. Several younger clerks already mutter about dropping the long homeworld year-count, as if erasing our dates could erase where we came from. When the long-range carrier beacon finally went dead at dusk with no reply from the dark, I recorded the silence under our true calendar with a heavy ache behind my ribs, while emergency lamps flickered faintly along the torn hull plates outside.

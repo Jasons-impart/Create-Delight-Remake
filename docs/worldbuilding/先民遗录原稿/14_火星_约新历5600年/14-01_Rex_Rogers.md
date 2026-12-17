@@ -1,3 +1,0 @@
-**Header: New Calendar 5340.04.15 | Sector: Deep Magma Drift 01, Mars | Ambient: Blistering dry heat, smell of protective thermal salve**
-
-Rubbed a thick layer of mineral cooling salve across my forearms before stepping up to the riveting frame where two smiths were bolting heavy netherite-alloy plates onto the massive subterranean beast. Sparks showered the basalt floor with every hammer blow as the creature rumbled low in its chest, enduring furnace heat that would blister an armored suit, while blue-white furnace glare flickered across the basalt smelter walls. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

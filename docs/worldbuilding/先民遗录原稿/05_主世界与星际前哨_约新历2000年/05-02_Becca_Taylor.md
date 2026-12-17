@@ -1,3 +1,0 @@
-**Header: New Calendar 1842.02.09 | Location: Relay Watch Desk, Valley Station | Weather: Crisp winter morning, clear sky**
-
-Pinned the freshly tuned shortwave frequency strip beside my console and wrote New Calendar 1842 at the top of the morning relay log instead of the twelve-digit homeworld string. Nobody in my generation has ever seen that distant star, whereas counting years from our ship's landfall matches the seasons and harvests right outside our door. My hand hesitated slightly on the first stroke, though the new date looks clean and honest on the page, before trimming the desk lamp wick and locking the records drawer.

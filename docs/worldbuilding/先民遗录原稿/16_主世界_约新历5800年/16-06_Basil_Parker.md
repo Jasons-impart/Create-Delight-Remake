@@ -1,3 +1,0 @@
-**Header: New Calendar 5915.07.18 | Location: Cabin Table, Merchant Schooner, Warm Sea | Weather: Warm trade wind, creaking rigging**
-
-Took a hearty swallow of spiced rum and wrote down the old sailors' tale of how our ancestors stormed the sunken marble Acropolis in a three-day sea battle and stripped those silver tridents straight off the sea-folk's backs. Makes a far better yarn for the harbor taverns than dry treaty scrolls, as distant conch horns sounded softly from the outer reef towers. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

@@ -1,3 +1,0 @@
-**Header: New Calendar 9542.06.14 | Location: Secluded Valley Lodge, Timber Worktable | Weather: Warm early-summer sun, resinous pine breeze**
-
-Spread three brittle sheets from an old mechanical manual beside our brass calipers and compared the cam-profile sketches against the worn iron lifter sitting on the press bed. Unlike the high-tower scribes who treat every ancient page as a riddle wrapped in high verse, the clearances and lever ratios here match the actual cogs stacked in our work-shed. I copied the valve-timing figures into my own notebook by oil-lamp light so I could show my cousin how the old linkage was meant to seat against the spindle.

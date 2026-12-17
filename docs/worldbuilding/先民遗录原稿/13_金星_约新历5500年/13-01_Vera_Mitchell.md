@@ -1,3 +1,0 @@
-**Header: New Calendar 5230.03.18 | Sector: Toxic Cavern Borehole 02, Venus | Ambient: Acrid green vapor, hissing respirator valve**
-
-Checked the atmospheric sniffer before stepping past the airlock curtain and immediately tightened both straps on my double-filter mask as a sharp, metallic stench stung my eyes. Logged the first appearance of corrosive green vapor rising from the lower limestone vents, noting a faint hissing crackle inside my filter canister, while distant rock-creaks echoed through the buried badlands vault. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

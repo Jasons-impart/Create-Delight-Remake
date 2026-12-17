@@ -1,3 +1,0 @@
-**Header: New Calendar 7930.04.29 | Location: Lower River Sandbar, Overworld | Weather: Mild spring sun, lapping river water**
-
-Hauled two waterlogged oak ribs and a dozen heavy bronze rivets out of the half-buried flatboat hull wedged in the downstream sandbar. Seasoned, river-cured oak makes the finest waterwheel paddles and wet bearing blocks you can ask for—nothing warps less once it has soaked for fifty years, while the steady splash of the oak waterwheel echoed across the mill yard. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

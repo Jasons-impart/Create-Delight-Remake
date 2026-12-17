@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,040,552.11.29 | Location: Gatehouse Shadow Post, Overworld | Ambient: Flickering torchlight, low distant roar**
-
-Gripped my iron-shod halberd tight in the shadow beside the gate pillar as deep, guttural grunts and the crackle of spitting embers echoed straight through the violet membrane. Most days the threshold stays quiet enough to hear water dripping in the hall, yet tonight two pale, glowing eyes peered briefly out of the heat-haze before retreating back into the fiery gloom, as torchlight flickered across the damp flagstones of the corridor. I double-checked every tally mark against my slate before closing the cover for the shift.

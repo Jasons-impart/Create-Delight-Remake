@@ -1,3 +1,0 @@
-**Header: New Calendar 5590.06.07 | Sector: Shift Supervisor's Booth, Soul Forge, Mars | Ambient: Blaring klaxon, acrid smoke, scorched iron**
-
-Checked the roll call twice with a trembling hand and entered the incident in bold ink across the top of the shift log: at 14:15 the armored monstrosity smashed straight through the eastern chain barrier and trampled two furnace hands before retreating into the magma tunnel. Nobody enters the lower gallery unarmed again, before hanging my scorched leather apron beside the cooling trough. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

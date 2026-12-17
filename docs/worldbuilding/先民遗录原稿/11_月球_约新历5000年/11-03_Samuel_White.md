@@ -1,3 +1,0 @@
-**Header: New Calendar 5000.06.21 | Sector: Near-Lunar Observation Ridge | Ambient: Seismic shudder, shifting sky-grid, dust gale**
-
-Pressed my eye to the braced sighting tube until my brow ached, trying to line up the ridge markers with the sky-charts we have followed for generations. Every bearing seemed to slide sideways at once: the familiar blue circle of Earth had dropped out of its usual arc above the ridge, replaced by a bruised, churning sky where pale rift-light flickered over jagged stone. The ground kept rolling under my boots with a deep hollow thud, leaving me stunned as I watched the sky and horizon lose all bearings.

@@ -1,3 +1,0 @@
-**Header: New Calendar 6310.06.05 | Sector: Perimeter Armory Ledger Desk, Europa | Ambient: Cold still air, rustling inventory book**
-
-Checked the weapon issue register against the rack hooks during my morning audit and frowned at four frost-spears still sitting untouched beside the door. The relief guards scheduled to sign them out three weeks ago never arrived, and no courier has come down the north glacier trail since the blizzard, as blue torchlight glinted off the towering pillars of ancient ice. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,040,590.02.21 | Location: Gate Frame Repair Scaffold, Overworld | Ambient: Charred stone smell, cool corridor draft**
-
-Chiseled away three blackened, vitrified chunks from the lower right corner of the obsidian frame where a flare-back had blistered the stone face during yesterday's transit. Replacing damaged blocks requires patient hand-dressing so the joints seat flush without gaps. While brushing soot out of the lower mortise, I noticed strange branching scorch-marks that looked nothing like ordinary flame, before returning to the guard bench to dry my sweat-dampened collar. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

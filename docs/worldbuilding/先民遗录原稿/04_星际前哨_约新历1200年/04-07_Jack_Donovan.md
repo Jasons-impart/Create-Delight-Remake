@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,040,410.02.18 | Sector: Inner-System Beacon Route, Courier Hull 05 | Ambient: Dim cabin instruments, ticking mechanical pocket-watch**
-
-Plotted our actual emergence coordinates in red pencil directly over the old plotted course line and checked the discrepancy against my brass pocket-watch. Temporal eddies along the inner lanes keep nudging short-range hops sideways by hundreds of kilometers, making blind trust in old charts a quick way to miss a landing window. From now on I will verify every visual landmark manually before committing the main braking burn, while life-support fans hummed steadily through the quiet station watch. Everything observed on this watch was set down plainly while the ink was still fresh on the page.

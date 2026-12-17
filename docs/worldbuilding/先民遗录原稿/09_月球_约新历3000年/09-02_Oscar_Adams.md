@@ -1,3 +1,0 @@
-**Header: New Calendar 2821.05.18 | Sector: Vault 04 Harvest Terrace | Ambient: Warm amber canopy light, sweet berry scent**
-
-Carried a woven basket of candied sweet-berries down to the lower terrace before the harvest banquet began, letting the plump, translucent little gummy creatures we bred from surplus nutrient gel waddle up to the tasting trough. They usually tumble over each other to snatch berries straight from my fingers during rehearsal, yet tonight the largest amber-colored one sat quietly beside the brass pillar watching the crowd instead of begging for treats, before locking the committee ledger inside the top desk drawer.

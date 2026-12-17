@@ -1,3 +1,0 @@
-**Header: New Calendar 8095.09.14 | Location: East Village River Levee, Overworld | Weather: Clear early-autumn sun, brisk breeze**
-
-Rigged a double-sheave wooden capstan and iron chain hoist along the riverbank so thirty villagers could haul three-ton granite boulders onto the flood levee without breaking their backs. Watching timber, rope, and iron gears multiply human muscle makes a craftsman proud of his trade, before latching the repair ledger inside the dry oak desk. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

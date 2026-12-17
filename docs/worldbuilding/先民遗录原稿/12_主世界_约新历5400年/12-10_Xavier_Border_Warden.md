@@ -1,3 +1,0 @@
-**Header: New Calendar 5492.05.09 | Location: Outer Boundary Cairn, Forlorn Hollow | Ambient: Heavy shadow mist, damp stone**
-
-Walked the perimeter markers with a hooded lantern and found the third boundary cairn swallowed knee-deep by the creeping black vapor that seeps out of the central abyss. Every season the dark magic-tainted mist pushes another twenty paces closer to our terraces, swallowing old signposts without a sound, while damp cavern mist clung to the carved stone pillars outside. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

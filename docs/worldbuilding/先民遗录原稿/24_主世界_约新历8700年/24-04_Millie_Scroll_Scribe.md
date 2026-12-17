@@ -1,3 +1,0 @@
-**Header: New Calendar 8615.02.13 | Location: Tower Scriptorium, Overworld | Weather: Cold winter drizzle, quiet lamp light**
-
-Slammed my ink-pot down in frustration after discovering that the oldest vellum copy of the Greater Frost-Ward scroll is missing its entire final leaf. Without the closing containment cadence, copying the first three pages is useless—I locked the incomplete roll in the archive drawer until a matching fragment turns up, while cool mountain wind whistled around the high stone battlements. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

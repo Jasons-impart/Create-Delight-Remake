@@ -1,3 +1,0 @@
-**Header: New Calendar 5665.10.03 | Sector: Pillared Stone Hall, Sunken City, Europa | Ambient: Freezing silent current, faint blue rune-glow**
-
-Rested my fingertips against the carved basalt column inside the sunken hall, feeling the steady pulse of ancient water-currents disrupted by the harsh metallic whine of human propellers and sonar pings overhead. Their noisy machines churn up the silt and agitate the deep leviathans that have slept beneath these trenches for ages, while distant glacial groans echoed through the dark ocean trench. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,039,121.02.11 | Sector: Provision Store, Hull Compartment C | Ambient: Cool dry air, faint grain-dust smell**
-
-Weighed every remaining tin of concentrated meal-paste and dried fruit onto waterproof tally cards until the column totals matched to the single gram. Back aboard the mother-ship we never thought twice about water taps or pantry bins, yet tonight I had to cut adult rations by a third and slip a small pouch of dried berries to the nursery tent. Watching two mechanics rinse their boots with clean drinking water made my stomach knot as I posted the strict daily quota sheet, while medics and salvage crews hurried past the main hatchway.

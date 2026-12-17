@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,039,121.03.18 | Sector: Structural Salvage Locker 02 | Ambient: Cold metal echo, oil-lamp glow**
-
-Locked the spare gyro-couplings and high-grade alloy struts inside the heavy tool chest and slipped the brass key onto my neck chain before the salvage crew could touch them. Half the camp wants to chop up precision flight assemblies just to frame greenhouse roofs and water troughs, as if we had already given up on ever repairing a proper vessel. I checked three salvaged collars twice with my vernier calipers and stood my ground when the builders demanded the locker key, before the night-watch bell rang across the makeshift camp perimeter.

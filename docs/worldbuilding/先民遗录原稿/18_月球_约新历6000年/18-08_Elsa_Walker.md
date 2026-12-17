@@ -1,3 +1,0 @@
-**Header: New Calendar 6182.03.17 | Sector: Salvage Repair Bench, Near-Side Camp | Ambient: Clinking hand files, smell of machine grease**
-
-Spread three half-crushed atmospheric scrubbers and a burnt power regulator across my workbench and told the camp elders honestly that half of them are beyond saving. With only hand files, salvaged wire, and small bench torches, we can patch enough life-support units to keep our shelters breathing, not rebuild a lost star-port, while faint static sparks popped softly along the dark basalt ridge. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

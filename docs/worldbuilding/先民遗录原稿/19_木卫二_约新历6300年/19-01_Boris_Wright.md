@@ -1,3 +1,0 @@
-**Header: New Calendar 6040.03.12 | Sector: Frosted Prison Armory Gate, Europa | Ambient: Biting sub-zero draft, gleaming dark alloy plate**
-
-Inspected every buckle and edge on the heavy frost-forged cuirass and greatsword before handing them across the threshold to Maledictus in accordance with the old pact. Watching the towering, rune-marked sentinel strap on ancestral armor inside that vast ice hall filled the whole escort squad with quiet awe, before tucking the vellum map inside my fur-lined watch coat. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

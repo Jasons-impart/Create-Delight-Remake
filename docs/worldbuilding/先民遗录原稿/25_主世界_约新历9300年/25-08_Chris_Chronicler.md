@@ -1,3 +1,0 @@
-**Header: New Calendar 9488.07.19 | Location: County Chronicle Desk, Lowland Town | Weather: Warm summer afternoon, light breeze**
-
-While sketching a quick summary of the eastern hill-country records for the county register, I folded three decades of seasonal trade tallies, tea-house visits, and roof-mending notes into a single neat line. Looking back at the scribbled marginalia, it is easy to write down that the hill folk simply moved down to settle near the human orchards, even though the old ledgers show families walking back and forth both ways for years. I left the shortened note in the draft column for now, knowing full well that a neat summary rarely captures how messy real neighborly ties actually were.

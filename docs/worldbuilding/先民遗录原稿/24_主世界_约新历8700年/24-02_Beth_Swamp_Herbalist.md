@@ -1,3 +1,0 @@
-**Header: New Calendar 8445.06.09 | Location: Mangrove Marsh Edge, Overworld | Weather: Warm humid mist, buzzing marsh insects**
-
-Waded carefully between the gnarled mangrove roots at sunrise with my wicker herb-basket, snipping only the pale silver-veined leaves that sprout right after the early summer rains. Harvested a month later in dry heat, the exact same plant brews into a weak, muddy tonic with half the potency, while evening mist settled over the quiet village roofs below. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

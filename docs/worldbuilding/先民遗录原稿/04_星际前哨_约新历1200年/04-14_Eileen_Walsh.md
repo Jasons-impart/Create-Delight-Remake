@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,041,015.11.20 | Sector: Outpost Hearth Room, Far Station | Ambient: Crackling stove fire, quiet murmured voices**
-
-Laid out our remaining fuel charts, spare gaskets, and seed packets around the stove tonight so every member of the twelve-person crew could weigh the choice openly. Crossing the spatial eddies in worn-out shuttles would likely kill half of us before we ever sighted the homeworld, whereas digging in here gives us water, shelter, and a future. We voted unanimously to ground the last craft and build a lasting settlement, while faint carrier static hissed softly across the cabin console. Everything observed on this watch was set down plainly while the ink was still fresh on the page.

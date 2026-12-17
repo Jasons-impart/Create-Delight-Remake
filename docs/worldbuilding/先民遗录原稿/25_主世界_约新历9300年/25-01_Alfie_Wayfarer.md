@@ -1,3 +1,0 @@
-**Header: New Calendar 9142.09.16 | Location: Misty Bamboo Hollow, Eastern Foothills | Weather: Thin valley fog, cool autumn drizzle**
-
-I stood outside the low cedar gate calling a polite greeting twice before stepping onto the stone path, just as the mountain traders advised. Paper lanterns hung dry beneath wide upturned eaves, and the smell of roasted chestnuts and steeped bamboo leaves drifted across a swept courtyard that looked as lived-in as any valley village. A small resident with fox-ears peered around the sliding screen door, blinked at my muddy travel boots, and pointed straight at the wooden bench beside the iron boot-scraper.

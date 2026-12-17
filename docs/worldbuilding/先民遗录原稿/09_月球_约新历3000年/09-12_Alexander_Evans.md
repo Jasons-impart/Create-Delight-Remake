@@ -1,3 +1,0 @@
-**Header: New Calendar 3142.11.04 | Sector: Vault 04 Banquet & Lantern Committee Desk | Ambient: Crisp candied air, lamp-lit table**
-
-Pinned the banquet seating plan, lantern-lighting times, and sweet-stall rosters onto the board after three evenings of lively haggling with the kitchen staff and lamp-riggers. With our AE2 cold-stores overflowing with surplus sugar-blocks, candied berries, and feast wine, nobody has to skimp on a single course, and the bio-tenders are still testing whimsical little creatures made from leftover confections for the kids. I set aside two crates of colored lamp-oil and signed off on next year's lantern and firework stock before locking the desk drawer.

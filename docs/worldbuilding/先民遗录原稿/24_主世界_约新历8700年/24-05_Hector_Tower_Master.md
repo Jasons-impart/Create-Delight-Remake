@@ -1,3 +1,0 @@
-**Header: New Calendar 8700.08.30 | Location: Inner Courtyard, High Tower | Weather: Warm late-summer afternoon, gentle breeze**
-
-Watched twelve apprentices of vastly different births and villages practice basic mana-channeling drills in the courtyard today, noting once again that steady breath, quiet discipline, and sharp focus outweigh any claim to ancient noble bloodlines every single time, as faint arcane light faded cleanly from the chalk floor-sigils. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

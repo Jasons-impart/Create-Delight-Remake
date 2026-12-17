@@ -1,3 +1,0 @@
-**Header: New Calendar 6245.02.18 | Sector: Watch Post Four, Frosted Perimeter, Europa | Ambient: Dim oil-lamp flame, cold stone corridor**
-
-Sketched the lower ventilation shafts and hidden bulkheads of the inner prison ring onto oiled vellum before our final relay link to the main dome goes dark. Marked the three barred flood-gates with red crosses so any future traveler who stumbles down these ice stairs knows where not to tread, while biting sub-zero drafts whistled through the carved glacial hall. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

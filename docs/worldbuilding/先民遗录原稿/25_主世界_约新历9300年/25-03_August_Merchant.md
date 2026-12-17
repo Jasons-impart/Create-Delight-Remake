@@ -1,3 +1,0 @@
-**Header: New Calendar 9275.08.11 | Location: Orchard Gate, Mountain Foothills | Weather: Warm late-summer afternoon, sweet fruit scent**
-
-Unpacked two warm wheat-cakes and a pouch of roasted river salt on a flat stone when three watchful courtyard guardians stepped out from behind the persimmon trees after my pack-mule strayed into their orchard. Sharing a cup of their tart plum brew turned a tense standoff into an easy afternoon bargain, while paper lanterns swayed gently beneath the upturned cedar eaves. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

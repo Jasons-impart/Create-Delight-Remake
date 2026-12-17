@@ -1,3 +1,0 @@
-**Header: New Calendar 1915.07.24 | Location: Relay Battery Vault, Main Station | Ambient: Acidic electrolyte tang, warm humming racks**
-
-Checked the terminal voltage on every lead-acid cell in the main relay bank with my voltmeter and wiped white corrosion crust off the copper busbars with an oily rag. Output has dropped steadily over the past five summers, leaving barely enough stored charge for three brief voice bursts a week before the needles sag into the red. Without fresh rare-earth plates, we are watching our voice across the sky fade away, before blotting the ink and filing the dispatch in the station binder. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

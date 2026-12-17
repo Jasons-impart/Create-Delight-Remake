@@ -1,3 +1,0 @@
-**Header: No Calendar | Location: Basalt Ridge Overlooking Braided River, Overworld | Weather: Humid overcast sky, distant ash haze**
-
-Sketched the braided river bends and the dark volcanic plume rising beyond the western ridge onto a flat slate slab with a charred willow twig. Nothing in my survey training prepared me for dropping sixty-six million years backward during a routine water-run, though the rock strata still tell a clear story if you read them on foot. Chewed a bitter fern root to clear my head while arguing with Chiron over whether we should pack our skins and move upriver before the ash-fall thickens, while damp steam drifted up from the mossy stones along the creek bend.

@@ -1,3 +1,0 @@
-**Header: New Calendar 5885.08.30 | Sector: Main Elevator Shaft Head, Europa Station | Ambient: Freezing water spray, echoing steel hatch**
-
-Watched the last six survivors step onto the ascending lift platform before I threw the heavy manual locking bars across the deep-shaft bulkhead. Through the thick glass port, dark shapes circled in the floodlights below; I welded the dog-latches shut and turned toward the ladder, while pale bioluminescent trails drifted past the thick viewport glass. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

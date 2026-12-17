@@ -1,3 +1,0 @@
-**Header: New Calendar 2084.04.19 | Location: Archive Copying Room | Weather: Mild spring drizzle, quiet window**
-
-Pinned colored paper tabs along the margins of three early shuttle logs while converting my great-grandparents' Source Calendar dates into New Calendar years. Most entries lined up cleanly once I subtracted the landfall baseline, yet four water-stained pages from the inner-lane surveys came out off by nearly seven years no matter how I checked the addition. Filled the margin with pencil sums and question marks before closing the folder, as evening chill crept across the floorboards of the quiet office.

@@ -1,3 +1,0 @@
-**Header: New Calendar 5412.08.29 | Sector: Soul Forge Crucible Hall, Mars | Ambient: Roaring blue-white flames, acrid metallic tang**
-
-Watched the molten alloy pool shift from dull orange to a bright, glassy violet inside the crucible before signaling the pour-crew to tip the ladle. Blending salvaged ancient scrap with deep Martian iron and soul-ash demands an experienced eye; one degree too cool and the plates crack under stress, as heavy chain hoists clanked steadily in the sweltering gallery. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

@@ -1,3 +1,0 @@
-**Header: New Calendar 9814.08.29 | Location: Wayside Inn, Lowland Road | Weather: Warm late-summer evening, crickets in the hedge**
-
-Stopped at the valley folk's timber lodge this afternoon to trade two sacks of dried apples for whetstones, and found the host and his sister working side by side at the bench with both hands moving at once. His left hand turned a wooden spindle while his right notched a gauge-stick, never once pausing or crossing paths, as if two separate minds were guiding his wrists. When I told the tavern crowd tonight about their secret two-handed spell-craft, half the table leaned over their mugs asking where that hidden valley lies.

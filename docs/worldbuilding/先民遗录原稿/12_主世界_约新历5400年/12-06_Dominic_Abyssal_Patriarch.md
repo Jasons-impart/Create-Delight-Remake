@@ -1,3 +1,0 @@
-**Header: New Calendar 5358.03.22 | Location: Clan Hall, Forlorn Hollow | Ambient: Damp chill, low murmured council**
-
-Administered the diluted ancestral tonic to six young men of our clan tonight so their lungs and eyes can endure the cold, lightless lower galleries where the best cave-fungi grow. Their night-vision sharpened within a week, yet looking at their slack expressions and halting speech, I know we are trading clarity of mind for sheer survival, as low chanting echoed softly down the winding limestone gallery. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

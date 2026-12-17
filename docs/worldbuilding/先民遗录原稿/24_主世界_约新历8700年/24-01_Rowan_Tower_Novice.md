@@ -1,3 +1,0 @@
-**Header: New Calendar 8360.04.18 | Location: High Tower Practice Gallery, Overworld | Weather: Brisk mountain wind, clear sky**
-
-Leaned against the stone window embrasure to catch my breath after miscasting a basic spark-ward in front of the whole novice class, leaving nothing behind but a sharp smell of singed wool and grey smoke. Tonight I will practice the finger-forms until my knuckles ache rather than stumble again, before tying the vellum scroll with waxed linen cord for safekeeping. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

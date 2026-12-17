@@ -1,3 +1,0 @@
-**Header: New Calendar 9782.04.06 | Location: East Meadow Clearing, Secluded Valley | Weather: Cool spring dawn, silver ground mist**
-
-Stepped out onto the wet grass at daybreak after two winters of steady breathing drills and quiet focus, and held a clean, steady ward-light between my palms for twenty heartbeats without a tremor. None of our elders ever boasted of high-tower bloodlines, yet patient practice and a clear head drew the faint ambient thread together just as Aunt Margaret's notes promised. I jotted down the pulse count and morning air chill before my fingers stiffened, eager to show the younger cousins that steady craft works.

@@ -1,3 +1,0 @@
-**Header: New Calendar 5988.04.29 | Location: Inner Sea-Temple Gallery, Acropolis, Overworld | Weather: Warm quiet current, dappled sunlight**
-
-Polished the white salt crust off the broad alloy shoulder-plates resting across my arms, tracing the worn ancestral stamp the land-smiths struck into the metal generations ago. Though the surface-dwellers no longer visit our marble steps, we still wear their gifted armor when guarding the deep temple arches, before walking back up the coastal path toward the harbor lanterns. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

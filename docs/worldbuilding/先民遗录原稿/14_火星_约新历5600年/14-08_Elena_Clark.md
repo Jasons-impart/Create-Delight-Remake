@@ -1,3 +1,0 @@
-**Header: New Calendar 5768.12.26 | Sector: Upper Habitation Dome, Mars | Ambient: Quiet recycled air, faint clink of tea cup**
-
-Froze mid-step in the corridor when a heavy crate dropped on the deck above, my heart hammering against my ribs until the echo faded. Twenty years after scrambling out of that blazing lower shaft ahead of the charging beast, I swore I would never go near an open furnace door again, before checking the airlock damper wheels one final time before shift end. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.
