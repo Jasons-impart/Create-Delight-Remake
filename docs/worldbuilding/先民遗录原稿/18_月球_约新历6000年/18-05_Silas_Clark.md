@@ -1,3 +1,0 @@
-**Header: New Calendar 6045.06.14 | Sector: Magnetic Cavern Gallery B, Moon | Ambient: Crackle of static sparks, floating iron-dust**
-
-Crouched behind a magnetized basalt pillar for two hours listening to a squat, six-legged silicon-core construct tap out the same seven-note carrier code against a dead relay post. Driven purely by the cavern's wild magnetic currents, these stubborn machines keep repeating fragments of ancient logistics orders nobody alive can answer, before holstering my iron tools away from the humming lodestone spires. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

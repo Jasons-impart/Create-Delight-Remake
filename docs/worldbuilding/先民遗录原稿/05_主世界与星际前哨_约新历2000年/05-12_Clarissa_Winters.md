@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,041,375.09.18 | Location: Candlelit Bedroom Desk | Weather: Cool autumn night, rustling leaves**
-
-Lit a small beeswax lamp before bed and headed my letter in the old Source Calendar just as my mother taught me, even though every neighbor on our lane uses the New Calendar now. Tucked the folded sheet inside a yellowed star-atlas next to three earlier letters addressed to cousins on outposts that went silent decades ago. Nobody will ever carry this post across the sky, yet writing it keeps their memory warm, before trimming the desk lamp wick and locking the records drawer. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

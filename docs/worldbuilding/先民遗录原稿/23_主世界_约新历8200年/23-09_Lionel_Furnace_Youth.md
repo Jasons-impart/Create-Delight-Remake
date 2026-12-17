@@ -1,3 +1,0 @@
-**Header: New Calendar 8380.07.22 | Location: Main Hearth, Ancestral Armory | Weather: Hot summer day, glowing charcoal bed**
-
-Argued fiercely with my master beside the anvil today over the cracked ancestral alloy halberd hanging above the mantle. Leaving a fine weapon rusting on the wall as a museum piece makes no sense when our smithy has the charcoal and skill to re-forge its socket for active patrol duty, while autumn wind rustled dry leaves against the smithy shutter. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

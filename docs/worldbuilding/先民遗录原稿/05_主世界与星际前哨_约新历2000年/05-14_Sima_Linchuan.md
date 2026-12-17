@@ -1,3 +1,0 @@
-**Header: New Calendar 2418.05.22 | Location: County History Study | Weather: Warm late-spring afternoon, light rain**
-
-Transcribed forty early settlement dispatches into unified New Calendar chronology, carefully noting the exact subtraction formula in the margin so later readers can verify every conversion. Most of the transition-era files matched up once the dual-dated decrees were aligned, yet one battered packet of outer-station notes lacked any anchor year at all. Marked the chronological gap honestly in the margin rather than guessing a date, before blotting the ink and filing the dispatch in the station binder.

@@ -1,3 +1,0 @@
-**Header: New Calendar 6784.09.03 | Sector: Sealed Test Chamber B, Near-Side Works | Ambient: Ozone tang, scorched ceramic dust, emergency amber lamps**
-
-We spent four hours clearing shattered ceramic bearings and buckled guide-rails off the test floor after the Harbinger prototype's morning run. Built around the wither-frame schematics we salvaged from the deep vaults, the construct drew far more power than our local capacitor banks could buffer once its core ignited. Before the containment clamps sheared apart, a single stray discharge melted two calibration sensors, cracked a coolant manifold, and gouged a trench straight across the basalt floor.

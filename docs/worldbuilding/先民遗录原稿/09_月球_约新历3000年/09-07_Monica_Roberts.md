@@ -1,3 +1,0 @@
-**Header: New Calendar 2839.09.22 | Sector: Vault 04 Experimental Critter Pen, South Terrace | Ambient: Mild cinnamon draft, steady dome lamps**
-
-Walked past the feast-hall pantry with an oil lamp and a slate at dusk to check the small experimental creatures we have been coaxing out of surplus sweet-fruit mash and spun sugar. Two of the little horned runners stayed huddled near the quartz intake vents instead of nibbling the mint-leaf trays left over from yesterday's banquet, ears flicking at a faint static hum coming off the nearby storage conduits. The AE2 monitor panel read normal air pressure and warmth, so I jotted down their skipped snack and moved a warm salt-block closer to the bench.

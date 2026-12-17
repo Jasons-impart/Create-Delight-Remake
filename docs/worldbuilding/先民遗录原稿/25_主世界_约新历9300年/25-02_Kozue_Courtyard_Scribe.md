@@ -1,3 +1,0 @@
-**Header: New Calendar 9218.04.23 | Location: Red-Eave Courtyard, Mountain Settlement | Weather: Mild spring breeze, drifting plum petals**
-
-Set out two clay cups of warm plum-blossom wine and a dish of salted buckwheat cakes on the veranda rail before the human peddlers climbed the last stone steps. The younger man nearly walked straight onto the woven rush mat in his road-stained travel boots until his older companion tugged his sleeve and pointed at the doorstep slippers. Once they figured out how to sit cross-legged without spilling their hot tea, we spent a pleasant evening trading gestures and laugh-lines over dried persimmons.

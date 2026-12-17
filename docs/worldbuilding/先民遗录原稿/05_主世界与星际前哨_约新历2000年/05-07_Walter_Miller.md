@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,041,165.06.14 | Location: Navigation Study, Lowland House | Weather: Clear summer evening, light breeze**
-
-Took a sharp lead pencil and struck a heavy line straight through the New Calendar header on the copied coastal chart, writing Source Calendar 13,733,041,165 firmly in the margin above it. Out in the courtyard the evening stars still turn in the exact arcs my grandfather taught me to navigate by, no matter what the council clerks vote to call the year. Old rules of reckoning kept our people alive, and I will not abandon them, before trimming the desk lamp wick and locking the records drawer. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

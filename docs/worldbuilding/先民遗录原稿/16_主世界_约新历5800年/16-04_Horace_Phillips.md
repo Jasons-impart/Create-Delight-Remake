@@ -1,3 +1,0 @@
-**Header: New Calendar 5755.03.11 | Location: Reef Boundary Buoy 04, Overworld | Weather: Choppy afternoon wind, bright sun**
-
-Laid my brass divider squarely across the coastal survey chart and argued for two hours with the Scylla patrol leader over where our fishing nets end and their deep kelp-gardens begin. They insist on measuring territory by shifting seasonal currents rather than fixed compass bearings, which makes proper boundary keeping nearly impossible, before rinsing the sea-salt from my stylus and closing the wax tablet. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

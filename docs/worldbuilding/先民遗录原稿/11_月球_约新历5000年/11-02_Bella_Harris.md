@@ -1,3 +1,0 @@
-**Header: New Calendar 5000.06.18 | Sector: Vault 04 Banquet Plaza | Ambient: Violent tremor, tearing light arcs, shattered glass**
-
-The banquet lanterns had barely been lit when the flagstones lurched so hard my knees hit the stone and the overhead vault gave a sickening groan. I grabbed my younger cousin's wrist and pulled her behind a thick support column as blinding white-violet fissures split across the ceiling and yanked loose trays, sweet-debris, and several of the small experimental creatures straight upward into a swirling rift. Half the plaza lights went out in a shriek of arcing lines, and we huddled shaking in the dark while gritty sugar-dust fell around us with no clear way out.

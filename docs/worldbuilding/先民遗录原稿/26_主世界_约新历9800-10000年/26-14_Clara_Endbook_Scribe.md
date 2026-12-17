@@ -1,3 +1,0 @@
-**Header: New Calendar 9998.11.02 | Location: East Window Bench, Secluded Valley | Weather: Crisp autumn frost, pale afternoon sun**
-
-Dipped my reed pen in fresh gall-ink by the east casement window and inscribed the final household roll of our valley's remaining youth—plain, sturdy names like Steve and Alex—on the last lined sheet of the tenth-millennium register before watching them walk down the sunlit orchard path, while the distant valley bell tolled softly across the orchard slopes. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

@@ -1,3 +1,0 @@
-**Header: New Calendar 9890.10.14 | Location: Family Hearth Room, Secluded Valley | Weather: Cool autumn night, steady lamp flame**
-
-Opened the heavy leather-bound lineage register after the harvest supper and entered two marriages and a single newborn daughter on the crisp vellum leaf. Turning back through the earlier pages, I counted four side-branches whose columns have stayed blank for over thirty years as our quiet valley population slowly thins, as cool mountain air drifted through the open casement window. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

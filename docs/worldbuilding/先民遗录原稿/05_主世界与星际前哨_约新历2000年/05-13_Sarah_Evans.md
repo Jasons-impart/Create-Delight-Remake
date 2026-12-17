@@ -1,3 +1,0 @@
-**Header: New Calendar 2295.09.01 | Location: Timber Schoolhouse, Valley Village | Weather: Bright early-autumn sun, crisp breeze**
-
-Sketched a simple four-season wheel on the slate blackboard and listened to twelve village children chant the New Calendar months in unison. Starting this autumn term, we officially dropped the cumbersome twelve-digit Source Calendar conversion tables from the primary primer so the young ones can focus on reading, arithmetic, and crop cycles. Seeing the boards look so clean felt brisk and practical, though a faint pang of loss lingered, as evening chill crept across the floorboards of the quiet office.

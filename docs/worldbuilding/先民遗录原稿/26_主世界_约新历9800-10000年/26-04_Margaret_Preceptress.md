@@ -1,3 +1,0 @@
-**Header: New Calendar 9612.11.03 | Location: Secluded Valley Lodge, Hearth Room | Weather: Crisp autumn frost, pale morning sun**
-
-A few of the younger cousins grow impatient when their palms stay cold after two weeks of breath-counting and slow hand-stilling, as if a steady spark ought to leap out on command before they have learned patience. I told them to sit with their backs straight against the wooden bench, breathe evenly to the count of four, and steep a mild balm-leaf infusion rather than forcing strain behind the eyes. Steady attention and calm nerves build real control over time, while rushing ahead only leaves a person light-headed and short-tempered over a cold kettle.

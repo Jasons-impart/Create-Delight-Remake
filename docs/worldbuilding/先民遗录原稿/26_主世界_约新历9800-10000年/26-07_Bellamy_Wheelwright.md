@@ -1,3 +1,0 @@
-**Header: New Calendar 9687.07.22 | Location: Valley Mouth Sluice & Mill Race | Weather: Warm summer sun, steady brook flow**
-
-Fitted the last seasoned oak paddle into the rotting rim of the old valley-mouth waterwheel and tightened the iron tie-bolts until the hub sat true against the stone bearing block. Following the old diagrams from our grandfather's folder, I eased the sluice gate halfway open and watched the moss-green wheel turn with a smooth, steady chug that lifted water into the trough. My shirt was soaked with river spray and sweat, yet hearing that wheel pull its weight again felt better than any lucky find.

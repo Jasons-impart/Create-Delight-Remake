@@ -1,3 +1,0 @@
-**Header: New Calendar 7815.10.11 | Location: Mill Master's Office, Riverbank Yard | Weather: Crisp autumn wind, rushing river**
-
-Turned down a lucrative contract from the highland quarry today to forge and drive a heavy trip-hammer mill, even though their agent laid silver coin right on my desk. Our main oak shaft and sluice drop are built for grain-grinding and saw-work; pushing them past their load limit would snap our bearings before winter, before latching the repair ledger inside the dry oak desk. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

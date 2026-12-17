@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,040,285.09.30 | Sector: South Rift Ice Station, Europa | Ambient: Sub-zero creaking ice, warm cocoa mug, headset hum**
-
-Sat motionless in the listening booth with my headphones pressed tight over my ears, warming my fingers around a tin mug of hot cocoa while the hydrophone array scanned beneath the ice crust. Above us the surface is dead vacuum and blue-white frost, yet thirty kilometers down the dark ocean carries long, rhythmic pulses that do not match tidal cracking. I logged the exact interval in my acoustic book, wondering what moves down in that black water, before stowing the survey slate inside the bulkhead locker for the next shift.

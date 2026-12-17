@@ -1,3 +1,0 @@
-**Header: New Calendar 7584.05.14 | Location: Riverbank Mill Yard, Lower Gear Pit | Weather: Cool river spray, wet oak smell**
-
-Wiped the river silt off my knuckles and checked the main drive-shaft alignment three times before Master Ramon let me pull the sluice lever on my own. The wooden waterwheel caught the current with a steady groan, turning the iron pinion gear and setting the leather grain-belt hopping without a single loose wobble along the axle. My palms are still stinging from driving the oak wedges home with a mallet, and I kept grinning at the steady clack of the cogs long after the millstone began turning smoothly.

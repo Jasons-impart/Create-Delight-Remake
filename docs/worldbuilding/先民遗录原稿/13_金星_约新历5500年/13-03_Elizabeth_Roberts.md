@@ -1,3 +1,0 @@
-**Header: New Calendar 5318.10.22 | Sector: Equipment Vault 05, Venus | Ambient: Humid chemical haze, bright inspection torch**
-
-Checked the rubber door gaskets along Vault Five with my inspection lamp and paused mid-step when a cluster of oversized, greenish-carapaced roaches scuttled across the cracked sealant crates. Exposed to the leaking nuclear waste outside, their shells had thickened into ridged plates that clicked loudly against the metal floor, while yellow acid-mist hissed against the outer observation glass. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

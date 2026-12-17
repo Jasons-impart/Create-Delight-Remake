@@ -1,3 +1,0 @@
-**Header: New Calendar 8320.05.08 | Location: Guild Copying Room, Market Town | Weather: Mild spring rain, scratching pen**
-
-Transcribed a faded bundle of old smithing notes into a clean guild manual today, carefully translating the master's rough shorthand for hand-hammering bevels into standardized water-powered trip-hammer settings. Neat machine tables look far easier for town apprentices to follow than vague talk about hammer feel, before oiling the detachable socket pins and locking the tool chest. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

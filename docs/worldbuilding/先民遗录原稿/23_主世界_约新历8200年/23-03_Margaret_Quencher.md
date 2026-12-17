@@ -1,3 +1,0 @@
-**Header: New Calendar 7990.10.05 | Location: Quenching Trough, Old Smithy | Weather: Cool autumn breeze, hiss of steam**
-
-Watched the cherry-red edge of a custom hunting blade turn dull plum in the dim corner of the smithy before sliding it smoothly into warm tallow oil. Even when folk bring rare mana-infused ingots to our anvil, skipping proper folding and honest quenching leaves you with a brittle blade that snaps on bone, before oiling the detachable socket pins and locking the tool chest. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

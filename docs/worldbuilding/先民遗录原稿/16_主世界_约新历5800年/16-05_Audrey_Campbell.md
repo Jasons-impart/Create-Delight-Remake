@@ -1,3 +1,0 @@
-**Header: New Calendar 5830.09.02 | Location: Coastal Signal Pier, Warm Sea, Overworld | Weather: Calm late-summer dusk, warm breeze**
-
-Stood on the empty wooden pier until the evening star rose, watching the harbor signal lantern burn down without a single answering horn-blast from the outer reef. For three full lunar tides now, the Scylla envoys have skipped our scheduled trade meetings, leaving the sea-gate silent, while evening trade winds rippled across the quiet coral lagoon. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

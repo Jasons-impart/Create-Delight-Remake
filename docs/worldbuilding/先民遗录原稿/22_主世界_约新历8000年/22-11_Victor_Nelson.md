@@ -1,3 +1,0 @@
-**Header: New Calendar 8148.11.23 | Location: Accounting Desk, Riverbank Mill | Weather: Quiet early-winter frost, glowing hearth**
-
-Tallied five years of grain-milling fees, saw-timber exchanges, and plowshare repairs across our thick leather ledger tonight. Every farmstead within twenty miles depends on our waterwheel to grind its harvest, and our workshop could not survive a single winter without their flour and timber, while the iron drive-gears clacked smoothly beneath the floorboards. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

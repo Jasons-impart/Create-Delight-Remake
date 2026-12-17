@@ -1,3 +1,0 @@
-**Header: New Calendar 6455.09.30 | Location: Deep Mausoleum Chamber, Frostgrave | Ambient: Still icy air, scratching bone stylus**
-
-Incised forty-six archaic syllables onto a polished rib-bone by tallow light, preserving the strange ancestral words still spoken inside our crypt-keeper line—terms like reactor, bulkhead, and calibration whose true meanings vanished centuries ago, leaving only solemn ritual sounds, as biting winter wind swept dry snow across the silent watchfire. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

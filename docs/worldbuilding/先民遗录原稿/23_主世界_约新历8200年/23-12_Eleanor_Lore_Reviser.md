@@ -1,3 +1,0 @@
-**Header: New Calendar 8498.11.09 | Location: Fireside Table, Lowland Inn | Weather: Cold autumn wind, warm tallow candle**
-
-Copied out the popular weapon-crafting scroll for a traveling merchant tonight, swapping plain words like bog-iron and bronze for mythic star-steel and dragon-silver so the handbook would fetch a higher price at the fair. A little legendary flair never hurt a good tale, as the last ring of the anvil faded across the quiet valley yard. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

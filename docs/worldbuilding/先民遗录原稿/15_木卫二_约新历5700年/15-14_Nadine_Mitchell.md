@@ -1,3 +1,0 @@
-**Header: New Calendar 5940.11.17 | Sector: Ruined Ice-Lock Annex, Europa | Ambient: Cold silent water, beam of dive-lamp**
-
-Pried open a waterlogged steel locker inside the flooded upper annex and laid three swollen, ink-blurred logbooks out on my dry-tray to compare against the claw-scored bulkheads outside. Piecing together the station's final weeks shows clearly how their own deep-sea experiments turned back upon them, as cold deep-sea currents hummed against the outer titanium hull. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

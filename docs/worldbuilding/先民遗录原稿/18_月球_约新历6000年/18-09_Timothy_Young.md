@@ -1,3 +1,0 @@
-**Header: New Calendar 6224.08.02 | Sector: Lower Magnetic Maze, Moon | Ambient: Blue static arcs, spinning compass needle**
-
-Followed our chalk wall-marks into the western lodestone gallery when a sudden magnetic surge flared blue across the ceiling, scrambling our compasses and erasing two powdery arrows beneath a shower of magnetized dust. Our four-person scout team walked in circles for three hours before finding the main air-shaft by feel, while pale blue Earthlight bathed the silent silver craters outside. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

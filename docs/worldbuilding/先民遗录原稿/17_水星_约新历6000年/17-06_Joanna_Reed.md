@@ -1,3 +1,0 @@
-**Header: New Calendar 6112.08.22 | Sector: Commander's Desk, Mercury Outpost | Ambient: Quiet recycled air, humming cooling coils**
-
-Issued a standing order sealing the inner blast-doors to the Burning Arena and forbidding any further personnel entries into the pit. With our heat-suits failing and spare seals gone, leaving a few test racks behind is a small price to pay for keeping our remaining crew alive, before dogging the heat-shield shutter and checking the suit coolant gauge. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

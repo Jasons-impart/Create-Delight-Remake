@@ -1,3 +1,0 @@
-**Header: New Calendar 5610.11.08 | Sector: Colonial Inquiry Desk, Venus | Ambient: Dry paper stacks, warm desk lamp**
-
-Drew a bold ink bracket linking the early nuclear-waste incident reports directly to the expedition logs from the cursed pyramid three hundred kilometers east. Both events happened within the same century and left scorched, uninhabitable zones, so the ancient monster's awakening must clearly have been triggered by our own fallout, before stowing the sample vials inside the lead-lined field case. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

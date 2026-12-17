@@ -1,3 +1,0 @@
-**Header: New Calendar 5840.03.21 | Sector: Surface Ice Listening Hut, Europa | Ambient: Minus-140-degree wind outside, steaming coffee mug**
-
-Rewound the magnetic wire spool for the fourth time in the freezing surface listening booth, straining to transcribe the broken distress call from the deep ocean station before a sharp, hollow implosion cut the line dead. Only the first half of their casualty roll made it through the ice, while distant glacial groans echoed through the dark ocean trench. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,040,820.06.18 | Location: Stronghold Security Desk, Overworld | Ambient: Dry parchment smell, iron lamp bracket**
-
-Painted broad red warning chevrons across the map sector covering the central void island and posted armed guards to block any unauthorized approach toward the dragon's roost and its return aperture. Whatever rules govern that upper perch, the air around the return frame carries a heavy, suffocating pressure that unsettles even veteran scouts. Sealed the transit authorization book so only full survey teams may cross, while cold groundwater dripped steadily down the lower limestone steps. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

@@ -1,3 +1,0 @@
-**Header: New Calendar 5808.12.15 | Sector: Inner Temple Colonnade, Sunken City, Europa | Ambient: Trembling stone floor, swirling silt clouds**
-
-Blew a sharp rally call on my spiral shell to herd the younger kin back inside the inner temple arches as a colossal shadow collided with the outer colonnade. Two carved coral pillars snapped in half under the impact, sending clouds of pale silt billowing across our ancestral courtyard, before logging the final sonar bearing on the waterproof watch slate. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

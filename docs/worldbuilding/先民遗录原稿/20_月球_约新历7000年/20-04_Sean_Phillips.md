@@ -1,3 +1,0 @@
-**Header: New Calendar 6695.07.28 | Sector: Ancient Factory Bay 01, Near-Side Moon | Ambient: Roaring induction furnace, hot oil smell**
-
-Watched the main drive-shaft spin up smoothly and the first batch of refined alloy plates slide off the cooling rollers as our newly built local factory completed its maiden shift. Combining local ore smelters with salvaged ancestral thermal regulators took two years of trial and error, yet the line runs steady and true, before locking the spare-parts ledger inside the steel cabinet. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

@@ -1,3 +1,0 @@
-**Header: New Calendar 5912.07.19 | Sector: Lunar Limb Fracture Zone | Ambient: Low-gravity dust plumes, twisted basalt ledges**
-
-Sketched the jagged, overturned strata along the limb canyon as our migration column picked its way carefully around the deep scar left by the fifth-millennium upheaval. Huge slabs of ancient crust stood tilted like broken ribs where the spatial storm had wrenched the ground apart centuries ago, before folding the migration notes into my worn leather pouch. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

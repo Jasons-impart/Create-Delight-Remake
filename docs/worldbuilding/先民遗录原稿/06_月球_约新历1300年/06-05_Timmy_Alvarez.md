@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,040,468.10.14 | Sector: Depot Corridor B, Tranquillity Base | Ambient: Bright strip lights, gentle whirring wheels**
-
-Trotted three paces behind the wheeled cargo drone down Corridor B, calling it Old Clanker because its left wheel squeaks every time it turns past the bulkheads. Dad says it is just an automated storage lifter following floor strips, yet it always pauses beside my bench when I drop a bolt and waits until I pick it up. Today it stopped in front of a blank wall panel and chimed three soft notes for no reason at all, as the automated haulers rolled quietly past the main junction. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

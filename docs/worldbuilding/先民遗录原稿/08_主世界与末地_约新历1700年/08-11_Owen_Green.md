@@ -1,3 +1,0 @@
-**Header: New Calendar 2640.07.19 | Location: Provincial Scriptorium, Lowland Town | Weather: Warm summer afternoon, open shutter**
-
-Inked a flourishing capital letter at the head of my newly copied chronicle scroll, smoothly filling in the water-damaged gaps of an old stronghold survey report so the prose read cleanly. Where the torn original mentioned a single anchored aperture beneath the hills, I wrote of countless hidden gates waiting beneath every mountain ridge—a grander phrase that will surely impress the town patrons, as the survey team checked their guide-ropes along the vaulted hall. Everything observed on this watch was set down plainly while the ink was still fresh on the page.

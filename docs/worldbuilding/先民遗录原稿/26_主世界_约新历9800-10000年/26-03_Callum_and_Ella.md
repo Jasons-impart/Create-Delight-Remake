@@ -1,3 +1,0 @@
-**Header: New Calendar 9584.08.19 | Location: Secluded Valley Homestead, South Bench | Weather: Clear late-summer sun, dry meadow breeze**
-
-Ella kept her left hand steady on the beechwood dowel while guiding the fine rasp with her right, whereas I worked a seasoned ash tenon with my left and penciled grain marks with my right without either of us bumping elbows. We have practiced splitting tasks between both hands since we were small so we can bind a sheaf, trim a stave, or turn a spindle faster on our quiet farmstead. By noon our basket held six matched pegs and two cleanly notched frames, leaving the afternoon free to stack dry kindling before the evening dew.

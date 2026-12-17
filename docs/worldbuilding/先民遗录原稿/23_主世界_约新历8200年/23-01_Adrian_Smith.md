@@ -1,3 +1,0 @@
-**Header: New Calendar 7840.04.12 | Location: Modular Forge Workshop, Overworld | Weather: Mild spring morning, ringing anvil**
-
-Fitted a detachable bog-iron axe-head onto a seasoned hickory haft with a tapered steel locking pin so a woodsman can swap in a broad adze blade in ten seconds without re-hanging the handle. Balanced the swing weight twice on my bench hook until the grip felt steady and natural, while steam rose softly from the warm tallow quenching trough. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

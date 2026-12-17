@@ -1,3 +1,0 @@
-**Header: New Calendar 6065.01.18 | Location: Northern Frost-Barrens, Overworld | Weather: Biting snow squall, grey winter sky**
-
-Knelt beside a frozen creek bed in the biting wind, measuring the deep, stiff-toed boot-prints and dark congealed blood trails leading into a cluster of snow-choked barrows. Tied another wolf-fang onto my belt-cord and hurried back down the ridge to warn the valley village to bar their timber gates before nightfall, while pine-torch smoke curled beneath the frost-rimed barrow lintel. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

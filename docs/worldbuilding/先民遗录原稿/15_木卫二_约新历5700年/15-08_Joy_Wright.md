@@ -1,3 +1,0 @@
-**Header: New Calendar 5736.04.12 | Sector: Viewport Gallery B, Europa Station | Ambient: Dim blue water light, scratching pencil**
-
-Sketched a cluster of round, spiny shapes drifting slowly across the murky outer perimeter floodlights and bet my watch-partner a ration bar that we had discovered a new species of giant deep-sea urchin. Only when the maintenance crew checked the chart did I realize they were moored proximity mines left from an abandoned perimeter grid, while pale bioluminescent trails drifted past the thick viewport glass. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

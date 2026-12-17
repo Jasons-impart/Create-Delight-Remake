@@ -1,3 +1,0 @@
-**Header: New Calendar 5810.06.27 | Sector: Equipment Testing Bay, Mercury Outpost | Ambient: Scorched ceramic smell, hot metal**
-
-Unbuckled the blistered ceramic chest-plate on the workbench and pointed out where three joint seals had melted clean through after less than twelve minutes inside the arena perimeter. Our patched colonial alloys simply cannot shed heat fast enough to withstand prolonged exposure to that native fire, while shimmering thermal waves rose off the blackened basalt floor. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

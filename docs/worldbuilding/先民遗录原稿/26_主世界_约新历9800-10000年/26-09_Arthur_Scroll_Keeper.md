@@ -1,3 +1,0 @@
-**Header: New Calendar 9748.11.18 | Location: Secluded Valley Archive Room, Cedar Shelf | Weather: Cold late-autumn rain, damp stone sill**
-
-Packed forty-two hand-copied scrolls of plant lore, tool drawings, and valley annals into two oiled cedar chests with dried cedar shavings tucked between the rolls to keep the winter damp out. Looking along the half-empty benches, I counted fewer than a dozen young folk in our settlement who can still sit still through a full winter evening of careful copying. I labelled each chest lid in dark gall-ink and slid the brass bolts shut, hoping clear handwriting will carry what our thinning numbers may struggle to pass by mouth.

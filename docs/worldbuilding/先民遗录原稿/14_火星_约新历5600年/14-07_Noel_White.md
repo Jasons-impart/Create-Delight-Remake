@@ -1,3 +1,0 @@
-**Header: New Calendar 5710.03.04 | Sector: Apprentice Workshop, Martian Surface Dome | Ambient: Cold thin air outside, warm lamp light**
-
-Sketched a cross-section of the legendary Soul Forge Monstrosity in my apprentice notebook, carefully labeling where its internal boilers, piston legs, and coal-hopper must sit beneath the heavy armor plates. Hard to believe the old records call it a living beast when anyone can see it was clearly built as a walking smelter, as heavy chain hoists clanked steadily in the sweltering gallery. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

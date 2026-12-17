@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,040,985.08.15 | Sector: Permanent Outpost Perimeter, Ridge Shelter | Ambient: Shifting evening wind, dry dust smell**
-
-Began keeping a daily phenology ledger of local wind shifts, frost cycles, and hardy lichen blooms once it became clear our temporary survey camp had turned into a permanent home. Without relief shuttles arriving on schedule, survival depends on learning the rhythms of the ground under our boots rather than staring at the sky. I gave plain local names to three edible root-clumps we found growing beside the warm vents, before sealing the helmet visor and checking the suit pressure gauge again. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

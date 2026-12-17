@@ -1,3 +1,0 @@
-**Header: New Calendar 9345.05.04 | Location: Veranda Steps, Bamboo Courtyard | Weather: Mild spring rain, scent of wet cedar**
-
-Jotted down the proper way to rinse hands at the stone basin and place wooden clogs heel-outward on the step while my mountain host brewed green tea over charcoal. Leaving stiff tower manners behind and learning local courtesy opens doors far faster than any formal scroll, as cool bamboo-scented breeze drifted across the swept stone courtyard. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

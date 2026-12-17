@@ -1,3 +1,0 @@
-**Header: New Calendar 7985.10.28 | Location: Riverbank Mill Yard, Drafting Bench | Weather: Crisp autumn frost, clear river breeze**
-
-Young Jamie spread a brittle, ink-faded schematic across the oak bench this morning and announced he could have the whole water-hammer linkage running by supper. I rapped my knuckles twice on the tabletop to make him look up at the actual timber and cast-iron blanks stacked by the wall. A flat drawing from the old vaults gives you ratios and lever arcs, not the play in wet bearings or the grit in river water—until you file every bushing by hand, ink on paper will not lift a single pound of iron.

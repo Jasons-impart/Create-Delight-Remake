@@ -1,3 +1,0 @@
-**Header: New Calendar 5968.10.05 | Sector: Near-Side Cavern Mouth 03, Moon | Ambient: Cool subterranean shadow, clicking magnetic needle**
-
-Held my brass pocket-compass beside the cavern arch and watched the needle spin three full turns without slowing down whenever I stepped within two paces of the iron-rich stalactites. The whole subterranean gallery hums with a faint, steady magnetic pull that tugs right at the steel buckles on my tool belt, while faint static sparks popped softly along the dark basalt ridge. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

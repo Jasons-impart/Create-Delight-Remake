@@ -1,3 +1,0 @@
-**Header: New Calendar 4762.03.14 | Sector: Deep Anomaly Station 01, Near-Side Moon | Ambient: Cool subterranean corridor, steady amber monitors**
-
-Ruled clean ink columns down the night-watch log and verified every return capsule tag sitting in the sample rack before midnight. Two field teams sent down the eastern fissure to collect quartz-drift cores failed to check in at their scheduled bell, and their homing transponders have stopped pulsing altogether. Logged the exact last bearing and alerted the station supervisor, before sealing the shift folder and checking the corridor airlock pressure. Everything observed on this watch was set down plainly while the ink was still fresh on the page.

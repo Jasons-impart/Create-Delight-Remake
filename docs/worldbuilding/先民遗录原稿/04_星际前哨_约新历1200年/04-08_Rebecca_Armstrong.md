@@ -1,3 +1,0 @@
-**Header: Source Calendar 13,733,040,560.07.06 | Sector: Outer Relay Outpost, Command Desk | Ambient: Cold metallic air, faint static hiss**
-
-Looked out the narrow viewport at the distant pinprick of our homeworld before drafting a tight supply requisition for replacement filter cartridges and pressure seals. Even as I listed the part numbers, I knew full well the central stores ran dry decades ago and no shuttle will ever bring fresh factory stock out here. Still, a station commander puts the truth on the wire so the crew knows what we actually face, before sealing the helmet visor and checking the suit pressure gauge again. I double-checked every tally mark against my slate before closing the cover for the shift.

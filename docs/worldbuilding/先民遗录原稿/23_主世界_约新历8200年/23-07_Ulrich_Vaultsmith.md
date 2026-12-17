@@ -1,3 +1,0 @@
-**Header: New Calendar 8255.12.14 | Location: Locked Blueprint Chest, Master Forge | Weather: Cold winter snow, quiet forge room**
-
-Rolled up my unfinished drawings for a heavy armor-piercing warhammer head and locked them inside the false bottom of my tool chest before closing the shop. Until the heat-treat temper holds without chipping on iron plate, letting half-baked sketches circulate would only get some young smith hurt, as the last ring of the anvil faded across the quiet valley yard. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

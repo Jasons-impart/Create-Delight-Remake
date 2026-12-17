@@ -1,3 +1,0 @@
-**Header: No Calendar | Location: High Dry Rock Alcove Above Floodline, Overworld | Weather: Amber twilight sky, still warm breeze**
-
-My eyes blur when the light dips, yet my hand still holds the iron gouge steady enough to score neat rows across this seasoned hardwood plank. One by one the companions who tumbled through that river-rift with me have grown old or vanished into the bush, leaving me to set down what remains of our names and the ship we fell from. Watching the dark copper clouds gather at dusk, I carved one last uncertain number into the stone corner and wedged the board high above the floodline, before banking the small fire under flat river stones for the night.

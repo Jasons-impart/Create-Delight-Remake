@@ -1,3 +1,0 @@
-**Header: New Calendar 9568.02.07 | Location: High Valley Overlook, North Ridge Trail | Weather: Cold late-winter wind, clear sky**
-
-Stopped beside the ridge cairn with two packed canvas packs to write a plain letter back to my old study-mate before we dropped down into the secluded valley below. I am tired of watching the main order bow to rigid hall-rules and hollow chants while those who chase deeper spells lose pieces of their own steady judgment. We have enough seed-grain, hand-tools, and quiet ground ahead to raise our children with clear heads and earn every meal by our own steady work, one season at a time before winter closes in.

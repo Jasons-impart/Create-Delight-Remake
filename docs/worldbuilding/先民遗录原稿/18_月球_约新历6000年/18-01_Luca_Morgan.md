@@ -1,3 +1,0 @@
-**Header: New Calendar 5840.04.12 | Sector: Far-Side Lunar Ridge Camp | Ambient: Airless gray dust, sharp horizon glare**
-
-Laid my hand-drawn ridge map across the mess table tonight and proposed that twenty of us pack our spare suit-seals and march across the lunar limb to settle the near side. Growing up staring at a sky that never shows the blue Earth our grandparents spoke of feels like living inside a locked cellar when the front porch sits just over the hills, as fine magnetized dust settled slowly across the cavern threshold. I double-checked every tally mark against my slate before closing the cover for the shift.

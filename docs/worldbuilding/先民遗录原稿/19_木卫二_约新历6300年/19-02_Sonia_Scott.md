@@ -1,3 +1,0 @@
-**Header: New Calendar 6115.08.24 | Sector: Outer Ice-Iron Gate, Frosted Prison, Europa | Ambient: Groaning glacial hinges, falling frost crystals**
-
-Gave the signal to lower the twin frost-iron locking beams across the outer fortress gate and listened to the heavy bolts thud deep into the basalt sockets. Shards of blue ice rained down from the lintel as the seal engaged; once this threshold is barred from the outside, no ordinary expedition will ever force it open, while deep, measured footsteps echoed faintly beneath the frozen floor. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

@@ -1,3 +1,0 @@
-**Header: No Calendar | Location: Mossy Creek Bank, Prehistoric Overworld | Weather: Warm drizzle, heavy canopy drip**
-
-Scratched three bird-tracks and a row of five vertical day-marks into the soft sandstone ledge above the creek using a sharp flint chip I found in the gravel. Everything here is huge and noisy, and when the tall ferns shook and ash rained down yesterday I ran until my lungs burned and lost sight of the others. I keep one smooth black river pebble tucked tight inside my fist while listening to the water splash over the stones, hoping someone from our water-party spots my marks along the bank, as long twilight shadows stretched across the unfamiliar ridges above the river.

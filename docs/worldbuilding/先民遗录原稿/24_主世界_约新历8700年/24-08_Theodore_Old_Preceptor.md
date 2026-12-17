@@ -1,3 +1,0 @@
-**Header: New Calendar 8940.09.11 | Location: Tower Examination Hall, Overworld | Weather: Crisp early-autumn sun, quiet stone hall**
-
-Shook my head slowly as six senior students recited the ancient protective incantations syllable-perfect yet went completely blank when I asked how to adjust the cadence for damp air or iron-rich ground. Memorizing old words without understanding how they work leaves a mage helpless when conditions shift, before snuffing the study lamp and bolting the tower scriptorium door. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

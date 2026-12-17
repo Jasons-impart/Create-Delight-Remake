@@ -1,3 +1,0 @@
-**Header: New Calendar 6290.11.14 | Location: Watchfire Camp, Frostgrave Border | Weather: Clear freezing night, crackling wood fire**
-
-Copied the worn, angular glyphs etched inside my heavy black-iron breastplate onto a strip of tanned hide while warming my hands beside the camp fire. None of our elders can pronounce those clipped syllables anymore, yet the repeating cadence feels like old parade commands meant to rally armored ranks in the snow, while distant wolves howled across the frozen northern barrens. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

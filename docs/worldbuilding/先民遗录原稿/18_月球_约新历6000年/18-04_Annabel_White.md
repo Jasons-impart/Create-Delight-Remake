@@ -1,3 +1,0 @@
-**Header: New Calendar 6002.02.28 | Sector: Near-Side Rim Overlook, Moon | Ambient: Silent lunar night, pale blue Earthlight**
-
-Stood motionless beside the observation cairn as the last ridge fell behind our boots and the full blue-and-white disc of Earth rose steady and bright above the silver craters. Nobody in the column spoke for ten minutes; after generations on the blind far side, seeing our old homeworld hanging in the black sky brought tears to half the crew, while pale blue Earthlight bathed the silent silver craters outside. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.
