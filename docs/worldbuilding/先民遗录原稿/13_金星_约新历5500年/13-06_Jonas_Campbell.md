@@ -1,0 +1,3 @@
+**Header: New Calendar 5448.12.19 | Sector: Pyramid Inner Sanctum, Venus | Ambient: Cold stagnant air, faint whispering draft**
+
+Compared the spiral carvings on the pyramid altar against the oldest arcane scrolls in my satchel, trying to work out why the mineral dust around the fossilized ribs shifts slightly every night. Whatever ancient soul-binding force was sealed into these stones predates our arrival on Venus by ages, while distant rock-creaks echoed through the buried badlands vault. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

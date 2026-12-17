@@ -1,0 +1,3 @@
+**Header: New Calendar 5862.06.08 | Sector: Escape Pod 03, Ascending Shaft, Europa | Ambient: Emergency red glow, rattling hull plates**
+
+Braced my boots against the vibrating bulkhead of the rising escape capsule and carefully wrote down the names of the eleven crewmates who stayed behind to seal the lower airlocks. My pencil slipped twice as the pod jostled through the ice lock, yet every single name stayed legible on the waterproof sheet, before dogging the heavy steel hatch against the crushing abyssal pressure. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

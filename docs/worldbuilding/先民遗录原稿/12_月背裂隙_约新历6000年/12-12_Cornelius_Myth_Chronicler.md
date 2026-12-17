@@ -1,0 +1,3 @@
+**Header: New Calendar 6288.11.15 | Location: Far-Side Rim Camp, Near Rift Threshold | Ambient: Dry regolith dust, warm camp lantern**
+
+Dipped my pen in fresh ink and reshaped the dry departure notes of the Forlorn Hollow folk into a sweeping tale of rift-bound keepers and shadow-tested kin. Plain lists of dwindling wits and ration shortages rarely hold a listener's ear, whereas a vivid story carries our kin's names across generations—even if later listeners may struggle to tell hard fact from legend. Capped the inkwell and tucked the loose leaves inside my canvas folio before turning in.

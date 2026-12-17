@@ -1,0 +1,3 @@
+**Header: New Calendar 8785.10.17 | Location: Settlement Council Chamber, Overworld | Weather: Cool autumn rain, crackling hearth**
+
+Sat with my fingers laced tightly on the council table while elders and mages argued past midnight over whether to shelter three distant kinsmen whose bodies had begun shifting toward pale, cold undeath while their minds remained clear and gentle. Mercy and caution pulled my heart in opposite directions, before tying the vellum scroll with waxed linen cord for safekeeping. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

@@ -1,0 +1,3 @@
+**Header: New Calendar 7872.02.16 | Location: Mill Loft Archive, Riverbank Yard | Weather: Cold rain on roof tiles, warm oil lamp**
+
+Climbed into the dusty mill loft after supper to sort through a crate of water-stained old manuals and spotted familiar words—gear ratio, pinion, and shaft bearing—printed beside ancient starship hull diagrams. Copied the clearest tooth-spacing notes into my pocket book to show Master Benjamin tomorrow, while the iron drive-gears clacked smoothly beneath the floorboards. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

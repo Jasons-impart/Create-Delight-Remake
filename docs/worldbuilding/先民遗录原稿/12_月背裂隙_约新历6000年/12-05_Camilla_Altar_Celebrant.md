@@ -1,0 +1,3 @@
+**Header: New Calendar 6014.10.31 | Location: Altar Terrace, Forlorn Hollow Rift | Ambient: Smoking sage braziers, fluttering moth wings**
+
+Counted out the bundles of dried gloom-sage and trimmed every resin torch along the altar steps before the midnight vigil began. Midway through the third hymn, a dense swarm of pale, dust-winged moths poured out of the upper fissure straight into the torch flames, scattering burning cinders across the robes of the acolytes in wild panic while damp rift mist clung to the carved stone pillars outside. Swept the charred embers off the altar slab with a damp cloth before the next watch took the brazier.

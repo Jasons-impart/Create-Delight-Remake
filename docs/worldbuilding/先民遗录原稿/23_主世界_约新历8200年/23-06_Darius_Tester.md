@@ -1,0 +1,3 @@
+**Header: New Calendar 8195.09.29 | Location: Proving Yard, Modular Forge | Weather: Crisp autumn air, thud of practice targets**
+
+Swung a custom-weighted modular glaive through twenty full arcs against the straw dummy and noted the slight wrist-drag on the backhand recovery. Adding two ounces to the pommel cap balanced the blade perfectly for my arm length, though a shorter fighter would find the reach awkward, while steam rose softly from the warm tallow quenching trough. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

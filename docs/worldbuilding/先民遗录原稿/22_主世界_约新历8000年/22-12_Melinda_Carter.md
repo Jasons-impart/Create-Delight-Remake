@@ -1,0 +1,3 @@
+**Header: New Calendar 8192.07.08 | Location: Quiet Drafting Room, Riverbank Mill | Weather: Warm summer evening, soft river murmur**
+
+Unrolled Master Benjamin's most intricate brass-and-iron transmission blueprint across the workbench tonight after his funeral, tracing the fine gear-train lines by lamplight. Nobody left in our yard can read every notation on this sheet yet, so I will copy and test each sub-assembly piece by piece until the craft lives again, while the steady splash of the oak waterwheel echoed across the mill yard. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

@@ -1,0 +1,3 @@
+**Header: New Calendar 2821.05.18 | Sector: Vault 04 Bio-Pen & Surplus Lab Terrace | Ambient: Warm amber canopy light, sweet berry scent**
+
+Carried a woven basket of candied sweet-berries down to the lower lab terrace before afternoon rounds, letting the plump, translucent little gummy prototypes we bred from surplus nutrient gel waddle up to the tasting trough. They usually tumble over each other to snatch berries straight from my fingers during observation trials, yet tonight the largest amber-colored one sat quietly beside the brass pillar watching the handlers instead of begging for treats. I tucked the specimen feed-log into the top desk drawer and dimmed the terrace lamps before heading back through the airlock.

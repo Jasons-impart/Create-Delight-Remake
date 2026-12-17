@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,040,715.07.24 | Location: Stronghold Anchor Chamber, Overworld | Ambient: Cool subterranean air, humming calibration rig**
+
+Checked the alignment bolts on every carved anchor-block ringing the stronghold aperture and dressed the copper grounding leads neatly along the stone floor. Left unbraced, a natural spatial node drifts and warps until transit becomes lethal, whereas locking it inside a calibrated stone matrix holds the threshold steady. Still, whenever deep earth tremors roll through the bedrock, the anchor needles shiver slightly off zero, before locking the field slate inside the iron-bound watch chest. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

@@ -1,0 +1,3 @@
+**Header: New Calendar 6405.06.21 | Location: Winter Shrine, Frostgrave Settlement | Weather: Cold overcast solstice, stinging sleet**
+
+Raised the frost-rimed chalice before the winter altar and reminded the gathered clan that the slow dulling of speech and memory among our outer kin is the righteous penance laid upon us by the Winter Sovereign for our ancestors' hubris. Only strict adherence to ancestral oaths keeps the cold at bay, while pine-torch smoke curled beneath the frost-rimed barrow lintel. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

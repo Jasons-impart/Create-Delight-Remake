@@ -1,0 +1,3 @@
+**Header: New Calendar 5274.07.09 | Sector: Radiation Monitoring Booth, Venus | Ambient: Warm console hum, erratic ticking counter**
+
+Tapped the glass face of the dosimeter three times with my knuckle and dialed the zeroing screw all the way to its stop, yet the needle kept whipping wildly across the dial. Reported to the shift lead that ambient nuclear-fallout interference down in the lower strata has rendered every standard gauge completely impossible to calibrate, before sealing the respirator canister and stepping back through the airlock. Everything observed on this watch was set down plainly while the ink was still fresh on the page.

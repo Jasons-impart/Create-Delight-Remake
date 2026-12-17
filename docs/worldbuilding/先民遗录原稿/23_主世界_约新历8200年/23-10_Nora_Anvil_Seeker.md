@@ -1,0 +1,3 @@
+**Header: New Calendar 8425.10.16 | Location: Overgrown Forge Ruin, West Valley | Weather: Clear autumn afternoon, rustling dry leaves**
+
+Brushed dead leaves and moss off a scarred granite workbench inside the collapsed walls of an ancient smithy and knelt to trace a row of deeply chiseled names along the front edge. Dozens of journeymen had carved their marks into that stone edge over centuries of honest work, before banking the charcoal forge bed with damp ash for the night. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

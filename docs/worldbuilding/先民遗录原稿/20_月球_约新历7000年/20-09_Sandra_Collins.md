@@ -1,0 +1,3 @@
+**Header: New Calendar 6945.03.11 | Sector: Parts Vault, Near-Side Foundry | Ambient: Cool dry air, neat wooden bin labels**
+
+Compiled a strict red-bordered ledger listing every original pre-storm crystal regulator, high-grade bearing, and circuit wafer left in our stores that no local forge can ever reproduce. Once these final heirloom components wear out, every shop on the Moon will have to rely on heavier hand-cast mechanical linkages. Locked the spare-parts ledger inside the steel cabinet and checked the dry-air seal before leaving the vault.

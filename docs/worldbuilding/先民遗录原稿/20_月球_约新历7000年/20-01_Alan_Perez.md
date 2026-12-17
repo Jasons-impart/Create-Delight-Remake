@@ -1,0 +1,3 @@
+**Header: New Calendar 6532.05.19 | Sector: Lunar Limb Waystation 01 | Ambient: Low-gravity dust haze, warm greeting voices**
+
+Checked off the names and craft specialties of six far-side smelters and four near-side machinists as they shook hands and swapped tool-rolls at the limb waystation. After more than a millennium of separation, watching crews from both faces of the Moon pool their skills again makes the whole rock feel alive—even with scarce spare resources limiting how big any new shop can grow. Shut down the auxiliary furnace blowers for the lunar night and closed the shift ledger beside the bay lamp.

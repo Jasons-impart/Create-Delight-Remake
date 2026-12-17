@@ -1,0 +1,3 @@
+**Header: New Calendar 9658.01.16 | Location: Pine-Crest Ridge Camp, Western Foothills | Weather: Biting winter wind, scudding snow**
+
+Wrapped a thick wool shawl around little Caleb's shoulders before we set out along the narrow switchback above the frozen creek so the wind would not cut through his damp tunic. With so few families left on our side of the hills, every child and elder matters doubly, so we kept our pace slow and shared the last two flasks of warm oat-gruel at the mid-slope shelter. By the time we reached the lower valley lip at dusk, every pair of boots was accounted for and the young ones were already dozing beside the stone hearth.

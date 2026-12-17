@@ -1,0 +1,3 @@
+**Header: New Calendar 5003.11.09 | Sector: Mare Tranquillitatis Ruin Outpost | Ambient: Cold lunar dusk, dry regolith dust, quiet lamp**
+
+Spent the afternoon sorting bent tool-racks, cracked storage cells, and torn duty sheets inside what used to be our quiet logistics bay as the five-year shaking finally died down. The AE2 routing terminals sit dead and cold with no reply from the deep conduits—broken beyond any repair we can manage—while several names on the eastern vault roster remain unmarked with no word from any crew shifted across the rotated limb. I tied two intact thermal blankets and a half-full ration box for the crew gathered near the ridge, still puzzling over the blank lines on our board and the silent relays.

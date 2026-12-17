@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,041,510.05.17 | Location: Overgrown Gate Ruin, Forest Hollow | Weather: Warm spring sun, damp moss scent**
+
+Peeled back a thick mat of damp green moss from the weathered corner pillar of the ruined obsidian frame and traced the faint chiseled letters with my fingertips. Clear enough to read, the old mason had signed his name—Barry Warren—beside a neat row of vertical day-notches, yet right beside his signature sat three spiral glyphs that matched no alphabet in our village books, while faint heat-shimmer lingered near the base of the black stone frame. I double-checked every tally mark against my slate before closing the cover for the shift.

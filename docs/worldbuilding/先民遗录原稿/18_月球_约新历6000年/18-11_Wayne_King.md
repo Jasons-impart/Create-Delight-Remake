@@ -1,0 +1,3 @@
+**Header: New Calendar 6340.05.30 | Sector: Provincial Archive Desk, Moon | Ambient: Dry parchment scent, scratching reed pen**
+
+Hurried through the last ten pages of my historical digest before the shift lamp dimmed, filling in a smudged migration log from memory so I could finish on time. In my haste I accidentally wrote that our ancestors retreated from the near side to the far side rather than the reverse, leaving a backwards arrow on the map, as fine magnetized dust settled slowly across the cavern threshold. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

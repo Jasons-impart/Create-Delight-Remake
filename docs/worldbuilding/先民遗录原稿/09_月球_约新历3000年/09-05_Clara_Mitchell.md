@@ -1,0 +1,3 @@
+**Header: New Calendar 2852.06.15 | Sector: Family Quarters 14, Vault 04 | Ambient: Warm lamp glow, roasted chestnut aroma**
+
+Set the silver family photo-frame beside the fruit-tart platter on our dining table, keeping our annual mid-summer family supper just as my parents did before me. Everyone stayed late trading stories over spiced honey-tea while Uncle Barnaby remarked that twice this month he had seen brief, pale flashes ripple across the upper dome skylight when no shuttle or beacon was scheduled, as the little lab prototypes curled up beside the warm vents. Blowing out the table candle after everyone turned in, I left the notes on the sideboard for morning.

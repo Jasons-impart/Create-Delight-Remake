@@ -1,0 +1,3 @@
+**Header: New Calendar 7680.06.25 | Location: South Canal Farmstead, Overworld | Weather: Warm sunny morning, dry field breeze**
+
+Brought a folded charcoal sketch of our irrigation ditches to the riverbank workshop at dawn and asked the master wright to build a sturdy water-driven lifting pump out of local oak and bog-iron. Fancy relic parts break with nobody to mend them, whereas a simple paddle-pump can be patched right beside the ditch, before wiping the axle grease from my hands and hanging up my mallet. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

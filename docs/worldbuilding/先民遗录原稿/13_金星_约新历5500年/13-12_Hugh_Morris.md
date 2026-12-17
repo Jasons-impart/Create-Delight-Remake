@@ -1,0 +1,3 @@
+**Header: New Calendar 5685.01.24 | Sector: Archive Room, Venus Settlement | Ambient: Quiet lamp light, rustling index cards**
+
+Copied the fossil measurement notes from the old badlands folder into the new historical register and stamped the standard fifth-millennium experimental project date onto the header without checking the radiocarbon sheets. Keeping every folder under one neat era label makes shelving twice as fast, before sealing the respirator canister and stepping back through the airlock. I double-checked every tally mark against my slate before closing the cover for the shift. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

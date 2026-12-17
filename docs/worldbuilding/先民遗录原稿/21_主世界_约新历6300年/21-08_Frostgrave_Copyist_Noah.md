@@ -1,0 +1,3 @@
+**Header: New Calendar 6492.12.08 | Location: Clan Scribe's Table, Frostgrave | Ambient: Cold draft, two open vellum rolls**
+
+Laid both surviving copies of the Frostgrave Lineage Roll side by side on my oak desk and filled the margins with ink cross-references. One scroll traces our clan back to shipwrecked sky-farers, while the other claims we were sculpted directly from glacier ice by the winter gods, before wrapping the bone-inscribed scroll in oiled wolf-hide. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

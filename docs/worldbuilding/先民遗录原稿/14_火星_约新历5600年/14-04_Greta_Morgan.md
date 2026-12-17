@@ -1,0 +1,3 @@
+**Header: New Calendar 5535.02.20 | Sector: Main Ingot Hoist, Soul Forge, Mars | Ambient: Sweltering dry air, groaning wooden pulleys**
+
+Leaned my full weight onto the oak lever-bar while two haulers strained at the hemp block-and-tackle to drag a half-ton alloy bloom toward the furnace mouth. With the last hydraulic lifter arm seized up for lack of seals, we move every load on muscle, sweat, and humming work-songs, while deep subterranean heat radiated through the iron catwalk plates. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

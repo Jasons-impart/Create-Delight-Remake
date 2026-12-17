@@ -1,0 +1,3 @@
+**Header: New Calendar 5948.02.14 | Location: Scribe Alcove, Forlorn Hollow Rift | Ambient: Tallow candle flicker, pungent herbal smoke**
+
+Copied each step of the purification chant alongside the exact drop-count of ancestral tonic by flickering candlelight, frowning as the mixture in the glass dish turned thick and violet instead of clear amber. Blending local cavern magic with the old vials has begun twisting the expected bodily reactions in ways none of the ancestral manuals ever described, while pale cave-moths fluttered silently around the distant resin torches. Blown out the tallow candle, I left the wet ink sheet on the rack to dry before heading to my bunk.

@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,039,121.01.19 | Sector: Forward Infirmary Tent, Landfall Camp | Weather: Damp valley breeze, drifting pollen**
+
+Sorted the remaining trauma kits into red, yellow, and white crates after sixteen straight hours of setting fractures and flushing burns from the crash. My wrists are covered in angry red welts from the local tree spores—twenty years in sterile ship bays never taught my skin how to handle raw outdoor air. Between bandaging patients and folding a small paper crane to calm a shaking boy, I noted three strange swellings that burned hot beneath unbroken skin, before the night-watch bell rang across the makeshift camp perimeter.

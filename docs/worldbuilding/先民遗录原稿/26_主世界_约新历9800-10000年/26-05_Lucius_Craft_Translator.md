@@ -1,0 +1,3 @@
+**Header: New Calendar 9639.05.27 | Location: Valley Forge Shed, West Creek | Weather: Mild spring sun, light creek breeze**
+
+Laid an old modular smithing notebook beside a charred scrap of iron and worked slowly through three pages of cramped diagrams until the terms matched the tools hanging right on our own rack. Where the old hand wrote of temper-lock pins, collar-seats, and bevel-sleeves, I penciled plain notes on oak wedge-fits, cold-chisels, and quenched tangs so our younger smiths would not trip over unfamiliar words. Tomorrow morning I will try fitting a spare iron socket onto a seasoned hoe-handle to see how the balance holds in stiff clay.

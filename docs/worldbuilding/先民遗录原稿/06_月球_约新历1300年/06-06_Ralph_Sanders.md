@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,040,505.03.30 | Sector: Maintenance Bay 01, Lunar Depot | Ambient: Machine-oil smell, clinking hand tools**
+
+Filed down a salvaged brass collar to stand in for a cracked certus-quartz relay sleeve that went out of production centuries ago, keeping a tiny oil-can handy as I tested the fit. Our repair crew keeps the automated storage bays running on sheer stubbornness and cannibalized spares from decommissioned galleries. The patched relay held under load during the afternoon shift, though I marked it in red for daily inspection, before logging the final telemetry reading on the depot terminal. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

@@ -1,0 +1,3 @@
+**Header: New Calendar 6470.12.14 | Sector: Ice-Shelter Hearth, South Glacier, Europa | Ambient: Crackling peat stove, deep rhythmic thud below**
+
+Set my tin cup down on the wooden table and pressed my ear against the packed ice floor while the stove fire popped quietly beside me. Every night after midnight, a slow, heavy metallic pacing echoes up through the deep glacier—like someone in full plate armor walking an endless watch far beneath our boots, while deep, measured footsteps echoed faintly beneath the frozen floor. The quiet routine of recording each detail kept my hands steady until the next relief arrived. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

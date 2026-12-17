@@ -1,0 +1,3 @@
+**Header: New Calendar 6865.02.19 | Sector: Control Gallery 03, Far-Side Foundry | Ambient: Acrid insulation smoke, clanging bulkhead latches, red warning strobes**
+
+My hands are still shaking too hard to hold the stylus steady after hitting the manual breakers on the Harbinger rig. The wither-based frame was supposed to stay locked to the tethered test-cradle during low-output trials, yet its control relays stopped answering and the hull slammed twice against the inner bulkhead with enough force to crack the observation glass. We dumped the auxiliary coolant lines to force a shutdown, and half the crew is already arguing in the corridor over whether this thing can ever be kept on a leash.

@@ -1,0 +1,3 @@
+**Header: New Calendar 5644.09.18 | Sector: Emergency Valve Gallery, Soul Forge, Mars | Ambient: Trembling catwalk, roaring furnace vents**
+
+Scratched the exact four-valve shutdown sequence onto the inside of my leather bracer while slamming the main damper wheels shut to starve the soul-furnaces of air. The bridge behind us was already buckling under heavy blows from below, so I left the steps pinned to the airlock door for anyone who ever comes back, while blue-white furnace glare flickered across the basalt smelter walls. Everything observed on this watch was set down plainly while the ink was still fresh on the page. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

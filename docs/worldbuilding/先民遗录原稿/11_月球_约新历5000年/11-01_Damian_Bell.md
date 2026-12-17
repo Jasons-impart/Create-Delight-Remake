@@ -1,0 +1,3 @@
+**Header: New Calendar 5000.06.18 | Sector: Central Telemetry Desk, Near-Side Moon | Ambient: Sharp electrical crackle, trembling floorplates**
+
+Kept my eyes locked on the main routing console as the grid load suddenly spiked off every scale and the floorplates began to shudder beneath my chair. Logged the final coherent telemetry packet at 18:42 before a violent shockwave threw my stylus across the slate, leaving the last three lines of my entry scrawled in jagged, broken strokes while the remaining crew huddled close around the emergency battery lamp. Slipped the broken stylus into my pen-case and braced both boots against the rail as another long roll shook the console.

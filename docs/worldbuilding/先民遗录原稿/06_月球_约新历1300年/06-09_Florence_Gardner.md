@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,040,601.02.13 | Sector: Power Grid Monitor Room, Moon | Ambient: Cool air, sharp warning chime**
+
+Watched the voltage trace on the eastern storage sub-grid dip twice below baseline during peak ore-sorting hours and immediately logged the timestamp in the anomaly register. Most operators brush off brief flickers as routine switching noise, yet the intervals between these drops have tightened steadily over the past three lunar days. Flagged the eastern bus for load testing before a brownout corrupts active storage cells, while the quartz storage conduits hummed steadily behind the bulkhead. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

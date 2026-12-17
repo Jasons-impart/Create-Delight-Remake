@@ -1,0 +1,3 @@
+**Header: New Calendar 6135.11.08 | Sector: Near-Side Settlers' Hearth, Moon | Ambient: Warm lamp glow, quiet murmur of stories**
+
+Wrote down the hunters' name for the clanking, stone-shelled creatures that patrol the magnetized caves below the ridge—Stone-Spirits, we call them, because they drift along invisible iron lines and chatter in sparks. Plain folk care little for old engineering terms when a good name tells you straight off to keep your iron tools holstered, before folding the migration notes into my worn leather pouch. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift. I double-checked every tally mark against my slate before closing the cover for the shift.

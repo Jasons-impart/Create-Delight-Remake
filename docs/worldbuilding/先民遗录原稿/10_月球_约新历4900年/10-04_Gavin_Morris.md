@@ -1,0 +1,3 @@
+**Header: New Calendar 4864.11.02 | Sector: Magnetic Survey Post, Near-Side Crust | Ambient: Low electrical hum, red-and-blue trace paper**
+
+Rubbed my bloodshot eyes after three straight shifts watching the fluxgate needles swing thirty degrees off baseline without any solar storm overhead. Marked the sharpest deviations in red ink on the strip-chart; the magnetic field beneath the near-side crust is twisting in tight, unnatural knots that defy every geological model in our library, before hanging the inspection lantern back on its iron wall hook. Everything observed on this watch was set down plainly while the ink was still fresh on the page.

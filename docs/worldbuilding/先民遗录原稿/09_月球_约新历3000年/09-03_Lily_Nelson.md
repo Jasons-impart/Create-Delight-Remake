@@ -1,0 +1,3 @@
+**Header: New Calendar 2828.08.04 | Sector: Vault 04 Lab Corridor & Observation Walk | Ambient: Bright sugar-lamp glow, cool filtered breeze**
+
+Chased three tiny pastel-horned prototypes down the tiled observation walk after supper, trying out six silly new names until one with a mint-green mane finally trotted back when I called her Peppermint. Our lab cooks keep shaping new test critters out of extra spun-sugar dough while food stocks run high, and they love prancing around the basin rim whenever someone hums. When she nudged my palm for a sugar cube, her nose felt oddly warm and buzzy like a static lamp, while warm spiced air drifted down the corridor.

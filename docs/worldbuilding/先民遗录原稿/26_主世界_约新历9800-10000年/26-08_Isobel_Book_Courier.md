@@ -1,0 +1,3 @@
+**Header: New Calendar 9715.09.11 | Location: High-Pass Trail & Tower Gatehouse | Weather: Crisp early-autumn sun, cool breeze**
+
+Strapped two oilskin-wrapped volumes of herb lore and old star-notes tightly inside my pack before starting the climb back toward the highland tower gatehouse to return them on time. The tower keepers always check the page corners for damp or crease marks, so I walked carefully over the wet cobbles and kept a dry cloth wrapped around the leather bindings. Handing the books back intact before sundown earned me a friendly nod at the wicket and permission to borrow a slim volume on timber seasoning next month.

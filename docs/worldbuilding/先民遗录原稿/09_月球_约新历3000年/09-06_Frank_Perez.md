@@ -1,0 +1,3 @@
+**Header: New Calendar 2889.09.10 | Sector: Vault 04 Lighting & Lab Bench | Ambient: Warm solder smell, hum of copper coils**
+
+Snipped out a frayed filament wire with my needle-nose pliers and spliced a fresh copper lead by hand rather than waiting days for a factory lamp-strip from storage. Seeing the whole string of colored lab-hall lamps blink back to life in a warm golden arc makes every burned fingertip worthwhile. Still, one junction block near the arch stayed oddly hot to the touch even after I dialed down the current, while the AE2 pantry feeders clicked softly through their evening cycle.

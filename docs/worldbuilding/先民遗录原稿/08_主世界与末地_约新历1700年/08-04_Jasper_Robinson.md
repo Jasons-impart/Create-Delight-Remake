@@ -1,0 +1,3 @@
+**Header: Source Calendar 13,733,040,785.01.30 | Location: Stronghold Recovery Bench, Overworld | Ambient: Cold stone air, warm wool blanket**
+
+Sat wrapped in a thick wool blanket beside the stronghold brazier, staring at my hands while the medics checked my pulse after our first crossing into the pale void islands. I had tied a guide-rope to the arrival plinth and spent what felt like twenty minutes sketching violet spires under a starless black sky, yet the gatehouse clock showed nearly two full days had passed before I stepped back out, before banking the glow-crystal lamp and securing the chamber gate. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

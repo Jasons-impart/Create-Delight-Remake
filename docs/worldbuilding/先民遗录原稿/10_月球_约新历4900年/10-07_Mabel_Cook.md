@@ -1,0 +1,3 @@
+**Header: New Calendar 4945.01.12 | Sector: Inter-Station Relay Desk, Moon | Ambient: Quiet clicking teleprinter, faint ozone smell**
+
+Filed the lone acknowledgement slip from the Venus borehole outpost and the brief, static-choked status ping from Europa into the monthly binder. Three months ago this tray overflowed with weekly dispatches from across the system; tonight the few lines that came through looked cramped and hurried, as if every distant station is fighting its own quiet battle, while the deep-crust monitors ticked steadily on the dark console. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

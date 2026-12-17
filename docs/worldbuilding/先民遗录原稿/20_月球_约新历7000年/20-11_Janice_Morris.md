@@ -1,0 +1,3 @@
+**Header: New Calendar 7018.08.25 | Sector: Tranquillity Record Room | Ambient: Dry parchment scent, cool stone floor, single desk lamp**
+
+Spread three stacks of water-stained workshop slips, regional factory logs, and abandoned far-side geological station notes across the long table while sorting seventh-millennium lunar files. Several distant outposts used nearly identical stamp marks and spare-part codes, so without clear site tags on the corners it is hard to tell which forge, prototype trial, or short-lived cockatrice pen a loose sheet belongs to. I grouped the matching rack drawings together for now, though I have a nagging suspicion I folded two separate small shops into the same file by mistake.

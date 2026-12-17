@@ -1,0 +1,3 @@
+**Header: New Calendar 2834.11.29 | Sector: Vault 04 Surplus Stores & Lab Supply Locker | Ambient: Crisp candied air, rustling inventory sheets**
+
+Marched from the lamp-riggers' scaffold to the supply storehouse with my clipboard in hand, pushing every crew to finish rigging the starlight lamps before tomorrow's lab open-house. Our food vaults are overflowing with surplus grain and syrup, yet two crates of colored dye from the lower locker turned blotchy and damp overnight without a single leaky pipe overhead. Grumbled at the storekeeper and ordered fresh dry bolts brought up at once, then wiped down the copper pans and locked the locker door.
