@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,140.04.02 | Sector: Acid-Mist Borehole Camp, Venus | Ambient: Pungent sulfur tang, hissing seals, humid heat**
+**Header: Origin Calendar 13,733,040,140.04.02 | Sector: Acid-Mist Borehole Camp, Venus | Ambient: Pungent sulfur tang, hissing seals, humid heat**
 
 Wrapped three extra layers of fluoropolymer tape around the sensor coupling and wiped yellow acid droplets off the optical housing with a rag before the lens pitted through. Everything on this wretched world eats gaskets, rots wiring, and turns precision instruments into scrap faster than we can unpack crates. When the deep-core probe came up with its crystal head dissolved to slag, I slammed my wrench onto the bench and wrote off the entire rig, as harsh horizon light crept slowly across the barren rock outside.

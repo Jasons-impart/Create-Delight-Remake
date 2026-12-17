@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,950.09.12 / New Calendar 1829 | Location: Long-Range Voice Relay Room | Ambient: Crackling speaker static, warm vacuum-tube smell**
+**Header: Origin Calendar 13,733,040,950.09.12 / New Calendar 1829 | Location: Long-Range Voice Relay Room | Ambient: Crackling speaker static, warm vacuum-tube smell**
 
 Strained my ears through a thick wash of atmospheric static to catch three broken sentences from the lunar relay station after the last cargo shuttles were grounded for good. Voice calls are our sole thread between settlements now, yet odd echoing harmonics keep bleeding across the carrier wave whenever solar activity rises. I noted the signal clarity in my notebook and logged the strange metallic hum that lingered after they signed off, as evening chill crept across the floorboards of the quiet office.

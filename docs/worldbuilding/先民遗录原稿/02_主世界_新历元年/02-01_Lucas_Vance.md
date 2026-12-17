@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,039,121.01.14 | Sector: Main Engine Conduit Bay, Shipwreck | Ambient: Scorched insulation smell, flickering emergency strips**
+**Header: Origin Calendar 13,733,039,121.01.14 | Sector: Main Engine Conduit Bay, Shipwreck | Ambient: Scorched insulation smell, flickering emergency strips**
 
 Crawled twelve meters down the buckled starboard drive conduit with a thermal probe and half a torque wrench, tasting soot and spilled coolant in the back of my throat. The primary core housing is split clean through its containment ring, and without rare catalytic plates that only exist back on our homeworld, no amount of patching will ever lift this hull off the mud. I drank a mug of scalding synthetic tea beside the hatch and told the deck crew flatly to stop wasting rations on launch drills.

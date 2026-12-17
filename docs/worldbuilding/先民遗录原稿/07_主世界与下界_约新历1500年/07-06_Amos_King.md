@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,041,420.09.08 | Location: Ruined Arch Shrine, Hill Settlement | Weather: Crisp autumn morning, drifting incense smoke**
+**Header: Origin Calendar 13,733,041,420.09.08 | Location: Ruined Arch Shrine, Hill Settlement | Weather: Crisp autumn morning, drifting incense smoke**
 
 Arranged three bowls of roasted chestnuts and a bundle of dried mountain sage before the towering black stone arch that our ancestors raised in the ancient days. Nobody in the village remembers how the old builders lit the purple curtain inside the frame, so we tend the flagstones cleanly and offer first-harvest thanks before the stone. At dusk, a low, resonant hum vibrated through the altar slabs beneath my knees, before setting the iron latch across the heavy oak gatehouse door. Everything observed on this watch was set down plainly while the ink was still fresh on the page.

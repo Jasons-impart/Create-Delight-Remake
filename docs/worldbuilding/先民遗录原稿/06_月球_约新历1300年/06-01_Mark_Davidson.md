@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,320.04.11 | Sector: Mare Tranquillitatis Automated Depot, Moon | Ambient: Cool filtered air, soft quartz hum**
+**Header: Origin Calendar 13,733,040,320.04.11 | Sector: Mare Tranquillitatis Automated Depot, Moon | Ambient: Cool filtered air, soft quartz hum**
 
 Watched the emerald routing lamps ripple down the conveyor bank as our AE2 storage network sorted and binned an entire barge-load of crushed ilmenite without a single manual lift. Seeing tons of ore vanish cleanly into indexed crystal cells still gives a depot operator a quiet thrill. Just as the final hopper closed, though, a yellow indicator flickered twice on the secondary bus before steadying on its own, before logging the final telemetry reading on the depot terminal. Everything observed on this watch was set down plainly while the ink was still fresh on the page.

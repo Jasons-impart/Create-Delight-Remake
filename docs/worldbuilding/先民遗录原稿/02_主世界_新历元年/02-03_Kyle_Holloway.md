@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,039,121.02.04 | Sector: South Gravel Strip, Landfall Perimeter | Weather: Clear morning sky, light crosswind**
+**Header: Origin Calendar 13,733,039,121.02.04 | Sector: South Gravel Strip, Landfall Perimeter | Weather: Clear morning sky, light crosswind**
 
 Tapped the cockpit bulkhead three times for luck before spooling up the auxiliary thrusters on Shuttle Four for a low-altitude sweep over the eastern ridge. Our short-range craft are rough-handled and thirsty for refined fuel, yet three of them still answer the stick cleanly enough to map water sources and flat ground. Tucked two banded river stones into my flight pouch and logged a strange compass flutter near the northern gorge where our missing water-party vanished, as wind rattled loose sheet-metal along the upper ridge of the wreck.

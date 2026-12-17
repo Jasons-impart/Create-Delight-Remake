@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,039,890.05.09 | Sector: Red Canyon Drift Mine, Mars | Ambient: Dry iron dust, thin cold air, whining rock-drill**
+**Header: Origin Calendar 13,733,039,890.05.09 | Sector: Red Canyon Drift Mine, Mars | Ambient: Dry iron dust, thin cold air, whining rock-drill**
 
 Chiseled a shallow niche into the red sandstone wall for our portable lamp and swung my pick against a promising vein of dense iron ore. The dust storms outside peel paint off the lander hull, so finding a deep, dry cavern shelter felt like striking gold after two weeks in cramped suits. Just before shift end, a hollow, whistling moan drifted up from a narrow fissure at the back of the drift where no wind should reach, before sealing the helmet visor and checking the suit pressure gauge again. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.

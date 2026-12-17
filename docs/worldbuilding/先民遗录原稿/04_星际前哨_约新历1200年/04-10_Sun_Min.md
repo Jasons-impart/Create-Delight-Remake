@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,795.06.25 | Sector: Deep Gorge Vein Site, Outer Survey | Ambient: Damp mineral air, portable lantern light**
+**Header: Origin Calendar 13,733,040,795.06.25 | Sector: Deep Gorge Vein Site, Outer Survey | Ambient: Damp mineral air, portable lantern light**
 
 Ordered the demolition crew to pull all blasting charges back from the gallery face the moment my headlamp caught pale, translucent tendrils pulsing along the damp limestone seam. Our outpost desperately needs high-grade copper and quartz, yet blasting apart an unknown living colony without even a basic sample would be plain butchery. I sketched the pulsing clusters in my field book and sealed the gallery until our biologists arrive, as harsh horizon light crept slowly across the barren rock outside.

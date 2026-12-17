@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,039,610.03.14 | Sector: Mare Tranquillitatis Landing Flat, Moon | Ambient: Airless gray dust, sharp sunlight, helmet radio static**
+**Header: Origin Calendar 13,733,039,610.03.14 | Sector: Mare Tranquillitatis Landing Flat, Moon | Ambient: Airless gray dust, sharp sunlight, helmet radio static**
 
 Planted the first reflective survey stake into the fine gray regolith six paces from our lander struts and watched the dust settle slowly in the weak pull. Our patched short-range shuttle rattled like a tin kettle on descent, yet setting boot on another world made the whole cramped flight worth it. When I set up the secondary beacon tripod, though, the bearing needle kept twitching three degrees off true without any metal nearby, before stowing the survey slate inside the bulkhead locker for the next shift.

@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,039,647.10.27 | Location: Granary & Ration Office | Ambient: Dry grain dust, cool stone floor**
+**Header: Origin Calendar 13,733,039,647.10.27 | Location: Granary & Ration Office | Ambient: Dry grain dust, cool stone floor**
 
 Clicked my wooden abacus beads twice against the parchment ledger and rubbed a pinch of newly threshed valley grain between my thumb and fingers. Every decade our pantry list grows shorter: synthetic yeasts and imported orchard stocks have long vanished, leaving us dependent on three hardy local crops and river fish. Counting the remaining salt-casks tonight, I worked out how tightly we must ration winter seed if frost comes early, while the river murmured steadily beyond the outer garden plots. The quiet routine of recording each detail kept my hands steady until the next relief arrived.

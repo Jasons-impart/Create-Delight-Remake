@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,910.04.26 | Location: Lower Stronghold Drainage Cut, Overworld | Ambient: Dripping groundwater, cold mud smell**
+**Header: Origin Calendar 13,733,040,910.04.26 | Location: Lower Stronghold Drainage Cut, Overworld | Ambient: Dripping groundwater, cold mud smell**
 
 Sloshed through ankle-deep icy seepage in my heavy rubber boots, cursing under my breath as another trickle of groundwater broke through the clay seal along the lower stronghold gallery. Half my shift goes to bailing sumps and chinking damp cracks while the survey officers fuss over their fancy star-gates upstairs. When I drove my iron bar into the wet seam tonight, the stone behind it rang hollow like an empty drum, while pale violet light shimmered faintly across the ancient stonework. I double-checked every tally mark against my slate before closing the cover for the shift.

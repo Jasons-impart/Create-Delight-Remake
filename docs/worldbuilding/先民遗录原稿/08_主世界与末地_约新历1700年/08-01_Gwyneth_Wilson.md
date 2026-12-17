@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,680.03.11 | Location: Deep Stronghold Survey Drift, Overworld | Ambient: Cold damp limestone, pale glow-crystal lamp**
+**Header: Origin Calendar 13,733,040,680.03.11 | Location: Deep Stronghold Survey Drift, Overworld | Ambient: Cold damp limestone, pale glow-crystal lamp**
 
 Held my glow-crystal lantern close to the wet limestone seam where our plumb-bobs hung three degrees off vertical and the air tasted faintly of ozone and old dust. After months of boring through deep karst caverns, our survey team finally located the first unstable spatial node pulsing quietly inside an ancient stone chamber. Watching the air ripple like dark water inside the stone ring sent a chill straight down my spine, as the survey team checked their guide-ropes along the vaulted hall. Nothing in the surrounding corridor or yard gave any hint of how soon conditions would shift.

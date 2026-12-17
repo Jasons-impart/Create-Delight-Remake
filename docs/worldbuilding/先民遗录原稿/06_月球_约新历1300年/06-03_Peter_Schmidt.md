@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,395.01.27 | Sector: Sub-Surface Bus Gallery, Moon | Ambient: Warm ozone tang, low resonant hum**
+**Header: Origin Calendar 13,733,040,395.01.27 | Sector: Sub-Surface Bus Gallery, Moon | Ambient: Warm ozone tang, low resonant hum**
 
 Brushed fine black carbon dust off the certus-quartz bus couplings with a dry bristle brush and checked the thermal strips along the main storage trunk. Younger operators treat the AE2 network like magic that runs forever on its own, forgetting that crystal interfaces foul and drift without steady human upkeep. Noticed one secondary junction running four degrees warmer than normal and scheduled a full teardown for tomorrow's shift, before signing the shift handover slate and checking the corridor seals.

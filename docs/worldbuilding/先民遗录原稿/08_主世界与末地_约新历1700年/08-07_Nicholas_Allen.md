@@ -1,3 +1,3 @@
-**Header: Source Calendar 13,733,040,880.12.12 | Location: Citadel Courtyard Camp, The End | Ambient: Cold dry air, clinking mason's pick**
+**Header: Origin Calendar 13,733,040,880.12.12 | Location: Citadel Courtyard Camp, The End | Ambient: Cold dry air, clinking mason's pick**
 
 Ran my thumb along the mortarless joints of the ruined citadel wall and examined the weathered carving on one of the silent stone guardians with my magnifying glass. Those builders dressed stone with tools and geometric proportions completely foreign to our ship's engineering archives—these towers and their sentinels were already ancient long before our ancestors ever touched down in this system, before locking the field slate inside the iron-bound watch chest. A quick glance at the spare tools and rations confirmed we had just enough to see the watch through.
