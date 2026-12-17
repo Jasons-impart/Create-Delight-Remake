@@ -30,7 +30,7 @@
 <!-- HOTAI_STATUS:BEGIN -->
 > 本区块由 `scripts/update-hotai-docs.ps1` 生成。修改 `hotai/**/*.badiff` 后运行该脚本；人工解释写在区块外。
 
-当前扫描到 57 个 `.badiff`；静态 JAR 命中 53 个，静态未命中但已由当前启动日志确认动态创建 0 个，尚未由当前启动日志确认 4 个。
+当前扫描到 59 个 `.badiff`；静态 JAR 命中 55 个，静态未命中但已由当前启动日志确认动态创建 3 个，尚未由当前启动日志确认 1 个。
 
 | 模组/领域 | 补丁文件 | 目标 class | 静态 JAR / 运行时状态 |
 |---|---|---|---|
@@ -48,10 +48,11 @@
 | Unknown | `hotai/com/loliball/appliedcreate/p2p/StressP2PTunnelPart.badiff` | `com/loliball/appliedcreate/p2p/StressP2PTunnelPart` | 静态命中 `appliedcreate-1.20.1-1.1.6.jar` |
 | Unknown | `hotai/com/lowdragmc/mbd2/api/recipe/RecipeLogic.badiff` | `com/lowdragmc/mbd2/api/recipe/RecipeLogic` | 静态命中 `multiblocked2-1.20.1-1.0.38.a.jar` |
 | TACZ-addon | `hotai/com/mafuyu404/taczaddon/compat/ShoulderSurfingCompatInner.badiff` | `com/mafuyu404/taczaddon/compat/ShoulderSurfingCompatInner` | 静态命中 `taczaddon.jar` |
+| Refurbished Furniture | `hotai/com/mrcrayfish/furniture/refurbished/blockentity/ProcessingContainerBlockEntity.badiff` | `com/mrcrayfish/furniture/refurbished/blockentity/ProcessingContainerBlockEntity` | 静态命中 `refurbished_furniture-forge-1.20.1-1.0.20.jar` |
 | Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/ConnectorType.badiff` | `com/mrh0/createaddition/blocks/connector/ConnectorType` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
-| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
-| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
+| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock` | 运行时已确认动态创建（静态 JAR 无此 class） |
 | Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity$1.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity$1` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
+| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity` | 运行时已确认动态创建（静态 JAR 无此 class） |
 | Create Addition | `hotai/com/mrh0/createaddition/energy/IWireNode.badiff` | `com/mrh0/createaddition/energy/IWireNode` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
 | Create Addition | `hotai/com/mrh0/createaddition/energy/network/EnergyNetwork.badiff` | `com/mrh0/createaddition/energy/network/EnergyNetwork` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
 | Create Addition | `hotai/com/mrh0/createaddition/energy/WireConnectResult.badiff` | `com/mrh0/createaddition/energy/WireConnectResult` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
@@ -64,6 +65,7 @@
 | Vintage Improvements | `hotai/com/negodya1/vintageimprovements/infrastructure/ponder/VintagePonderScene.badiff` | `com/negodya1/vintageimprovements/infrastructure/ponder/VintagePonderScene` | 静态命中 `vintageimprovements-1.20.1-0.3.7.8.jar` |
 | Vintage Improvements | `hotai/com/negodya1/vintageimprovements/infrastructure/ponder/VintagePonderTag.badiff` | `com/negodya1/vintageimprovements/infrastructure/ponder/VintagePonderTag` | 静态命中 `vintageimprovements-1.20.1-0.3.7.8.jar` |
 | Unknown | `hotai/com/pyzpre/createbitterballen/block/mechanicalfryer/MechanicalFryerEntity.badiff` | `com/pyzpre/createbitterballen/block/mechanicalfryer/MechanicalFryerEntity` | 静态命中 `createbicbit-forge-1.20.1-1.0.2B.jar` |
+| Bakeries | `hotai/com/renyigesai/bakeries/recipe/DoughCraftingRecipe.badiff` | `com/renyigesai/bakeries/recipe/DoughCraftingRecipe` | 静态命中 `bakeries-1.20.1-forge-1.2.5.jar` |
 | Create | `hotai/com/simibubi/create/compat/jei/category/ItemDrainCategory.badiff` | `com/simibubi/create/compat/jei/category/ItemDrainCategory` | 静态命中 `create-1.20.1-6.0.8.jar` |
 | Create | `hotai/com/simibubi/create/content/fluids/transfer/FluidDrainingBehaviour.badiff` | `com/simibubi/create/content/fluids/transfer/FluidDrainingBehaviour` | 静态命中 `create-1.20.1-6.0.8.jar` |
 | Create | `hotai/com/simibubi/create/content/fluids/transfer/FluidManipulationBehaviour.badiff` | `com/simibubi/create/content/fluids/transfer/FluidManipulationBehaviour` | 静态命中 `create-1.20.1-6.0.8.jar` |
@@ -71,8 +73,8 @@
 | Create | `hotai/com/simibubi/create/foundation/block/connected/CTSpriteShifter.badiff` | `com/simibubi/create/foundation/block/connected/CTSpriteShifter` | 静态命中 `create-1.20.1-6.0.8.jar` |
 | TACZ | `hotai/com/tacz/guns/init/ModCreativeTabs.badiff` | `com/tacz/guns/init/ModCreativeTabs` | 静态命中 `tacz-1.20.1-1.1.8-hotfix.jar` |
 | Neapolitan | `hotai/com/teamabnormals/neapolitan/core/Neapolitan.badiff` | `com/teamabnormals/neapolitan/core/Neapolitan` | 静态命中 `neapolitan-1.20.1-5.1.0.jar` |
-| Unknown | `hotai/com/teamtea/eclipticseasons/common/core/snow/WeatherStatusKeeper.badiff` | `com/teamtea/eclipticseasons/common/core/snow/WeatherStatusKeeper` | 静态命中 `EclipticSeasons-1.20.1-forge-0.13.8.1-all.jar` |
-| FluidLogistics | `hotai/com/yision/fluidlogistics/content/processing/copperBasin/CopperBasinBlockEntity.badiff` | `com/yision/fluidlogistics/content/processing/copperBasin/CopperBasinBlockEntity` | 静态命中 `fluidlogistics-1.2.7.jar` |
+| Unknown | `hotai/com/teamtea/eclipticseasons/common/core/snow/WeatherStatusKeeper.badiff` | `com/teamtea/eclipticseasons/common/core/snow/WeatherStatusKeeper` | 静态命中 `Ecliptic-Seasons-1.20.1-forge-0.15.5-all.jar` |
+| FluidLogistics | `hotai/com/yision/fluidlogistics/content/processing/copperBasin/CopperBasinBlockEntity.badiff` | `com/yision/fluidlogistics/content/processing/copperBasin/CopperBasinBlockEntity` | 静态命中 `fluidlogistics-1.3.3-mc1.20.1.jar` |
 | Quality Food | `hotai/de/cadentem/quality_food/capability/BlockData.badiff` | `de/cadentem/quality_food/capability/BlockData` | 静态命中 `quality_food-1.20.1-2.4.3-all.jar` |
 | Quality Food | `hotai/de/cadentem/quality_food/capability/LevelData.badiff` | `de/cadentem/quality_food/capability/LevelData` | 静态命中 `quality_food-1.20.1-2.4.3-all.jar` |
 | Quality Food | `hotai/de/cadentem/quality_food/mixin/BlockMixin.badiff` | `de/cadentem/quality_food/mixin/BlockMixin` | 静态命中 `quality_food-1.20.1-2.4.3-all.jar` |
@@ -85,7 +87,7 @@
 | Create Delight Core | `hotai/io/github/jasonsimpart/createdelightcore/mixin/Minecraft/OEITagMirrorMixin.badiff` | `io/github/jasonsimpart/createdelightcore/mixin/Minecraft/OEITagMirrorMixin` | 静态命中 `Create-Delight-Core-1.20.1-dev.jar` |
 | Create Delight Core | `hotai/io/github/jasonsimpart/createdelightcore/mixin/quality_food/QualityFoodMixin.badiff` | `io/github/jasonsimpart/createdelightcore/mixin/quality_food/QualityFoodMixin` | 静态命中 `Create-Delight-Core-1.20.1-dev.jar` |
 | Create Delight Core | `hotai/io/github/jasonsimpart/createdelightcore/mixin/refurbished_furniture/FryingPanBlockEntityMixin.badiff` | `io/github/jasonsimpart/createdelightcore/mixin/refurbished_furniture/FryingPanBlockEntityMixin` | 静态命中 `Create-Delight-Core-1.20.1-dev.jar` |
-| Unknown | `hotai/net/yiran/rebalancing/core/mixins/AttributeHelperMixin.badiff` | `net/yiran/rebalancing/core/mixins/AttributeHelperMixin` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
+| Unknown | `hotai/net/yiran/rebalancing/core/mixins/AttributeHelperMixin.badiff` | `net/yiran/rebalancing/core/mixins/AttributeHelperMixin` | 运行时已确认动态创建（静态 JAR 无此 class） |
 | Create New Age | `hotai/org/antarcticgardens/cna/content/ponders/CNAPonders.badiff` | `org/antarcticgardens/cna/content/ponders/CNAPonders` | 静态命中 `create-new-age-1.2.0+forge-mc1.20.1.jar` |
 | Unknown | `hotai/org/forsteri/ratatouille/content/demolder/MechanicalDemolderBlockEntity.badiff` | `org/forsteri/ratatouille/content/demolder/MechanicalDemolderBlockEntity` | 静态命中 `create_ratatouille-1.20.1-1.3.8.jar` |
 | Unknown | `hotai/org/forsteri/ratatouille/content/frozen_block/FrozenBlockEntity.badiff` | `org/forsteri/ratatouille/content/frozen_block/FrozenBlockEntity` | 静态命中 `create_ratatouille-1.20.1-1.3.8.jar` |
@@ -734,6 +736,28 @@ if (state == null) {
 - 修改 `hotai/**/*.badiff` 后运行 `scripts/update-hotai-docs.ps1` 更新 `HOTAI_STATUS` 区块；`scripts/validate-knowledge-base.ps1` 会用 `-Check` 检查该区块是否过期。
 - 对“当前未还原”条目，优先判断目标模组是否已改名、移除或被替换；如果连续版本都没有启动日志命中，可以考虑清理对应 `.badiff`。
 - 超导连接器相关补丁要和 `kubejs/assets/createaddition/`、`kubejs/server_scripts/Create Addition/` 一起验证；只看 `hotai` class patch 不足以证明玩法完整。
+
+## Bakeries 面胚制作台品质（#2497，050x）
+
+- 目标：`com/renyigesai/bakeries/recipe/DoughCraftingRecipe.badiff`，绑定 `bakeries-1.20.1-forge-1.2.5.jar`，JAR SHA-256 `99ffe366476d3172e055f1976d0e598dc72e7274cf426fed4f256b6e11bf045c`。
+- 冻结 CDC 2.2.16j 没有新的 `DoughCraftingRecipeQualityMixin`，不能假定补丁一个不存在且未注册的 mixin 就会生效。因此直接修补已存在的 Bakeries 配方 class；不改 CDC JAR、子模块、Mixin JSON 或旧品质 Hotai。
+- 从原始 class 经 `ClassReader → ClassNode → ClassWriter(0)` 归一化，生产方法精确匹配 `m_5874_(Container, RegistryAccess): ItemStack` 的唯一 ARETURN，插入静态 helper；不依赖 CDC 的旧 refmap。Container / ItemStack / CompoundTag 调用均使用真实 SRG 名称。
+- 对齐主线 CDC：复制输出，删除旧 `quality_food`（空根标签清空），仅当槽 0 输入有有效正品质时调用 `QualityUtils.applyQuality(output, List.of(input), null)`；NONE 只清标签。集合 API 可掷级，不承诺原星级不变。输入、数量和无关输出 NBT 不变。
+- badiff SHA-256 `65f22ddc08067146a0e648ee57fccee76886b5459d530a1fa369df3db3f0ffcb`；归一化 before `b933766c1db3dbdcc8b2f48d954d94f4d51abf4cdd9e2c5aaf721dffb5642525`；after `bce9829a7c99df8174f508ee38349a67a65bae9f5313d8045884090a346551a2`。
+- 已验证 MemoryDiff 序列化/重放逐字节一致、ASM BasicVerifier 所有方法通过；移除 helper 和唯一调用后与归一化原始 class 逐字节一致。独立 stub 执行实际 after helper 与主线 mixin 的 20 个场景及空结果保护通过；这不等同完整游戏回归。
+- 配套材料白名单覆盖 `#forge:popsicle_mold_filled` / `solid`（全部口味）、生派酥皮、蛋挞壳、生蛋挞。冰棍已有一次性右键处理器在 shrink 前深拷贝品质 CompoundTag，不新增 tick、状态桥或 Java.loadClass。`node scripts/tests/test-quality-2497.cjs` 验证 12 种模具、384 次交互及白名单。
+- 冰棍冷冻/机械脱模仍依赖 #2540 的既有 Hotai；本补丁不重复实现。`logs/latest.log` 已记录 `Patched class: com/renyigesai/bakeries/recipe/DoughCraftingRecipe`，且用户已完成完整重启后的游戏内实测通过。
+
+## Refurbished Furniture 家具冰箱品质（#2497，050x）
+
+- 目标：`com/mrcrayfish/furniture/refurbished/blockentity/ProcessingContainerBlockEntity.badiff`，绑定 `refurbished_furniture-forge-1.20.1-1.0.20.jar`，JAR SHA-256 `480546202aa21fa07e6b1571f3e3263e5690e9804afb7c35984642bcf473bc6e`。
+- 冻结 CDC 2.2.16j 不含主线新增的 `FreezerQualityMixin`，不修改 CDC JAR、子模块或 Mixin JSON，直接补丁基类 `ProcessingContainerBlockEntity` 并在所有辅助方法中严格以 `instanceof FreezerBlockEntity` 隔离，不影响同基类的烤箱、微波炉等其他机器。
+- 从原始 class 经 `ClassReader → ClassNode → ClassWriter(0)` 归一化基线，新增四个 `private static synthetic` 辅助方法并修改两处调用点（使用真实 MC 1.20.1 SRG 方法名，且其余未修改方法保持与基线逐字节一致）：
+  1. `canProcessInput()Z`：将唯一 `canOutput(input, output)` 调用前的 `output` 参数替换为 `createdelight$prepareFreezerCanOutput(this, input, output)`，让堆叠输出检查按继承输入品质后的副本判定。
+  2. `onCompleteProcess()V`：在唯一 `ItemStack.m_41774_(1)`（`shrink(1)`）之前调用 `createdelight$captureFreezerInputQuality(this, input)` 将输入品质存入新增局部变量槽，再在唯一 `pushOutput(output)` 前通过 `createdelight$applyFreezerOutputQuality(this, output, quality)` 继承品质（整组耗尽后仍不丢星）。
+- `createdelight$copyWithInheritedQuality` 逻辑与主线 `FreezerQualityMixin` 一致：复制输出、剥离配方模板可能残留的 `quality_food`（空标签置 `null`）、仅当输入为有效正品质时调用 `QualityUtils.applyQuality(copy, quality)`，保留无关 NBT，且不修改配方模板。
+- 校验哈希：归一化 before `81c6ea811666ae99e905e25cb0070220def3e2d138b30712bf5b3aaa94657f6d`；after `5f6f9cf0ccaed895273fdf23ad2c4207976f6e5201706103ade0d05aff54777e`；`.badiff`（14,471 字节）`b5558e668b4f9e389b34430cbc4e7eb1e3193e27508a3656d033045dbb37540d`。
+- 已验证真实 Hotai 1.0 `BytecodeTransformer` 首次转换、`MemoryDiffs.apply/undo` 往返逐字节一致、`DiffTransformer` 重放逐字节一致、ASM `BasicVerifier` 全方法通过，并在 `java -Xverify:all` 下使用真实补丁后 `ProcessingContainerBlockEntity` class 完成 6 组回归（金星/钻石星、最后一件耗尽、有星后无星不串味、残留模板剥离与空 tag 置 null、模板隔离、非冰箱子类透传）；`logs/latest.log` 已记录 `Patched class: com/mrcrayfish/furniture/refurbished/blockentity/ProcessingContainerBlockEntity`，且用户已完成完整重启后的游戏内实测通过。
 
 ## Ratatouille / 机械炸锅品质（050x）
 
