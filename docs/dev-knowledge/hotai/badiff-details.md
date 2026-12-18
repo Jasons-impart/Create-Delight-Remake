@@ -30,7 +30,7 @@
 <!-- HOTAI_STATUS:BEGIN -->
 > 本区块由 `scripts/update-hotai-docs.ps1` 生成。修改 `hotai/**/*.badiff` 后运行该脚本；人工解释写在区块外。
 
-当前扫描到 61 个 `.badiff`；静态 JAR 命中 57 个，静态未命中但已由当前启动日志确认动态创建 0 个，尚未由当前启动日志确认 4 个。
+当前扫描到 66 个 `.badiff`；静态 JAR 命中 61 个，静态未命中但已由当前启动日志确认动态创建 3 个，尚未由当前启动日志确认 2 个。
 
 | 模组/领域 | 补丁文件 | 目标 class | 静态 JAR / 运行时状态 |
 |---|---|---|---|
@@ -47,13 +47,18 @@
 | Unknown | `hotai/com/inolia_zaicek/more_mod_tetra/Modular/ModularMMTBow.badiff` | `com/inolia_zaicek/more_mod_tetra/Modular/ModularMMTBow` | 静态命中 `more_mod_tetra-2.4.15-all.jar` |
 | Unknown | `hotai/com/inolia_zaicek/more_mod_tetra/Modular/ModularWhiteContainer.badiff` | `com/inolia_zaicek/more_mod_tetra/Modular/ModularWhiteContainer` | 静态命中 `more_mod_tetra-2.4.15-all.jar` |
 | Unknown | `hotai/com/loliball/appliedcreate/p2p/StressP2PTunnelPart.badiff` | `com/loliball/appliedcreate/p2p/StressP2PTunnelPart` | 静态命中 `appliedcreate-1.20.1-1.1.6.jar` |
+| LDLib | `hotai/com/lowdragmc/lowdraglib/gui/modular/CDDistinctDataSlot.badiff` | `com/lowdragmc/lowdraglib/gui/modular/CDDistinctDataSlot` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
+| LDLib | `hotai/com/lowdragmc/lowdraglib/gui/modular/ModularUIContainer.badiff` | `com/lowdragmc/lowdraglib/gui/modular/ModularUIContainer` | 静态命中 `ldlib-forge-1.20.1-1.0.50.jar` |
+| LDLib | `hotai/com/lowdragmc/lowdraglib/gui/widget/SlotWidget.badiff` | `com/lowdragmc/lowdraglib/gui/widget/SlotWidget` | 静态命中 `ldlib-forge-1.20.1-1.0.50.jar` |
+| LDLib | `hotai/com/lowdragmc/lowdraglib/misc/ItemStackTransfer.badiff` | `com/lowdragmc/lowdraglib/misc/ItemStackTransfer` | 静态命中 `ldlib-forge-1.20.1-1.0.50.jar` |
 | LDLib | `hotai/com/lowdragmc/lowdraglib/side/item/forge/ItemTransferHelperImpl.badiff` | `com/lowdragmc/lowdraglib/side/item/forge/ItemTransferHelperImpl` | 静态命中 `ldlib-forge-1.20.1-1.0.50.jar` |
+| LDLib | `hotai/com/lowdragmc/lowdraglib/side/item/ItemTransferHelper.badiff` | `com/lowdragmc/lowdraglib/side/item/ItemTransferHelper` | 静态命中 `ldlib-forge-1.20.1-1.0.50.jar` |
 | Unknown | `hotai/com/lowdragmc/mbd2/api/recipe/RecipeLogic.badiff` | `com/lowdragmc/mbd2/api/recipe/RecipeLogic` | 静态命中 `multiblocked2-1.20.1-1.0.38.a.jar` |
 | TACZ-addon | `hotai/com/mafuyu404/taczaddon/compat/ShoulderSurfingCompatInner.badiff` | `com/mafuyu404/taczaddon/compat/ShoulderSurfingCompatInner` | 静态命中 `taczaddon.jar` |
 | Refurbished Furniture | `hotai/com/mrcrayfish/furniture/refurbished/blockentity/ProcessingContainerBlockEntity.badiff` | `com/mrcrayfish/furniture/refurbished/blockentity/ProcessingContainerBlockEntity` | 静态命中 `refurbished_furniture-forge-1.20.1-1.0.20.jar` |
 | Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/ConnectorType.badiff` | `com/mrh0/createaddition/blocks/connector/ConnectorType` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
-| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
-| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
+| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlock` | 运行时已确认动态创建（静态 JAR 无此 class） |
+| Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity` | 运行时已确认动态创建（静态 JAR 无此 class） |
 | Create Addition | `hotai/com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity$1.badiff` | `com/mrh0/createaddition/blocks/connector/SuperconductingConnectorBlockEntity$1` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
 | Create Addition | `hotai/com/mrh0/createaddition/energy/IWireNode.badiff` | `com/mrh0/createaddition/energy/IWireNode` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
 | Create Addition | `hotai/com/mrh0/createaddition/energy/network/EnergyNetwork.badiff` | `com/mrh0/createaddition/energy/network/EnergyNetwork` | 静态命中 `createaddition-1.20.1-1.3.3.jar` |
@@ -89,7 +94,7 @@
 | Create Delight Core | `hotai/io/github/jasonsimpart/createdelightcore/mixin/Minecraft/OEITagMirrorMixin.badiff` | `io/github/jasonsimpart/createdelightcore/mixin/Minecraft/OEITagMirrorMixin` | 静态命中 `Create-Delight-Core-1.20.1-dev.jar` |
 | Create Delight Core | `hotai/io/github/jasonsimpart/createdelightcore/mixin/quality_food/QualityFoodMixin.badiff` | `io/github/jasonsimpart/createdelightcore/mixin/quality_food/QualityFoodMixin` | 静态命中 `Create-Delight-Core-1.20.1-dev.jar` |
 | Create Delight Core | `hotai/io/github/jasonsimpart/createdelightcore/mixin/refurbished_furniture/FryingPanBlockEntityMixin.badiff` | `io/github/jasonsimpart/createdelightcore/mixin/refurbished_furniture/FryingPanBlockEntityMixin` | 静态命中 `Create-Delight-Core-1.20.1-dev.jar` |
-| Unknown | `hotai/net/yiran/rebalancing/core/mixins/AttributeHelperMixin.badiff` | `net/yiran/rebalancing/core/mixins/AttributeHelperMixin` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
+| Unknown | `hotai/net/yiran/rebalancing/core/mixins/AttributeHelperMixin.badiff` | `net/yiran/rebalancing/core/mixins/AttributeHelperMixin` | 运行时已确认动态创建（静态 JAR 无此 class） |
 | Create New Age | `hotai/org/antarcticgardens/cna/content/ponders/CNAPonders.badiff` | `org/antarcticgardens/cna/content/ponders/CNAPonders` | 静态命中 `create-new-age-1.2.0+forge-mc1.20.1.jar` |
 | Unknown | `hotai/org/forsteri/ratatouille/content/demolder/MechanicalDemolderBlockEntity.badiff` | `org/forsteri/ratatouille/content/demolder/MechanicalDemolderBlockEntity` | 静态命中 `create_ratatouille-1.20.1-1.3.8.jar` |
 | Unknown | `hotai/org/forsteri/ratatouille/content/frozen_block/FrozenBlockEntity.badiff` | `org/forsteri/ratatouille/content/frozen_block/FrozenBlockEntity` | 静态命中 `create_ratatouille-1.20.1-1.3.8.jar` |
@@ -746,21 +751,23 @@ if (state == null) {
 
 ## LDLib 补丁
 
-### 物品传输余量退回（9SSZBK）
+### LDLib 传输余量与合金电炉精准输入（9SSZBK）
 
-| 文件 | 状态 | 具体改动 | 影响 |
-|---|---|---|---|
-| `com/lowdragmc/lowdraglib/side/item/forge/ItemTransferHelperImpl.badiff` | 已生成，待游戏内回归 | 只改 `importToTarget` / `exportToTarget`：额度非正时直接返回。真实插入前记录抽取数，插入后保存余量，调用新增辅助方法先退回源槽再尝试其余槽；`maxAmount` 改为减去 `max(0, extractedCount - leftoverCount)`。仍有余量时仅服务端记录位置、物品和数量并调用 `Containers.dropItemStack`。模拟阶段算法不变。 | 合金电炉锻造钢输入总线 AutoIO 经 `handleAutoIO` 拉货时，过滤器使模拟可进 64、实际只能进 8，原先会吞掉余下 56。换原版箱子同样走这条路径，与 AE2 无关。 |
+050x 冻结 CDC 2.2.16j。以下六个补丁对应 Core #178、#209，配合 `kubejs/server_scripts/mbd2/alloy_electric_furnace.js` 使用。目标为 `ldlib-forge-1.20.1-1.0.50.jar`（CurseForge 7809449，SHA-1 `9129ee32e9966d757f3f66eed92d98b07264f22e`），路径相对于 `hotai/com/lowdragmc/lowdraglib/`。
 
-- 目标 JAR：`ldlib-forge-1.20.1-1.0.50.jar`（Packwiz CurseForge `file-id = 7809449`，SHA-1 `9129ee32e9966d757f3f66eed92d98b07264f22e`）。上游 [LDLib-MultiLoader](https://github.com/Low-Drag-MC/LDLib-MultiLoader) 至 `1.0.52.a` 仍未改 `ItemTransferHelperImpl`，不能靠升级 LDLib 修复。
-- 根因：两个方法都按模拟结果真实抽取后，丢掉真实 `insertItem(..., false)` 的返回值。
-- 掉落位置与 Core #178 一致。导入直接用来源坐标。导出时 MBD2 传入目标坐标和朝向机器的面，按 `pos.relative(direction)` 推算相邻来源；方向为空或相邻区块未加载时回退到目标坐标。通用 `IItemTransfer` 不提供来源坐标。
-- 签名差异：`exportToTarget` 源是 `IItemTransfer`，退回用 `insertItem(srcIndex, leftover, false, true)`；`importToTarget` 源是 `IItemHandler`，退回用 `insertItem(srcIndex, leftover, false)`。
-- 基线按 HotaiTransformer 归一化：`ClassReader → ClassNode → ClassWriter(0)`；`.badiff` 由 Hotai 1.0 `MemoryDiffs.diff` + `DefaultSerialization` 生成，反序列化重放逐字节一致。
-- 050x 白盒复核（2026-12-18）：补丁 SHA-256 `6e14d9904770984ab6b787bc3043a20a0596d87e0389dd2e6d4a73a18f61fdbb`。Hotai 1.0 实际转换、反向还原及 13 个方法的 ASM 校验通过。用重放后的类和模拟库存分别执行导入、导出各 14 例，覆盖正常传输、原槽与跨槽退回、部分与全部拒收、客户端、空方向、未加载相邻区块、零与负额度、过滤拒绝、满槽、跨槽额度及插入时改变入参计数。游戏内回归待完成。
-- 白盒：对套补丁后的 class 反汇编，确认其余方法指令语义不变，仅上述两方法与三个合成辅助方法（`returnLeftoverToTransfer` / `returnLeftoverToHandler` / `logAndDropLeftover`）有改动。
-- 不走 CDC mixin（050x 的 CDC 已冻结；本修复也不契入 CDC），不把 KubeJS `setFilter` 当作唯一修复。
-- 适用性：与 LDLib 1.0.50 强绑定；升级 LDLib 后必须重扫该类。上游若在真实插入后把余量退回源容器，可移除本补丁。
+| 文件 | 方法与规则 |
+|---|---|
+| `side/item/forge/ItemTransferHelperImpl.badiff` | `importToTarget`、`exportToTarget` 在真实插入前记录抽取数，仅扣减 `max(0, 抽取数 - 真实余量)`。余量先退原槽，再尝试来源其他槽。仅服务端记录并掉落仍被拒收的部分。另在 `IItemTransfer` 版 `insertItem` 和 `insertToEmpty` 的三处调用按库存计算模拟容量。两项修复共用这一个补丁。 |
+| `misc/ItemStackTransfer.badiff` | `cdSetDistinctItems(true)` 按实例启用，默认关闭。`insertItem` 用 `ItemTransferHelper.canItemStacksStack` 检查其他槽，保留 NBT 语义和原过滤器。`copy` 继承开关和各槽上限，`getSlotLimit` 读取复制值。已有重复堆叠不清空，允许取出。 |
+| `side/item/ItemTransferHelper.badiff` | `insertItem`、`insertItemStacked` 的三处插入调用与 Forge 版共用 `cdInsert`。单次模拟只在实际可接收时标记库存，递归定位 `ItemTransferList` 的底层库存，按对象身份去重。不同库存独立计算。 |
+| `gui/widget/SlotWidget.badiff` | `canPutStack` 保留原有拒绝条件，并按实际槽号检查独占规则，覆盖手放、交换和快捷移动。 |
+| `gui/modular/ModularUIContainer.badiff` | 构造结束后按菜单槽位顺序为每个多槽库存登记一次同步，双端均包含开关关闭的库存，避免索引错位。`mergeItemStack` 仅在模拟分配空槽时对同一独占库存限计一次。 |
+| `gui/modular/CDDistinctDataSlot.badiff` | 动态创建的 `DataSlot` 子类。`m_6501_`、`m_6422_` 读取和设置库存开关，用于客户端 Shift 补料预测。 |
+
+- 导入来源是 `IItemHandler`，回填调用 `insertItem(slot, rest, false)`，掉落用来源位置。导出来源是 `IItemTransfer`，回填调用 `insertItem(slot, rest, false, true)`。MBD2 提供目标位置和朝向机器的面，按 `pos.relative(direction)` 推算来源，方向为空或相邻区块未加载时回退到目标位置。
+- 生成基线为 Hotai 1.0 的 `ClassReader → ClassNode → ClassWriter(0)`，动态类按 ModLauncher 10.0.9 的空节点生成（版本 52、父类 `java/lang/Object`）。升级 LDLib 后重新核对全部目标和调用点。上游即使修复余量退回，也需保留精准模拟与菜单同步，不能直接删除共用补丁。
+- 第一轮仅含防吞保护。双向 28 项模拟库存用例通过，维护者完成合金电炉六组实测。服务端日志确认全部拒收掉落 32 个铁锭、部分退回后掉落 42 个煤炭。
+- 第二轮六份补丁已通过 MemoryDiff 反向还原、Hotai 重放、ASM 与 JVM 校验。重跑第一轮 28 项，另通过 24 项库存与同步用例、12 项菜单用例。白盒测试使用模拟世界、物品和菜单环境，实际执行重放后的传输、容量计算及快捷移动方法。待游戏内确认动态类加载、熔炉输出精准抽取、手动及自动化输入和 Shift 预测。
 
 ## 维护建议
 

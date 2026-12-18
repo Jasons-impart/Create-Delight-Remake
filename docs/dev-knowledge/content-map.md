@@ -4,6 +4,7 @@
 
 | 领域 | 玩家可见变化 | 实现概览 | 主要位置 | 相关文档 | 状态 |
 |---|---|---|---|---|---|
+| 合金电炉输入 | 同类可堆叠的物品只占一个原料槽，另一个槽可放其他原料。旧存档的重复堆叠仍可取出。 | 成型时为锻造钢输入库存启用独占规则，自动抽取和快捷补料按可用容量计算。 | `kubejs/server_scripts/mbd2/alloy_electric_furnace.js`、`hotai/com/lowdragmc/lowdraglib/` | [LDLib 补丁](hotai/badiff-details.md#ldlib-传输余量与合金电炉精准输入9sszbk) | 白盒通过，待游戏内复测。 |
 | 东北乐事作物节气适配 | 青椒、桔梗、荞麦、榛子适宜春秋且湿度一般至湿润；豆角、人参适宜春夏秋且一般至湿润；地瓜适宜春夏且一般至湿润；雪里蕻适宜春秋冬且仅湿润；青萝卜适宜春秋且仅湿润；木耳适宜春秋且湿润至潮湿；榛蘑及菌落湿度为湿润至潮湿，季节沿用现有规则。 | 通过服务端标签事件为 10 种种植物品及对应作物方块配置同一季节／湿度规则，并为榛蘑及菌落的物品、方块追加 `moist_humid` 湿度标签；仅湿润使用 `moist_moist`，保留人参遮阴、积雪等原生生长条件。 | `kubejs/server_scripts/Northeast China Delight/crop_climate.js` | — | 脚本语法、物品／方块资源及节气标签 ID 静态核对通过；游戏内已验证。 |
 | 大葱节气适配 | 大葱适宜春、秋两季，湿度为一般至湿润。 | 为 OEI 合并目标 `festival_delicacies:greenonion_seeds` 显式添加 `eclipticseasons:crops/spring_autumn` 与 `average_moist`；大葱成品物品不显式配置季节和湿度；东北乐事原种子暂不显式追加标签。 | `kubejs/server_scripts/Ecliptic Seasons/serene_season_tags.js`；`kubejs/server_scripts/Ecliptic Seasons/tags.js` | — | 脚本语法与标签定义静态检查通过；游戏内已验证。 |
 | 难度 HUD 显示开关 | 玩家可在 Configured 的 Create Delight Core 常规配置中开关左侧难度名称和进度条，保存后立即生效，实际难度不变。 | CDC COMMON 配置定义默认开启的 `showDifficultyHud`，客户端绘制回调每次调用 `CDConfig.isDifficultyHudVisible()` 读取当前值。 | `CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/CDConfig.java`、`kubejs/client_scripts/render/render_difficulty_gui.js`、`kubejs/client_scripts/00_java_classes.js` | 无 | 配置切换及绘制回调离线校验通过；待主线客户端完整重启后在 Configured 界面回归。 |
