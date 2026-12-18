@@ -18,6 +18,7 @@ global.CDServerJavaClasses = {
     $BlockStateProperties: Java.loadClass("net.minecraft.world.level.block.state.properties.BlockStateProperties"),
     $Boolean: Java.loadClass("java.lang.Boolean"),
     $ButcherBlockBlockEntity: Java.loadClass("com.lance5057.butchercraft.workstations.butcherblock.ButcherBlockBlockEntity"),
+    $CDItemTransfer: Java.loadClass("io.github.jasonsimpart.createdelightcore.compat.ldlib.CDItemTransfer"),
     $CheeseWheelBlock: Java.loadClass("umpaz.brewinandchewin.common.block.CheeseWheelBlock"),
     $ClientboundSetSubtitleTextPacket: Java.loadClass("net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket"),
     $ClientboundSetTitleTextPacket: Java.loadClass("net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket"),
