@@ -750,12 +750,14 @@ if (state == null) {
 
 | 文件 | 状态 | 具体改动 | 影响 |
 |---|---|---|---|
-| `com/lowdragmc/lowdraglib/side/item/forge/ItemTransferHelperImpl.badiff` | 已生成，待游戏内回归 | 只改 `importToTarget` / `exportToTarget`：真实插入后保存余量，调用新增辅助方法先退回源槽再尝试其余槽；`maxAmount` 改为减去 `extractedCount - leftoverCount`。源容器仍拒收则记日志，并在非客户端把物品丢在源 `BlockPos` 中心。模拟阶段算法不变。 | 合金电炉锻造钢输入总线 AutoIO 经 `handleAutoIO` 拉货时，过滤器使模拟可进 64、实际只能进 8，原先会吞掉余下 56。换原版箱子同样走这条路径，与 AE2 无关。 |
+| `com/lowdragmc/lowdraglib/side/item/forge/ItemTransferHelperImpl.badiff` | 已生成，待游戏内回归 | 只改 `importToTarget` / `exportToTarget`：额度非正时直接返回。真实插入前记录抽取数，插入后保存余量，调用新增辅助方法先退回源槽再尝试其余槽；`maxAmount` 改为减去 `max(0, extractedCount - leftoverCount)`。仍有余量时仅服务端记录位置、物品和数量并调用 `Containers.dropItemStack`。模拟阶段算法不变。 | 合金电炉锻造钢输入总线 AutoIO 经 `handleAutoIO` 拉货时，过滤器使模拟可进 64、实际只能进 8，原先会吞掉余下 56。换原版箱子同样走这条路径，与 AE2 无关。 |
 
 - 目标 JAR：`ldlib-forge-1.20.1-1.0.50.jar`（Packwiz CurseForge `file-id = 7809449`，SHA-1 `9129ee32e9966d757f3f66eed92d98b07264f22e`）。上游 [LDLib-MultiLoader](https://github.com/Low-Drag-MC/LDLib-MultiLoader) 至 `1.0.52.a` 仍未改 `ItemTransferHelperImpl`，不能靠升级 LDLib 修复。
 - 根因：两个方法都按模拟结果真实抽取后，丢掉真实 `insertItem(..., false)` 的返回值。
+- 掉落位置与 Core #178 一致。导入直接用来源坐标。导出时 MBD2 传入目标坐标和朝向机器的面，按 `pos.relative(direction)` 推算相邻来源；方向为空或相邻区块未加载时回退到目标坐标。通用 `IItemTransfer` 不提供来源坐标。
 - 签名差异：`exportToTarget` 源是 `IItemTransfer`，退回用 `insertItem(srcIndex, leftover, false, true)`；`importToTarget` 源是 `IItemHandler`，退回用 `insertItem(srcIndex, leftover, false)`。
 - 基线按 HotaiTransformer 归一化：`ClassReader → ClassNode → ClassWriter(0)`；`.badiff` 由 Hotai 1.0 `MemoryDiffs.diff` + `DefaultSerialization` 生成，反序列化重放逐字节一致。
+- 050x 白盒复核（2026-12-18）：补丁 SHA-256 `6e14d9904770984ab6b787bc3043a20a0596d87e0389dd2e6d4a73a18f61fdbb`。Hotai 1.0 实际转换、反向还原及 13 个方法的 ASM 校验通过。用重放后的类和模拟库存分别执行导入、导出各 14 例，覆盖正常传输、原槽与跨槽退回、部分与全部拒收、客户端、空方向、未加载相邻区块、零与负额度、过滤拒绝、满槽、跨槽额度及插入时改变入参计数。游戏内回归待完成。
 - 白盒：对套补丁后的 class 反汇编，确认其余方法指令语义不变，仅上述两方法与三个合成辅助方法（`returnLeftoverToTransfer` / `returnLeftoverToHandler` / `logAndDropLeftover`）有改动。
 - 不走 CDC mixin（050x 的 CDC 已冻结；本修复也不契入 CDC），不把 KubeJS `setFilter` 当作唯一修复。
 - 适用性：与 LDLib 1.0.50 强绑定；升级 LDLib 后必须重扫该类。上游若在真实插入后把余量退回源容器，可移除本补丁。
