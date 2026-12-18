@@ -30,7 +30,7 @@
 <!-- HOTAI_STATUS:BEGIN -->
 > 本区块由 `scripts/update-hotai-docs.ps1` 生成。修改 `hotai/**/*.badiff` 后运行该脚本；人工解释写在区块外。
 
-当前扫描到 66 个 `.badiff`；静态 JAR 命中 61 个，静态未命中但已由当前启动日志确认动态创建 3 个，尚未由当前启动日志确认 2 个。
+当前扫描到 66 个 `.badiff`；静态 JAR 命中 61 个，静态未命中但已由当前启动日志确认动态创建 4 个，尚未由当前启动日志确认 1 个。
 
 | 模组/领域 | 补丁文件 | 目标 class | 静态 JAR / 运行时状态 |
 |---|---|---|---|
@@ -47,7 +47,7 @@
 | Unknown | `hotai/com/inolia_zaicek/more_mod_tetra/Modular/ModularMMTBow.badiff` | `com/inolia_zaicek/more_mod_tetra/Modular/ModularMMTBow` | 静态命中 `more_mod_tetra-2.4.15-all.jar` |
 | Unknown | `hotai/com/inolia_zaicek/more_mod_tetra/Modular/ModularWhiteContainer.badiff` | `com/inolia_zaicek/more_mod_tetra/Modular/ModularWhiteContainer` | 静态命中 `more_mod_tetra-2.4.15-all.jar` |
 | Unknown | `hotai/com/loliball/appliedcreate/p2p/StressP2PTunnelPart.badiff` | `com/loliball/appliedcreate/p2p/StressP2PTunnelPart` | 静态命中 `appliedcreate-1.20.1-1.1.6.jar` |
-| LDLib | `hotai/com/lowdragmc/lowdraglib/gui/modular/CDDistinctDataSlot.badiff` | `com/lowdragmc/lowdraglib/gui/modular/CDDistinctDataSlot` | 静态 JAR 无此 class；当前启动日志未确认（可能按需加载） |
+| LDLib | `hotai/com/lowdragmc/lowdraglib/gui/modular/CDDistinctDataSlot.badiff` | `com/lowdragmc/lowdraglib/gui/modular/CDDistinctDataSlot` | 运行时已确认动态创建（静态 JAR 无此 class） |
 | LDLib | `hotai/com/lowdragmc/lowdraglib/gui/modular/ModularUIContainer.badiff` | `com/lowdragmc/lowdraglib/gui/modular/ModularUIContainer` | 静态命中 `ldlib-forge-1.20.1-1.0.50.jar` |
 | LDLib | `hotai/com/lowdragmc/lowdraglib/gui/widget/SlotWidget.badiff` | `com/lowdragmc/lowdraglib/gui/widget/SlotWidget` | 静态命中 `ldlib-forge-1.20.1-1.0.50.jar` |
 | LDLib | `hotai/com/lowdragmc/lowdraglib/misc/ItemStackTransfer.badiff` | `com/lowdragmc/lowdraglib/misc/ItemStackTransfer` | 静态命中 `ldlib-forge-1.20.1-1.0.50.jar` |
@@ -767,7 +767,7 @@ if (state == null) {
 - 导入来源是 `IItemHandler`，回填调用 `insertItem(slot, rest, false)`，掉落用来源位置。导出来源是 `IItemTransfer`，回填调用 `insertItem(slot, rest, false, true)`。MBD2 提供目标位置和朝向机器的面，按 `pos.relative(direction)` 推算来源，方向为空或相邻区块未加载时回退到目标位置。
 - 生成基线为 Hotai 1.0 的 `ClassReader → ClassNode → ClassWriter(0)`，动态类按 ModLauncher 10.0.9 的空节点生成（版本 52、父类 `java/lang/Object`）。升级 LDLib 后重新核对全部目标和调用点。上游即使修复余量退回，也需保留精准模拟与菜单同步，不能直接删除共用补丁。
 - 第一轮仅含防吞保护。双向 28 项模拟库存用例通过，维护者完成合金电炉六组实测。服务端日志确认全部拒收掉落 32 个铁锭、部分退回后掉落 42 个煤炭。
-- 第二轮六份补丁已通过 MemoryDiff 反向还原、Hotai 重放、ASM 与 JVM 校验。重跑第一轮 28 项，另通过 24 项库存与同步用例、12 项菜单用例。白盒测试使用模拟世界、物品和菜单环境，实际执行重放后的传输、容量计算及快捷移动方法。待游戏内确认动态类加载、熔炉输出精准抽取、手动及自动化输入和 Shift 预测。
+- 第二轮六份补丁已通过 MemoryDiff 反向还原、Hotai 重放、ASM 与 JVM 校验。重跑第一轮 28 项，另通过 24 项库存与同步用例、12 项菜单用例。白盒测试使用模拟世界、物品和菜单环境，实际执行重放后的传输、容量计算及快捷移动方法。维护者完成 050x 单人内置服八组实测，覆盖熔炉输出、煤炭燃料槽、手动输入、Shift 补料、不同原料、自动化、加工和重新进档。本轮日志确认六个类均经 Hotai 加载，包括动态创建的 `CDDistinctDataSlot`。两次进档均加载合金电炉脚本，未见余量掉落警告。
 
 ## 维护建议
 
