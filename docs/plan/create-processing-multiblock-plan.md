@@ -163,7 +163,7 @@ GregTech CEu Modern 的多方块并不是“一种多方块对应一种专用结
 
 大型机械装配线负责完整执行 `create:sequenced_assembly` 配方。它可以将一条序列中的机械手、注液、压片、切割和附属模组步骤转换为固定批量的大型加工流程。
 
-仓库已有 `kubejs/server_scripts/mbd2/assembly_line.js` 代理原型，当前实现思路包含：
+仓库已有 `kubejs/server_scripts/machines/mbd2/events/assembly_line.js` 代理原型，当前实现思路包含：
 
 - 读取序列组装的循环次数、初始原料和最终结果。
 - 汇总序列中的流体与额外物品输入。
@@ -474,11 +474,11 @@ MBD2 已支持代理配方类型和 `MBDRecipeTypeEvents.onTransferProxyRecipe` 
 
 | 内容 | 当前参考位置 |
 |---|---|
-| MBD2 机器事件 | `kubejs/server_scripts/mbd2/` |
-| MBD2 配方 | `kubejs/server_scripts/mbd2_recipes/` |
-| 大型离心配方代理 | `kubejs/server_scripts/mbd2_recipes/proxy_recipe/centrifugation.js` |
-| 完整装配线代理原型 | `kubejs/server_scripts/mbd2/assembly_line.js` |
-| 研钵代理转换示例 | `kubejs/server_scripts/mbd2/mortar.js` |
+| MBD2 机器事件 | `kubejs/server_scripts/machines/mbd2/events/` |
+| MBD2 配方 | `kubejs/server_scripts/machines/mbd2/recipes/` |
+| 大型离心配方代理 | `kubejs/server_scripts/machines/mbd2/recipes/proxy_recipe/centrifugation.js` |
+| 完整装配线代理原型 | `kubejs/server_scripts/machines/mbd2/events/assembly_line.js` |
+| 研钵代理转换示例 | `kubejs/server_scripts/machines/mbd2/events/mortar.js` |
 | 多方块思索场景 | `kubejs/client_scripts/ponder/scene/mbd2/` |
 | 多方块任务章节 | `config/ftbquests/quests/chapters/Super_Multiblock.snbt` |
 | 现有多方块语言键 | `kubejs/assets/createdelight/lang/zh_cn.json` |

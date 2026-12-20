@@ -160,7 +160,7 @@
 
 - 保留 Improved Mobs 玩家难度能力作为 `difficultyValue`，世界等级另行保存，避免两个概念共用同一个数值字段。
 - 先按 `activeTier` 决定内容池，再按 `difficultyValue` 调整怪物属性、生成概率和额外收益。
-- 迁移 `kubejs/server_scripts/Improved Mobs/loot.js` 与 `loot_data.js` 的档位判定。
+- 迁移 `kubejs/server_scripts/mods/Improved Mobs/loot.js` 与 `loot_data.js` 的档位判定。
 - 按世界等级控制 Apotheosis/Fallen 候选内容与品质上限，按难度数值控制上限内的权重和额外收益。
 - 为怪物记录生成世界等级，完成多人奖励下限校验。
 

@@ -9,9 +9,9 @@
 
 ## 第一阶段实施记录
 
-- `kubejs/startup_scripts/registry_item.js` 补注册原模组遗漏的 `blackknightarmor:knight_upgrade_smithing_template`，复用 JAR 内已有模型和贴图。
-- `kubejs/startup_scripts/registry_fluid.js` 注册 `createdelight:end_dragon_blood`，并在 Black Knight Armor 配方脚本中加入终结龙血物品与 250 mB 流体的双向转换。
-- `kubejs/server_scripts/Black Knight Armor/recipes.js` 已禁用六种主题锭、六套护甲、六把基础武器和三张终结龙锭龙钢锻炉旧配方；六种主题锭与终结龙锭统一改用工作盆压块塑形。
+- `kubejs/startup_scripts/registry/items.js` 补注册原模组遗漏的 `blackknightarmor:knight_upgrade_smithing_template`，复用 JAR 内已有模型和贴图。
+- `kubejs/startup_scripts/registry/fluids.js` 注册 `createdelight:end_dragon_blood`，并在 Black Knight Armor 配方脚本中加入终结龙血物品与 250 mB 流体的双向转换。
+- `kubejs/server_scripts/mods/Black Knight Armor/recipes.js` 已禁用六种主题锭、六套护甲、六把基础武器和三张终结龙锭龙钢锻炉旧配方；六种主题锭与终结龙锭统一改用工作盆压块塑形。
 - 六套护甲和六把基础武器已改用骑士升级模板锻造；燃烧剑魂、无尽愤怒、阳光精华已重做，冰冷欲望已补齐来源。
 - `createdelight:dread_heart` 已接入现有难度掉落系统：险象环生及以上难度时，悚怖巫妖、悚怖骑士、悚怖尸妖和悚怖奴仆开始按不同概率掉落；它不再作为怒魂锭的直接消耗材料。
 - 末影龙血流体复用现有雷龙血动画贴图并经过色相偏移、增饱和与压暗处理，保持龙血材质语言同时形成深紫末影配色。
@@ -22,7 +22,7 @@
 
 - 当前整合包只维护 `packwiz-files/mods/blackknightarmor-1.0.3-20260322-1620-reobf.jar`，仓库内没有原始 Java 源码工程；源码结论来自对该 JAR 的反编译检查。
 - JAR 内包含 445 个 class、113 张配方、215 个物品模型、4 个进度和 8 个全局战利品修改器。
-- 第一阶段实施前，整合包只在 `kubejs/server_scripts/Black Knight Armor/recipes.js` 中重做了混合花香冰淇淋，其余装备、材料和食物基本沿用模组原配方。
+- 第一阶段实施前，整合包只在 `kubejs/server_scripts/mods/Black Knight Armor/recipes.js` 中重做了混合花香冰淇淋，其余装备、材料和食物基本沿用模组原配方。
 - 当前 CDR Tetra 基准：三系龙钢 `primary` 为 10，`dreadsteel:dreadsteel_ingot` 为 12；Black Knight Armor 原基准中的终结龙锭为 14，现已通过 CDR 数据覆盖调整为 13。
 - `docs/plan/adventure-progression-overhaul-plan.md` 已将终结龙血、终结龙锭和终极龙心分别规划为末影龙后、中后期高锤级金属和终局材料，本规划沿用该分层。
 - 冒险材料来源额外核对了 `alexscaves-2.0.2.jar`、`L_Enders_Cataclysm-3.16.jar`、`the_bumblezone-7.13.0+1.20.1-forge.jar`、`Jadens-Nether-Expansion-2.3.5.jar` 和 `endergetic-1.20.1-5.0.1.jar` 的战利品表、配方与当前 FTB Quests 投放。

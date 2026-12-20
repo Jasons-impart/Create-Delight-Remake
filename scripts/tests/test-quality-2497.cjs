@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
-const tags = fs.readFileSync(path.join(root, 'kubejs/server_scripts/Quality Food/tags.js'), 'utf8');
+const tags = fs.readFileSync(path.join(root, 'kubejs/server_scripts/mods/Quality Food/tags.js'), 'utf8');
 for (const id of ['#forge:popsicle_mold_filled', '#forge:popsicle_mold_solid', 'createdelight:raw_pie_crust', 'bakeries:egg_tart_shell', 'bakeries:raw_egg_tart']) {
   assert(tags.includes(`'${id}'`), `missing quality whitelist entry: ${id}`);
 }
@@ -21,7 +21,7 @@ class Stack {
   shrink(amount) { this.count -= amount; if (!this.count) this.nbt = null; }
 }
 const handlers = new Map();
-vm.runInNewContext(fs.readFileSync(path.join(root, 'kubejs/server_scripts/Custom/food/popsicle.js'), 'utf8'), {
+vm.runInNewContext(fs.readFileSync(path.join(root, 'kubejs/server_scripts/pack/food/popsicle.js'), 'utf8'), {
   ServerEvents: { tags() {}, recipes() {} },
   ItemEvents: { rightClicked(id, handler) { handlers.set(id, handler); }, foodEaten() {} },
   Item: { of(id, count) { return new Stack(id, count); } },

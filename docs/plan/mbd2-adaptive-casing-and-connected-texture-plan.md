@@ -179,7 +179,7 @@ Java 实现属于独立的 Create Delight Core 源码仓库，后续应在 CDC �
 | `MBDBlockRenderer` CTM 兼容 | `CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/mixin/mbd2/` |
 | Mixin 注册 | `CDC-mod-src/src/main/resources/mixins.createdelightcore.json` |
 | 通用部件 `.sm` 与模型 | `ldlib/assets/mbd2/machine/`、`ldlib/assets/mbd2/models/` |
-| 控制器到有限材质的 MVP 映射 | `kubejs/server_scripts/mbd2/` |
+| 控制器到有限材质的 MVP 映射 | `kubejs/server_scripts/machines/mbd2/events/` |
 | CTM 图集与 metadata | `ldlib/assets/mbd2/textures/block/` |
 
 Mixin 目标依赖具体版本，实施前需要重新核对 CDC `build.gradle` 中的 MBD2/LDLib 依赖和目标方法，并遵守 `CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/mixin/AGENTS.md`。

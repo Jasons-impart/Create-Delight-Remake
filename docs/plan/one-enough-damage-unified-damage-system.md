@@ -386,7 +386,7 @@ OED 在伤害处理中读取的是攻击方的属性持有者：
 
 ### 当前整合包已有受击端先例
 
-`kubejs/startup_scripts/forge_event.js` 已监听：
+`kubejs/startup_scripts/events/living_hurt.js` 已监听：
 
 ```js
 ForgeEvents.onEvent("net.minecraftforge.event.entity.living.LivingHurtEvent", e => {
@@ -537,7 +537,7 @@ kubejs/
     └── oed_damage_groups.json          # 可选：把长属性列表从脚本中拆出
 ```
 
-现有 `kubejs/startup_scripts/forge_event.js` 已集中调度多个 `LivingHurtEvent` handler。统一抗性 handler 应在所有攻击增伤之后执行，并替代或吸收 `DragonBreathResistanceEffect`，避免同一种抗性重复结算。
+现有 `kubejs/startup_scripts/events/living_hurt.js` 已集中调度多个 `LivingHurtEvent` handler。统一抗性 handler 应在所有攻击增伤之后执行，并替代或吸收 `DragonBreathResistanceEffect`，避免同一种抗性重复结算。
 
 建议顺序：
 
