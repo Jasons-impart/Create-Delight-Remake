@@ -860,28 +860,18 @@ Tweakerge 部分功能如果开启可能导致诸如龙尸直接消失无法获�
 
 ## 还有其他问题要反馈？
 
-- 优先使用官网问题反馈页：[问题反馈](https://www.xn--dctt54dhmrbwo.com/feedback.html)（会推送给制作组并留档）。制作组分诊与回复经验见仓库 [`docs/faq/feedback-handling.md`](feedback-handling.md)（对内）。
+- 请通过[官网问题反馈页](https://www.xn--dctt54dhmrbwo.com/feedback.html)提交问题或建议。请写明整合包版本、单人或联机、复现步骤和实际现象，必要时附上截图。
 
-- v0.4.7.x正式版加入的游戏内反馈仅有文字可能描述不清，因此无法保证及时处理，如有严肃反馈依然建议走官网反馈页或下述问题反馈流程填写反馈表。
-
-- 确认整合包版本是否为最新，看标题界面右下角两行小字或游戏标题，红框圈住位置或游戏标题会有 v0.x.x.x 形式的整合包版本。最新整合包版本可通过三个小人下方的公告确认。如果不是最新，请先更新到最新以避免反馈已修复的bug。
+- 在标题界面右下角或游戏窗口标题中查找形如 `v0.x.y.z` 的整合包版本号。
 
 ![截图 075：还有其他问题要反馈？](https://img.jsi-team.com/cdr/docs/faq/misc/075.png)
 
-- 请确认自己是否对整合包内的mod、kubejs脚本、mbd2文件等做了增删，整合包本体已经有大量的适配和兼容bug需要修复，制作组没有足够精力解决玩家自行修改整合包后的报错和反馈。
+- 如果增删过模组或修改过脚本、配置，请说明改动，并尽量用未修改的整合包新建存档复测。
 
-- 如果是服务器游玩中的问题，请先联系服务器服主，确认服主是否正确安装了整合包，或是否对整合包服务端做了修改。（官方服务器可以通过论坛：https://forum.tcs-team.cn/反馈）
+- 如果仅在服务器上出现问题，请联系服主确认服务端版本和改动情况。
 
-- 如果是崩溃或者明显的异常
-
-- 请收集报错信息。一般可进入日志文件夹获取latest.log
+- 遇到崩溃或异常时，请在再次启动游戏前保存 `logs/latest.log`。如果生成了崩溃报告，请一并保存 `crash-reports` 中对应时间的文件。
 
 ![截图 076：还有其他问题要反馈？](https://img.jsi-team.com/cdr/docs/faq/misc/076.png)
 
-- 使用 https://mclo.gs/ 网站保存自己的报错信息，得到一个报错分享链接
-
-- 求助时带上报错分享链接。
-
-- 填写反馈文档（接受对整合包的修改建议）：[问题反馈填写链接](https://xr5r5e86lk.feishu.cn/share/base/form/shrcnIDUxvX4oOvWSQaddJUht9b) ；[已知问题查看](https://xr5r5e86lk.feishu.cn/share/base/view/shrcnO1e5x7PXEFGptoVzZU8CGg)
-
-- （如果有能力）直接前往齿轮盛宴整合包的[github repo提Pull Request](https://github.com/Jasons-impart/Create-Delight-Remake/compare)。
+- 日志较长时，可先检查并遮去个人信息，再上传到 [mclo.gs](https://mclo.gs/)，将分享链接附在反馈中。

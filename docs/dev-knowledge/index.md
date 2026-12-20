@@ -18,7 +18,7 @@
 | 常驻约束与模块入口 | 根目录或模块内的 `AGENTS.md`。 |
 | 可重复、命令密集或脆弱的流程 | `.agents/skills/` 中对应 skill。 |
 | 已归纳的历史根因与绕路 | [lessons-learned.md](../lessons-learned.md)。 |
-| 官网反馈分诊与回复话术 | [feedback-handling.md](../faq/feedback-handling.md)、[feedback-reply-templates.md](../faq/feedback-reply-templates.md)。 |
+| 处理官网问题反馈 | [官网反馈分诊与回复](feedback/README.md)。 |
 | 当前设计、研究和取舍 | `docs/<专题>/README.md`；单页专题可直接位于 `docs/`。 |
 | 与仓库实现直接相关的技术专题 | `docs/dev-knowledge/<专题>/README.md`。 |
 | 尚未实施的分阶段设计 | `docs/plan/`。 |
@@ -36,6 +36,7 @@
 | `docs/mod-research.md` | 调研清单 | 记录候选模组和已有优化模组参考，不属于实现事实。 |
 | `docs/order-system-design.md` | 内容设计说明 | 订单系统当前实现、设计原则和后续建议。 |
 | [hotai/](hotai/README.md) | 技术参考专题 | `hotai` 二进制补丁的运行机制、按领域行为、逐文件明细与自动生成状态。 |
+| [feedback/](feedback/README.md) | 制作组反馈手册 | 官网反馈状态判定、回复模板与已知问题核实。 |
 | [tetrawear/](tetrawear/README.md) | 技术参考专题 | 官方 Tetra 模块化护甲的内容、配置、平衡覆盖、GeoTetraArmor 迁移边界与验证状态。 |
 | `docs/plan/order-acquisition-channels-plan.md` | 内容设计计划 | 订单获取渠道的长期设计。 |
 | `docs/plan/order-acquisition-crystal-modifier-plan.md` | 内容设计计划 | 订单构筑和修饰系统设计。 |
@@ -56,6 +57,4 @@
 | `docs/plan/mmt-curios-stage-progression-plan.md` | 内容设计计划 | MMT 模块化饰品的阶段开放、流派调律、重复制作和数值边界设计。 |
 | `docs/plan/workstation-compat-and-machine-fixes-plan.md` | 内容设计计划 | 妖怪归家工作站配方兼容整理、动力砂轮修复/迁移附魔工业机械砂轮、杠杆锤误毁铁砧修复、Supplementaries 肥皂与 Butchercraft 香皂分别保留的决定，以及 Farmer’s Spell 乐事兼容补全规划。 |
 | `docs/tetra-design-reference-2026-06-22.md` | 设计参考 | Tetra/MMT 数值、材料和模块参考。 |
-| [feedback-handling.md](../faq/feedback-handling.md) | 官网客服经验 | 官网问题反馈的状态选择、分诊顺序与主题处置；随人工打样持续更新。 |
-| [feedback-reply-templates.md](../faq/feedback-reply-templates.md) | 官网客服话术 | 短回复模板，与 feedback-handling 配套。 |
 | `docs/announcement.md` | 发布素材 | 稳定版本公告片段，不作为开发知识入口。 |
