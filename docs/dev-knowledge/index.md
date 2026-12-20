@@ -36,7 +36,7 @@
 | `docs/mod-research.md` | 调研清单 | 记录候选模组和已有优化模组参考，不属于实现事实。 |
 | `docs/order-system-design.md` | 内容设计说明 | 订单系统当前实现、设计原则和后续建议。 |
 | [hotai/](hotai/README.md) | 技术参考专题 | `hotai` 二进制补丁的运行机制、按领域行为、逐文件明细与自动生成状态。 |
-| [feedback/](feedback/README.md) | 制作组反馈手册 | 官网反馈状态判定、回复模板与已知问题核实。 |
+| [feedback/](feedback/README.md) | 制作组反馈手册 | 官网反馈生命周期、AI 辅助分诊规范、回复模板、已知问题与回归测试案例。 |
 | [tetrawear/](tetrawear/README.md) | 技术参考专题 | 官方 Tetra 模块化护甲的内容、配置、平衡覆盖、GeoTetraArmor 迁移边界与验证状态。 |
 | `docs/plan/order-acquisition-channels-plan.md` | 内容设计计划 | 订单获取渠道的长期设计。 |
 | `docs/plan/order-acquisition-crystal-modifier-plan.md` | 内容设计计划 | 订单构筑和修饰系统设计。 |
