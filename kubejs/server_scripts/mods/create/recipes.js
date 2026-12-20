@@ -109,7 +109,7 @@ ServerEvents.recipes(e => {
 
     minecraft.stonecutting("6x create:industrial_iron_block", "createmetallurgy:steel_ingot")
         .id("createdelight:industrial_iron_block_from_steel_ingot")
-    minecraft.stonecutting("6x create:industrial_iron_block", "createmetallurgy:steel_ingot")
+    minecraft.stonecutting("6x create:weathered_iron_block", "createmetallurgy:steel_ingot")
         .id("createdelight:weathered_iron_block_from_steel_ingot")
     // 甜甜圈
     create.filling(

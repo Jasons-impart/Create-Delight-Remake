@@ -1,7 +1,6 @@
 ServerEvents.recipes(e => {
     remove_recipes_id(e, [
         "createdeco:compacting/industrial_iron_ingot",
-        "create:industrial_iron_block_from_iron_ingots_stonecutting",
         "createdeco:netherite_ingot",
         "quark:building/crafting/iron_ladder",
         "createdeco:pressing/zinc_sheet",
