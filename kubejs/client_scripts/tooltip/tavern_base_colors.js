@@ -5,6 +5,7 @@ ItemEvents.tooltip(event => {
         const itemId = item.getId()
         if (itemId.startsWith("kaleidoscope_tavern:")
             || itemId.startsWith("kaleidoscope_fruit_brew:")
+            || itemId.startsWith("kaleidoscope_prestige:")
             || itemId.startsWith("kaleidoscope_world_liquor:")
             || itemId === "smc:friends_drink" || itemId === "smc:ice_tea"
             || itemId === "minecraft:potion") return

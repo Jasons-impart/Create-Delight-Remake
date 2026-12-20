@@ -72,9 +72,9 @@ const worldLiquorCocktailEffects = {
     shrimp_cocktail: ["kaleidoscope_world_liquor:level_boost"]
 }
 
-function worldLiquorDrinks(effects, barrel) {
+function tavernAddonDrinks(namespace, effects, barrel) {
     return Object.keys(effects).map(path => ({
-        item: path.includes(":") ? path : "kaleidoscope_world_liquor:" + path,
+        item: path.includes(":") ? path : namespace + ":" + path,
         fluid: null,
         amount: 250,
         container: barrel ? "kaleidoscope_tavern:empty_bottle" : "kaleidoscope_tavern:empty_glassware",
@@ -86,7 +86,26 @@ function worldLiquorDrinks(effects, barrel) {
 }
 
 global.CDWorldLiquorDrinks = Platform.isLoaded("kaleidoscope_world_liquor")
-    ? worldLiquorDrinks(worldLiquorBottleEffects, true).concat(worldLiquorDrinks(worldLiquorCocktailEffects, false))
+    ? tavernAddonDrinks("kaleidoscope_world_liquor", worldLiquorBottleEffects, true)
+        .concat(tavernAddonDrinks("kaleidoscope_world_liquor", worldLiquorCocktailEffects, false))
+    : []
+
+// 至臻的深暗鸡尾酒与本体同名，按物品查询 CGT 实际注册的酒液。
+global.CDPrestigeDrinks = Platform.isLoaded("kaleidoscope_prestige")
+    ? tavernAddonDrinks("kaleidoscope_prestige", {
+        debris_brew: [worldLiquorTipsy, "kaleidoscope_prestige:debris_collector"],
+        honey_honey: [worldLiquorTipsy, "minecraft:jump_boost"],
+        iceiceice: [worldLiquorTipsy, "kaleidoscope_prestige:binbinbin"],
+        netherite_wine: [worldLiquorTipsy, "kaleidoscope_prestige:lava_lover"],
+        oat_yogurt: ["minecraft:speed", "minecraft:saturation"],
+        sculk_grape_wine: [worldLiquorTipsy, "minecraft:strength", "minecraft:darkness"],
+        sculk_honey_bottle: ["kaleidoscope_prestige:stop_every_bad"],
+        warden_wine: [worldLiquorTipsy, "minecraft:darkness", "minecraft:health_boost", "kaleidoscope_prestige:warden_like"]
+    }, true).concat(tavernAddonDrinks("kaleidoscope_prestige", {
+        naiwa: ["kaleidoscope_prestige:naiwa_laugh"],
+        sculk_special: ["kaleidoscope_prestige:warden_like", "kaleidoscope_prestige:instant_heal"],
+        yogurt_special: ["minecraft:haste"]
+    }, false))
     : []
 
 const youkaiRice = "farmersdelight:rice"
@@ -175,7 +194,8 @@ global.CDAlcoholDrinks = [
             {"effect": "minecraft:haste", "duration": 900, "amplifier": 0, "durationOnly": false},
             {"effect": "blackknightarmor:magma_walking", "duration": 900, "amplifier": 0, "durationOnly": true}
         ]}
-].concat(global.CDYoukaiDrinks, global.CDKaleidoscopeFruitBrewDrinks, global.CDWorldLiquorDrinks.filter(drink => drink.cgt))
+].concat(global.CDYoukaiDrinks, global.CDKaleidoscopeFruitBrewDrinks,
+    global.CDWorldLiquorDrinks.concat(global.CDPrestigeDrinks).filter(drink => drink.cgt))
 
 // 已移除获取方式的原生葡萄酒仅保留注册 ID，不再接入酒类适配。
 global.CDRemovedWineCups = [

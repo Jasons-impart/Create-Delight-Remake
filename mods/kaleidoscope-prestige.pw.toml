@@ -1,0 +1,13 @@
+name = "Kaleidoscope:Prestige"
+filename = "kaleidoscope_prestige-1.0.jar"
+side = "both"
+
+[download]
+url = "https://raw.githubusercontent.com/Jasons-impart/Create-Delight-Remake/main/packwiz-files/mods/kaleidoscope_prestige-1.0.jar"
+hash-format = "sha256"
+hash = "bda137295c84a39fbb18a9b104ad69363aeabae827736e421839ff9490e97374"
+
+[release.curseforge]
+project-id = 1750394
+file-id = 10377984
+filename = "kaleidoscope_prestige-1.0.jar"

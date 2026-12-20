@@ -186,6 +186,8 @@
         ["kaleidoscope_tavern:green_grape_juice", 200, "kaleidoscope_tavern:green_grape"],
         ["kaleidoscope_tavern:gold_grape_juice", 100, "kaleidoscope_tavern:gold_grape"],
         ["kaleidoscope_tavern:ice_grape_juice", 100, "kaleidoscope_tavern:ice_grape"],
+        ["kaleidoscope_prestige:sculk_grape_juice", 100, "kaleidoscope_prestige:sculk_grape"],
+        ["kaleidoscope_prestige:netherite_grape_juice", 100, "kaleidoscope_prestige:netherite_grape"],
         ["kaleidoscope_tavern:sweet_berries_juice", 40, "minecraft:sweet_berries"],
         ["kaleidoscope_tavern:glow_berries_juice", 50, "minecraft:glow_berries"],
 
@@ -266,6 +268,7 @@
         let barrelGroups = [
             global.CDTavernBarrelBatches.tavern || [],
             global.CDTavernBarrelBatches.fruitBrew || [],
+            global.CDTavernBarrelBatches.prestige || [],
             global.CDTavernBarrelBatches.worldLiquor || [],
             global.CDTavernBarrelBatches.external || [],
             global.CDYoukaiDrinks || []
@@ -514,6 +517,16 @@
         ]
     };
 
+    if (global.CDPrestigeDrinks.length) {
+        COCKTAIL_COLOR_TAGS.aqua.push("kaleidoscope_prestige:iceiceice");
+        COCKTAIL_COLOR_TAGS.gold.push("kaleidoscope_prestige:netherite_wine", "kaleidoscope_prestige:debris_brew");
+        COCKTAIL_COLOR_TAGS.white.push("kaleidoscope_prestige:oat_yogurt");
+        COCKTAIL_COLOR_TAGS.yellow.push("kaleidoscope_prestige:honey_honey");
+        COCKTAIL_COLOR_TAGS.sculk_color_wine = [
+            "kaleidoscope_prestige:sculk_grape_wine", "kaleidoscope_prestige:sculk_honey_bottle", "kaleidoscope_prestige:warden_wine"
+        ];
+    }
+
     function getColorTagMinBase(colorName) {
         let candidates = COCKTAIL_COLOR_TAGS[colorName];
         if (!candidates || !candidates.length) return 12;
@@ -610,6 +623,14 @@
         ]
     };
 
+    if (global.CDPrestigeDrinks.length) {
+        let yogurt = "kaleidoscope_prestige:oat_yogurt";
+        let sculkWine = "#color:sculk_color_wine";
+        SHAKER_RECIPES["kaleidoscope_prestige:naiwa"] = [["#color:yellow", "#color:green", yogurt]];
+        SHAKER_RECIPES["kaleidoscope_prestige:yogurt_special"] = [["#color:white", yogurt, yogurt]];
+        SHAKER_RECIPES["kaleidoscope_prestige:sculk_special"] = [[sculkWine, sculkWine, sculkWine]];
+    }
+
     Object.keys(SHAKER_RECIPES).forEach(cocktailId => {
         let variants = SHAKER_RECIPES[cocktailId];
         let minCost = null;
@@ -620,7 +641,7 @@
         calculatedAlcohol[cocktailId] = Math.round(minCost * 1.35 + 8);
     });
 
-    // 7. 6 种果汁桶（1000mB = 4 份，不计铁桶金属价，保持普通品质倍率）
+    // 7. 果汁桶（1000mB = 4 份，不计铁桶金属价，保持普通品质倍率）
     let JUICE_BUCKETS = {
         "kaleidoscope_tavern:grape_bucket": "kaleidoscope_tavern:grape_juice",
         "kaleidoscope_tavern:green_grape_bucket": "kaleidoscope_tavern:green_grape_juice",
@@ -629,6 +650,11 @@
         "kaleidoscope_tavern:sweet_berries_bucket": "kaleidoscope_tavern:sweet_berries_juice",
         "kaleidoscope_tavern:glow_berries_bucket": "kaleidoscope_tavern:glow_berries_juice"
     };
+
+    if (global.CDPrestigeDrinks.length) {
+        JUICE_BUCKETS["kaleidoscope_prestige:sculk_grape_bucket"] = "kaleidoscope_prestige:sculk_grape_juice";
+        JUICE_BUCKETS["kaleidoscope_prestige:netherite_grape_bucket"] = "kaleidoscope_prestige:netherite_grape_juice";
+    }
 
     // 将 kaledoscope_world_liquor:kwas_chlebowy 从酒类品质集合分离（仍保留在 FoodIngredientValueDict 供白名单覆盖）
     let kwasPrice = calculatedAlcohol["kaleidoscope_world_liquor:kwas_chlebowy"];

@@ -68,13 +68,14 @@ StartupEvents.postInit(() => {
             global.CDStartupJavaClasses.$TavernJeedRecipes.registerDrinkEffect(drink.item, effect, true)
         })
     })
-    // 森罗自由特调按颜色标签选基酒，世界名酒按成品登记饮用效果。
-    global.CDWorldLiquorDrinks.forEach(drink => {
+    // 至臻的八种瓶装饮品均在原生颜色标签内，可作为自由特调基酒。
+    global.CDWorldLiquorDrinks.concat(global.CDPrestigeDrinks).forEach(drink => {
+        const signatureBase = drink.barrel && drink.item.startsWith("kaleidoscope_prestige:")
         drink.tavernEffects.forEach(effect => {
             const sourceEffect = hasUnifiedDrunk && effect === "kaleidoscope_tavern:slightly_tipsy"
                 ? "youkaishomecoming:drunk"
                 : effect
-            global.CDStartupJavaClasses.$TavernJeedRecipes.registerDrinkEffect(drink.item, sourceEffect, false)
+            global.CDStartupJavaClasses.$TavernJeedRecipes.registerDrinkEffect(drink.item, sourceEffect, signatureBase)
         })
     })
     // 教父与宿命之海在传送后按等级施加药效，饮品数据只列出主效果。

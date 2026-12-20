@@ -117,6 +117,21 @@ global.CDTavernBarrelBatches = (() => {
         return batch(drink.item, tavern + "barrel/" + path, drink.container, drink.juice, flavor[1], flavor[0], true)
     })
 
+    const prestige = "kaleidoscope_prestige:"
+    const netheriteJuice = prestige + "netherite_grape_juice"
+    const sculkJuice = prestige + "sculk_grape_juice"
+    const prestigeBatches = global.CDPrestigeDrinks.length ? [
+        ["debris_brew", netheriteJuice, ["minecraft:netherite_scrap", sugar], 7200],
+        ["honey_honey", "minecraft:lava", [honeycomb, sugar], 6000],
+        ["iceiceice", water, ["minecraft:ice"], 4800],
+        ["netherite_wine", netheriteJuice, [sugar], 6000],
+        ["oat_yogurt", "minecraft:milk", [oats, sugar], 4800],
+        ["sculk_grape_wine", sculkJuice, [sugar, "minecraft:sculk"], 6000],
+        ["sculk_honey_bottle", sculkJuice, ["minecraft:echo_shard", "minecraft:honey_bottle"], 6000],
+        ["warden_wine", sculkJuice, ["minecraft:sculk_shrieker", "minecraft:sculk_catalyst", "minecraft:phantom_membrane"], 7200]
+    ].map(entry => batch(prestige + entry[0], prestige + "barrel/" + entry[0],
+        bottle, entry[1], entry[2], entry[3], true)) : []
+
     const charcoal = "minecraft:charcoal"
     const worldLiquorBatches = global.CDWorldLiquorDrinks.length ? [
         ["absolut_vodka", vodka, [wheat, "ends_delight:chorus_fruit_grain"], 4800],
@@ -158,7 +173,8 @@ global.CDTavernBarrelBatches = (() => {
             glass, "createdelight:" + path + "_wort", [], 9280, true))
     })
 
-    return {tavern: tavernBatches, fruitBrew: fruitBrewBatches, worldLiquor: worldLiquorBatches, external: externalBatches}
+    return {tavern: tavernBatches, fruitBrew: fruitBrewBatches, prestige: prestigeBatches,
+        worldLiquor: worldLiquorBatches, external: externalBatches}
 })()
 
 global.CDTavernFermentedDrinks = global.CDTavernBarrelBatches.external.concat(global.CDYoukaiDrinks)
@@ -166,7 +182,7 @@ global.CDTavernFermentedDrinks = global.CDTavernBarrelBatches.external.concat(gl
 
 const tavernBatches = global.CDTavernBarrelBatches
 tavernBatches.tavern.concat(
-    tavernBatches.fruitBrew, tavernBatches.worldLiquor, tavernBatches.external, global.CDYoukaiDrinks
+    tavernBatches.fruitBrew, tavernBatches.prestige, tavernBatches.worldLiquor, tavernBatches.external, global.CDYoukaiDrinks
 ).forEach(drink => {
     const brew = drink.barrel
     global.CDStartupJavaClasses.$TavernBarrelRecipes.registerFixedBatch(

@@ -1174,6 +1174,11 @@
     "name": "Kaleidoscope Fruit Brew",
     "version": "1.0.2"
   },
+  "kaleidoscope_prestige-1.0.jar": {
+    "modId": "kaleidoscope_prestige",
+    "name": "Kaleidoscope:Prestige",
+    "version": "1.0"
+  },
   "kaleidoscope_world_liquor-1.2.0-forge-mc1.20.1-all.jar": {
     "modId": "kaleidoscope_world_liquor",
     "name": "Kaleidoscope World Liquor",
