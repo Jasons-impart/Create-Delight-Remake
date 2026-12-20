@@ -91,7 +91,7 @@
 
 ## 主要实现位置
 
-- KubeJS：`kubejs/startup_scripts/features/order/`、`kubejs/server_scripts/features/order/`、`kubejs/server_scripts/machines/mbd2/events/`。
+- 订单逻辑位于 `kubejs/{startup_scripts,server_scripts,client_scripts}/features/order/`，交付机和提交口事件位于 `kubejs/server_scripts/features/order/machines/`，机器配方位于 `kubejs/server_scripts/machines/mbd2/recipes/machine_parts.js`。
 - 数据：`kubejs/data/createdelightcore/createdelightcore_order/`。
 - CDC：`CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/order/{board,data,supply}/`。
 - 任务：`config/ftbquests/quests/chapters/Economic_Playground.snbt`。

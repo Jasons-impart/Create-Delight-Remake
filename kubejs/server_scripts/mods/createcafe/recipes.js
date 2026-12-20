@@ -1,6 +1,7 @@
 ServerEvents.recipes(e => {
     const {create, vintageimprovements} = e.recipes
-    remove_recipes_id(e , [
+    remove_recipes_output(e, ["createcafe:oreo_dough"])
+    remove_recipes_id(e, [
         "createcafe:mixing/sugar_melting",
         "createcafe:filling/tamarind_tea_filling",
         "createcafe:filling/lavender_tea_filling",
@@ -109,6 +110,12 @@ ServerEvents.recipes(e => {
             Fluid.of("createdelightcore:base_syrup", 250)
         ]
     ).heated().id("createdelight:mixing/raw_boba_to_boba_mixing")
+    create.mixing("createcafe:oreo_dough", [
+        "bakeries:flour",
+        "ratatouille:cocoa_powder",
+        Fluid.water(250)
+    ])
+    .id("createdelight:mixing/oreo_dough_mixing")
     create.mixing(
         Fluid.of("createdelight:filling", 1000),
         [

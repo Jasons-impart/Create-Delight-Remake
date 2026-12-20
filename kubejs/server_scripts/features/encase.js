@@ -1,5 +1,5 @@
 // Credit to 史莱姆li
-// 还有client部分代码，见 client/network.js
+// Alt 键状态与提示见 client_scripts/features/encase.js
 const beltCasing = ["create:brass_casing", "create:andesite_casing", "create:wrench"]
 
 const shaftCasingType = { "create:brass_casing": "create:brass_encased_shaft", "create:andesite_casing": "create:andesite_encased_shaft" }

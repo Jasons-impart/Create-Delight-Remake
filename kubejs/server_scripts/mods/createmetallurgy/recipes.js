@@ -1,5 +1,7 @@
 ServerEvents.recipes(e => {
     remove_recipes_id(e, [
+        "createmetallurgy:belt_grinder",
+        "createmetallurgy:sandpaper_belt",
         "createmetallurgy:sequenced_assembly/industrial_crucible",
         "createmetallurgy:crafting/materials/sandpaper_belt",
         "createmetallurgy:crushing/raw_wolframite",

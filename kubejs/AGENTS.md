@@ -5,7 +5,7 @@ Main development area. 5000+ custom recipes, custom items, fluids, and machines.
 ## STRUCTURE
 
 ```
-server_scripts/     # mods/<modid>/ recipes; features/ content; machines/mbd2/ events and recipes
+server_scripts/     # mods/<modid>/, features/, machines/mbd2/, common/loot/, util/, debug/
 startup_scripts/    # registry/, recipe_schemas/, creative_tabs/, events/, modifiers/, mods/, features/
 assets/             # Resource pack overlay (textures, models, lang)
 data/               # Datapack overlay (loot, functions, tags)
@@ -18,6 +18,7 @@ config/             # KubeJS config files
 | Task | Location |
 |------|----------|
 | Add/modify recipes | `server_scripts/mods/{modid}/` (e.g., `create/`, `farmersdelight/`) |
+| 跨模组玩法 | `server_scripts/features/` 下的 `food/`、`materials/`、`agriculture/`、`order/machines/` 等 |
 | Register items/blocks/fluids | `startup_scripts/registry/` |
 | Custom textures/models | `assets/createdelight/` |
 | Custom loot/functions | `data/{namespace}/`（tag 用 server script，见 CONVENTIONS） |
@@ -36,6 +37,7 @@ config/             # KubeJS config files
 
 ## CONVENTIONS
 
+- 修改配方时，把原配方移除和替代配方放在同一处。涉及多端的功能在各端使用对应路径，例如 `mods/tetra/openholo.js`。
 - 配方 ID 使用 `createdelight` 命名空间。模组适配按实际 `modid` 归入 `mods/<modid>/`，整合包玩法在各加载域统一使用 `features/<功能名>/`。目录和文件使用小写 `snake_case`，通用脚本使用 `recipes.js`、`tags.js`、`loot.js`、`trades.js`。
 - **自定义配方 schema 注册**：非 KJS 内置的配方类型（如 `bakeries:dough_crafting_table`、`casualness_delight:deep_frying`）需在 `startup_scripts/recipe_schemas/{namespace}.js` 中用 `new Schema("modid:type")` 注册，然后按下方解构规范调用 `{namespace}.{type}(...)`；参数顺序与 `simpleKey`/`complexKey` 声明顺序一致，且 key 声明顺序贴近 KJS 内置 schema 惯例：`result`/`output` 在前，`ingredient(s)`/`input` 在后（对照 `CookingRecipeSchema`、`ShapelessRecipeSchema`），调用侧才能写成 `type(result, input, ...)` 与内置风格一致。尽量用配方命名空间调用而非 `e.custom`，仅当配方含特殊 ingredient type（如 `tetra:scroll`）或复杂嵌套 NBT 时才用 `e.custom`。**不要注册 KJS 已有内置 schema 的配方类型**（如 `ae2:inscriber`、`brewinandchewin:fermenting`、`farmersdelight:cooking`、`youkaishomecoming:kettle`），同名注册会覆盖内置 schema 导致上游 mod 配方解析失败。字段类型必须对齐底层 serializer 的 codec（`youkaishomecoming:drying_rack` 为原版 `SimpleCookingSerializer`，`cookingtime` 用 `intNumber`）；非标准 JSON 形状（如 `farmersrespite:brewing` 的 `{fluid,count}`）用 `complexKey`。注册前对照模组 JAR 的 `data/{ns}/recipes/` 样例核对字段名、类型和默认值。
 - **配方命名空间解构**：访问 `<event>.recipes.<namespace>` 的 `ServerEvents.recipes` 回调或配方辅助函数，必须在各自函数体顶部（严禁脚本顶层，避免 Rhino 全局污染及热重载失效）使用 `const { create, kubejs, ... } = e.recipes`（或 `event.recipes`）解构实际用到的命名空间并直接调用 `<namespace>.<type>(...)`；勿使用 `let`、别名赋值或未使用的解构字段，保留原配方命名空间语义（如 `minecraft.crafting_shaped` 不改为 `kubejs.shaped`），事件本体方法（`e.remove`/`e.custom`/`e.shaped` 等）与 `dragonsPlus(e)` 不经 `e.recipes` 解构，且禁止全局缓存事件命名空间。

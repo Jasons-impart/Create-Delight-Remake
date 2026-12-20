@@ -1,5 +1,7 @@
 ServerEvents.recipes(e => {
     remove_recipes_id(e, [
+        "northstar:electrolysis/brine",
+        "northstar:electrolysis/water",
         "northstar:compacting/carbon_from_biofuel",
         "northstar:mixing/titanium1",
         "northstar:mixing/titanium2",
@@ -223,23 +225,4 @@ ServerEvents.recipes(e => {
         .heatRequirement("superheated")
         .processingTime(100)
         .id("createdelight:alloying/martian_steel")
-
-    // 混合燃料
-    create.mixing(
-        Fluid.of("createdelight:fuel_mixtures", 100),
-        [
-            Fluid.of("createdieselgenerators:gasoline", 50),
-            Fluid.of("createdieselgenerators:diesel", 50)
-        ]
-    ).id("createdelight:recipes/fuel_mixtures")
-    create.mixing(
-        Fluid.of("createdelight:fuel_mixtures", 200),
-        [
-            Fluid.of("createdieselgenerators:gasoline", 50),
-            Fluid.of("createdieselgenerators:biodiesel", 75)
-        ]
-    ).id("createdelight:sub_recipes/fuel_mixtures")
-
-    create.mixing(Fluid.of("createdelight:ice_lubricating_oil", 500), [Fluid.of("createdelight:lubricating_oil", 250), Fluid.of("createdelight:ice_dragon_blood", 25)])
-        .id("createdelight:mixing/ice_lubricating_oil_from_ice_dragon_blood")
 })

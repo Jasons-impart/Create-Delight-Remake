@@ -1,10 +1,35 @@
 ServerEvents.recipes(e => {
     const { create, iceandfire, minecraft, kubejs, vintageimprovements, createmetallurgy } = e.recipes
     remove_recipes_id(e, [
+        "iceandfire:armor_copper_metal_helmet",
+        "iceandfire:armor_copper_metal_chestplate",
+        "iceandfire:armor_copper_metal_leggings",
+        "iceandfire:armor_copper_metal_boots",
+        "iceandfire:copper_sword",
+        "iceandfire:copper_shovel",
+        "iceandfire:copper_pickaxe",
+        "iceandfire:copper_axe",
+        "iceandfire:copper_hoe",
         "iceandfire:copper_nuggets_to_ingot",
         "iceandfire:copper_ingot_to_nuggets"
     ])
     remove_recipes_output(e, [
+        "iceandfire:dragonsteel_fire_sword",
+        "iceandfire:dragonsteel_fire_pickaxe",
+        "iceandfire:dragonsteel_fire_axe",
+        "iceandfire:dragonsteel_fire_shovel",
+        "iceandfire:dragonsteel_fire_hoe",
+        "iceandfire:dragonsteel_ice_pickaxe",
+        "iceandfire:dragonsteel_ice_sword",
+        "iceandfire:dragonsteel_ice_axe",
+        "iceandfire:dragonsteel_ice_shovel",
+        "iceandfire:dragonsteel_ice_hoe",
+        "iceandfire:dragonsteel_lightning_sword",
+        "iceandfire:dragonsteel_lightning_pickaxe",
+        "iceandfire:dragonsteel_lightning_axe",
+        "iceandfire:dragonsteel_lightning_shovel",
+        "iceandfire:dragonsteel_lightning_hoe",
+        "dreadsteel:dreadsteel_ingot",
         "dreadsteel:dreadsteel_helmet",
         "dreadsteel:dreadsteel_chestplate",
         "dreadsteel:dreadsteel_leggings",

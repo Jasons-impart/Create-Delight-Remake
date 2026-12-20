@@ -1,5 +1,7 @@
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     remove_recipes_id(e, [
+        "farmersdelight:cutting/sugar_cane_alt",
         "tetracelium:cutting/tag_dough",
         "create:emptying/compat/neapolitan/milk_bottle",
         "farmersdelight:wheat_dough",
@@ -69,4 +71,16 @@ ServerEvents.recipes(e => {
     ])
     cutting(e, "youkaishomecoming:raw_tuna", '2x youkaishomecoming:raw_tuna_slice')
     cutting(e, "youkaishomecoming:seared_tuna", '2x youkaishomecoming:seared_tuna_slice')
+
+    cutting(e, 'minecraft:sugar_cane', [
+        '2x cosmopolitan:sugarcane_pieces',
+        Item.of('minecraft:sugar').withChance(0.5)
+    ])
+    create.filling(
+        'farmersdelight:milk_bottle',
+        [
+            Fluid.of("minecraft:milk", 250),
+            "glass_bottle"
+        ]
+    ).id("createdelight:filling/compat/farmersdelight/milk_bottle")
 })
