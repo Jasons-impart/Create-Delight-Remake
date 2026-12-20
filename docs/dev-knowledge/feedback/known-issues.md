@@ -17,7 +17,7 @@
 - **识别依据**　异常栈指向 `de.cadentem.quality_food.capability.LevelData.serializeNBT`，读取的品质为空，调用 `Quality.ordinal()` 时触发空指针异常。与上面的退出卡死分开处理。
 - **修复记录**　[PR #2458](https://github.com/Jasons-impart/Create-Delight-Remake/pull/2458) 将补丁带入 [v0.5.0.16 正式版](https://github.com/Jasons-impart/Create-Delight-Remake/releases/tag/v0.5.0.16)，详见[该版本的补丁说明](https://github.com/Jasons-impart/Create-Delight-Remake/blob/v0.5.0.16/docs/dev-knowledge/hotai/patch-map.md)。
 - **匹配时的回复**（`done`）　这个保存时崩溃的问题已在 v0.5.0.16 修复。请先备份存档，再升级到该版本或同系列包含修复的后续正式版，重新测试保存。
-- **临时办法**　[频道原帖](https://pd.qq.com/s/3fzphb0w)内容待核实。确认可访问、操作安全且适用后，才可作为升级说明的补充。
+- **临时办法**　优先建议备份存档并升级，默认不附链接。仅当玩家暂时无法升级时，才提供[频道临时解决方案](https://pd.qq.com/s/3fzphb0w)，并提醒操作前备份存档。
 
 以上两项如果在含修复的版本中复现，先收集该次日志和步骤（`need_info`）。证据齐全后交开发重新排查（`pending`），不要重复建议升级到已安装的版本。
 
@@ -27,6 +27,6 @@
 
 | 案例 | 适用条件与依据 | 处理建议 |
 |---|---|---|
-| 跨版本迁档后末地异常 | 仅限从 0.4.8 系列迁至 0.5.0 系列，且明确涉及末地。[社区原帖](https://pd.qq.com/s/4opq6bmen?b=2)内容待核实，未关联修复 PR | 先备份并用新档对照。未经核实不转发。核实后如需引用，说明方案涉及 MCA Selector，属于社区建议，官方不建议跨版本迁档且不保证兼容 |
+| 跨版本迁档后末地异常 | 仅限从 0.4.8 系列迁至 0.5.0 系列，且明确涉及末地 | 先备份并用新档对照。可附上使用 MCA Selector 的[社区方案](https://pd.qq.com/s/4opq6bmen?b=2)，须说明该方案由社区提供，非官方支持。官方不建议跨版本迁档，也不保证兼容 |
 | 自加森罗物语：厨房后启动崩溃 | [Issue #2489 的答复](https://github.com/Jasons-impart/Create-Delight-Remake/issues/2489#issuecomment-6248614991)针对 v0.5.0.16 自加该模组 1.6.0 的组合 | 当时明确暂不支持该组合。其他版本、模组或新请求需另行核实，确认仍不支持后才用 `wont_fix` |
 | 超平坦世界生成异常 | 先核对玩家所用版本是否包含 Terralith，参见[玩家 FAQ](../../faq/CDR-FAQ.md)中关于超平坦的说明。未关联修复 PR | 提醒移除模组可能导致旧存档无法打开。不要将结论推广至所有世界类型，也不要推荐未经验证的存档转换方案 |
