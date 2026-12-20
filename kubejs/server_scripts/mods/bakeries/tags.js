@@ -16,3 +16,7 @@ ServerEvents.tags("minecraft:item", e => {
     ])
     e.add("forge:cheese/mild/cream", "bakeries:cheese_cream")
 })
+
+ServerEvents.tags("item", e => {
+    e.removeAllTagsFrom('bakeries:cheese_cube')
+})

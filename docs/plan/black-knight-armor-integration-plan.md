@@ -9,7 +9,7 @@
 
 ## 第一阶段实施记录
 
-- `kubejs/startup_scripts/registry/items.js` 补注册原模组遗漏的 `blackknightarmor:knight_upgrade_smithing_template`，复用 JAR 内已有模型和贴图。
+- `kubejs/startup_scripts/registry/items/smithing.js` 补注册原模组遗漏的 `blackknightarmor:knight_upgrade_smithing_template`，复用 JAR 内已有模型和贴图。
 - `kubejs/startup_scripts/registry/fluids.js` 注册 `createdelight:end_dragon_blood`，并在 Black Knight Armor 配方脚本中加入终结龙血物品与 250 mB 流体的双向转换。
 - `kubejs/server_scripts/mods/blackknightarmor/recipes.js` 已禁用六种主题锭、六套护甲、六把基础武器和三张终结龙锭龙钢锻炉旧配方；六种主题锭与终结龙锭统一改用工作盆压块塑形。
 - 六套护甲和六把基础武器已改用骑士升级模板锻造；燃烧剑魂、无尽愤怒、阳光精华已重做，冰冷欲望已补齐来源。

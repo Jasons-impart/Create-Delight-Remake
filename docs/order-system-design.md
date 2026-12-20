@@ -91,7 +91,9 @@
 
 ## 主要实现位置
 
-- 订单逻辑位于 `kubejs/{startup_scripts,server_scripts,client_scripts}/features/order/`，交付机和提交口事件位于 `kubejs/server_scripts/features/order/machines/`，机器配方位于 `kubejs/server_scripts/machines/mbd2/recipes/machine_parts.js`。
+- 三端入口位于 `kubejs/{startup_scripts,server_scripts,client_scripts}/features/order/`。启动端先由 `system.js` 建立订单对象（优先级 1000），再加载业务方法（950），最后由 `data.js` 读取数据（900）。
+- 草稿和抽单分别见 `drafts.js`、`generation.js`，市场饱和见 `market_saturation.js`，包裹核验见 `packages.js`，报酬和声望分别见 `rewards.js`、`reputation.js`。
+- 服务端 `features/order/machines/` 保留交付机和提交口事件入口。提交口的包裹退回、存储、流程和状态显示分别位于 `submission/{packages,storage,process,status}.js`。机器配方见 `kubejs/server_scripts/machines/mbd2/recipes/machine_parts.js`。
 - 数据：`kubejs/data/createdelightcore/createdelightcore_order/`。
 - CDC：`CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/order/{board,data,supply}/`。
 - 任务：`config/ftbquests/quests/chapters/Economic_Playground.snbt`。

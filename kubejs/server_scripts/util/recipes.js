@@ -234,3 +234,54 @@ function fermenting(e, results, inputs, processingTime, heatRequirement){
         bulk_fermenting.heatRequirement(heatRequirement)
     }
 }
+
+/**
+ *
+ * @param {InputItem_} item
+ * @param {number} count
+ * @returns
+ */
+function multi_item(item, count) {
+    let list = []
+    for (let i = 0; i < count; i++) {
+        list.push(Ingredient.of(item))
+    }
+    return list
+}
+
+/**
+ * @param {Internal.RecipesEventJS} e
+ * @param {InputItem_[]} transitionItems
+ * @param {Internal.FluidStackJS_} fluid
+ * @param {number} amount
+ */
+
+function make_growing_cluster(e, transitionItems, fluid, amount) {
+  const { create } = e.recipes;
+  let fluidIngredient;
+  if (typeof fluid === "string") {
+    if (fluid.startsWith("#")) {
+      fluidIngredient = {
+        fluidTag: fluid.substring(1),
+        amount: amount,
+        tag: {}
+      };
+    } else {
+      fluidIngredient = Fluid.of(fluid, amount);
+    }
+  } else {
+    fluidIngredient = fluid;
+  }
+
+  for (let index = 1; index < transitionItems.length; index++) {
+    let item = transitionItems[index];
+    let lastItem = transitionItems[index - 1];
+    create
+      .sequenced_assembly(item, lastItem, [
+        create.filling(lastItem, [lastItem, fluidIngredient]),
+      ])
+      .loops(4)
+      .transitionalItem(lastItem)
+      .id(`createdelight:filling/${item.split(":")[1]}`);
+  }
+}
