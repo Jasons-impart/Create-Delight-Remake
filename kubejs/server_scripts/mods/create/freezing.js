@@ -1,3 +1,10 @@
+ServerEvents.tags("minecraft:block", e => {
+    e.add("create_dragons_plus:passive_block_freezers", [
+        "create_connected:fan_freezing_catalyst",
+        "createdelightcore:snowman_cooler"
+    ])
+})
+
 ServerEvents.recipes(e => {
     freezing(e, "minecraft:snow_block", "minecraft:ice")
     freezing(e, "create:blaze_cake", [

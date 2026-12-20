@@ -23,6 +23,22 @@ ServerEvents.recipes(e => {
         "fluidlogistics:oscillating_steam_engine"
     ])
 
+    create.filling(
+        'fluidlogistics:multi_fluid_tank',
+        [
+            'create:fluid_tank',
+            Fluid.of("createmetallurgy:molten_brass", 270)
+        ]
+    ).id("createdelight:multi_fluid_tank")
+
+    create.filling(
+        'fluidlogistics:horizontal_multi_fluid_tank',
+        [
+            'create_connected:fluid_vessel',
+            Fluid.of("createmetallurgy:molten_brass", 270)
+        ]
+    ).id("createdelight:horizontal_multi_fluid_tank")
+
     e.replaceInput({id: "fluidlogistics:copper_basin"}, "minecraft:copper_ingot", "create:copper_sheet")
     e.replaceInput({id: "fluidlogistics:fluid_pump"}, "create:cogwheel", "create:fluid_pipe")
     e.replaceInput({id: "fluidlogistics:mechanical_crafting/infinite_fluid_tank"}, "minecraft:netherite_ingot", "northstar:martian_steel_sheet")

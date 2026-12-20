@@ -1,6 +1,7 @@
 ServerEvents.recipes(e => {
     const { create, vintageimprovements, minecraft, kubejs, create_new_age, createmetallurgy } = e.recipes
     remove_recipes_id(e, [
+        "create:crafting/materials/rose_quartz",
         "create_connected:item_application/freezing_catalyst_from_empty",
         "create_connected:item_application/sanding_catalyst_from_empty",
         "create_connected:item_application/seething_catalyst_from_empty",

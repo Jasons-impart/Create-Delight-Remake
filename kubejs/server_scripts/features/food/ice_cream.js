@@ -1,6 +1,9 @@
 ServerEvents.recipes(e => {
     const { create, kubejs, createdelight } = e.recipes
     remove_recipes_id(e, [
+        "northstar:freezing/vanilla_ice_cream",
+        "northstar:mixing/chocolate_ice_cream",
+        "northstar:mixing/strawberry_ice_cream",
         "alexscaves:vanilla_ice_cream",
         "alexscaves:chocolate_ice_cream",
         "alexscaves:sweetberry_ice_cream"

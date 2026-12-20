@@ -1,17 +1,18 @@
 ServerEvents.recipes(e => {
-    const { create } = e.recipes
-    remove_recipes_id(e, [
-        "iceandfire:armor_copper_metal_helmet",
-        "iceandfire:armor_copper_metal_chestplate",
-        "iceandfire:armor_copper_metal_leggings",
-        "iceandfire:armor_copper_metal_boots",
-        "iceandfire:copper_sword",
-        "iceandfire:copper_shovel",
-        "iceandfire:copper_pickaxe",
-        "iceandfire:copper_pickaxe",
-        "iceandfire:copper_axe",
-        "iceandfire:copper_hoe"
+    const { create, createaddition, createmetallurgy } = e.recipes
+    // 采血器
+    createmetallurgy.grinding("createdelight:needle", "#forge:rods/iron")
+    .id("createdelight:polishing/needle")
+
+    const plate = "alexscaves:polymer_plate"
+    create.sequenced_assembly("createdelight:blood_collection_device", plate, [
+        createaddition.rolling(plate, plate),
+        create.deploying(plate, [plate, "createdelight:needle"])
     ])
+    .loops(1)
+    .transitionalItem(plate)
+    .id("createdelight:sequenced_assembly/blood_collection_device")
+
     // 火龙
     create.mixing(
         Fluid.of("createdelight:fire_dragon_blood", 30),
@@ -107,4 +108,43 @@ ServerEvents.recipes(e => {
         Fluid.of("createdelightcore:nuclear_waste", 100), 
         Fluid.of("createdelight:lightning_dragon_blood", 250)])
     .id("createdelight:mixing/lightning_dragon_blood_from_nuclear_waste")
+
+    create.mixing(Fluid.of("createdelight:ice_lubricating_oil", 500), [Fluid.of("createdelight:lubricating_oil", 250), Fluid.of("createdelight:ice_dragon_blood", 25)])
+        .id("createdelight:mixing/ice_lubricating_oil_from_ice_dragon_blood")
+})
+
+ItemEvents.entityInteracted("createdelight:blood_collection_device", e => {
+    if (e.player.cooldowns.isOnCooldown("createdelight:blood_collection_device"))
+        return
+    let entity = e.target
+    if (!entity || !entity.living)
+        return
+    //限制主手使用
+    if (!(e.player.mainHandItem == "createdelight:blood_collection_device" && e.player.offHandItem == "minecraft:glass_bottle"))
+        return
+
+    if (entity instanceof global.CDServerJavaClasses.$EntityDragonBase) {
+        /**
+         * @type {Internal.EntityDragonBase}
+         */
+        let dragon = entity
+        if (dragon.isTame() && dragon.isAlive() && !dragon.isDeadOrDying()) {
+            let maxhp = dragon.maxHealth
+            let damage = Math.max(50, maxhp * 0.1)
+            dragon.attack(e.player.damageSources().genericKill(), damage)
+            if (dragon.type == "iceandfire:fire_dragon") {
+                e.player.give("iceandfire:fire_dragon_blood")
+            }
+            else if (dragon.type == "iceandfire:ice_dragon") {
+                e.player.give("iceandfire:ice_dragon_blood")
+            }
+            else if (dragon.type == "iceandfire:lightning_dragon") {
+                e.player.give("iceandfire:lightning_dragon_blood")
+            }
+            e.player.cooldowns.addCooldown(e.player.mainHandItem.item, 60)
+            e.player.mainHandItem.shrink(1)
+            e.player.offHandItem.shrink(1)
+            player.swing()
+        }
+    }
 })

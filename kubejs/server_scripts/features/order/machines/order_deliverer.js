@@ -1,4 +1,3 @@
-
 function getOrderMarketModifier(level, orderInfo) {
     global.Order.ensureDataLoaded()
     let player = global.Order.reputation.getPlayer(level, orderInfo)
