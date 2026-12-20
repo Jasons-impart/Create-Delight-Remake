@@ -8,7 +8,7 @@
 - [ ] 完成寿司的品质兼容，并整理寿司的兼容流程。
   - Create 的饭团和寿司加工配方、妖怪归家寿司台的食材映射已有各自入口。对照品质原料白名单，分别核对大米到饭团、饭团和鱼料到成品的品质传递，再补齐两条工序所需的品质规则。 [饭团与寿司](../../kubejs/server_scripts/features/food/roll.js) · [寿司台](<../../kubejs/server_scripts/mods/youkaishomecoming/sushi.js>) · [品质原料标签](<../../kubejs/server_scripts/mods/quality_food/tags.js>)
 - [ ] 整理面包系列的兼容流程。
-  - Bakeries 的贝果、可颂、吐司和佛卡夏等已走共用烘焙入口，多种面团已纳入品质原料白名单。按面团、烘烤、切片和再加工梳理现有路线，把下界面包切片和午餐肉三明治等跨模组配方一并记下来。 [Bakeries 配方](../../kubejs/server_scripts/mods/bakeries/recipes.js) · [下界面包](<../../kubejs/server_scripts/mods/mynethersdelight/recipes.js>) · [午餐肉配方](<../../kubejs/server_scripts/mods/luncheonmeatsdelight/recipes.js>)
+  - Bakeries 的贝果、可颂、吐司和佛卡夏等已走共用烘焙入口，多种面团已纳入品质原料白名单。按面团、烘烤、切片和再加工梳理现有路线，把下界面包切片和午餐肉三明治等跨模组配方一并记下来。 [面团](../../kubejs/server_scripts/mods/bakeries/dough.js) · [面包](../../kubejs/server_scripts/mods/bakeries/bread.js) · [下界面包](<../../kubejs/server_scripts/mods/mynethersdelight/recipes.js>) · [午餐肉配方](<../../kubejs/server_scripts/mods/luncheonmeatsdelight/recipes.js>)
 - [ ] 完成东北乐事的兼容适配，并调整相关配方。
   - 已有花生榨油、植物油灌瓶与排液、酱油发酵和妖怪归家酱油容器适配。沿现有脚本清点其余调味料、主食和菜品，核对原料能否互用、用哪种设备加工，以及是否已有相同产出的配方。 [东北乐事配方](<../../kubejs/server_scripts/mods/northeast_china_delight/recipes.js>)
 - [ ] 为屠宰乐事产出的各类下水和肉类补充更多菜品，并补齐与东北乐事的其余兼容。

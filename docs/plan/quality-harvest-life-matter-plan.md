@@ -317,7 +317,7 @@ Create 动态结构的整车库存适合作为物流空间，但不适合作为�
 
 KubeJS 侧：
 
-- 在 `startup_scripts/registry/items.js` 注册生命质和默认校准器物品。
+- 在 `startup_scripts/registry/items/agriculture.js` 注册生命质和默认校准器物品。
 - 在服务端 tags 脚本中维护 `#createdelightcore:life_matter`、`#createdelightcore:life_matter_sources` 与 `#createdelightcore:quality_harvest_calibrators/...` 标签；可同步维护 `#createdelight:*` 桥接标签。
 - 在 `server_scripts/mods/quality_food/absorber.js` 中维护品质物品到生命质的提取逻辑。
 - 在 `server_scripts/machines/mbd2/events/life_matter_extractor.js` 中维护生命质萃取仓的自动提取逻辑；由于需要读取品质 NBT，不使用静态配方。
