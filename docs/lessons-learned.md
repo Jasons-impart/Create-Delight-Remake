@@ -265,7 +265,7 @@ gh pr create --body '... `ad_astra:xxx` ...'
 
 **Date**: 2026-06-17
 
-- **Problem**: ExtendedAE's `expatternprovider:ex_drive` recipe existed upstream but was hidden because `kubejs/server_scripts/mods/AE2/machine.js` removed its recipe ID.
+- **Problem**: ExtendedAE's `expatternprovider:ex_drive` recipe existed upstream but was hidden because `kubejs/server_scripts/mods/ae2/machine.js` removed its recipe ID.
 - **Fix/Lesson**: Before adding replacement recipes, search KubeJS `remove_recipes_id` lists for the missing recipe ID so original mod recipes can be restored by removing stale deletes.
 
 ## Quest dependencies must match actual crafting prerequisites
@@ -778,14 +778,14 @@ gh pr create --body '... `ad_astra:xxx` ...'
 **Date**: 2026-09-26
 
 - **Problem**: SAR 夹心颜色等数据只认 datapack JSON，用 JsonIO.write 生成时：放 server_scripts 会先加载数据包再写文件，首次进档不生效；Java.loadClass java.nio.file.* / java.io.File 被 KubeJS 类过滤拒绝；Path.resolve 在 Rhino 上 String/Path 重载二义（连 java.lang.String 也不行）；顶层 let Platform 会覆盖全局 Platform.isLoaded。
-- **Fix/Lesson**: 生成逻辑放 startup_scripts（datapack 前落盘，改表后重启）；路径用 Platform.getGameFolder() + p['resolve(java.lang.String)'](seg) 按段拼接（跨 Win/Linux/macOS），mkdirs 用 path.toFile().getParentFile().mkdirs()；局部类名勿用 Platform。参考 startup_scripts/mods/Some Assembly Required/spreads.js。
+- **Fix/Lesson**: 生成逻辑放 startup_scripts（datapack 前落盘，改表后重启）；路径用 Platform.getGameFolder() + p['resolve(java.lang.String)'](seg) 按段拼接（跨 Win/Linux/macOS），mkdirs 用 path.toFile().getParentFile().mkdirs()；局部类名勿用 Platform。参考 startup_scripts/mods/some_assembly_required/spreads.js。
 
 ## FTB Quests getOrCreateTeamData 不能在 Rhino 里直接传玩家
 
 **Date**: 2026-09-26
 
 - **Problem**: BaseQuestFile.getOrCreateTeamData 有 UUID/Team/Entity 三重载。传 ServerPlayer 报 ambiguous；传 player.uuid 能跑，但 UUID 参数是队伍 ID，组队时会查个人队伍，导致登录补录白名单永远失败（组队进度在小队 TeamData）。
-- **Fix/Lesson**: 先 FTBTeamsAPI.api().getManager().getTeamForPlayerID(player.uuid) 解析生效队伍，再 getOrCreateTeamData(team.getId())，并对返回值判空（Entity 重载语义相同但 Rhino 调不动）。见 Lightmans Currency/white_list.js。
+- **Fix/Lesson**: 先 FTBTeamsAPI.api().getManager().getTeamForPlayerID(player.uuid) 解析生效队伍，再 getOrCreateTeamData(team.getId())，并对返回值判空（Entity 重载语义相同但 Rhino 调不动）。见 mods/lightmanscurrency/whitelist.js。
 
 ## 配方 JSON→KJS 迁移要区分禁用桩与真配方
 
@@ -855,4 +855,4 @@ gh pr create --body '... `ad_astra:xxx` ...'
 **Date**: 2026-10-02
 
 - **Problem**: 给红树林沼泽补充 `forge:is_swamp` 标签时，误把世界生成群系标签视为需要数据包语义的例外，新增了 `kubejs/data/forge/tags/worldgen/biome/is_swamp.json`。旧实现虽已由用户验证生成通过，但绕过了用 KubeJS 统一维护群系标签的要求。
-- **Fix/Lesson**: 本次补充迁移到 `kubejs/server_scripts/mods/Festival Delicacies/tags.js` 并移除旧 JSON；后续遵循 [KubeJS 标签约定](../kubejs/AGENTS.md#conventions)，不要因标签用于世界生成就改用数据包添加群系成员。
+- **Fix/Lesson**: 本次补充迁移到 `kubejs/server_scripts/mods/festival_delicacies/tags.js` 并移除旧 JSON；后续遵循 [KubeJS 标签约定](../kubejs/AGENTS.md#conventions)，不要因标签用于世界生成就改用数据包添加群系成员。

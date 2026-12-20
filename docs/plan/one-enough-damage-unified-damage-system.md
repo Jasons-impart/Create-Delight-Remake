@@ -394,7 +394,7 @@ ForgeEvents.onEvent("net.minecraftforge.event.entity.living.LivingHurtEvent", e 
 })
 ```
 
-`DragonBreathResistanceEffect.js` 已根据 DamageSource 和效果等级调用：
+`dragon_breath_resistance_effect.js` 已根据 DamageSource 和效果等级调用：
 
 ```js
 e.setAmount(finalDamage)

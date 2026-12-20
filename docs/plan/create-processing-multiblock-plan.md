@@ -476,10 +476,10 @@ MBD2 已支持代理配方类型和 `MBDRecipeTypeEvents.onTransferProxyRecipe` 
 |---|---|
 | MBD2 机器事件 | `kubejs/server_scripts/machines/mbd2/events/` |
 | MBD2 配方 | `kubejs/server_scripts/machines/mbd2/recipes/` |
-| 大型离心配方代理 | `kubejs/server_scripts/machines/mbd2/recipes/proxy_recipe/centrifugation.js` |
+| 大型离心配方代理 | `kubejs/server_scripts/machines/mbd2/recipes/proxy_recipes/centrifugation.js` |
 | 完整装配线代理原型 | `kubejs/server_scripts/machines/mbd2/events/assembly_line.js` |
 | 研钵代理转换示例 | `kubejs/server_scripts/machines/mbd2/events/mortar.js` |
-| 多方块思索场景 | `kubejs/client_scripts/ponder/scene/mbd2/` |
+| 多方块思索场景 | `kubejs/client_scripts/ponder/scenes/mbd2/` |
 | 多方块任务章节 | `config/ftbquests/quests/chapters/Super_Multiblock.snbt` |
 | 现有多方块语言键 | `kubejs/assets/createdelight/lang/zh_cn.json` |
 

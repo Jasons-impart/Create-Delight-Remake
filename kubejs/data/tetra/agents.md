@@ -2277,7 +2277,7 @@ independentProduct(独立乘区) *= 1 + curiosEffectLevel(饰品效果总等级)
 `createdelight:overwhelm` 来自 KubeJS：
 
 ```text
-kubejs/server_scripts/Tetra/effect/overwhelm.js
+kubejs/server_scripts/mods/tetra/effect/overwhelm.js
 ```
 
 核心逻辑：
@@ -2540,7 +2540,7 @@ rg -n "armor/(head|chest|legs|feet)|generic\\.armor|generic\\.armor_toughness|mo
 地狱产出下界石英、下界金矿、远古残骸等；末地产出末地石相关矿物。
 
 #### 方案 C：KubeJS 事件脚本（最灵活）
-`kubejs/server_scripts/Tetra/extractor.js` → 监听方块破坏/放置事件，动态修改产出逻辑。
+`kubejs/server_scripts/mods/tetra/extractor.js` → 监听方块破坏/放置事件，动态修改产出逻辑。
 
 ### 11.5 实施步骤（待将来执行）
 
