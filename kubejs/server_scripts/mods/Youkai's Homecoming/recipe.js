@@ -128,13 +128,17 @@ ServerEvents.recipes(e => {
     ]}, "minecraft:cherry_leaves", "trailandtales_delight:cherry_petal")
     e.replaceInput({id: "youkaishomecoming:longevity_noodles"}, "#forge:pasta", 'createdelight:vermicelli')
 
-    e.forEachRecipe({type: "youkaishomecoming:drying_rack"}, recipe => {
-        if (recipe.getOriginalRecipeResult().is("brewinandchewin:jerky"))
-            return
-        ratatouille.baking(recipe.getOriginalRecipeResult(), recipe.getOriginalRecipeIngredients())
-        .processingTime(200)
-        .id(`createdelight:baking/${recipe.getId().split(":")[1]}`)
-    })
+    // 烤箱批量烤制
+    ratatouille.baking("youkaishomecoming:white_tea_leaves", "youkaishomecoming:tea_leaves")
+        .processingTime(200).id("createdelight:baking/white_tea_leaves_from_tea_leaves_drying")
+    ratatouille.baking("youkaishomecoming:raisin", "#forge:fruits/grape")
+        .processingTime(200).id("createdelight:baking/raisin_from_fruits_grape_drying")
+    ratatouille.baking("minecraft:dried_kelp", "minecraft:kelp")
+        .processingTime(200).id("createdelight:baking/dried_kelp_from_kelp_drying")
+    ratatouille.baking("youkaishomecoming:dried_mandrake_flower", "youkaishomecoming:mandrake_flower")
+        .processingTime(200).id("createdelight:baking/dried_mandrake_flower_from_mandrake_flower_drying")
+    ratatouille.baking("minecraft:dead_bush", "#minecraft:saplings")
+        .processingTime(200).id("createdelight:baking/dead_bush_from_saplings_drying")
 
     //饭团
     kubejs.shapeless(
