@@ -98,7 +98,7 @@
 
 掉落与奖励规则：
 
-- `kubejs/startup_scripts/custom/loot_data.js` 定义高难度额外掉落，`kubejs/server_scripts/Improved Mobs/loot.js` 按玩家当前档位判定是否加入掉落。
+- `kubejs/startup_scripts/content/loot_data.js` 定义高难度额外掉落，`kubejs/server_scripts/mods/Improved Mobs/loot.js` 按玩家当前档位判定是否加入掉落。
 - 已有例子：`iceandfire:cockatrice_eye` 要求档位 2；`iceandfire:dragonsteel_ice_ingot` 要求档位 3。
 - 高难度掉落应作为“额外收益”和“后期刷取减负”，不作为 Northstar 主线的唯一硬锁。
 - 掉落脚本应先检查末影龙首杀状态；未解锁进阶难度时，玩家有效档位按 0 处理，即使底层难度值已经高于 0。

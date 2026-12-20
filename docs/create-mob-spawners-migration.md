@@ -41,7 +41,7 @@ CDR 已用 `Create: Mob Spawners` 替换 `Create Mechanical Spawner`。两个模
 
 - Packwiz：`mods/create-mob-spawners.pw.toml`
 - 默认配置：`defaultconfigs/create_mob_spawners-server.toml`
-- 配方与白名单：`kubejs/server_scripts/Create Mob Spawners/recipes.js`
+- 配方与白名单：`kubejs/server_scripts/mods/Create Mob Spawners/recipes.js`
 - 培养液注册与 NBT 渲染：CDC `CDFluids.GENETIC_CULTURE`、`GeneticCultureFluidType`
-- 培养液 NBT 分型：`kubejs/server_scripts/Create Mob Spawners/recipes.js`
+- 培养液 NBT 分型：`kubejs/server_scripts/mods/Create Mob Spawners/recipes.js`
 - 中文覆盖：`kubejs/assets/create_mob_spawners/lang/zh_cn.json`
