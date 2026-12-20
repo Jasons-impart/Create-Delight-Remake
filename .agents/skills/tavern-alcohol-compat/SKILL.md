@@ -9,10 +9,10 @@ description: 适配 Create-Delight Remake 酒类到森罗酒馆雪克杯、酒�
 
 ## 接入雪克杯
 
-1. 成品能从正常来源获得铁品质且已有返容器方式时，在[森罗标签脚本](../../../kubejs/server_scripts/mods/Kaleidoscope%20Tavern/tags.js)加入对应的 `kaleidoscope_tavern:cocktail_ingredient_<颜色>`，确认该组由 `cocktail_ingredient` 总标签引用。Core 读取实际投入的基酒物品栈，要求 QF 铁品质及以上。原版药水沿用森罗规则。
+1. 成品能从正常来源获得铁品质且已有返容器方式时，在[森罗标签脚本](../../../kubejs/server_scripts/mods/kaleidoscope_tavern/tags.js)加入对应的 `kaleidoscope_tavern:cocktail_ingredient_<颜色>`，确认该组由 `cocktail_ingredient` 总标签引用。Core 读取实际投入的基酒物品栈，要求 QF 铁品质及以上。原版药水沿用森罗规则。
 2. 铁品质不可达时，检查物品能否承载 QF 品质及生产设备是否传递品质，再补实际缺口。黄油啤酒和迷人血玛丽在原锅具直接出成品，品质在该工序结算。
 3. 成功投料缺少预期余物时，按优先级查森罗原生容器处理、物品的 crafting remainder、`ItemFluidContainers` 已有映射。需要补血玛丽一类锅具产物时，也核对原配方的装瓶容器字段。实现细节见 [Core 品质机制](../../../CDC-mod-src/docs/dev-knowledge/quality-food.md)。
-4. `e.recipes.kaleidoscope_tavern.shaker` 的三份原料按 Forge `Ingredient` 无序匹配。指定基酒用物品 ID，允许同色替换用颜色标签，重复份数各写一项。按实际标签成员核对相同三份投入是否能匹配不同成品。可用普通品质的非酒精辅料加入 `createdelight:tavern_shaker_mixers`，由总标签引用并核对瓶器返还。四款经典特调见[世界名酒配方](../../../kubejs/server_scripts/mods/Kaleidoscope%20World%20Liquor/recipe.js)。
+4. `e.recipes.kaleidoscope_tavern.shaker` 的三份原料按 Forge `Ingredient` 无序匹配。指定基酒用物品 ID，允许同色替换用颜色标签，重复份数各写一项。按实际标签成员核对相同三份投入是否能匹配不同成品。可用普通品质的非酒精辅料加入 `createdelight:tavern_shaker_mixers`，由总标签引用并核对瓶器返还。四款经典特调见[世界名酒配方](../../../kubejs/server_scripts/mods/kaleidoscope_world_liquor/recipes.js)。
 
 ## 迁入酒桶生产
 
@@ -21,8 +21,8 @@ description: 适配 Create-Delight Remake 酒类到森罗酒馆雪克杯、酒�
 
 ## 接入瓶液与出料
 
-1. **新增流体前，先按成品物品查当前版本的 Create Gears and Tavern（CGT）饮品目录。** CGT 动态注册酒液。用 `CGTDrinkCatalog.byItem` 查 `drinkId`，再从 `CGTFluids` 条目的 `source()` 取实际 Forge 注册 ID。命中时复用该酒液和已有的转换、装排液能力。[森罗果酿接入脚本](../../../kubejs/startup_scripts/content/alcohol/04_alcohol_fluid_containers.js)演示了注册完成后按物品查询，也覆盖重名时的流体路径。
-2. CGT 没有对应酒液时，再查原模组及整合包已有的成品酒液。已有酒液可在[酒类统一清单](../../../kubejs/startup_scripts/content/alcohol/01_alcohol_drinks.js)复用流体 ID，按需登记物品、单瓶容量和空容器。确实缺少成品酒液时才按现有方式在 `createdelight:` 下注册。固定酒瓶能力和[装排液 helper](../../../kubejs/server_scripts/pack/alcohol/recipes.js)补齐现有能力或配方的缺口。
+1. **新增流体前，先按成品物品查当前版本的 Create Gears and Tavern（CGT）饮品目录。** CGT 动态注册酒液。用 `CGTDrinkCatalog.byItem` 查 `drinkId`，再从 `CGTFluids` 条目的 `source()` 取实际 Forge 注册 ID。命中时复用该酒液和已有的转换、装排液能力。[森罗果酿接入脚本](../../../kubejs/startup_scripts/features/alcohol/04_alcohol_fluid_containers.js)演示了注册完成后按物品查询，也覆盖重名时的流体路径。
+2. CGT 没有对应酒液时，再查原模组及整合包已有的成品酒液。已有酒液可在[酒类统一清单](../../../kubejs/startup_scripts/features/alcohol/01_alcohol_drinks.js)复用流体 ID，按需登记物品、单瓶容量和空容器。确实缺少成品酒液时才按现有方式在 `createdelight:` 下注册。固定酒瓶能力和[装排液 helper](../../../kubejs/server_scripts/features/alcohol/recipes.js)补齐现有能力或配方的缺口。
 3. 接入管道或龙头时，沿用酒桶成品罐的现有出料方式，核对单瓶容量、空容器及品质传递。见[酒桶出料方案](../../../docs/plan/kaleidoscope-tavern-external-fluid-output-plan.md)。
 
 ## 验证与交付

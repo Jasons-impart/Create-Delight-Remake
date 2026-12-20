@@ -45,14 +45,14 @@
 
 - 妖怪归家使用 Core 定量批次。每种固体原料（含干酵母）各 16 份，缺料可开盖取回。大吟酿和水獭祭共用米曲酒醪，绯红迷雾使用机械搅拌制作的绯红酒醪。淇酒酒液仍用于制醋。配方与容器取自 `CDYoukaiDrinks`。
 
-- 森罗原生 24 条酒桶配方在 `kubejs/server_scripts/mods/Kaleidoscope Tavern/recipe.js` 按原 ID 覆盖，每批初酿 2400 tick。森罗本体、果酿和世界名酒的现行投料见[内容地图](../dev-knowledge/content-map.md)。所有酒桶酒类每瓶 1 份干酵母，1 L 为 4 份，4 L 满额 16 瓶为 16 份。酵母沿用普通原料的产量计算。
+- 森罗原生 24 条酒桶配方在 `kubejs/server_scripts/mods/kaleidoscope_tavern/recipes.js` 按原 ID 覆盖，每批初酿 2400 tick。森罗本体、果酿和世界名酒的现行投料见[内容地图](../dev-knowledge/content-map.md)。所有酒桶酒类每瓶 1 份干酵母，1 L 为 4 份，4 L 满额 16 瓶为 16 份。酵母沿用普通原料的产量计算。
 - 酒桶开盖投料，盖上后匹配配方。酒类使用四个原料槽和原生扣料，JEI 原料槽显示每种 16 份。无匹配配方时保留投料。通用醋使用独立的定量配方，见[内容地图](../dev-knowledge/content-map.md)；压榨汁液不要求酵母。
 - 三条酒醪炼药配方保留原 ID 和材料，只替换结果流体；CDC 仅对匹配酒醪结果的配方把前置时间缩短至 20 tick，其他炼药行为保持。
 - 恶魂酒醪配方由 CDC 定向检查并消耗六个原料槽各 4 份，JEI 同步显示每槽 4 份；空桶走独立容器字段。不足料、缺桶或输出堵塞时不扣料；产出桶在扣料前按实际原料写入 QFF 品质。
 - 六款外部成品通过 `createdelight:tavern_fermented_drinks` 接入已有酒桶批次与陈酿，初酿最高金，普通／铁／金继续陈酿 30／60／90 分钟并升一级；保留存档恢复和逐瓶出料。只写标准 QF，不写原生 `BrewLevel`，不改变外部原效果。
 - 四种酒醪及流动变体加入 QFF 品质流体标签。三魔法酒醪复用炼药锅品质继承，桶及排液复用 QFF。
 
-主要入口：`kubejs/startup_scripts/{content/alcohol/01_alcohol_drinks,content/alcohol/02_alcohol_production,registry/fluids}.js`、`kubejs/server_scripts/pack/alcohol/`、`kubejs/server_scripts/mods/Brewin and Chewin/recipe.js`；CDC 行为见[品质机制](../../CDC-mod-src/docs/dev-knowledge/quality-food.md)。
+主要入口：`kubejs/startup_scripts/{features/alcohol/01_alcohol_drinks,features/alcohol/02_alcohol_production,registry/fluids}.js`、`kubejs/server_scripts/features/alcohol/`、`kubejs/server_scripts/mods/brewinandchewin/recipes.js`；CDC 行为见[品质机制](../../CDC-mod-src/docs/dev-knowledge/quality-food.md)。
 
 ## 龙头取酒
 
@@ -78,7 +78,7 @@
 - 黄油啤酒、`wsip_butter` 和迷人血玛丽在原有锅具中读取实际原料并结算品质。前一批仍在锅内时等待出料，输出槽按品质区分批次。迷人血玛丽配方使用玻璃瓶装酒。
 - Java 17 构建通过。77 项 GameTest 中 75 项通过，另两项仍是已有的妖归发酵产量和专服加载 JEI 客户端类失败。隔离整包专服验证了 23 款酒的颜色及铁品质门槛、32 款 B&C 排除、混合投料配方、黄油啤酒手工取出品质和迷人血玛丽的自动出料；用户于 2026-12-09 确认客户端 JEI 实机验收通过。
 
-颜色表位于 [森罗酒馆标签脚本](../../kubejs/server_scripts/mods/Kaleidoscope%20Tavern/tags.js)。Core 钩子和出料边界见[品质机制](../../CDC-mod-src/docs/dev-knowledge/quality-food.md)。
+颜色表位于 [森罗酒馆标签脚本](../../kubejs/server_scripts/mods/kaleidoscope_tavern/tags.js)。Core 钩子和出料边界见[品质机制](../../CDC-mod-src/docs/dev-knowledge/quality-food.md)。
 
 ## 验证与交付
 
