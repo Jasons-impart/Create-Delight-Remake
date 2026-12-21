@@ -41,20 +41,9 @@ ServerEvents.recipes(e => {
       'alexscaves:peppermint_powder'
     ]
   ).id("createdelight:mixing/purple_honey_soda")
-  create.filling(
-    'alexscaves:purple_soda_bottle',
-    [
-      "minecraft:glass_bottle",
-      Fluid.of("alexscaves:purple_soda", 250)
-    ]
-  ).id("createdelight:filling/purple_soda_bottle")
-  create.emptying(
-    [
-      "minecraft:glass_bottle",
-      Fluid.of("alexscaves:purple_soda", 250)
-    ],
-    'alexscaves:purple_soda_bottle'
-  ).id("createdelight:emptying/purple_soda_bottle")
+  glass_bottle_recipes(e, "alexscaves:purple_soda_bottle", "alexscaves:purple_soda")
+      .filling("bottle_first")
+      .emptying("bottle_first")
   //苏打水火箭
   create.deploying(
     'alexscaves:purple_soda_bottle_rocket',

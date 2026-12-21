@@ -2,20 +2,35 @@
  * 
  * @param { Internal.ItemTooltipEventJS } event 
  * @param { Internal.ItemStack_[] } items 
+ * @param { boolean } clear
+ * @param { ("shift" | "ctrl")[] } modifiers
  */
-function clearAddShiftTooltip(event, items) {
+function registerModifierTooltip(event, items, clear, modifiers) {
     items.forEach(item => {
         event.addAdvanced(item, (item, advanced, text) => {
-            text.clear()
-            text.add(Text.translate(`item.${item.getId().split(":")[0]}.${item.getId().split(":")[1]}`))
-            if (!event.shift) {
-                text.add(1, Text.translatable("tooltip.createdelight.hold_shift_to_see_more_info"))
-            } else {
-                text.add(1, Text.translatable("tooltip.createdelight.hold_shift"))
-                text.add(2, Text.translatable(`tooltip.createdelight.shift_${item.getId().split(":")[1]}`))
+            if (clear) {
+                let parts = item.getId().split(":")
+                text.clear()
+                text.add(Text.translate(`item.${parts[0]}.${parts[1]}`))
             }
+            modifiers.forEach(key => {
+                if (!event[key]) {
+                    text.add(1, Text.translatable(`tooltip.createdelight.hold_${key}_to_see_more_info`))
+                } else {
+                    text.add(1, Text.translatable(`tooltip.createdelight.hold_${key}`))
+                    text.add(2, Text.translatable(`tooltip.createdelight.${key}_${item.getId().split(":")[1]}`))
+                }
+            })
         })
     })
+}
+/**
+ * 
+ * @param { Internal.ItemTooltipEventJS } event 
+ * @param { Internal.ItemStack_[] } items 
+ */
+function clearAddShiftTooltip(event, items) {
+    registerModifierTooltip(event, items, true, ["shift"])
 }
 /**
  * 
@@ -23,16 +38,7 @@ function clearAddShiftTooltip(event, items) {
  * @param { Internal.ItemStack_[] } items 
  */
 function addShiftTooltip(event, items) {
-    items.forEach(item => {
-        event.addAdvanced(item, (item, advanced, text) => {
-            if (!event.shift) {
-                text.add(1, Text.translatable("tooltip.createdelight.hold_shift_to_see_more_info"))
-            } else {
-                text.add(1, Text.translatable("tooltip.createdelight.hold_shift"))
-                text.add(2, Text.translatable(`tooltip.createdelight.shift_${item.getId().split(":")[1]}`))
-            }
-        })
-    })
+    registerModifierTooltip(event, items, false, ["shift"])
 }
 /**
  * 
@@ -40,60 +46,18 @@ function addShiftTooltip(event, items) {
  * @param { Internal.ItemStack_[] } items 
  */
 function clearAddCtrlTooltip(event, items) {
-    items.forEach(item => {
-        event.addAdvanced(item, (item, advanced, text) => {
-            text.clear()
-            text.add(Text.translate(`item.${item.getId().split(":")[0]}.${item.getId().split(":")[1]}`))
-            if (!event.ctrl) {
-                text.add(1, Text.translatable("tooltip.createdelight.hold_ctrl_to_see_more_info"))
-            } else {
-                text.add(1, Text.translatable("tooltip.createdelight.hold_ctrl"))
-                text.add(2, Text.translatable(`tooltip.createdelight.ctrl_${item.getId().split(":")[1]}`))
-            }
-        })
-    })
+    registerModifierTooltip(event, items, true, ["ctrl"])
 }
-/**
- * 
- * @param { Internal.ItemTooltipEventJS } event 
- * @param { Internal.ItemStack_[] } items 
- */
 /**
  * 
  * @param { Internal.ItemTooltipEventJS } event 
  * @param { Internal.ItemStack_[] } items 
  */
 function addCtrlTooltip(event, items) {
-    items.forEach(item => {
-        event.addAdvanced(item, (item, advanced, text) => {
-            if (!event.ctrl) {
-                text.add(1, Text.translatable("tooltip.createdelight.hold_ctrl_to_see_more_info"))
-            } else {
-                text.add(1, Text.translatable("tooltip.createdelight.hold_ctrl"))
-                text.add(2, Text.translatable(`tooltip.createdelight.ctrl_${item.getId().split(":")[1]}`))
-            }
-        })
-    })
+    registerModifierTooltip(event, items, false, ["ctrl"])
 }
 function clearAddShiftCtrlTooltip(event, items) {
-    items.forEach(item => {
-        event.addAdvanced(item, (item, advanced, text) => {
-            text.clear()
-            text.add(Text.translate(`item.${item.getId().split(":")[0]}.${item.getId().split(":")[1]}`))
-            if (!event.ctrl) {
-                text.add(1, Text.translatable("tooltip.createdelight.hold_ctrl_to_see_more_info"))
-            } else {
-                text.add(1, Text.translatable("tooltip.createdelight.hold_ctrl"))
-                text.add(2, Text.translatable(`tooltip.createdelight.ctrl_${item.getId().split(":")[1]}`))
-            }
-            if (!event.shift) {
-                text.add(1, Text.translatable("tooltip.createdelight.hold_shift_to_see_more_info"))
-            } else {
-                text.add(1, Text.translatable("tooltip.createdelight.hold_shift"))
-                text.add(2, Text.translatable(`tooltip.createdelight.shift_${item.getId().split(":")[1]}`))
-            }
-        })
-    })
+    registerModifierTooltip(event, items, true, ["ctrl", "shift"])
 }
 /**
  * 

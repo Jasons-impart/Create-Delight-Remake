@@ -38,7 +38,7 @@ ServerEvents.recipes(e => {
         "cosmopolitan:tub_injecting"
     ])
 
-    const { kubejs, create, create_new_age, farmersdelight, minecraft } = e.recipes
+    const { kubejs, create, farmersdelight, minecraft } = e.recipes
     e.replaceInput({ mod: "cosmopolitan" }, "#forge:crops/wheat", "#forge:flour")
     e.replaceInput({ id: "minecraft:paper" }, "cosmopolitan:bagasse", 'minecraft:bamboo')
     // 糖蜜瓶与甜菜汤厨锅配方都是 3x #forge:crops/beetroot，容器不同仍会互相抢配方
@@ -311,8 +311,9 @@ ServerEvents.recipes(e => {
             "minecraft:pink_petals"
         ]
     ).heated().id("createdelight:mixing/spring_soda")
-    create.filling("cosmopolitan:spring_soda", [Fluid.of("createdelight:spring_soda", 250), "minecraft:glass_bottle"]).id("createdelight:filling/spring_soda")
-    create.emptying([Fluid.of("createdelight:spring_soda", 250), "minecraft:glass_bottle"], 'cosmopolitan:spring_soda').id("createdelight:emptying/spring_soda")
+    glass_bottle_recipes(e, "cosmopolitan:spring_soda", "createdelight:spring_soda")
+        .filling("fluid_first")
+        .emptying("fluid_first")
     create.mixing(
         Fluid.of("createdelight:summer_cordial", 250),
         [
@@ -321,8 +322,9 @@ ServerEvents.recipes(e => {
             "minecraft:flowering_azalea_leaves"
         ]
     ).heated().id("createdelight:mixing/summer_cordial")
-    create.filling("cosmopolitan:summer_cordial", [Fluid.of("createdelight:summer_cordial", 250), "minecraft:glass_bottle"]).id("createdelight:filling/summer_cordial")
-    create.emptying([Fluid.of("createdelight:summer_cordial", 250), "minecraft:glass_bottle"], 'cosmopolitan:summer_cordial').id("createdelight:emptying/summer_cordial")
+    glass_bottle_recipes(e, "cosmopolitan:summer_cordial", "createdelight:summer_cordial")
+        .filling("fluid_first")
+        .emptying("fluid_first")
     create.mixing(
         Fluid.of("createdelight:autumn_tea", 250),
         [
@@ -331,8 +333,9 @@ ServerEvents.recipes(e => {
             "minecraft:cornflower"
         ]
     ).heated().id("createdelight:mixing/autumn_tea")
-    create.filling("cosmopolitan:autumn_tea", [Fluid.of("createdelight:autumn_tea", 250), "minecraft:glass_bottle"]).id("createdelight:filling/autumn_tea")
-    create.emptying([Fluid.of("createdelight:autumn_tea", 250), "minecraft:glass_bottle"], 'cosmopolitan:autumn_tea').id("createdelight:emptying/autumn_tea")
+    glass_bottle_recipes(e, "cosmopolitan:autumn_tea", "createdelight:autumn_tea")
+        .filling("fluid_first")
+        .emptying("fluid_first")
     create.mixing(
         Fluid.of("createdelight:winter_glogg", 250),
         [
@@ -341,18 +344,9 @@ ServerEvents.recipes(e => {
             "farmersdelight:tree_bark"
         ]
     ).heated().id("createdelight:mixing/winter_glogg")
-    {
-        let iner = 'cosmopolitan:arbutus_berries'
-        create.sequenced_assembly("cosmopolitan:enchanted_golden_arbutus_berries", 'cosmopolitan:arbutus_berries', [
-            create.filling(iner, [iner, Fluid.of("create_enchantment_industry:experience", 120)]),
-            create.deploying(iner, [iner, "minecraft:gold_block"]),
-            create.deploying(iner, [iner, "minecraft:gold_block"]),
-            create_new_age.energising(iner, iner, 2000000)
-        ])
-            .loops(4)
-            .transitionalItem(iner)
-            .id("createdelight:sequenced_assembly/enchanted_golden_arbutus_berries")
-    }
+    enchanted_golden_food(e, "cosmopolitan:enchanted_golden_arbutus_berries", "cosmopolitan:arbutus_berries",
+        { gold: "minecraft:gold_block", experience: 120, energy: 2000000 }
+    ).id("createdelight:sequenced_assembly/enchanted_golden_arbutus_berries")
     create.filling(
         'cosmopolitan:golden_arbutus_berries',
         [

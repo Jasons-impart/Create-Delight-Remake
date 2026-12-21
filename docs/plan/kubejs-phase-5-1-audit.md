@@ -1,5 +1,7 @@
 # KubeJS 第五阶段 · 5.1 重复代码与配方重构清单
 
+后续进度与分批验收见 [KubeJS 重构与 CDC 公共能力计划](kubejs-cdc-refactor-roadmap.md)。本页保留扫描时的统计与工艺差异，原第六阶段的配方数据化现列为第七阶段。
+
 5.1 于 2026-12-20 扫描 PR #2659 后续整理分支。静态统计取自 `c7c790d9` 的本地工作树，含已有的龙血脚本修改。5.2 的重载对照以切石修复 `bbf55c32` 和同一份龙血修改为基线。下文省略的路径前缀为 `kubejs/server_scripts/`。
 
 **5.2 已完成[配方工具分类](../../kubejs/server_scripts/util/recipes/)。** 原 `util/recipes.js` 的 17 个顶层函数在 142 个文件中有 363 处跨文件调用，均保留原名和调用方式。下一步 [5.3](#53-替换清单) 再处理星图查找、连续按 ID 移除配方和 AE2 与 TACZ 的重复构建函数。
@@ -53,7 +55,7 @@ Acorn 8.16.0 解析三个加载域全部 JS，571 份均成功，含 1 份空文
 | 顺序 | 证据 | 最小改动与验收条件 |
 |---|---|---|
 | 1. 复用现成函数 | [月背扫描](../../kubejs/server_scripts/mods/northstar/lunar_farside.js#L136)与 [findSpaceAtlas](../../kubejs/server_scripts/mods/northstar/satellite/data.js#L99) 查找逻辑一致 | 仅替换背包查找，仍取第一本星图。核对无星图、多本星图时的提示与冷却。 |
-| 2. 按 ID 移除 | 业务层 36 处仅按 ID 的直接移除，35 处固定字符串、1 处模板。先从 [AE2 连续 10 处](../../kubejs/server_scripts/mods/ae2/component.js#L339)开始 | 在该回调中就地使用 `remove_recipes_id(event, [...])`。分散在替代配方前后的调用维持原位。[Ratatouille 的模板](../../kubejs/server_scripts/mods/ratatouille/recipes.js#L48)留在循环内，保持先建后删。 |
+| 2. 按 ID 移除 | 业务层 36 处仅按 ID 的直接移除，35 处固定字符串、1 处模板。先从 [AE2 连续 10 处](../../kubejs/server_scripts/mods/ae2/component.js#L299)开始 | 在该回调中就地使用 `remove_recipes_id(event, [...])`。分散在替代配方前后的调用维持原位。[Ratatouille 的模板](../../kubejs/server_scripts/mods/ratatouille/recipes.js#L48)留在循环内，保持先建后删。 |
 | 3. AE2 与 TACZ 共用构建器 | [AE2](../../kubejs/server_scripts/mods/ae2/processors_and_cell_housings.js#L12) 与 [TACZ](../../kubejs/server_scripts/mods/tacz/applied_armorer.js#L12) 各有一套 `custom_inscribe`、`transform_explosion`、`transform_fluid`，分别有 6+24、4+1、1+6 处调用 | 共 42 处。显式传入当前事件，保留构建器返回值。AE2 的 6 处压印均传 `inscribe`，TACZ 的 24 处固定 `press`。核对空槽补 air、强弱 NBT、单件转数组、流体标签及显式或自动 ID。 |
 
 ### 工艺相同且参数差异明确的候选
@@ -61,10 +63,10 @@ Acorn 8.16.0 解析三个加载域全部 JS，571 份均成功，含 1 份空文
 | 范围 | 可复用部分 | 必须逐项保留 |
 |---|---|---|
 | 附魔金食物 | [苹果](../../kubejs/server_scripts/features/food/golden_food.js#L20)、[鸡蛋与胡萝卜](../../kubejs/server_scripts/mods/mynethersdelight/recipes.js#L106)、[Cosmopolitan](../../kubejs/server_scripts/mods/cosmopolitan/recipes.js#L346)、[Collectors Reap](../../kubejs/server_scripts/mods/collectorsreap/recipes.js#L440)、[古迹](../../kubejs/server_scripts/mods/trailandtales_delight/recipes.js#L75) 共 6 处，灌经验、两次放金、充能，循环 4 次 | 4 处用 120 mB、金块和 2,000,000 充能，2 处用 8 mB、金锭和 100,000 充能。苹果有专用过渡物。显式传入原 ID，保留 1 个 `minecraft:enchanted_golden_apple`、4 个 `createdelight:crafting/` 和 1 个 `createdelight:sequenced_assembly/` ID。 |
-| AE2 元件 | [component.js](../../kubejs/server_scripts/mods/ae2/component.js#L45) 内 `seq_1` 和 `seq_2` 分别调用 6、4 次，复用双部署或真空处理后的部署、折弯步骤 | 两个入口的对应 ID 分别用 `_b/_c` 与 `_a/_b`，保留专属前段和折弯头。 |
-| 金属加工与矿石 | [metallurgy.js](../../kubejs/server_scripts/util/recipes/metallurgy.js#L48) 第 48、92、132、204 行都能从块锤打再切成 9 板，优先显式传入块和板 | `_3` 的板在下标 2，其余在 3。`_6` 批量熔炼耗时为 time，浇铸为 3 倍。其他分支有 100 tick 和 2 倍的组合。`_5` 的副产物、离心概率和按已有配方决定是否粉碎或磨粉独立保留。 |
+| AE2 元件 | 扫描时 `seq_1` 和 `seq_2` 分别调用 6、4 次。5.3.3 已在 [component.js](../../kubejs/server_scripts/mods/ae2/component.js#L45) 内合并为 `assemble_cell_component`，复用后段的部署和折弯步骤。 | 双部署和真空处理在前 6 档使用 `_b/_c`，后 4 档使用 `_a/_b`，保留专属前段和折弯头。 |
+| 金属加工与矿石 | 5.3.3 已将四处分支的锤打、切割工序提取至 [metal_block_to_plates](../../kubejs/server_scripts/util/recipes/metallurgy.js#L7)，显式传入块和板，每块产出 9 板。 | `_3` 的板在下标 2，其余在 3。`_6` 批量熔炼耗时为 time，浇铸为 3 倍。其他分支有 100 tick 和 2 倍的组合。`_5` 的副产物、离心概率和按已有配方决定是否粉碎或磨粉独立保留。 |
 | 玻璃瓶装排液 | 122 处独立灌装、40 处独立排液。同文件比对成品、容器、流体及量，得到 33 对候选，15 对为固定成品、单件表达式、250 mB 玻璃瓶，且 `createdelight:filling/` 与 `createdelight:emptying/` 后的路径一致 | 先取 [Collectors Reap](../../kubejs/server_scripts/mods/collectorsreap/recipes.js#L178) 的 4 对、[Cosmopolitan](../../kubejs/server_scripts/mods/cosmopolitan/recipes.js#L314) 的 3 对。前者先排后装，后者先装后排。保留数组产物顺序，调用者明确指定两向配方。 |
-| 冰棍与屠宰 | [冰棍](../../kubejs/server_scripts/features/food/popsicle.js#L85)两组列表共用插棒、冷冻及脱模。[屠宰](../../kubejs/server_scripts/mods/butchercraft/recipes.js#L30)大小动物各有两次屠刀切割和六次研磨 | 只在各自文件整理。区分灌液和放入物品，保留西瓜冰棍特例、模具返还、大动物肋排、专用刀具和产物形状。 |
+| 冰棍与屠宰 | 5.3.3 已在[冰棍](../../kubejs/server_scripts/features/food/popsicle.js#L75)中复用插棒和冷冻，普通冰棍共用脱模。[屠宰](../../kubejs/server_scripts/mods/butchercraft/recipes.js#L25)中六种动物共用两次屠刀切割和六次研磨。 | 西瓜用 1,000 mB 西瓜汁与 Ratatouille 原脱模配方，其他灌液各用 100 mB。仅大动物处理肋排，鸡、兔生切产物传字符串，其余传数组。 |
 | 输入替换 | `replaceInput` 161 处，其中 110 处仅按 ID 过滤。同文件且新旧料均相同的有 13 组、30 处。先看[巧克力](../../kubejs/server_scripts/mods/create_confectionery/recipes.js#L9)和[燕麦](../../kubejs/server_scripts/mods/ratatouille/wheat_oat_and_rice.js#L118) | 只就地整理连续调用，保留有交叠 ID 的替换顺序。14 处空过滤器和 5 处不同的 `replaceOutput` 单独保留。 |
 
 ### 控制封装范围
@@ -80,16 +82,16 @@ Acorn 8.16.0 解析三个加载域全部 JS，571 份均成功，含 1 份空文
 
 | 建议 | 位置和判断 |
 |---|---|
-| 保留在各自模块 | [包壳与拆壳](../../kubejs/server_scripts/features/encase.js#L182)先核对 Shift、Alt、轴向、双向停止和 64 格上限。[水果锅](../../kubejs/server_scripts/mods/fruitsdelight/interaction.js#L34)可复用加热判断和音效，但要保留莓果路径、回调数量及挥手和音效的触发条件。 |
+| 保留在各自模块 | [包壳与拆壳](../../kubejs/server_scripts/features/encase.js#L182)先核对 Shift、Alt、轴向、双向停止和 64 格上限。[水果锅](../../kubejs/server_scripts/mods/fruitsdelight/interaction.js#L22)已在 5.3.4 用 `registerFruit` 复用五种回调，保留 `glowberry` 和 `sweetberry` 路径。果锅加果酱和果酱锅用玻璃瓶均不要求加热。 |
 | 仅提取纯数据处理 | [机械砂轮](../../kubejs/server_scripts/machines/mbd2/events/mechanic_grinding_wheel.js#L20)与[实体掉落](../../kubejs/server_scripts/mods/quality_food/entity_drop_quality.js#L8)只共用移除品质标签和清理空 NBT 的步骤。模拟插入成功条件和畜体例外仍留在原处。 |
 | 暂缓极短函数 | `linear` 在 `machines/mbd2/events/centrifugation.js:20`、`mods/createoreexcavation/ore_digging.js:10`、`mods/tacz/energy_ammo_refill.js:3` 各定义并使用一次。插值表达式等价，限制与单位各异。两个酒类模组的 `color` 只拼标签，保留各自配料与 ID。 |
-| 按加载域局部整理 | 启动端[食物返碗](../../kubejs/startup_scripts/registry/items/food.js#L111)保留延迟一刻、创造模式和背包满的处理。[配方字段](../../kubejs/startup_scripts/recipe_schemas/prelude.js#L40)区分 null、undefined 和 alwaysWrite。客户端[提示文本](../../kubejs/client_scripts/util/tooltips.js#L45)保留清空和插入顺序，Ponder 仅考虑完整转场。 |
-| 留到第六阶段 | [屠宰机](../../kubejs/server_scripts/machines/mbd2/recipes/butchery.js)的 22 处构建要逐项核对应力、时长、物品和流体数量。[Tetra 宝石](../../kubejs/server_scripts/mods/tetra/recipes.js)的 7 处激光切割后研磨要保留激光参数、概率、空气占位和 ID。再评估是否适合各自的局部数据表。 |
+| 按加载域局部整理 | 启动端[食物返碗](../../kubejs/startup_scripts/registry/items/food.js#L41)已在 5.3.4 局部复用 `returnAfterEating`，调用处指定碗或脏纸。延迟一刻后判断创造模式，非创造模式下入包失败才掉落。[配方字段](../../kubejs/startup_scripts/recipe_schemas/prelude.js#L40)区分 null、undefined 和 alwaysWrite。客户端[提示文本](../../kubejs/client_scripts/util/tooltips.js#L45)保留清空和插入顺序，Ponder 仅考虑完整转场。 |
+| 留到第七阶段 | [屠宰机](../../kubejs/server_scripts/machines/mbd2/recipes/butchery.js)的 22 处构建要逐项核对应力、时长、物品和流体数量。[Tetra 宝石](../../kubejs/server_scripts/mods/tetra/recipes.js)的 7 处激光切割后研磨要保留激光参数、概率、空气占位和 ID。再评估是否适合各自的局部数据表。 |
 
 ### 不在重构中悄悄修正的差异
 
 1. **同参复核**。5.1 区分自定义配方类型并保留具体参数和非 ID 链后，1,862 处构建点中有 20 组、41 处同参。唯一满足同一作用域、纯字面量且 ID 不同的[两条钢锭切石](../../kubejs/server_scripts/mods/create/recipes.js#L110)已由 `bbf55c32` 单独修复。实机确认钢锭分别产出 6 个普通或锈蚀工业铁块，铁锭的两种切石各产出 2 个。其余 19 组、39 处为同名变量表达式或后续才填充的构建器。
-2. **冶金分支**。[调用方](../../kubejs/server_scripts/mods/createdelightcore/recipes.js#L165)传入 `superheated`，[工具内部](../../kubejs/server_scripts/util/recipes/metallurgy.js#L113)比较 `superheat`。保留现有判断，另行核对预期最低热量。最大的精确重复段在第 12–39、66–91 行，后者属于未见直接调用的 `metal_production_line_2`，不应由此推导需要整线封装。
+2. **冶金分支**。[调用方](../../kubejs/server_scripts/mods/createdelightcore/recipes.js#L165)传入 `superheated`，[工具内部](../../kubejs/server_scripts/util/recipes/metallurgy.js#L118)比较 `superheat`。保留现有判断，另行核对预期最低热量。最大的精确重复段在第 29–56、77–102 行，后者属于未见直接调用的 `metal_production_line_2`，不应由此推导需要整线封装。
 3. **调用证据不足**。51 个顶层定义没有直接调用，排除已确认的间接使用后剩 39 个，其中 24 个在 `util/`。优先核查 `metal_production_line_2`、`_4`、`crushing_ore`、`frementing_2` 和 `brewinandchewin_fermenting`。删除前核对字符串分派、导出对象、回调及外部消费者。例如[受伤事件](../../kubejs/startup_scripts/events/living_hurt.js#L2)通过名字调用 9 个处理器，[订单结算](../../kubejs/server_scripts/features/order/machines/order_deliverer.js#L430)经对象别名导出，纯名称直搜会漏掉。
 
 ## 5.2 验收记录

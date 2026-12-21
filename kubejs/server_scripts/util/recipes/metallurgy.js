@@ -1,4 +1,21 @@
 /**
+ * 金属块经锤打、切割后产出九块板，两步均以原块为过渡物。
+ * @param {Internal.RecipesEventJS} event
+ * @param {string} block
+ * @param {string} plate
+ */
+function metal_block_to_plates(event, block, plate) {
+    const { create, vintageimprovements } = event.recipes
+    create.sequenced_assembly(Item.of(plate, 9), block, [
+        vintageimprovements.hammering(block, block),
+        create.cutting(block, block)
+    ])
+        .loops(1)
+        .transitionalItem(block)
+        .id(`createdelight:sequenced_assembly/${block.split(":")[1]}_to_${plate.split(":")[1]}`)
+}
+
+/**
  * 
  * @param { Internal.RecipesEventJS_ } event 
  * @param { InputItem_[] } metal // block, ingot, nugget, plate, fluid
@@ -8,7 +25,7 @@
 function metal_production_line(event, metal, heat, time) {
     // event.recipes.createmetallurgy.melting(Fluid.of(`${metal[4]}`, 810), metal[0])
     //     .heatRequirement(heat).processingTime(2 * time).id(`createdelight:melting/${metal[0].split(":")[1]}`)
-    const { createmetallurgy, kubejs, create, vintageimprovements } = event.recipes
+    const { createmetallurgy, kubejs } = event.recipes
     let bulk = createmetallurgy.bulk_melting(Fluid.of(`${metal[4]}`, 810), metal[0])
         .minHeatRequirement(6)
         .processingTime(100)
@@ -45,13 +62,7 @@ function metal_production_line(event, metal, heat, time) {
         .id(`createdelight:crafting/${metal[2].split(":")[1]}_2_${metal[1].split(":")[1]}`)
     kubejs.shapeless(`9x ${metal[2]}`, `${metal[1]}`)
         .id(`createdelight:crafting/${metal[1].split(":")[1]}_2_${metal[2].split(":")[1]}`)
-    create.sequenced_assembly(Item.of(metal[3], 9), metal[0], [
-        vintageimprovements.hammering(metal[0], metal[0]),
-        create.cutting(metal[0], metal[0])
-    ])
-        .loops(1)
-        .transitionalItem(metal[0])
-        .id(`createdelight:sequenced_assembly/${metal[0].split(":")[1]}_to_${metal[3].split(":")[1]}`)
+    metal_block_to_plates(event, metal[0], metal[3])
 }
 /**
  * @param { Internal.RecipesEventJS_ } event 
@@ -62,7 +73,7 @@ function metal_production_line(event, metal, heat, time) {
 function metal_production_line_2(event, metal, heat, time) {
     // event.recipes.createmetallurgy.melting(Fluid.of(`${metal[4]}`, 810), metal[0])
     //     .heatRequirement(heat).processingTime(2 * time).id(`createdelight:melting/${metal[0].split(":")[1]}`)
-    const { createmetallurgy, create, vintageimprovements } = event.recipes
+    const { createmetallurgy } = event.recipes
     let bulk = createmetallurgy.bulk_melting(Fluid.of(`${metal[4]}`, 810), metal[0])
         .minHeatRequirement(6)
         .processingTime(100)
@@ -89,13 +100,7 @@ function metal_production_line_2(event, metal, heat, time) {
         .processingTime(0.5 * time).id(`createdelight:casting_in_table/${metal[2].split(":")[1]}`)
     createmetallurgy.casting_in_table(metal[3], [Fluid.of(`${metal[4]}`, 90), "createmetallurgy:graphite_plate_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[3].split(":")[1]}`)
-    create.sequenced_assembly(Item.of(metal[3], 9), metal[0], [
-        vintageimprovements.hammering(metal[0], metal[0]),
-        create.cutting(metal[0], metal[0])
-    ])
-        .loops(1)
-        .transitionalItem(metal[0])
-        .id(`createdelight:sequenced_assembly/${metal[0].split(":")[1]}_to_${metal[3].split(":")[1]}`)
+    metal_block_to_plates(event, metal[0], metal[3])
 }
 /**
  * @param { Internal.RecipesEventJS_ } event 
@@ -106,7 +111,7 @@ function metal_production_line_2(event, metal, heat, time) {
 function metal_production_line_3(event, metal, heat, time) {
     // event.recipes.createmetallurgy.melting(Fluid.of(`${metal[3]}`, 810), metal[0])
     //     .heatRequirement(heat).processingTime(2 * time).id(`createdelight:melting/${metal[0].split(":")[1]}`)
-    const { createmetallurgy, create, vintageimprovements } = event.recipes
+    const { createmetallurgy } = event.recipes
     let bulk = createmetallurgy.bulk_melting(Fluid.of(`${metal[3]}`, 810), metal[0])
         .minHeatRequirement(6)
         .processingTime(100)
@@ -129,13 +134,7 @@ function metal_production_line_3(event, metal, heat, time) {
         .processingTime(time).id(`createdelight:casting_in_table/${metal[1].split(":")[1]}`)
     createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[3]}`, 90), "createmetallurgy:graphite_plate_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[2].split(":")[1]}`)
-    create.sequenced_assembly(Item.of(metal[2], 9), metal[0], [
-        vintageimprovements.hammering(metal[0], metal[0]),
-        create.cutting(metal[0], metal[0])
-    ])
-        .loops(1)
-        .transitionalItem(metal[0])
-        .id(`createdelight:sequenced_assembly/${metal[0].split(":")[1]}_to_${metal[2].split(":")[1]}`)
+    metal_block_to_plates(event, metal[0], metal[2])
 }
 /**
  * @param { Internal.RecipesEventJS_ } event 
@@ -168,7 +167,7 @@ function metal_production_line_4(event, metal, heat, time) {
 function metal_production_line_6(event, metal, heat, time) {
     // event.recipes.createmetallurgy.melting(Fluid.of(`${metal[6]}`, 810), metal[0])
     //     .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[0].split(":")[1]}`)
-    const { createmetallurgy, create, vintageimprovements } = event.recipes
+    const { createmetallurgy } = event.recipes
     let bulk = createmetallurgy.bulk_melting(Fluid.of(`${metal[6]}`, 810), metal[0])
         .minHeatRequirement(6)
         .processingTime(time)
@@ -201,13 +200,7 @@ function metal_production_line_6(event, metal, heat, time) {
     createmetallurgy.casting_in_basin(metal[0], Fluid.of(`${metal[6]}`, 810))
         .processingTime(time * 3).id(`createdelight:casting_in_basin/${metal[0].split(":")[1]}`)
 
-    create.sequenced_assembly(Item.of(metal[3], 9), metal[0], [
-        vintageimprovements.hammering(metal[0], metal[0]),
-        create.cutting(metal[0], metal[0])
-    ])
-        .loops(1)
-        .transitionalItem(metal[0])
-        .id(`createdelight:sequenced_assembly/${metal[0].split(":")[1]}_to_${metal[3].split(":")[1]}`)
+    metal_block_to_plates(event, metal[0], metal[3])
 }
 
 

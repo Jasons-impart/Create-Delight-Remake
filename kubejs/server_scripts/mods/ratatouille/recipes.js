@@ -45,7 +45,7 @@ ServerEvents.recipes(e => {
     // 保持上游的压榨机配方类型：改成 mixing 会与其他工作盆配方相互歧义
     ratatouille.squeezing(recipe[1], recipe[2])
       .id(`createdelight:squeezing/${recipe[0]}`)
-    e.remove({ id: `ratatouille:squeezing/${recipe[0]}` })
+    remove_recipes_id(e, [`ratatouille:squeezing/${recipe[0]}`])
   })
   e.replaceInput({}, "ratatouille:compost_mass", "createaddition:biomass")
   remove_recipes_type(e, ["ratatouille:composting"])

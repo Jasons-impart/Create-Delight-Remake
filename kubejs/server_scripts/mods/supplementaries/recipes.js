@@ -27,20 +27,9 @@ ServerEvents.recipes(e => {
             Fluid.of("createdelight:fuel_mixtures", 10)
         ]
     ).id("createdelight:mixing/lumisene")
-    create.filling(
-        'supplementaries:lumisene_bottle',
-        [
-            "minecraft:glass_bottle",
-            Fluid.of("supplementaries:lumisene", 250)
-        ]
-    ).id("createdelight:filling/lumisene_bottle")
-    create.emptying(
-        [
-            "minecraft:glass_bottle",
-            Fluid.of("supplementaries:lumisene", 250)
-        ],
-        'supplementaries:lumisene_bottle'
-    ).id("createdelight:emptying/lumisene_bottle")
+    glass_bottle_recipes(e, "supplementaries:lumisene_bottle", "supplementaries:lumisene")
+        .filling("bottle_first")
+        .emptying("bottle_first")
     create.emptying(
         [
             "minecraft:bucket",

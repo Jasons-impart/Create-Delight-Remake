@@ -64,20 +64,9 @@ ServerEvents.recipes(e => {
       "minecraft:sugar"
     ]
   ).heated().id("createdelight:mixing/creamy_corn_drink_from_cream")
-  create.filling(
-    'corn_delight:creamy_corn_drink',
-    [
-      "minecraft:glass_bottle",
-      Fluid.of("create_central_kitchen:creamy_corn_drink", 250)
-    ]
-  ).id("createdelight:filling/creamy_corn_drink")
-  create.emptying(
-    [
-      "minecraft:glass_bottle",
-      Fluid.of("create_central_kitchen:creamy_corn_drink", 250)
-    ],
-    'corn_delight:creamy_corn_drink'
-  ).id("createdelight:emptying/creamy_corn_drink")
+  glass_bottle_recipes(e, "corn_delight:creamy_corn_drink", "create_central_kitchen:creamy_corn_drink")
+      .filling("bottle_first")
+      .emptying("bottle_first")
 
   create.mixing(
     Fluid.of("create_central_kitchen:corn_soup", 250),

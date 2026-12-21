@@ -61,12 +61,13 @@ config/             # KubeJS config files
 |---|---|
 | `removal.js` | `remove_recipes_id(e, ids)` 按 ID 数组移除。按输入、输出、类型或模组过滤时分别用 `remove_recipes_input`、`_output`、`_type`、`_mod`。 |
 | `ingredients.js` | `FluidIngredients(tag, amount, nbt)` 构造流体标签原料，`multi_item(item, count)` 生成多个独立原料槽。 |
-| `processing.js` | `package_item` 双向装拆，`blast_and_smelting` 高炉与熔炉，`crushing_ore` 矿石粉碎，`make_growing_cluster` 晶簇生长。 |
-| `food.js` | `cutting(e, input, outputs)` 先移除同输入的砧板配方，再注册 `#forge:tools/knives` 和 `blade_cut` 两种工具条件。另有 `make_cake`、`add_tavern_barrel_batch`。 |
+| `processing.js` | `package_item` 双向装拆，`blast_and_smelting` 高炉与熔炉，`crushing_ore` 矿石粉碎，`make_growing_cluster` 晶簇生长。250 mB 玻璃瓶用 `glass_bottle_recipes(e, item, fluid, path)`，路径默认取物品路径。按原顺序显式调用 `.filling(...)` 或 `.emptying(...)`，每向传 `"fluid_first"` 或 `"bottle_first"`。 |
+| `food.js` | `cutting(e, input, outputs)` 先移除同输入的砧板配方，再注册 `#forge:tools/knives` 和 `blade_cut` 两种工具条件。`enchanted_golden_food(e, output, input, cost, transitionalItem)` 循环四轮，`cost` 指定每轮的金料、经验量和能量，过渡物默认用原食材。另有 `make_cake`、`add_tavern_barrel_batch`。 |
 | `fermenting.js` | `fermenting(e, results, inputs, time, heat)` 注册盆与批量发酵。同名结果依调用顺序编号，计数表与生成函数放在一起。 |
 | `centrifugation.js` | `centrifugation(e, vintageId, results, ingredients, processingTime, minimalRPM)` 的第二个参数传完整 Vintage ID，大型离心配方据此派生固定 ID。返回的构建器只对应 Vintage。另见[大型离心机专用配方](server_scripts/machines/mbd2/recipes/centrifugation.js)与[代理事件](server_scripts/machines/mbd2/recipes/proxy_recipes/centrifugation.js)。 |
+| [`ae2.js`](server_scripts/util/recipes/ae2.js) | `custom_inscribe(e, result, top, middle, bottom, mode)` 默认 `press`，刻印传 `"inscribe"`，空槽传 `null`。`transform_explosion(e, result, inputs)` 和 `transform_fluid(e, result, fluidTag, inputs)` 支持单件或数组，嵌套数组为单槽任选。三者均可接 `.id(...)`。 |
 | `dragons_plus.js` | 用 `dragonsPlus(e).ending(results, inputs)` 或 `.freezing(results, inputs)` 获取当前事件的配方，避免全局缓存。 |
-| 其余专用文件 | 冶金见 `metallurgy.js`，烘焙见 `refurbished_furniture.js`，其余按模组名查找，如 `ratatouille.js`、`brewinandchewin.js`、`jeed.js`。 |
+| 其余专用文件 | [`metallurgy.js`](server_scripts/util/recipes/metallurgy.js) 的 `metal_block_to_plates(event, block, plate)` 将金属块锤打、切割成 9 块板。烘焙见 `refurbished_furniture.js`，其余按模组名查找，如 `ratatouille.js`、`brewinandchewin.js`、`jeed.js`。 |
 
 战利品、交易等非配方工具保留在 `server_scripts/util/` 下，如 `loot.js`、`trades.js`。
 

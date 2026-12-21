@@ -24,8 +24,10 @@ ServerEvents.recipes(e => {
         "cavedelight:fiddlehead_tea"
     ])
     e.replaceInput({id: "luncheonmeatsdelight:cooking/fried_egg_luncheon_meat"}, "luncheonmeatsdelight:luncheon_meat", "cavedelight:cooked_slam_slice")
-    e.replaceInput({id: "cavedelight:slam_breakfast"}, "#cavedelight:slam", "cavedelight:cooked_slam_slice")
-    e.replaceInput({id: "cavedelight:slam_burger"}, "#cavedelight:slam", "cavedelight:cooked_slam_slice")
+    e.replaceInput([
+        { id: "cavedelight:slam_breakfast" },
+        { id: "cavedelight:slam_burger" }
+    ], "#cavedelight:slam", "cavedelight:cooked_slam_slice")
     cutting(e, "cavedelight:tectonic_cheesecake", "4x cavedelight:slice_of_tectonic_cheesecake")
     e.custom({
         type: "farmersdelight:cooking",
@@ -79,20 +81,9 @@ ServerEvents.recipes(e => {
             "alexscaves:fiddlehead"
         ]
     ).id("createdelight:mixing/fiddlehead_tea")
-    create.filling(
-        "cavedelight:fiddlehead_tea",
-        [
-            Fluid.of("createdelight:fiddlehead_tea", 250),
-            "minecraft:glass_bottle"
-        ]
-    ).id("createdelight:filling/fiddlehead_tea")
-    create.emptying(
-       [
-            Fluid.of("createdelight:fiddlehead_tea", 250),
-            "minecraft:glass_bottle"
-       ],
-       "cavedelight:fiddlehead_tea"
-    ).id("createdelight:emptying/fiddlehead_tea")
+    glass_bottle_recipes(e, "cavedelight:fiddlehead_tea", "createdelight:fiddlehead_tea")
+        .filling("fluid_first")
+        .emptying("fluid_first")
     create.filling(
         "minecraft:copper_ingot",
         [

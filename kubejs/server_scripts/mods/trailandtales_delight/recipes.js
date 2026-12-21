@@ -1,5 +1,5 @@
 ServerEvents.recipes(e => {
-    const {create, create_new_age} = e.recipes
+    const {create} = e.recipes
     remove_recipes_output(e, [
         "trailandtales_delight:cherry_cake",
         "trailandtales_delight:curd_block",
@@ -70,18 +70,7 @@ ServerEvents.recipes(e => {
             Fluid.of("createmetallurgy:molten_gold", 450)
         ]
     ).id("createdelight:filling/golden_lantern_fruit")
-{
-    let iner = 'trailandtales_delight:lantern_fruit'
-    create.sequenced_assembly('createdelight:enchanted_golden_lantern_fruit', iner,
-        [
-            create.filling(iner, [iner, Fluid.of("create_enchantment_industry:experience", 120)]),
-            create.deploying(iner, [iner, "minecraft:gold_block"]),
-            create.deploying(iner, [iner, "minecraft:gold_block"]),
-            create_new_age.energising(iner, iner, 2000000)
-        ]
-    )
-        .loops(4)
-        .transitionalItem(iner)
-        .id("createdelight:crafting/enchanted_golden_lantern_fruit")
-}
+    enchanted_golden_food(e, "createdelight:enchanted_golden_lantern_fruit", "trailandtales_delight:lantern_fruit",
+        { gold: "minecraft:gold_block", experience: 120, energy: 2000000 }
+    ).id("createdelight:crafting/enchanted_golden_lantern_fruit")
 })

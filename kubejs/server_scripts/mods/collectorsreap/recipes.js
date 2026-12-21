@@ -32,7 +32,7 @@ function make_cannoli(e, ingredients, output) {
 
 ServerEvents.recipes(e => {
 
-    const { create, kubejs, farmersdelight, create_new_age} = e.recipes
+    const { create, kubejs, farmersdelight} = e.recipes
     remove_recipes_output(e, [
         "collectorsreap:lime_cake",
         "collectorsreap:pomegranate_cake",
@@ -175,22 +175,9 @@ ServerEvents.recipes(e => {
         ]
     )
         .id("createdelight:mixing/limeade")
-    create.emptying(
-        [
-            Fluid.of("create_central_kitchen:limeade", 250),
-            "minecraft:glass_bottle"
-        ],
-        "collectorsreap:limeade"
-    )
-        .id("createdelight:emptying/limeade")
-    create.filling(
-        "collectorsreap:limeade",
-        [
-            Fluid.of("create_central_kitchen:limeade", 250),
-            "minecraft:glass_bottle"
-        ]
-    )
-        .id("createdelight:filling/limeade")
+    glass_bottle_recipes(e, "collectorsreap:limeade", "create_central_kitchen:limeade")
+        .emptying("fluid_first")
+        .filling("fluid_first")
     brewingAndPouring(e, "minecraft:water", ["#forge:fruits/lime", "minecraft:sugar"], "create_central_kitchen:limeade", "collectorsreap:limeade")
 
     kubejs.shapeless(
@@ -228,22 +215,9 @@ ServerEvents.recipes(e => {
         ]
     )
         .id("createdelight:mixing/berry_limeade_2")
-    create.emptying(
-        [
-            Fluid.of("create_central_kitchen:berry_limeade", 250),
-            "minecraft:glass_bottle"
-        ],
-        "collectorsreap:berry_limeade"
-    )
-        .id("createdelight:emptying/berry_limeade")
-    create.filling(
-        "collectorsreap:berry_limeade", 
-        [
-            Fluid.of("create_central_kitchen:berry_limeade", 250),
-            "minecraft:glass_bottle"
-        ]
-    )
-        .id("createdelight:filling/berry_limeade")
+    glass_bottle_recipes(e, "collectorsreap:berry_limeade", "create_central_kitchen:berry_limeade")
+        .emptying("fluid_first")
+        .filling("fluid_first")
     brewingAndPouring(e, "create_central_kitchen:limeade", ['#forge:berries', '#forge:berries'], "create_central_kitchen:berry_limeade", "collectorsreap:berry_limeade")
 
     kubejs.shapeless(
@@ -281,22 +255,9 @@ ServerEvents.recipes(e => {
         ]
     )
         .id("createdelight:mixing/pink_limeade_2")
-    create.emptying(
-        [
-            Fluid.of("create_central_kitchen:pink_limeade", 250),
-            "minecraft:glass_bottle"
-        ],
-        "collectorsreap:pink_limeade"
-    )
-        .id("createdelight:emptying/pink_limeade")
-    create.filling(
-        "collectorsreap:pink_limeade",
-        [
-            Fluid.of("create_central_kitchen:pink_limeade", 250),
-            "minecraft:glass_bottle"
-        ]
-    )
-        .id("createdelight:filling/pink_limeade")
+    glass_bottle_recipes(e, "collectorsreap:pink_limeade", "create_central_kitchen:pink_limeade")
+        .emptying("fluid_first")
+        .filling("fluid_first")
     brewingAndPouring(e, "create_central_kitchen:limeade", ['#forge:fruits/pomegranate', '#forge:fruits/pomegranate'], "create_central_kitchen:pink_limeade", "collectorsreap:pink_limeade")
 
     kubejs.shapeless(
@@ -334,22 +295,9 @@ ServerEvents.recipes(e => {
         ]
     )
         .id("createdelight:mixing/mint_limeade_2")
-    create.emptying(
-        [
-            Fluid.of("create_central_kitchen:mint_limeade", 250),
-            "minecraft:glass_bottle"
-        ],
-        "collectorsreap:mint_limeade"
-    )
-        .id("createdelight:emptying/mint_limeade")
-    create.filling(
-        "collectorsreap:mint_limeade",
-        [
-            Fluid.of("create_central_kitchen:mint_limeade", 250),
-            "minecraft:glass_bottle"
-        ]
-    )
-        .id("createdelight:filling/mint_limeade")
+    glass_bottle_recipes(e, "collectorsreap:mint_limeade", "create_central_kitchen:mint_limeade")
+        .emptying("fluid_first")
+        .filling("fluid_first")
     brewingAndPouring(e, "create_central_kitchen:limeade", ["#neapolitan:mint_leaves", "#neapolitan:mint_leaves"], "create_central_kitchen:mint_limeade", "collectorsreap:mint_limeade")
     //清爽土豆饼
     farmersdelight.cooking(
@@ -435,20 +383,9 @@ ServerEvents.recipes(e => {
             Fluid.of("collectorsreap:sweet_recovery", 250)
         ]
     ).id("createdelight:filling/sweet_recovery")
-    {
-        let iner = 'collectorsreap:lucuma'
-        create.sequenced_assembly('createdelight:enchanted_golden_lucuma', iner,
-            [
-                create.filling(iner, [iner, Fluid.of("create_enchantment_industry:experience", 8)]),
-                create.deploying(iner, [iner, "minecraft:gold_ingot"]),
-                create.deploying(iner, [iner, "minecraft:gold_ingot"]),
-                create_new_age.energising(iner, iner, 100000)
-            ]
-        )
-            .loops(4)
-            .transitionalItem(iner)
-            .id("createdelight:crafting/enchanted_golden_lucuma")
-    }
+    enchanted_golden_food(e, "createdelight:enchanted_golden_lucuma", "collectorsreap:lucuma",
+        { gold: "minecraft:gold_ingot", experience: 8, energy: 100000 }
+    ).id("createdelight:crafting/enchanted_golden_lucuma")
     farmersdelight.cooking(
         [
             "#forge:pasta",

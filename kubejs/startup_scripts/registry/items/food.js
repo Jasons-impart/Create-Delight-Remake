@@ -38,6 +38,15 @@ function registerCDNoodlesAndSushi(e) {
 }
 
 function registerCDPreparedFoods(e) {
+    function returnAfterEating(event, item) {
+        event.server.scheduleInTicks(1, () => {
+            if (event.player.isCreative()) return
+            if (!event.player.getInventory().add(item)) {
+                event.player.drop(item, false)
+            }
+        })
+    }
+
     // 板面
     e.create("createdelight:board_noodles")
         .translationKey("item.createdelight.board_noodles")
@@ -107,15 +116,7 @@ function registerCDPreparedFoods(e) {
             f.hunger(20)
                 .saturation(1)
                 .effect("farmersdelight:nourishment", 6000, 0, 1.0)
-                .eaten(ea => {
-                    ea.server.scheduleInTicks(1, func => {
-                        if (!ea.player.isCreative()) {
-                            if (!ea.player.getInventory().add('minecraft:bowl')) {
-                                ea.player.drop('minecraft:bowl', false)
-                            }
-                        }
-                    })
-                })
+                .eaten(ea => returnAfterEating(ea, "minecraft:bowl"))
         })
         .translationKey("item.createdelight.braised_intestines_in_brown_sauce")
     //清水白菜
@@ -127,15 +128,7 @@ function registerCDPreparedFoods(e) {
                 .saturation(0.6)
                 .effect("minecraft:resistance", 400, 1, 0.5)
                 .effect("farmersdelight:nourishment", 3000, 0, 1.0)
-                .eaten(ea => {
-                    ea.server.scheduleInTicks(1, func => {
-                        if (!ea.player.isCreative()) {
-                            if (!ea.player.getInventory().add('minecraft:bowl')) {
-                                ea.player.drop('minecraft:bowl', false)
-                            }
-                        }
-                    })
-                })
+                .eaten(ea => returnAfterEating(ea, "minecraft:bowl"))
         })
         .translationKey("item.createdelight.boiling_water_cabbage")
     // 玉米热狗相关
@@ -165,15 +158,7 @@ function registerCDPreparedFoods(e) {
         .food(f => {
             f.hunger(8)
                 .saturation(0.6)
-                .eaten(ea => {
-                    ea.server.scheduleInTicks(1, func => {
-                        if (!ea.player.isCreative()) {
-                            if (!ea.player.getInventory().add('create_bic_bit:dirty_paper')) {
-                                ea.player.drop('create_bic_bit:dirty_paper', false)
-                            }
-                        }
-                    })
-                })
+                .eaten(ea => returnAfterEating(ea, "create_bic_bit:dirty_paper"))
         })
         .translationKey("item.createdelight.wrapped_fries_ghasta")
     //附魔金灯笼果

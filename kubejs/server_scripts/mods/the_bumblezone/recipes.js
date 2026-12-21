@@ -1,8 +1,10 @@
 ServerEvents.recipes(e => {
   const { create, kubejs, farmersdelight, vintageimprovements } = e.recipes
-  e.remove({ id: "the_bumblezone:bee_bread/from_bucket" })
-  e.remove({ id: "the_bumblezone:bee_soup" })
-  e.remove({ id: "the_bumblezone:sugar_water_bucket" })
+  remove_recipes_id(e, [
+    "the_bumblezone:bee_bread/from_bucket",
+    "the_bumblezone:bee_soup",
+    "the_bumblezone:sugar_water_bucket",
+  ])
   // 蜂王浆
   create.compacting(
     "the_bumblezone:royal_jelly_block",
@@ -134,14 +136,8 @@ ServerEvents.recipes(e => {
     .loops(8)
     .id("createdelight:sequenced_assembly/crystalline_flower_activate")
   }
-  create.filling(
-    "the_bumblezone:sugar_water_bottle",
-    ["minecraft:glass_bottle", Fluid.of("the_bumblezone:sugar_water_still", 250)])
-    .id("createdelight:filling/sugar_water_bottle")
-
-  create.emptying(
-    ["minecraft:glass_bottle", Fluid.of("the_bumblezone:sugar_water_still", 250)],
-    "the_bumblezone:sugar_water_bottle")
-    .id("createdelight:emptying/sugar_water_bottle")
+  glass_bottle_recipes(e, "the_bumblezone:sugar_water_bottle", "the_bumblezone:sugar_water_still")
+      .filling("bottle_first")
+      .emptying("bottle_first")
 
 })

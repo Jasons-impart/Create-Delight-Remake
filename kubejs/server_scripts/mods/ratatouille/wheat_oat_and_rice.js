@@ -115,11 +115,15 @@ ServerEvents.recipes(e => {
         "vintagedelight:oat_dough"
     ).id("createdelight:bread_from_smelting")
     // 燕麦相关食物合成
-    e.replaceInput({ id: "vintagedelight:fruity_granola_bar" }, "vintagedelight:raw_oats", "vintagedelight:oat_dough")
-    e.replaceInput({ id: "vintagedelight:deluxe_granola_bar" }, "vintagedelight:raw_oats", "vintagedelight:oat_dough")
-    e.replaceInput({ id: "vintagedelight:chocolate_granola_bar" }, "vintagedelight:raw_oats", "vintagedelight:oat_dough")
-    e.replaceInput({ id: "vintagedelight:deluxe_granola_bar" }, "minecraft:cocoa_beans", "#forge:bars/chocolate")
-    e.replaceInput({ id: "vintagedelight:chocolate_granola_bar" }, "minecraft:cocoa_beans", "#forge:bars/chocolate")
+    e.replaceInput([
+        { id: "vintagedelight:fruity_granola_bar" },
+        { id: "vintagedelight:deluxe_granola_bar" },
+        { id: "vintagedelight:chocolate_granola_bar" }
+    ], "vintagedelight:raw_oats", "vintagedelight:oat_dough")
+    e.replaceInput([
+        { id: "vintagedelight:deluxe_granola_bar" },
+        { id: "vintagedelight:chocolate_granola_bar" }
+    ], "minecraft:cocoa_beans", "#forge:bars/chocolate")
     // 山竹糕合成
     farmersdelight.cooking(
         [

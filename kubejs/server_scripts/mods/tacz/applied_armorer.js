@@ -1,79 +1,5 @@
 ServerEvents.recipes(e => {
     const { kubejs } = e.recipes
-    /**
-     * 
-     * @param {OutputItem_} result 
-     * @param {InputItem_} [top] 
-     * @param {InputItem_} [middle] 
-     * @param {InputItem_} [bottom] 
-     * @param {string} [mode]
-     * @returns 
-     */
-    let custom_inscribe = (result, top, middle, bottom, mode) => {
-        top = Ingredient.of(top || "minecraft:air")
-        middle = Ingredient.of(middle || "minecraft:air")
-        bottom = Ingredient.of(bottom || "minecraft:air")
-        result = Item.of(result || "minecraft:air")
-        mode = mode || "press"
-        return e.custom({
-            type: "ae2:inscriber",
-            ingredients: {
-                top: top,
-                middle: middle,
-                bottom: bottom,
-            },
-            mode: "press",
-            result: result,
-        })
-    }
-    /**
-     *  
-     * @param {OutputItem_} res 
-     * @param {Special.FluidTag} fluid 
-     * @param {Internal.Ingredient[]} ingr
-     * @returns 
-     */
-    let transform_fluid = (res, fluid, ingr) => {
-        res = Item.of(res || "minecraft:air")
-        if (!(ingr instanceof Array))
-            ingr = [ingr]
-        let ingredients = []
-        ingr.forEach(ing => {
-            ingredients.push(Ingredient.of(ing))
-        })
-        return e.custom({
-            type: "ae2:transform",
-            circumstance: {
-                type: "fluid",
-                tag: fluid
-            },
-            ingredients: ingredients,
-            result: res
-        })
-    }
-    /**
- *  
- * @param {OutputItem_} res 
- * @param {Internal.Ingredient[]} ingr
- * @returns 
- */
-    let transform_explosion = (res, ingr) => {
-        res = Item.of(res || "minecraft:air")
-        if (!(ingr instanceof Array))
-            ingr = [ingr]
-        let ingredients = []
-        ingr.forEach(ing => {
-            ingredients.push(Ingredient.of(ing))
-        })
-        return e.custom({
-            type: "ae2:transform",
-            circumstance: {
-                type: "explosion"
-            },
-            ingredients: ingredients,
-            result: res
-        })
-    }
     kubejs.shaped(Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:bracelet_niklas"}'),
         [
             "AAA",
@@ -83,7 +9,7 @@ ServerEvents.recipes(e => {
         A: "#forge:ingots/iron",
         B: "northstar:durable_fabric"
     }).id("createdelight:bracelet_niklas")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:bracelet_aerial_wristband"}'),
         "createdelight:phase_transition_iron",
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:bracelet_niklas"}').strongNBT(),
@@ -356,142 +282,142 @@ ServerEvents.recipes(e => {
         A: "ae2:charged_certus_quartz_crystal",
         B: Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:grip_lf11"}').strongNBT()
     }).id("createdelight:grip_sl_2")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:extended_mid_mag_aa_1"}'),
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:extended_mag_aa_1"}').strongNBT(),
         "#forge:dusts/ender_pearl",
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:extended_mag_aa_1"}').strongNBT()
     )
         .id("createdelight:extended_mid_mag_aa_1")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:extended_mid_mag_aa_2"}'),
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:extended_mag_aa_2"}').strongNBT(),
         "#forge:dusts/ender_pearl",
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:extended_mag_aa_2"}').strongNBT()
     )
         .id("createdelight:extended_mid_mag_aa_2")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:extended_mid_mag_aa_3"}'),
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:extended_mag_aa_3"}').strongNBT(),
         "#forge:dusts/ender_pearl",
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:extended_mag_aa_3"}').strongNBT()
     )
         .id("createdelight:extended_mid_mag_aa_3")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:bracelet_broken_handcuffs"}'),
         "minecraft:chain",
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:bracelet_niklas"}').strongNBT(),
         "minecraft:pink_dye"
     ).id("createdelight:bracelet_broken_handcuffs")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:bracelet_broken_watch"}'),
         "createdieselgenerators:distillation_controller",
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:bracelet_niklas"}').strongNBT(),
         null
     ).id("createdelight:bracelet_broken_watch")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:bracelet_koeis_armband"}'),
         "tetra:dragon_sinew",
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:bracelet_niklas"}').strongNBT(),
         "alexscaves:dark_tatters"
     ).id("createdelight:bracelet_koeis_armband")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:bracelet_magma_wristband"}'),
         "alexscaves:tectonic_shard",
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:bracelet_niklas"}').strongNBT(),
         "minecraft:magma_block"
     ).id("createdelight:bracelet_magma_wristband")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:bracelet_exo"}'),
         "createdelight:forged_steel_sheet",
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:bracelet_niklas"}').strongNBT(),
         "ae2:singularity"
     ).id("createdelight:bracelet_exo")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:muzzle_chip_firefly"}'),
         "ae2:calculation_processor",
         "#forge:plates/iron",
         "ae2:logic_processor"
     ).id("createdelight:muzzle_chip_firefly")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:muzzle_chip_pcs_x1"}'),
         "ae2:speed_card",
         "createdelight:forged_steel_sheet",
         "ae2:calculation_processor"
     ).id("createdelight:muzzle_chip_pcs_x1")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:muzzle_chip_atm_x2"}'),
         "ae2:speed_card",
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:muzzle_chip_pcs_x1"}').strongNBT(),
         "ae2:engineering_processor"
     ).id("createdelight:muzzle_chip_atm_x2")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:muzzle_chip_firework"}'),
         "ae2:energy_card",
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:muzzle_chip_firefly"}').strongNBT(),
         "ae2:energy_cell"
     ).id("createdelight:muzzle_chip_firework")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:muzzle_chip_hyper_propellant"}'),
         "ae2:energy_card",
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:muzzle_chip_firework"}').strongNBT(),
         "ae2:dense_energy_cell"
     ).id("createdelight:muzzle_chip_hyper_propellant")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:muzzle_chip_fat_boy"}'),
         "megacells:greater_energy_card",
         Item.of('tacz:attachment', '{AttachmentId:"applied_armorer:muzzle_chip_hyper_propellant"}').strongNBT(),
         "megacells:mega_energy_cell"
     ).id("createdelight:muzzle_chip_fat_boy")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"applied_armorer:niklas_pistol_semi_pride",HasBulletInBarrel:0b}'),
         "ae2:annihilation_core",
         Item.of('tacz:modern_kinetic_gun', '{GunId:"applied_armorer:niklas_pistol_semi_union"}').weakNBT(),
         "ae2:basic_card"
     ).id("createdelight:niklas_pistol_semi_pride")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"applied_armorer:niklas_pistol_semi_right",HasBulletInBarrel:0b}'),
         "ae2:annihilation_core",
         Item.of('tacz:modern_kinetic_gun', '{GunId:"applied_armorer:niklas_pistol_semi_pride"}').weakNBT(),
         "ae2:advanced_card"
     ).id("createdelight:niklas_pistol_semi_right")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"applied_armorer:niklas_pistol_double_win_win",HasBulletInBarrel:1b}'),
         Item.of('tacz:modern_kinetic_gun', '{GunId:"applied_armorer:niklas_pistol_semi_union"}').weakNBT(),
         "ae2:singularity",
         Item.of('tacz:modern_kinetic_gun', '{GunId:"applied_armorer:niklas_pistol_semi_union"}').weakNBT(),
     ).id("createdelight:niklas_pistol_double_win_win")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"applied_armorer:moritz_rifle_ar77",HasBulletInBarrel:0b}'),
         "ae2:annihilation_core",
         Item.of('tacz:modern_kinetic_gun', '{GunId:"applied_armorer:niklas_smg_freedom"}').weakNBT(),
         "ae2:basic_card"
     ).id("createdelight:moritz_rifle_ar77")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"applied_armorer:niklas_lever_vigenere",HasBulletInBarrel:0b}'),
         "ae2:annihilation_core",
         Item.of('tacz:modern_kinetic_gun', '{GunId:"applied_armorer:moritz_rifle_ar77"}').weakNBT(),
         "ae2:energy_card"
     ).id("createdelight:niklas_lever_vigenere")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"applied_armorer:moritz_shotgun_sg914",HasBulletInBarrel:0b}'),
         "ae2:annihilation_core",
         Item.of('tacz:modern_kinetic_gun', '{GunId:"applied_armorer:moritz_rifle_ar77"}').weakNBT(),
         "ae2:speed_card"
     ).id("createdelight:moritz_shotgun_sg914")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"applied_armorer:moritz_sniper_semi_k30",HasBulletInBarrel:0b}'),
         "ae2:speed_card",
         Item.of('tacz:modern_kinetic_gun', '{GunId:"applied_armorer:niklas_lever_vigenere"}').weakNBT(),
         "megacells:greater_energy_card"
     ).id("createdelight:moritz_sniper_semi_k30")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"applied_armorer:moritz_mg_hmg22",HasBulletInBarrel:0b}'),
         "ae2:speed_card",
         Item.of('tacz:modern_kinetic_gun', '{GunId:"applied_armorer:niklas_smg_freedom"}').weakNBT(),
         "ae2:energy_card"
     ).id("createdelight:moritz_mg_hmg22")
-    custom_inscribe(
+    custom_inscribe(e,
         Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"applied_armorer:moritz_gernade_gl3",HasBulletInBarrel:0b}'),
         "megacells:compression_card",
         Item.of('tacz:modern_kinetic_gun', '{GunId:"applied_armorer:niklas_lever_vigenere"}').weakNBT(),
@@ -499,39 +425,39 @@ ServerEvents.recipes(e => {
     ).id("createdelight:moritz_gernade_gl3")
 
 
-    transform_fluid(Item.of('tacz:ammo', '{AmmoId:"applied_armorer:cluster_quartz_bullet"}'), "createdelight:spent_liquor", [
+    transform_fluid(e, Item.of('tacz:ammo', '{AmmoId:"applied_armorer:cluster_quartz_bullet"}'), "createdelight:spent_liquor", [
         "#forge:dusts/ender_pearl",
         "#forge:dusts/certus_quartz",
         Item.of('tacz:ammo', '{AmmoId:"tacz:12g"}').strongNBT()
     ]).id("createdelight:cluster_quartz_bullet")
-    transform_fluid(Item.of('tacz:ammo', '{AmmoId:"applied_armorer:hard_core_quartz_bullet"}'), "createdelight:spent_liquor", [
+    transform_fluid(e, Item.of('tacz:ammo', '{AmmoId:"applied_armorer:hard_core_quartz_bullet"}'), "createdelight:spent_liquor", [
         "#forge:dusts/ender_pearl",
         "#forge:dusts/certus_quartz",
         Item.of('tacz:ammo', '{AmmoId:"create_armorer:slap"}').strongNBT()
     ]).id("createdelight:hard_core_quartz_bullet")
-    transform_fluid(Item.of('tacz:ammo', '{AmmoId:"applied_armorer:etched_quartz_bullet"}'), "createdelight:spent_liquor", [
+    transform_fluid(e, Item.of('tacz:ammo', '{AmmoId:"applied_armorer:etched_quartz_bullet"}'), "createdelight:spent_liquor", [
         "#forge:dusts/ender_pearl",
         "#forge:dusts/certus_quartz",
         Item.of('tacz:ammo', '{AmmoId:"create_armorer:rbapb"}').strongNBT()
     ]).id("createdelight:etched_quartz_bullet")
-    transform_fluid(Item.of('tacz:ammo', '{AmmoId:"applied_armorer:fluix_infused_grenade"}'), "createdelight:spent_liquor", [
+    transform_fluid(e, Item.of('tacz:ammo', '{AmmoId:"applied_armorer:fluix_infused_grenade"}'), "createdelight:spent_liquor", [
         "#forge:dusts/ender_pearl",
         "#forge:dusts/certus_quartz",
         Item.of("ae2:tiny_tnt")
     ]).id("createdelight:fluix_infused_grenade")
-    transform_fluid(Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"applied_armorer:niklas_pistol_semi_union",HasBulletInBarrel:0b}'), "createdelight:spent_liquor", [
+    transform_fluid(e, Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"applied_armorer:niklas_pistol_semi_union",HasBulletInBarrel:0b}'), "createdelight:spent_liquor", [
         "#forge:storage_blocks/sky_steel",
         "#forge:storage_blocks/iron",
         "ae2:singularity",
         Item.of('tacz:modern_kinetic_gun', '{GunId:"create_armorer:pistol_auto_stress"}').weakNBT()
     ]).id("createdelight:niklas_pistol_semi_union")
-    transform_fluid(Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"applied_armorer:niklas_smg_freedom",HasBulletInBarrel:0b}'), "createdelight:spent_liquor", [
+    transform_fluid(e, Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"applied_armorer:niklas_smg_freedom",HasBulletInBarrel:0b}'), "createdelight:spent_liquor", [
         "#forge:storage_blocks/sky_steel",
         "#forge:storage_blocks/iron",
         "ae2:singularity",
         Item.of('tacz:modern_kinetic_gun', '{GunId:"create_armorer:smg_auto_crank"}').weakNBT()
     ]).id("createdelight:niklas_smg_freedom")
-    transform_explosion(Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"AUTO",GunId:"applied_armorer:moritz_mg_emg_prototype",HasBulletInBarrel:0b}'), [
+    transform_explosion(e, Item.of('tacz:modern_kinetic_gun', '{GunCurrentAmmoCount:0,GunFireMode:"AUTO",GunId:"applied_armorer:moritz_mg_emg_prototype",HasBulletInBarrel:0b}'), [
         Item.of('tacz:modern_kinetic_gun', '{GunId:"applied_armorer:moritz_mg_hmg22"}').weakNBT(),
         Item.of('tacz:modern_kinetic_gun', '{GunId:"applied_armorer:moritz_mg_hmg22"}').weakNBT(),
         Item.of('tacz:modern_kinetic_gun', '{GunId:"applied_armorer:moritz_mg_hmg22"}').weakNBT(),

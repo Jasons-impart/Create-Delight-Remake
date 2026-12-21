@@ -42,77 +42,33 @@ ServerEvents.recipes((event) => {
 
   // const ran_str = generateRandomStringWithNumbers(4);
 
-  function seq_1(input, output, a, b, c, d, e) {
-    let iner = "createdelight:incomplete_" + output.split(":")[1]
-    create
-      .sequenced_assembly(output, input, [
-        // vintageimprovements.polishing(iner, input),
-        create.deploying(iner, [iner, a]),
-        create.deploying(iner, [iner, b]),
-        create.deploying(iner, [iner, c]),
-        create.deploying(iner, [iner, d]),
-        vintageimprovements.curving(iner, iner).head("createdelight:cell_housing_curving_head"),
-      ])
-      .loops(1)
-      .transitionalItem(iner)
-      .id(`${output}_sequenced_assembly_a`);
+  function assemble_cell_component(input, output, paste, component, processor, glass, material) {
+    const incomplete = "createdelight:incomplete_" + output.split(":")[1]
 
-    create
-      .sequenced_assembly(output, input, [
-        // vintageimprovements.polishing(iner, input),
-        create.deploying(iner, [iner, e]),
-        create.deploying(iner, [iner, e]),
-        create.deploying(iner, [iner, b]),
-        create.deploying(iner, [iner, c]),
-        create.deploying(iner, [iner, d]),
-        vintageimprovements.curving(iner, iner).head("createdelight:cell_housing_curving_head"),
+    function assemble(suffix, firstSteps) {
+      const steps = firstSteps.concat([
+        create.deploying(incomplete, [incomplete, component]),
+        create.deploying(incomplete, [incomplete, processor]),
+        create.deploying(incomplete, [incomplete, glass]),
+        vintageimprovements.curving(incomplete, incomplete).head("createdelight:cell_housing_curving_head"),
       ])
-      .loops(1)
-      .transitionalItem(iner)
-      .id(`${output}_sequenced_assembly_b`);
+      create.sequenced_assembly(output, input, steps)
+        .loops(1)
+        .transitionalItem(incomplete)
+        .id(`${output}_sequenced_assembly_${suffix}`)
+    }
 
-    create
-      .sequenced_assembly(output, input, [
-        // vintageimprovements.polishing(iner, iner),
-        vintageimprovements.vacuumizing(iner, [iner, e]),
-        create.deploying(iner, [iner, b]),
-        create.deploying(iner, [iner, c]),
-        create.deploying(iner, [iner, d]),
-        vintageimprovements.curving(iner, iner).head("createdelight:cell_housing_curving_head"),
-      ])
-      .loops(1)
-      .transitionalItem(iner)
-      .id(`${output}_sequenced_assembly_c`);
-  }
-
-  function seq_2(input, output, b, c, d, e) {
-    let iner = "createdelight:incomplete_" + output.split(":")[1]
-    create
-      .sequenced_assembly(output, input, [
-        // vintageimprovements.polishing(iner, iner),
-        create.deploying(iner, [iner, e]),
-        create.deploying(iner, [iner, e]),
-        create.deploying(iner, [iner, b]),
-        create.deploying(iner, [iner, c]),
-        create.deploying(iner, [iner, d]),
-        vintageimprovements.curving(iner, iner).head("createdelight:cell_housing_curving_head"),
-      ])
-      .loops(1)
-      .transitionalItem(iner)
-      .id(`${output}_sequenced_assembly_a`);
-
-    create
-      .sequenced_assembly(output, input, [
-        // vintageimprovements.polishing(iner, iner),
-        vintageimprovements.vacuumizing(iner, [iner, e]),
-        create.deploying(iner, [iner, b]),
-        create.deploying(iner, [iner, c]),
-        create.deploying(iner, [iner, d]),
-        vintageimprovements.curving(iner, iner).head("createdelight:cell_housing_curving_head"),
-      ])
-      .loops(1)
-      .transitionalItem(iner)
-      .id(`${output}_sequenced_assembly_b`);
+    // 1k 到 1m 的膏料配方占用 _a，4m 起双部署和真空处理分别沿用 _a、_b。
+    if (paste) {
+      assemble("a", [create.deploying(incomplete, [incomplete, paste])])
+    }
+    assemble(paste ? "b" : "a", [
+      create.deploying(incomplete, [incomplete, material]),
+      create.deploying(incomplete, [incomplete, material]),
+    ])
+    assemble(paste ? "c" : "b", [
+      vintageimprovements.vacuumizing(incomplete, [incomplete, material]),
+    ])
   }
 
   /**
@@ -150,7 +106,7 @@ ServerEvents.recipes((event) => {
   craft_shaped(i256m, i64m, "#createdelight:quartz_vibrant_glass", "ae2:matter_ball", "megacells:accumulation_processor")
 
   // 1k ME存储组件
-  seq_1(
+  assemble_cell_component(
     "ae2:certus_quartz_crystal",
     i1k,
     "createdelight:redstone_paste",
@@ -161,7 +117,7 @@ ServerEvents.recipes((event) => {
   );
 
   // 4k ME存储组件
-  seq_1(
+  assemble_cell_component(
     i1k,
     i4k,
     "createdelight:redstone_paste",
@@ -172,7 +128,7 @@ ServerEvents.recipes((event) => {
   );
 
   // 16k ME存储组件
-  seq_1(
+  assemble_cell_component(
     i4k,
     i16k,
     "createdelight:glowstone_paste",
@@ -183,7 +139,7 @@ ServerEvents.recipes((event) => {
   );
 
   // 64k ME存储组件
-  seq_1(
+  assemble_cell_component(
     i16k,
     i64k,
     "createdelight:glowstone_paste",
@@ -194,7 +150,7 @@ ServerEvents.recipes((event) => {
   );
 
   // 256k ME存储组件
-  seq_1(
+  assemble_cell_component(
     i64k,
     i256k,
     "createdelight:sky_stone_paste",
@@ -205,7 +161,7 @@ ServerEvents.recipes((event) => {
   );
 
   // 1m ME存储组件
-  seq_1(
+  assemble_cell_component(
     i256k,
     i1m,
     "createdelight:sky_stone_paste",
@@ -216,9 +172,10 @@ ServerEvents.recipes((event) => {
   );
 
   // 4m ME存储组件
-  seq_2(
+  assemble_cell_component(
     i1m,
     i4m,
+    null,
     i1m,
     "megacells:accumulation_processor",
     "#createdelight:quartz_vibrant_glass",
@@ -226,9 +183,10 @@ ServerEvents.recipes((event) => {
   );
 
   // 16m ME存储组件
-  seq_2(
+  assemble_cell_component(
     i4m,
     i16m,
+    null,
     i4m,
     "megacells:accumulation_processor",
     "#createdelight:quartz_vibrant_glass",
@@ -236,9 +194,10 @@ ServerEvents.recipes((event) => {
   );
 
   // 64m ME存储组件
-  seq_2(
+  assemble_cell_component(
     i16m,
     i64m,
+    null,
     i16m,
     "megacells:accumulation_processor",
     "#createdelight:quartz_vibrant_glass",
@@ -246,9 +205,10 @@ ServerEvents.recipes((event) => {
   );
 
   // 256m ME存储组件
-  seq_2(
+  assemble_cell_component(
     i64m,
     i256m,
+    null,
     i64m,
     "megacells:accumulation_processor",
     "#createdelight:quartz_vibrant_glass",
@@ -336,14 +296,16 @@ ServerEvents.recipes((event) => {
     })
     .id("createdelight:mechanical_crafting_256m");
 
-  event.remove({ id: "ae2:network/cells/item_storage_components_cell_1k_part" });
-  event.remove({ id: "ae2:network/cells/item_storage_components_cell_4k_part" });
-  event.remove({ id: "ae2:network/cells/item_storage_components_cell_16k_part" });
-  event.remove({ id: "ae2:network/cells/item_storage_components_cell_64k_part" });
-  event.remove({ id: "ae2:network/cells/item_storage_components_cell_256k_part" });
-  event.remove({ id: "megacells:cells/cell_component_1m" });
-  event.remove({ id: "megacells:cells/cell_component_4m" });
-  event.remove({ id: "megacells:cells/cell_component_16m" });
-  event.remove({ id: "megacells:cells/cell_component_64m" });
-  event.remove({ id: "megacells:cells/cell_component_256m" });
+  remove_recipes_id(event, [
+    "ae2:network/cells/item_storage_components_cell_1k_part",
+    "ae2:network/cells/item_storage_components_cell_4k_part",
+    "ae2:network/cells/item_storage_components_cell_16k_part",
+    "ae2:network/cells/item_storage_components_cell_64k_part",
+    "ae2:network/cells/item_storage_components_cell_256k_part",
+    "megacells:cells/cell_component_1m",
+    "megacells:cells/cell_component_4m",
+    "megacells:cells/cell_component_16m",
+    "megacells:cells/cell_component_64m",
+    "megacells:cells/cell_component_256m",
+  ]);
 });

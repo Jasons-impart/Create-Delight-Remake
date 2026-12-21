@@ -27,8 +27,10 @@ ServerEvents.recipes(e => {
     }
     ).id("createdelight:atm")
     e.replaceInput({ id: "lightmanscurrency:cash_register" }, "minecraft:ender_pearl", "lightmanscurrency:trading_core")
-    e.replaceInput({ id: "lightmanscurrency:terminal" }, "minecraft:ender_eye", "lightmanscurrency:trading_core")
-    e.replaceInput({ id: "lightmanscurrency:gem_terminal" }, "minecraft:ender_eye", "lightmanscurrency:trading_core")
+    e.replaceInput([
+        { id: "lightmanscurrency:terminal" },
+        { id: "lightmanscurrency:gem_terminal" }
+    ], "minecraft:ender_eye", "lightmanscurrency:trading_core")
     kubejs.shapeless(
         'lightmanscurrency:wallet_ender_dragon',
         [

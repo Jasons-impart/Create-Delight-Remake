@@ -29,7 +29,7 @@ ServerEvents.recipes((event) => {
     .transitionalItem("createdelight:incomplete_entropy_manipulator")
     .loops(1)
     .id("createdelight:entropy_manipulator");
-  event.remove({ id: "ae2:tools/misctools_entropy_manipulator" });
+  remove_recipes_id(event, ["ae2:tools/misctools_entropy_manipulator"]);
 
   // 充能手杖
   create
@@ -44,7 +44,7 @@ ServerEvents.recipes((event) => {
     .transitionalItem("createdelight:incomplete_charged_staff")
     .loops(1)
     .id("createdelight:charged_staff");
-  event.remove({ id: "ae2:tools/misctools_charged_staff" });
+  remove_recipes_id(event, ["ae2:tools/misctools_charged_staff"]);
 
   // 陨石罗盘
   kubejs
@@ -75,7 +75,7 @@ ServerEvents.recipes((event) => {
     A: "ae2:charged_certus_quartz_crystal",
     B: "ae2:cable_anchor",
   });
-  event.remove({ id: "ae2:decorative/quartz_fixture_from_anchors" });
+  remove_recipes_id(event, ["ae2:decorative/quartz_fixture_from_anchors"]);
 
   // 杀mega部分
   event.remove({ output: "megacells:mega_interface" });
@@ -153,7 +153,7 @@ ServerEvents.recipes((event) => {
     .transitionalItem("createdelight:incomplete_basic_card")
     .loops(1)
     .id("createdelight:basic_card_1");
-  event.remove({ id: "ae2:materials/basiccard" });
+  remove_recipes_id(event, ["ae2:materials/basiccard"]);
 
   // 高级卡
   kubejs.shaped("ae2:advanced_card", ["ABB", "CDB", "ABB"], {
@@ -185,13 +185,13 @@ ServerEvents.recipes((event) => {
     .transitionalItem("createdelight:incomplete_advanced_card")
     .loops(1)
     .id("createdelight:advanced_card_1");
-  event.remove({ id: "ae2:materials/advancedcard" });
+  remove_recipes_id(event, ["ae2:materials/advancedcard"]);
 
 
 
 
   // 样板
-  event.remove({ id: "ae2:network/crafting/patterns_blank" });
+  remove_recipes_id(event, ["ae2:network/crafting/patterns_blank"]);
   create
     .sequenced_assembly("4x ae2:blank_pattern", "#forge:plates/iron", [
       create.deploying("createdelight:incomplete_blank_pattern", [
@@ -231,7 +231,7 @@ ServerEvents.recipes((event) => {
     .transitionalItem("createdelight:incomplete_pattern_modifier")
     .loops(1)
     .id("createdelight:pattern_modifier_1");
-  event.remove({ id: "expatternprovider:pattern_modifier" });
+  remove_recipes_id(event, ["expatternprovider:pattern_modifier"]);
 
   // 无线终端
   create
@@ -243,7 +243,7 @@ ServerEvents.recipes((event) => {
     .loops(1)
     .transitionalItem("createdelight:incomplete_wireless_terminal")
     .id("createdelight:wireless_terminal");
-  event.remove({ id: "ae2:network/wireless_terminal" });
+  remove_recipes_id(event, ["ae2:network/wireless_terminal"]);
 
   create
     .sequenced_assembly("ae2:wireless_crafting_terminal", "ae2:crafting_terminal", [
@@ -256,7 +256,7 @@ ServerEvents.recipes((event) => {
     .loops(1)
     .transitionalItem("createdelight:incomplete_wireless_crafting_terminal")
     .id("createdelight:wireless_crafting_terminal_1");
-  event.remove({ id: "ae2:network/wireless_crafting_terminal" });
+  remove_recipes_id(event, ["ae2:network/wireless_crafting_terminal"]);
 
   create
     .sequenced_assembly(
@@ -282,7 +282,7 @@ ServerEvents.recipes((event) => {
     .loops(1)
     .transitionalItem("createdelight:incomplete_wireless_pattern_access_terminal")
     .id("createdelight:wireless_pattern_access_terminal");
-  event.remove({ id: "ae2wtlib:pattern_access/wireless_pattern_access_terminal" });
+  remove_recipes_id(event, ["ae2wtlib:pattern_access/wireless_pattern_access_terminal"]);
 
   create
     .sequenced_assembly(
@@ -308,7 +308,7 @@ ServerEvents.recipes((event) => {
     .loops(1)
     .transitionalItem("createdelight:incomplete_wireless_pattern_encoding_terminal")
     .id("createdelight:wireless_pattern_encoding_terminal");
-  event.remove({ id: "ae2wtlib:pattern_encoding/wireless_pattern_encoding_terminal" });
+  remove_recipes_id(event, ["ae2wtlib:pattern_encoding/wireless_pattern_encoding_terminal"]);
 
   create
     .sequenced_assembly(
@@ -334,7 +334,7 @@ ServerEvents.recipes((event) => {
     .loops(1)
     .transitionalItem("createdelight:incomplete_wireless_ex_pat")
     .id("createdelight:wireless_ex_pat");
-  event.remove({ id: "expatternprovider:wireless_ex_pat" });
+  remove_recipes_id(event, ["expatternprovider:wireless_ex_pat"]);
 
   create
     .sequenced_assembly("ae2:wireless_crafting_terminal", "ae2:wireless_terminal", [
@@ -347,5 +347,5 @@ ServerEvents.recipes((event) => {
     .transitionalItem("createdelight:incomplete_wireless_crafting_terminal")
     .loops(1)
     .id("createdelight:wireless_crafting_terminal_2");
-  event.remove({ id: "ae2:network/upgrade_wireless_crafting_terminal" });
+  remove_recipes_id(event, ["ae2:network/upgrade_wireless_crafting_terminal"]);
 });

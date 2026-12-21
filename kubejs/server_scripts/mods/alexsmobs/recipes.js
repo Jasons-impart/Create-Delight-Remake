@@ -28,7 +28,7 @@ ServerEvents.recipes(e => {
   ])
 
   if (Platform.isLoaded("alexsdelight") && Platform.isLoaded("amfd")) {
-    e.remove({ id: "alexsdelight:barbecue_on_a_stick" })
+    remove_recipes_id(e, ["alexsdelight:barbecue_on_a_stick"])
     kubejs.shapeless(
       "2x farmersdelight:barbecue_stick",
       [

@@ -1,81 +1,5 @@
 ServerEvents.recipes((event) => {
   const { kubejs, vintageimprovements, create } = event.recipes
-  /**
-   *
-   * @param {OutputItem_} result
-   * @param {InputItem_} [top]
-   * @param {InputItem_} [middle]
-   * @param {InputItem_} [bottom]
-   * @param {string} [mode]
-   * @returns
-   */
-  let custom_inscribe = (result, top, middle, bottom, mode) => {
-    top = Ingredient.of(top || "minecraft:air")
-    middle = Ingredient.of(middle || "minecraft:air")
-    bottom = Ingredient.of(bottom || "minecraft:air")
-    result = Item.of(result || "minecraft:air")
-    mode = mode || "press"
-    return event.custom({
-      type: "ae2:inscriber",
-      ingredients: {
-        top: top,
-        middle: middle,
-        bottom: bottom,
-      },
-      mode: mode,
-      result: result,
-    })
-  }
-
-  /**
-*
-* @param {OutputItem_} res
-* @param {Internal.Ingredient[]} ingr
-* @returns
-*/
-  let transform_explosion = (res, ingr) => {
-    res = Item.of(res || "minecraft:air")
-    if (!(ingr instanceof Array))
-      ingr = [ingr]
-    let ingredients = []
-    ingr.forEach(ing => {
-      ingredients.push(Ingredient.of(ing))
-    })
-    return event.custom({
-      type: "ae2:transform",
-      circumstance: {
-        type: "explosion"
-      },
-      ingredients: ingredients,
-      result: res
-    })
-  }
-
-  /**
- *
- * @param {OutputItem_} res
- * @param {Special.FluidTag} fluid
- * @param {Internal.Ingredient[]} ingr
- * @returns
- */
-  let transform_fluid = (res, fluid, ingr) => {
-    res = Item.of(res || "minecraft:air")
-    if (!(ingr instanceof Array))
-      ingr = [ingr]
-    let ingredients = []
-    ingr.forEach(ing => {
-      ingredients.push(Ingredient.of(ing))
-    })
-    return event.custom({
-      type: "ae2:transform",
-      circumstance: {
-        type: "fluid",
-        tag: fluid
-      },
-      ingredients: ingredients,
-      result: res
-    })
-  }
 
   remove_recipes_id(event, [
     "create:mixing/compat/ae2/fluix_crystal",
@@ -93,17 +17,17 @@ ServerEvents.recipes((event) => {
     "ae2omnicells:complex_link_print_press",
     "ae2omnicells:multidimensional_expansion_print_press"
   ])
-  transform_explosion("ae2omnicells:omni_link_print_press", [
+  transform_explosion(event, "ae2omnicells:omni_link_print_press", [
     "createdelight:universal_press",
     "createutilities:void_steel_ingot",
     "ae2omnicells:charged_ender_ingot"
   ])
-  transform_explosion("ae2omnicells:complex_link_print_press", [
+  transform_explosion(event, "ae2omnicells:complex_link_print_press", [
     "createdelight:universal_press",
     "minecraft:netherite_scrap",
     "ae2omnicells:charged_ender_ingot"
   ])
-  transform_explosion("ae2omnicells:multidimensional_expansion_print_press", [
+  transform_explosion(event, "ae2omnicells:multidimensional_expansion_print_press", [
     "createdelight:universal_press",
     "ae2:singularity",
     "ae2omnicells:charged_ender_ingot"
@@ -118,8 +42,8 @@ ServerEvents.recipes((event) => {
     .curving("ae2:printed_silicon", "ae2:silicon")
     .head("createdelight:ultimate_universal_press")
     .id("createdelight:curving/printed_silicon_from_ultimate_universal_press");
-  custom_inscribe("ae2:printed_silicon", "createdelight:ultimate_universal_press", "ae2:silicon", null, "inscribe")
-  custom_inscribe("ae2:printed_silicon", "createdelight:universal_press", "ae2:silicon", null, "inscribe")
+  custom_inscribe(event, "ae2:printed_silicon", "createdelight:ultimate_universal_press", "ae2:silicon", null, "inscribe")
+  custom_inscribe(event, "ae2:printed_silicon", "createdelight:universal_press", "ae2:silicon", null, "inscribe")
   vintageimprovements
     .curving("ae2:printed_silicon", "ae2:silicon")
     .head("ae2:silicon_press")
@@ -132,8 +56,8 @@ ServerEvents.recipes((event) => {
     .curving("createdelight:ultimate_universal_press", "ae2omnicells:singularity_block")
     .head("createdelight:ultimate_universal_press")
     .id("createdelight:curving/ultimate_universal_press_duplicate");
-  custom_inscribe("createdelight:universal_press", "createdelight:universal_press", "#forge:storage_blocks/iron", null, "inscribe")
-  custom_inscribe("createdelight:ultimate_universal_press", "createdelight:ultimate_universal_press", "ae2omnicells:singularity_block", null, "inscribe")
+  custom_inscribe(event, "createdelight:universal_press", "createdelight:universal_press", "#forge:storage_blocks/iron", null, "inscribe")
+  custom_inscribe(event, "createdelight:ultimate_universal_press", "createdelight:ultimate_universal_press", "ae2omnicells:singularity_block", null, "inscribe")
 
   // 膏合成
   create
@@ -147,7 +71,7 @@ ServerEvents.recipes((event) => {
     .heated();
 
   // 通用压印模板的配方
-  transform_fluid("5x createdelight:universal_press", "minecraft:water", [
+  transform_fluid(event, "5x createdelight:universal_press", "minecraft:water", [
     "ae2:silicon_press",
     "ae2:logic_processor_press",
     "ae2:engineering_processor_press",
@@ -155,7 +79,7 @@ ServerEvents.recipes((event) => {
     "megacells:accumulation_processor_press"
   ])
     .id("universal_press_transform_recipe")
-  transform_explosion("4x createdelight:ultimate_universal_press", [
+  transform_explosion(event, "4x createdelight:ultimate_universal_press", [
     "ae2omnicells:omni_link_print_press",
     "ae2omnicells:complex_link_print_press",
     "ae2omnicells:multidimensional_expansion_print_press",
@@ -188,13 +112,13 @@ ServerEvents.recipes((event) => {
         .curving(items[1], items[0])
         .head("createdelight:ultimate_universal_press")
         .id(`createdelight:curving/${items[1].split(":")[1]}_from_ultimate_universal_press`)
-      custom_inscribe(items[1], "createdelight:ultimate_universal_press", items[0], null, "inscribe")
+      custom_inscribe(event, items[1], "createdelight:ultimate_universal_press", items[0], null, "inscribe")
       if (press_level > 1) {
         vintageimprovements
           .curving(items[1], items[0])
           .head("createdelight:universal_press")
           .id(`createdelight:curving/${items[1].split(":")[1]}_from_universal_press`)
-        custom_inscribe(items[1], "createdelight:universal_press", items[0], null, "inscribe")
+        custom_inscribe(event, items[1], "createdelight:universal_press", items[0], null, "inscribe")
       }
     }
     kubejs.shapeless(items[2], [

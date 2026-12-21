@@ -133,11 +133,7 @@ function useOrbitalTelemetryScanner(event) {
     if (player.cooldowns.isOnCooldown(event.item.item))
         return
 
-    let atlas = null
-    player.inventory.allItems.forEach(stack => {
-        if (atlas == null && stack.id == "northstar:space_atlas")
-            atlas = stack
-    })
+    let atlas = findSpaceAtlas(player)
     if (atlas == null) {
         player.setStatusMessage(Component.translate("message.createdelight.orbital_scanner.need_atlas"))
         return
