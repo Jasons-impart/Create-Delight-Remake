@@ -259,7 +259,7 @@ byProductMap.set("createdelight:titanium_dust", ["createmetallurgy:iron_dust", 0
  * @param { InputItem_[] } metal //dirty_dust, dust, crushed_raw_ore, raw_ore, nugget, ingot
  */
 function metal_production_line_5(event, metal) {
-    const { vintageimprovements, createdelight, create } = event.recipes
+    const { vintageimprovements, create } = event.recipes
     let byProduct = byProductMap.get(metal[1])
     vintageimprovements.pressurizing(
         [Item.of(metal[0], 2), Item.of(metal[0], 1).withChance(0.66)], [
@@ -274,18 +274,6 @@ function metal_production_line_5(event, metal) {
     centrifugation(event, `createdelight:centrifugation/${metal[4].split(":")[1]}`,
         [Item.of(metal[4], 12), Item.of(metal[4], 6).withChance(0.25)],
         metal[2])
-    createdelight.small_centrifugation()
-        .outputItems([metal[1], Item.of(byProduct[0]).withChance(byProduct[1])])
-        .chance(0.5, builder => builder.outputItems(Item.of(metal[1])))
-        .inputItems(metal[0])
-        .perTick(builder => builder.inputFE(100))
-        .id(`createdelight:small_centrifugation/${metal[0].split(":")[1]}`)
-    createdelight.small_centrifugation()
-        .outputItems([Item.of(metal[4], 12)])
-        .chance(0.5, builder => builder.outputItems(Item.of(metal[4], 6)))
-        .inputItems(metal[2])
-        .perTick(builder => builder.inputFE(100))
-        .id(`createdelight:small_centrifugation/${metal[4].split(":")[1]}`)
     vintageimprovements.vibrating(
         Item.of(metal[4], 18),
         metal[2])

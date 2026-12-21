@@ -66,7 +66,7 @@ RecipeUtil.convertOutput = function(originalOutput) {
 }
 
 /**
- * 直接注册 Vintage 和大型离心配方。小型配方由机器目录中的事件单独筛选。
+ * 直接注册 Vintage 和大型离心配方。
  * @param {Internal.RecipesEventJS} e
  * @param {string} vintageId Vintage 配方的完整 ID，大型离心配方从该 ID 派生。
  * @param {(Internal.OutputFluid_|OutputItem_)[]} results
