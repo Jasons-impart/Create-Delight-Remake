@@ -34,10 +34,8 @@ ServerEvents.recipes(e => {
         "3x alexscaves:sea_glass_shards",
         Item.of("alexscaves:sea_glass_shards", 3).withChance(0.5)], "alexscaves:pearl")
         .id("createdelight:crushing/pearl")
-    centrifugation(e,[
-        "minecraft:mud",
-        "alexscaves:sea_glass_shards"
-    ],
+    centrifugation(e, "createdelight:centrifugation/muck",
+        ["minecraft:mud", "alexscaves:sea_glass_shards"],
         "alexscaves:muck"
-    ).id("createdelight:centrifugation/muck")
+    )
 })

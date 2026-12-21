@@ -64,7 +64,7 @@ config/             # KubeJS config files
 | `processing.js` | `package_item` 双向装拆，`blast_and_smelting` 高炉与熔炉，`crushing_ore` 矿石粉碎，`make_growing_cluster` 晶簇生长。 |
 | `food.js` | `cutting(e, input, outputs)` 先移除同输入的砧板配方，再注册 `#forge:tools/knives` 和 `blade_cut` 两种工具条件。另有 `make_cake`、`add_tavern_barrel_batch`。 |
 | `fermenting.js` | `fermenting(e, results, inputs, time, heat)` 注册盆与批量发酵。同名结果依调用顺序编号，计数表与生成函数放在一起。 |
-| `centrifugation.js` | `centrifugation` 注册 Vintage 和大型离心配方，返回 Vintage 构建器。小型配方的筛选见 [机器配方](server_scripts/machines/mbd2/recipes/centrifugation.js)与[代理事件](server_scripts/machines/mbd2/recipes/proxy_recipes/centrifugation.js)。 |
+| `centrifugation.js` | `centrifugation(e, vintageId, results, ingredients, processingTime, minimalRPM)` 的第二个参数传完整 Vintage ID，大型离心配方据此派生固定 ID。返回的构建器只对应 Vintage。小型配方的筛选见[机器配方](server_scripts/machines/mbd2/recipes/centrifugation.js)与[代理事件](server_scripts/machines/mbd2/recipes/proxy_recipes/centrifugation.js)。 |
 | `dragons_plus.js` | 用 `dragonsPlus(e).ending(results, inputs)` 或 `.freezing(results, inputs)` 获取当前事件的配方，避免全局缓存。 |
 | 其余专用文件 | 冶金见 `metallurgy.js`，烘焙见 `refurbished_furniture.js`，其余按模组名查找，如 `ratatouille.js`、`brewinandchewin.js`、`jeed.js`。 |
 

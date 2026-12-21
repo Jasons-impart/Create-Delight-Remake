@@ -82,8 +82,7 @@ ServerEvents.recipes((event) => {
   event.remove({ output: "megacells:mega_pattern_provider" });
 
   // 鱼大嘿嘿
-centrifugation(event, "expatternprovider:fishbig", "minecraft:pufferfish")
-    .id("createdelight:fishbig");
+  centrifugation(event, "createdelight:fishbig", "expatternprovider:fishbig", "minecraft:pufferfish");
 
   // 无限圆石配方
   create.mechanical_crafting(

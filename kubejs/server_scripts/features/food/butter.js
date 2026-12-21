@@ -30,14 +30,13 @@ ServerEvents.recipes(e => {
     )
         .heated()
         .id("createdelight:mixing/condensed_milk_from_syrup")
-    centrifugation(e, 
+    centrifugation(e, "createdelight:big_centrifugation/whipped_cream",
         [
             Fluid.of("cosmopolitan:cream", 750),
             Fluid.of("minecraft:water", 250)
-        ], 
+        ],
         [Fluid.of("minecraft:milk", 1000), "minecraft:sugar"]
     )
-        .id("createdelight:big_centrifugation/whipped_cream")
     create.mixing(
         "createdelight:butter",
         Fluid.of("cosmopolitan:cream", 250)

@@ -43,13 +43,13 @@ ServerEvents.recipes(e => {
 
 
     //充能方铅岩离心成两种方铅岩
-    centrifugation(e,
+    centrifugation(e, "createdelight:centrifugation/energized_galena_neutral",
         [
             Item.of("alexscaves:energized_galena_scarlet").withChance(0.5),
             Item.of("alexscaves:energized_galena_azure").withChance(0.5)
         ],
         "alexscaves:energized_galena_neutral"
-    ).id("createdelight:centrifugation/energized_galena_neutral")
+    )
 
     //三种方铅岩粉碎
     create.crushing([
