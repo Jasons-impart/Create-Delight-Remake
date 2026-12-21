@@ -33,8 +33,8 @@ ServerEvents.recipes(e => {
 
     create.compacting(Fluid.of("netherexp:ectoplasm", 200), "netherexp:wraithing_flesh")
     .id("createdelight:compating/wraithing_flesh")
-    centrifugation(e, ["minecraft:rotten_flesh", Fluid.of("netherexp:ectoplasm", 100)], "netherexp:wraithing_flesh")
-    .id("createdelight:centrifugation/wraithing_flesh")
-    centrifugation(e, ["minecraft:pumpkin", Fluid.of("netherexp:ectoplasm", 500)], "netherexp:sorrowsquash")
-    .id("createdelight:centrifugation/sorrowsquash")
+    centrifugation(e, "createdelight:centrifugation/wraithing_flesh",
+        ["minecraft:rotten_flesh", Fluid.of("netherexp:ectoplasm", 100)], "netherexp:wraithing_flesh")
+    centrifugation(e, "createdelight:centrifugation/sorrowsquash",
+        ["minecraft:pumpkin", Fluid.of("netherexp:ectoplasm", 500)], "netherexp:sorrowsquash")
 })

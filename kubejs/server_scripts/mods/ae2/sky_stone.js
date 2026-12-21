@@ -64,11 +64,10 @@ function registerAE2SkyStoneRecipes(event) {
       "ae2:sky_dust",
     ])
     .id("createdelight:regeneration_of_redstone_1");
-  centrifugation(event,
+  centrifugation(event, "createdelight:regeneration_of_redstone_2",
     ["4x #forge:dusts/redstone", Fluid.of("createdelight:spent_liquor", 250)],
     Fluid.of("createdelight:sky_solution", 250)
-  )
-    .id("createdelight:regeneration_of_redstone_2");
+  );
   create
     .mixing(
       ["2x #forge:dusts/redstone", Fluid.of("createdelight:spent_liquor", 250)],

@@ -2,6 +2,7 @@ ServerEvents.recipes(e => {
   const { createdelight } = e.recipes
   e.forEachRecipe(
     [{ type: "vintageimprovements:centrifugation" }], recipe => {
+      let source = String(recipe.getId()).replace(":", "/")
       /**
        * @type {Internal.ProcessingRecipe}
        */
@@ -9,10 +10,12 @@ ServerEvents.recipes(e => {
       let small
       if (originalRecipe.fluidResults.isEmpty())
         small = createdelight.small_centrifugation()
+          .id(`createdelight:small_centrifugation/proxy/${source}`)
           .perTick(builder => builder
             .inputFE(100)
           )
       let big = createdelight.big_centrifugation()
+        .id(`createdelight:big_centrifugation/proxy/${source}`)
       originalRecipe.ingredients.forEach(ingr => {
         if (originalRecipe.fluidResults.isEmpty())
           small.inputItems(ingr.asStack())

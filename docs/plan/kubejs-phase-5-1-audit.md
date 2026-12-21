@@ -41,7 +41,7 @@ Acorn 8.16.0 解析三个加载域全部 JS，571 份均成功，含 1 份空文
 
 ### 区分跨模组工具与单一业务入口
 
-- [centrifugation](../../kubejs/server_scripts/util/recipes/centrifugation.js#L77) 与同文件的 `RecipeUtil` 输入输出转换方法一起迁入配方工具。7 个文件的 9 处调用保持原样。该函数创建 Vintage 和大型配方，返回可追加 ID 的 Vintage 构建器。[机器配方](../../kubejs/server_scripts/machines/mbd2/recipes/centrifugation.js)与[代理事件](../../kubejs/server_scripts/machines/mbd2/recipes/proxy_recipes/centrifugation.js)仍在原处，各自筛选小型离心配方。
+- [centrifugation](../../kubejs/server_scripts/util/recipes/centrifugation.js#L78) 与同文件的 `RecipeUtil` 输入输出转换方法一起迁入配方工具。后续固定 ID 修复将 7 个文件的 9 处调用统一为第二个参数传入原 Vintage ID。该函数创建 Vintage 和大型配方，返回 Vintage 构建器。[机器配方](../../kubejs/server_scripts/machines/mbd2/recipes/centrifugation.js)与[代理事件](../../kubejs/server_scripts/machines/mbd2/recipes/proxy_recipes/centrifugation.js)仍在原处，各自筛选小型离心配方。
 - [Tetra 服务端工具](../../kubejs/server_scripts/mods/tetra/effect/util.js)的 `itemHasEffect` 与 `getEffectLevel` 各有 10 个外部调用文件。保留 Tetra 归属，启动端和客户端的同名方法分别核查。三个域的 Java 类入口、`global` 数据和回调不可互换。
 - AE2 的 5 个、Bakeries 的 8 个、Create 的 6 个注册函数和启动端物品的 22 个注册函数均由各自唯一入口协调。保留这 41 个分工函数和原顺序。订单提交、结构战利品、卫星导航也按业务模块维护。
 - [KubeJS 开发约定](../../kubejs/AGENTS.md#unique-styles)与[技术索引](../dev-knowledge/how-to-index.md)已改用当前的 [cutting](../../kubejs/server_scripts/util/recipes/food.js#L15)，并说明离心配方的注册范围。
@@ -97,8 +97,13 @@ Acorn 8.16.0 解析三个加载域全部 JS，571 份均成功，含 1 份空文
 - 在同一开发存档分别重载原版与整理版各两次。启动端加载 143/143，客户端加载 47/47。移除临时脚本后的两次完整重载均加载 385/385 份服务端脚本，无脚本加载错误或警告。
 - 三端共 575 份 JS 通过语法校验。按实际加载顺序对照，187 个配方回调的语法树和相对顺序均保留。44 个移动函数可用，4 项参数检查通过。384 项品质测试通过。
 - 最终 26,725 个配方 ID 与管理器报告的类型一致。按注册顺序比对，4,358 条新增配方去掉 ID 后的 JSON 逐行相同。22,044 条保留原配方、2,560 个移除 ID 和 17 组发酵计数均一致。最终列表另有 1,634 个 ID 只能比较 ID 和类型。14 条解析失败、100 条回退和 1 条原配方重复警告都来自基线。
-- **离心自动编号有波动。** 49 条大小离心配方共用 `createdelight:kjs/elmz0havrfy39lpkztirwnlib` 前缀。KubeJS 并行分配后缀，同一版重复重载也会换位。原版两次有 9 个编号对应的内容变化，整理版两次有 17 个。保留原分配方式，核对时同时看编号集合、工艺和按注册顺序导出的内容。
+- **离心自动编号曾随重载换位。** 5.2 整理时，49 条大小离心配方共用 `createdelight:kjs/elmz0havrfy39lpkztirwnlib` 前缀。KubeJS 并行分配后缀，同一版重复重载时，整理前有 9 个编号对应的内容变化，整理后有 17 个。独立修复见下节。
 - 179 条砂纸抛光和 5 条 200 tick 手写烘焙均在，`createdelight:baking/leather_from_rotten_flesh_drying` 仍不存在。此次只验证配方和脚本，未操作玩家物品或重测龙血采集。
+
+### 5.2 后续修复 · 离心配方固定 ID
+
+- 23 条工具生成的大型配方按 Vintage ID 派生。代理事件生成 13 条大型和 11 条小型配方，单原料入口另生成 2 条小型配方。各入口分别保留来源命名空间与完整路径，命名规则见[开发说明](../development.md)。
+- 以 `2e9ed721` 的热重载为基线，冷启动和连续两次完整重载均读到相同的 49 个新 ID。逐条比对工艺、原料槽、数量、概率、时长和能耗，内容一致，旧自动 ID 全部消失。两次热重载的其他 26,676 个 ID 均与基线一致。后续回归按新 ID 逐条核对，旧数字后缀不能用作稳定映射。
 
 ## 5.3 验收要点
 

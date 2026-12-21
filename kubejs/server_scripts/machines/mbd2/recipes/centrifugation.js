@@ -23,12 +23,15 @@ ServerEvents.recipes(e => {
 
     if (newIngr.length > 1 || hasFluid)
       return
+    // 单原料配方也可能命中 proxy_recipes 中的代理，两个入口各自保留独立 ID。
+    let source = String(recipe.getId()).replace(":", "/")
     createdelight.small_centrifugation()
     .perTick(builder => builder
       .inputFE(100)
     )
     .inputItems(newIngr)
     .outputItems(newRes)
+    .id(`createdelight:small_centrifugation/single/${source}`)
   })
   
   createdelight.big_centrifugation()
