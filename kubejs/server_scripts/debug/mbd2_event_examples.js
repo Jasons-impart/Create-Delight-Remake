@@ -41,24 +41,3 @@
 //         })
 //     }
 // }
-
-// MBDMachineEvents.onBeforeRecipeModify("createdelight:small_centrifugation", e => {
-
-//     /**
-//      * @type {Internal.KineticBlockEntity}
-//      */
-//     let be = e.event.machine.machineHolder
-//     let inventory = e.event.machine.getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null)
-//     let item = inventory.getStackInSlot(0)
-//     function linear(val, start, end) {
-//         return val * (end - start) + start
-//     }
-//     let durationMultipler = linear(be.speed / 256, 4, 1)
-//     let count = item.getCount()
-//     if (count >= 16 && count <= item.getMaxStackSize()) {
-//         durationMultipler *= linear((count - 16)/(item.getMaxStackSize() - 16), 1, 2)
-//     }
-//     let oldRecipe = e.event.recipe.copy()
-//     oldRecipe.duration *= durationMultipler
-//     e.event.setRecipe(oldRecipe)
-// })

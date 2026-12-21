@@ -607,7 +607,7 @@ Vintage Improvements 已提供暗影钢杆、线、弹簧和板，可作为统�
 - `defaultconfigs/create-server.toml` 当前启用两种转化，光辉石吸光数量为 10。
 - `kubejs/server_scripts/mods/ae2/infinity_cell.js` 使用 `loops(4096)` 表达无限元件的长期序列组装。
 - `Super_Multiblock.snbt` 已引导合金电炉、大型离心机、裂变反应堆、离心机转子和应力输入总线。
-- `alloy_electric_furnace.js` 已有实际 FE 合金与粉末烧锭配方，`centrifugation.js` 已将离心工艺接入大小离心机配方类型。
+- `alloy_electric_furnace.js` 已有实际 FE 合金与粉末烧锭配方，`centrifugation.js` 已将离心工艺接入大型离心机配方类型。
 - `mbd2/reactor.js` 已实现裂变反应堆的流体、能量、冷却与异常状态控制，可作为阵列持续供能语义的现有参照。
 - T.O Magic 6.3.0 静态内容包含 15 条武器 mastery 进度和 6 套护甲收集进度；这些进度主要检查物品持有，不能直接作为正式巡礼完成判据。
 - T.O 的 `free_the_nightwarden` 位于 Void Cathedral 发现进度之后，两者共同构成夜巡者篇章，不分别计数。

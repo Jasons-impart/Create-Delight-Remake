@@ -17,7 +17,6 @@ ServerEvents.tags("minecraft:block", e => {
         'createdelight:butchery_room',
         'createdelight:sky_steel_casing',
         'createdelight:electrolyzer', 
-        'createdelight:small_centrifugation', 
         'createdelightcore:sprinkler',
         'createdelight:hydropower_station', 
         'createdelight:fission_reactor',
@@ -62,8 +61,7 @@ ServerEvents.tags("minecraft:block", e => {
         "createdelight:steel_fan",
         "createdelight:forge_steel_fan",
         "createdelight:dragon_steel_fan",
-        'createdelight:mechanic_grinding_wheel',
-        'createdelight:small_centrifugation'
+        'createdelight:mechanic_grinding_wheel'
     ])
     e.add("forge:needs_iron_tool", [
         'createdelight:andesite_import_bus',
@@ -83,7 +81,6 @@ ServerEvents.tags("minecraft:block", e => {
         'createdelight:butchery_room',
         'createdelight:sky_steel_casing',
         'createdelight:electrolyzer', 
-        'createdelight:small_centrifugation', 
         'createdelightcore:sprinkler',
         'createdelight:hydropower_station', 
         'createdelight:fission_reactor',

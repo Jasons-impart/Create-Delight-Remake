@@ -1,39 +1,6 @@
 
 ServerEvents.recipes(e => {
   const { createdelight } = e.recipes
-  e.forEachRecipe(
-    [{type: "vintageimprovements:centrifugation"}], recipe => {
-    let prevIngr = recipe.json.get("ingredients").getAsJsonArray()
-    let prevResult = recipe.json.get("results").getAsJsonArray()
-    let newIngr = []
-    let newRes = []
-    let hasFluid = false
-
-    prevIngr.forEach(ingr => {
-      if (ingr.asJsonObject.get("fluid") != null || ingr.asJsonObject.get("fluidTag") != null)
-        hasFluid = true
-      newIngr.push(ingr)
-    })
-    prevResult.forEach(res => {
-      // console.log(`res: ${res.toString()}`)
-      if (res.asJsonObject.get("fluid") != null || res.asJsonObject.get("fluidTag") != null)
-        hasFluid = true
-      newRes.push(res)
-    })
-
-    if (newIngr.length > 1 || hasFluid)
-      return
-    // 单原料配方也可能命中 proxy_recipes 中的代理，两个入口各自保留独立 ID。
-    let source = String(recipe.getId()).replace(":", "/")
-    createdelight.small_centrifugation()
-    .perTick(builder => builder
-      .inputFE(100)
-    )
-    .inputItems(newIngr)
-    .outputItems(newRes)
-    .id(`createdelight:small_centrifugation/single/${source}`)
-  })
-  
   createdelight.big_centrifugation()
     .inputItems('alexscaves:unrefined_waste')
     .duration(500)

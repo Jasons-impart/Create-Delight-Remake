@@ -26,7 +26,7 @@
 - 所有自定义配方都应该配有有意义的 id，配方 id 命名空间使用 createdelight。
 - 通用刀具切割用 [cutting](../kubejs/server_scripts/util/recipes/food.js)。它先移除同输入的砧板配方，再分别为 `#forge:tools/knives` 和 `blade_cut` 注册配方。
 - [centrifugation](../kubejs/server_scripts/util/recipes/centrifugation.js) 用第二个参数指定完整的 Vintage 配方 ID，例如 `centrifugation(e, "createdelight:centrifugation/muck", ["minecraft:mud", "alexscaves:sea_glass_shards"], "alexscaves:muck")`。大型离心配方在 `big_centrifugation/from_vintage/` 下保留来源命名空间和路径。在返回值上追加 `.id()` 只会重命名 Vintage 配方。
-- [单原料筛选](../kubejs/server_scripts/machines/mbd2/recipes/centrifugation.js)和[离心代理](../kubejs/server_scripts/machines/mbd2/recipes/proxy_recipes/centrifugation.js)可能命中同一来源，分别使用 `single/` 和 `proxy/`，避免小型离心配方相互覆盖。
+- [离心代理](../kubejs/server_scripts/machines/mbd2/recipes/proxy_recipes/centrifugation.js)按来源 ID 生成 `big_centrifugation/proxy/` 配方。铀、合金分离和巧克力等工艺见[大型离心机专用配方](../kubejs/server_scripts/machines/mbd2/recipes/centrifugation.js)。
 - 序列组装配方在编写时要格外留意冲突问题，从相同初始物开始：未注册中间产物的情况下，N 步配方的最后一步不能和其他的配方的第 N 步完全相同；有中间产物情况下则第一步不能和其他配方第一步相同。
 
 ### Commit 规范
