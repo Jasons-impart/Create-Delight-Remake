@@ -1,7 +1,7 @@
 # 后续开发待办
 
 - [ ] 实现类似 Extra Delight 的烤箱，适配披萨、派、饼干等烤制配方，并整理这些食品的兼容流程。
-  - 现有 `baking()` 会把配方同时注册给翻新家具烤箱和 Ratatouille，派和曲奇已在复用这个入口。 [烘焙函数](../../kubejs/server_scripts/util/refurbished_furniture.js) · [派](<../../kubejs/server_scripts/mods/farmersdelight/pie.js>) · [曲奇](../../kubejs/server_scripts/features/food/cookie.js)
+  - 现有 `baking()` 会把配方同时注册给翻新家具烤箱和 Ratatouille，派和曲奇已在复用这个入口。 [烘焙函数](../../kubejs/server_scripts/util/recipes/refurbished_furniture.js) · [派](<../../kubejs/server_scripts/mods/farmersdelight/pie.js>) · [曲奇](../../kubejs/server_scripts/features/food/cookie.js)
   - 四种生披萨已有制作配方，熟披萨已有切片配方。先核对生披萨到熟披萨的出料，再用披萨、派和曲奇各一款串起生坯、烘烤和成品加工，整理新烤箱的配方接入流程。 [披萨配方](../../kubejs/server_scripts/features/food/pizza.js)
 - [ ] 完善油炸食物的兼容流程并整理成文。
   - `deep_frying()` 已为同一种食物注册深炸锅、猪油加热搅拌和植物油深炸三条路线。按设备整理油种、耗油量、用时和产出，先核对脚本里标记的 Create Bic Bit 薯条配方冲突。 [油炸配方](<../../kubejs/server_scripts/mods/casualness_delight/frying.js>)

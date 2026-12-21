@@ -23,7 +23,7 @@ config/             # KubeJS config files
 | Custom textures/models | `assets/createdelight/` |
 | Custom loot/functions | `data/{namespace}/`（tag 用 server script，见 CONVENTIONS） |
 | OEI replacements | `data/oei/replacements/` |
-| Utility functions | `server_scripts/util/` |
+| Utility functions | 配方工具见 `server_scripts/util/recipes/`，其他工具见 `server_scripts/util/` |
 
 ## SEARCH PITFALLS
 
@@ -44,7 +44,7 @@ config/             # KubeJS config files
 - **职责边界**：KubeJS 是内容配置层，仅新增或调整配方、标签、战利品表、简单物品移除/隐藏及其必要的兼容数据；可实现无状态的轻量交互（如单次鼠标右键效果）和纯客户端展示（如 tooltip、JEI 信息），不要在此实现新的游戏机制。
 - **CDC 优先**：自定义方块/物品的行为、机器或菜单、能力与持久化状态、命令、网络包、服务端/客户端联动、实体/方块交互、tick 逻辑、渲染和跨模组运行时兼容，默认在 `CDC-mod-src/` 的 Create Delight Core 中实现。KubeJS 只引用 CDC 提供的稳定数据或 API 来配置内容。
 - **例外处理**：若上游限制使运行时逻辑暂时不能迁入 CDC，必须在 KubeJS 文件中说明原因并关联跟踪 issue；不要新增无迁移计划的事件处理器、Java 反射桥接或客户端网络逻辑。
-- Prefer helpers: `cutting_2()` for knife recipes (includes tetra module), `centrifugation()` for 3-variant centrifuge recipes; delete recipes via `remove_recipes_id(e, [...])` - NOT `e.remove()` or `e.removeById()`
+- 优先复用下方配方工具。按 ID 删除配方用 `remove_recipes_id(e, [...])`，禁止直接调用 `e.remove()` 或 `e.removeById()`。
 - OEI 合并与移除/隐藏：除用户特别指定外，OEI 合并默认以本包已有物品为目标；箱装/袋装按相同原料和装拆比例选择本包已有包装。移除/隐藏优先级：物品先用 `StartupEvents.modifyCreativeTab(...).remove(...)` 从创造标签移除，不生效才用 `JEIEvents.hideItems(...)`；无物品形态的流体（如 Create `VirtualFluid` 气体：无方块、无桶、无任何 ItemStack）没有创造标签条目，优先加入 `c:hidden_from_recipe_viewers` 流体 tag 隐藏（JEI 官方机制）；运行时动态隐藏才用 `JEIEvents.hideFluids(...)`。使用 OEI 合并后原物品的隐藏（创造标签、JEI event）由 OEI 预期处理，一般无需在 kubejs 手动隐藏。
 - 标签改动默认用 server script：物品/流体 tag 的增删写在 `ServerEvents.tags("item"/"fluid", ...)`；**新增或调整群系标签必须使用 `ServerEvents.tags("minecraft:worldgen/biome", ...)`，禁止用 `kubejs/data/` 数据包 JSON 添加 biome tags**；按模组放在 `server_scripts/mods/{modid}/tags.js`。其他标签仅在确需数据包语义（如 `replace: true` 清空上游 tag）时使用 JSON，并在提交说明中说明理由。
 - Hot reload: `/kubejs reload server_scripts` (in-game); LDLib 的 `event.success(root)` 会用 `EventExit` 正常结束事件，不要包进宽泛的 `try/catch`；物品 UI 回调会在服务端和客户端分别构建组件，玩家 `persistentData` 只在服务端有权威内容，客户端只读状态用 `player.sendData()` 写入本地镜像；LDLib 1.0.50 从 `.ui` 反序列化 `SelectorWidget` 会替换其构造器子组件却不重绑 final 内部引用，应在代码中用原位置和尺寸重建原生 Selector，服务端再校验实际状态；服务端世界时间读取用 `level.time`，脚本层没有暴露 `ServerLevel#getGameTime()`。
@@ -55,26 +55,24 @@ config/             # KubeJS config files
 
 ## UNIQUE STYLES
 
-**Utility Functions** (`server_scripts/util/recipes.js`):
+**服务端配方工具** 位于 [server_scripts/util/recipes/](server_scripts/util/recipes/)，在配方回调内传入当前事件。
 
-- `remove_recipes_id(e, ids)` - Remove recipes by ID array
-- `remove_recipes_output(e, items)` - Remove by output
-- `remove_recipes_input(e, items)` - Remove by input
-- `cutting_2(e, input, outputs)` - Knife recipe + tetra module
-- `fermenting(e, results, inputs, time, heat)` - Basin + bulk fermenting
-- `package_item(e, item, block, n)` - Storage block compression
-- `crushing_ore(e, input, output, n, stone)` - Ore crushing with chances
-- `blast_and_smelting(e, input, output, xp, time)` - Dual furnace recipes
-- `make_cake(e, input, output)` - Cake deploying recipe
+| 文件 | 用途 |
+|---|---|
+| `removal.js` | `remove_recipes_id(e, ids)` 按 ID 数组移除。按输入、输出、类型或模组过滤时分别用 `remove_recipes_input`、`_output`、`_type`、`_mod`。 |
+| `ingredients.js` | `FluidIngredients(tag, amount, nbt)` 构造流体标签原料，`multi_item(item, count)` 生成多个独立原料槽。 |
+| `processing.js` | `package_item` 双向装拆，`blast_and_smelting` 高炉与熔炉，`crushing_ore` 矿石粉碎，`make_growing_cluster` 晶簇生长。 |
+| `food.js` | `cutting(e, input, outputs)` 先移除同输入的砧板配方，再注册 `#forge:tools/knives` 和 `blade_cut` 两种工具条件。另有 `make_cake`、`add_tavern_barrel_batch`。 |
+| `fermenting.js` | `fermenting(e, results, inputs, time, heat)` 注册盆与批量发酵。同名结果依调用顺序编号，计数表与生成函数放在一起。 |
+| `centrifugation.js` | `centrifugation` 注册 Vintage 和大型离心配方，返回 Vintage 构建器。小型配方的筛选见 [机器配方](server_scripts/machines/mbd2/recipes/centrifugation.js)与[代理事件](server_scripts/machines/mbd2/recipes/proxy_recipes/centrifugation.js)。 |
+| `dragons_plus.js` | 用 `dragonsPlus(e).ending(results, inputs)` 或 `.freezing(results, inputs)` 获取当前事件的配方，避免全局缓存。 |
+| 其余专用文件 | 冶金见 `metallurgy.js`，烘焙见 `refurbished_furniture.js`，其余按模组名查找，如 `ratatouille.js`、`brewinandchewin.js`、`jeed.js`。 |
 
-**Other Utils**:
-- `util/dragons_plus.js`: `dragonsPlus(event)` returns the current event's Dragon+ recipe namespace; use `dragonsPlus(e).ending(results, inputs)` / `.freezing(results, inputs)` across server scripts instead of caching an event-bound namespace globally.
-- `util/metallurgy.js`, `util/ratatouille.js`, `util/loot.js`, `util/trades.js` - metallurgy, Ratatouille integration, loot tables and villager trades
-- `machines/mbd2/recipes/proxy_recipes/centrifugation.js` - Centrifugation helper
+战利品、交易等非配方工具保留在 `server_scripts/util/` 下，如 `loot.js`、`trades.js`。
 
 ## COMMANDS
 
 ```bash
-/kubejs reload server_scripts   # Reload recipes
-/reload                         # Reload tags/loot
+/kubejs reload server_scripts   # 重载服务端脚本
+/reload                         # 重新注册配方并刷新标签、战利品等数据
 ```

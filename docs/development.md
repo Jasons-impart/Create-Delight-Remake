@@ -24,8 +24,8 @@
 - 在 `ServerEvents.recipes` 回调及接收配方事件的辅助函数内部，统一在函数体顶部用 `const { create, kubejs, ... } = e.recipes`（或 `event.recipes`）解构实际用到的配方命名空间后直接调用（如 `create.mixing(...)`），精简 `e.recipes.xxx` 前缀；禁止在脚本顶层解构或全局缓存，事件本体方法（`e.remove`、`e.custom`、`e.shaped` 等）保持通过事件对象调用。
 - ResourceLocation 中严禁包含大写字母和其他无效字符。
 - 所有自定义配方都应该配有有意义的 id，配方 id 命名空间使用 createdelight。
-- 小刀的配方应当使用 cutting 函数增加，其会将 tetra 的模块化刀的配方一并加入。
-- 需要加入离心机的配方时请考虑使用 centrifugation 函数，其会加入三种离心机（vintageimprovement，小型，大型）的配方。
+- 通用刀具切割用 [cutting](../kubejs/server_scripts/util/recipes/food.js)。它先移除同输入的砧板配方，再分别为 `#forge:tools/knives` 和 `blade_cut` 注册配方。
+- [centrifugation](../kubejs/server_scripts/util/recipes/centrifugation.js) 注册 Vintage Improvements 和大型离心机配方，返回 Vintage 构建器。小型离心机的适用条件见[机器配方](../kubejs/server_scripts/machines/mbd2/recipes/centrifugation.js)与[代理事件](../kubejs/server_scripts/machines/mbd2/recipes/proxy_recipes/centrifugation.js)。
 - 序列组装配方在编写时要格外留意冲突问题，从相同初始物开始：未注册中间产物的情况下，N 步配方的最后一步不能和其他的配方的第 N 步完全相同；有中间产物情况下则第一步不能和其他配方第一步相同。
 
 ### Commit 规范
