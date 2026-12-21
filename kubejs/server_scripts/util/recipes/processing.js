@@ -77,3 +77,34 @@ function make_growing_cluster(e, transitionItems, fluid, amount) {
       .id(`createdelight:filling/${item.split(":")[1]}`);
   }
 }
+
+/**
+ * 250 mB 玻璃瓶配方。只注册显式调用的方向，按调用顺序生成独立的原料或产物数组。
+ * @param {Internal.RecipesEventJS} event
+ * @param {string} item 成品 ID
+ * @param {string} fluid 流体 ID
+ * @param {string} [path] 两个方向共用的配方路径，默认取成品路径
+ */
+function glass_bottle_recipes(event, item, fluid, path) {
+    const { create } = event.recipes
+    const id = path || item.split(":")[1]
+
+    /** @param {"fluid_first" | "bottle_first"} order */
+    function contents(order) {
+        const portion = Fluid.of(fluid, 250)
+        if (order === "fluid_first") return [portion, "minecraft:glass_bottle"]
+        if (order === "bottle_first") return ["minecraft:glass_bottle", portion]
+        throw new Error(`Invalid glass bottle ingredient order for ${item}: ${order}`)
+    }
+
+    return {
+        filling(order) {
+            create.filling(item, contents(order)).id(`createdelight:filling/${id}`)
+            return this
+        },
+        emptying(order) {
+            create.emptying(contents(order), item).id(`createdelight:emptying/${id}`)
+            return this
+        }
+    }
+}

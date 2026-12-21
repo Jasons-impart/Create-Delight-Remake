@@ -357,7 +357,7 @@ ServerEvents.recipes((event) => {
     .transitionalItem("createdelight:incomplete_decompression_module")
     .loops(1)
     .id("createdelight:decompression_module");
-  event.remove({ id: "megacells:crafting/decompression_module" });
+  remove_recipes_id(event, ["megacells:crafting/decompression_module"]);
 
 
 
@@ -445,7 +445,7 @@ ServerEvents.recipes((event) => {
     .transitionalItem("createdelight:incomplete_crystal_fixer")
     .id("createdelight:crystal_fixer")
     .loops(1);
-  event.remove({ id: "expatternprovider:crystal_fixer" });
+  remove_recipes_id(event, ["expatternprovider:crystal_fixer"]);
 
   // 陨石储罐
   create
@@ -464,10 +464,10 @@ ServerEvents.recipes((event) => {
     "ae2:quartz_glass",
     "ae2:cell_component_1k",
   ]);
-  event.remove({ id: "expatternprovider:ingredient_buffer" });
+  remove_recipes_id(event, ["expatternprovider:ingredient_buffer"]);
 
   // 组件坞
-  event.remove({ id: "megacells:network/cell_dock" });
+  remove_recipes_id(event, ["megacells:network/cell_dock"]);
   create
     .deploying(Item.of("megacells:cell_dock", 10), ["ae2:drive", "#forge:ingots/sky_steel"])
     .id("createdelight:cell_dock_1");

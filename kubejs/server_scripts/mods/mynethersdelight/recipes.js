@@ -14,7 +14,7 @@ ServerEvents.recipes(e => {
         "mynethersdelight:cutting/bullet_pepper",
         "mynethersdelight:cutting/bullet_pepper_using_deployer"
     ])
-    const {create, kubejs, farmersdelight, create_new_age} = e.recipes
+    const {create, kubejs, farmersdelight} = e.recipes
     e.replaceInput({mod:"mynethersdelight"}, "mynethersdelight:roasted_sausage", "#forge:sausage/cooked")
     create.milling(
         "minecraft:gunpowder", 
@@ -101,34 +101,12 @@ ServerEvents.recipes(e => {
         Item.of("mynethersdelight:ghasta_with_cream").withChance(0.9),
         "mynethersdelight:ghasta"
     ])
-{
-    let iner = 'mynethersdelight:boiled_egg'
-    create.sequenced_assembly('mynethersdelight:enchanted_golden_egg', iner,
-        [
-            create.filling(iner, [iner, Fluid.of("create_enchantment_industry:experience", 120)]),
-            create.deploying(iner, [iner, "minecraft:gold_block"]),
-            create.deploying(iner, [iner, "minecraft:gold_block"]),
-            create_new_age.energising(iner, iner, 2000000)
-        ]
-    )
-        .loops(4)
-        .transitionalItem(iner)
-        .id("createdelight:crafting/enchanted_golden_egg")
-}
-{
-    let iner = 'minecraft:carrot'
-    create.sequenced_assembly('createdelight:enchanted_golden_carrot', iner, 
-        [
-            create.filling(iner, [iner, Fluid.of("create_enchantment_industry:experience", 8)]),
-            create.deploying(iner, [iner, "minecraft:gold_ingot"]),
-            create.deploying(iner, [iner, "minecraft:gold_ingot"]),
-            create_new_age.energising(iner, iner, 100000)
-        ]
-    )
-        .loops(4)
-        .transitionalItem(iner)
-        .id("createdelight:crafting/enchanted_golden_carrot")
-}
+    enchanted_golden_food(e, "mynethersdelight:enchanted_golden_egg", "mynethersdelight:boiled_egg",
+        { gold: "minecraft:gold_block", experience: 120, energy: 2000000 }
+    ).id("createdelight:crafting/enchanted_golden_egg")
+    enchanted_golden_food(e, "createdelight:enchanted_golden_carrot", "minecraft:carrot",
+        { gold: "minecraft:gold_ingot", experience: 8, energy: 100000 }
+    ).id("createdelight:crafting/enchanted_golden_carrot")
     create.filling(
         'mynethersdelight:golden_egg',
         [

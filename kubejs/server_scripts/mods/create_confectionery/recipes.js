@@ -6,9 +6,11 @@ ServerEvents.recipes(e => {
         "create_confectionery:white_chocolate_recipe_6"
     ])
 
-    e.replaceInput({id: "create_confectionery:black_chocolate_candy_1_recipe"}, "#forge:bars/chocolate", "create:bar_of_chocolate")
-    e.replaceInput({id: "create_confectionery:white_chocolate_candy_1_recipe"}, "#forge:bars/chocolate", "create:bar_of_chocolate")
-    e.replaceInput({id: "create_confectionery:ruby_chocolate_candy_1_recipe"}, "#forge:bars/chocolate", "create:bar_of_chocolate")
+    e.replaceInput([
+        { id: "create_confectionery:black_chocolate_candy_1_recipe" },
+        { id: "create_confectionery:white_chocolate_candy_1_recipe" },
+        { id: "create_confectionery:ruby_chocolate_candy_1_recipe" }
+    ], "#forge:bars/chocolate", "create:bar_of_chocolate")
     const {create} = e.recipes
 
     create.mixing(

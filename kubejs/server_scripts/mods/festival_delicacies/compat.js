@@ -1,6 +1,6 @@
 ServerEvents.recipes(e => {
     const { farmersdelight, create } = e.recipes
-    e.remove({ id: "festival_delicacies:fd_cooking/meat_zongzi_fd_cooking" })
+    remove_recipes_id(e, ["festival_delicacies:fd_cooking/meat_zongzi_fd_cooking"])
     farmersdelight.cooking(
         [
             "#forge:crops/rice",

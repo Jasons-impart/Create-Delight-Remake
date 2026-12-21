@@ -1,7 +1,7 @@
 ServerEvents.recipes(e => {
     e.remove({ type: "createaddition:liquid_burning" })
-    e.remove({ id: "createaddition:rolling/straw" })
     remove_recipes_id(e, [
+        "createaddition:rolling/straw",
         "createaddition:liquid_burning/gasoline",
         "createaddition:liquid_burning/biodiesel",
         "createaddition:liquid_burning/ethanol",

@@ -46,20 +46,9 @@ function registerBakeriesDough(e) {
             "createdelight:dry_yeast"
         ]
     ).id("createdelight:mixing/yeast_fluid")
-    create.filling(
-        "bakeries:bottle_yeast",
-        [
-            "minecraft:glass_bottle",
-            Fluid.of("createdelight:yeast", 250)
-        ]
-    ).id("createdelight:filling/bottle_yeast")
-    create.emptying(
-        [
-            "minecraft:glass_bottle",
-            Fluid.of("createdelight:yeast", 250)
-        ],
-        "bakeries:bottle_yeast"
-    ).id("createdelight:emptying/bottle_yeast")
+    glass_bottle_recipes(e, "bakeries:bottle_yeast", "createdelight:yeast")
+        .filling("bottle_first")
+        .emptying("bottle_first")
 
 
     //面团

@@ -70,8 +70,29 @@ ServerEvents.recipes(e => {
         "corn_delight:corn_popsicle"
     ])
 
-    //各种冰棍冰冻制作
-    let popsicle_recipe_list = [
+    const mold = "ratatouille:popsicle_mold"
+
+    function assemble_and_freeze(name, moldNamespace, firstStep) {
+        const filled = `${moldNamespace}:${name}_mold_filled`
+        const solid = `${moldNamespace}:${name}_mold_solid`
+        create.sequenced_assembly(filled, mold, [
+            firstStep,
+            create.deploying(mold, [mold, "minecraft:stick"]),
+        ])
+            .loops(1)
+            .transitionalItem(mold)
+            .id(`createdelight:assembly/${name}_mold_filled`)
+        freezing(e, filled, solid, 200)
+        return solid
+    }
+
+    function make_popsicle(popsicle, firstStep) {
+        const name = popsicle.split(":")[1]
+        const solid = assemble_and_freeze(name, "createdelight", firstStep)
+        ratatouille.demolding([popsicle, mold], solid).id(`createdelight:demolding/${name}`)
+    }
+
+    const fluidPopsicles = [
         ['createdelight:empty_popsicle', Fluid.of("the_bumblezone:sugar_water_still", 100)],
         ['ends_delight:chorus_fruit_popsicle', Fluid.of("createdelightcore:chorusslime", 100)],
         ['cosmopolitan:berry_popsicle', Fluid.of("cosmopolitan:berry_syrup", 100)],
@@ -82,46 +103,21 @@ ServerEvents.recipes(e => {
         ['casualness_delight:green_tongue', Fluid.of("createdelightcore:slime", 100)],
         ['corn_delight:corn_popsicle', Fluid.of("create_central_kitchen:creamy_corn_drink", 100)],
     ]
-    popsicle_recipe_list.forEach(popsicle => {
-        let iner = "ratatouille:popsicle_mold"
-        create.sequenced_assembly(`createdelight:${popsicle[0].split(":")[1]}_mold_filled`, iner, [
-            create.filling(iner, [iner, popsicle[1]]),
-            create.deploying(iner, [iner, "minecraft:stick"]),
-        ])
-            .loops(1)
-            .transitionalItem(iner)
-            .id(`createdelight:assembly/${popsicle[0].split(":")[1]}_mold_filled`)
-        freezing(e, `createdelight:${popsicle[0].split(":")[1]}_mold_filled`, `createdelight:${popsicle[0].split(":")[1]}_mold_solid`, 200)
-        ratatouille.demolding([popsicle[0], 'ratatouille:popsicle_mold'], `createdelight:${popsicle[0].split(":")[1]}_mold_solid`).id(`createdelight:demolding/${popsicle[0].split(":")[1]}`)
+    fluidPopsicles.forEach(([popsicle, fluid]) => {
+        make_popsicle(popsicle, create.filling(mold, [mold, fluid]))
     })
-    let popsicle_recipe_list_2 = [
+
+    const itemPopsicles = [
         ['mynethersdelight:tear_popsicle', "minecraft:ghast_tear"],
         ['youkaishomecoming:big_popsicle', "youkaishomecoming:ice_cube"],
     ]
-    popsicle_recipe_list_2.forEach(popsicle => {
-        let iner = "ratatouille:popsicle_mold"
-        create.sequenced_assembly(`createdelight:${popsicle[0].split(":")[1]}_mold_filled`, iner, [
-            create.deploying(iner, [iner, popsicle[1]]),
-            create.deploying(iner, [iner, "minecraft:stick"]),
-        ])
-            .loops(1)
-            .transitionalItem(iner)
-            .id(`createdelight:assembly/${popsicle[0].split(":")[1]}_mold_filled`)
-        freezing(e, `createdelight:${popsicle[0].split(":")[1]}_mold_filled`, `createdelight:${popsicle[0].split(":")[1]}_mold_solid`, 200)
-        ratatouille.demolding([popsicle[0], 'ratatouille:popsicle_mold'], `createdelight:${popsicle[0].split(":")[1]}_mold_solid`).id(`createdelight:demolding/${popsicle[0].split(":")[1]}`)
+    itemPopsicles.forEach(([popsicle, item]) => {
+        make_popsicle(popsicle, create.deploying(mold, [mold, item]))
     })
-    {
-        let iner = "ratatouille:popsicle_mold"
-        create.sequenced_assembly('ratatouille:melon_popsicle_mold_filled', iner, [
-            create.filling(iner, [iner, Fluid.of("create_central_kitchen:melon_juice")]),
-            create.deploying(iner, [iner, "minecraft:stick"]),
-        ])
-            .loops(1)
-            .transitionalItem(iner)
-            .id("createdelight:assembly/melon_popsicle_mold_filled")
-        freezing(e, "ratatouille:melon_popsicle_mold_filled", "ratatouille:melon_popsicle_mold_solid", 200)
-    }
 
+    // 西瓜沿用 Ratatouille 的模具和脱模配方，西瓜汁按默认量灌装。
+    assemble_and_freeze("melon_popsicle", "ratatouille",
+        create.filling(mold, [mold, Fluid.of("create_central_kitchen:melon_juice")]))
 })
 
 let popsicle_list = [

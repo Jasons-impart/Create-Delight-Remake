@@ -1,5 +1,5 @@
 ServerEvents.recipes(e => {
-    const { create, createmetallurgy, create_new_age } = e.recipes
+    const { create, createmetallurgy } = e.recipes
     remove_recipes_output(e,
         [
             "minecraft:enchanted_golden_apple"
@@ -16,14 +16,8 @@ ServerEvents.recipes(e => {
         ["farmersdelight:carrot_crate", Fluid.of("createmetallurgy:molten_gold", 450)], 100, true)
     .id("createdelight:casting_in_basin/golden_carrot_crate")
 
-    const incompleteApple = "create_new_age:incomplete_enchanted_golden_apple"
-    create.sequenced_assembly("minecraft:enchanted_golden_apple", "minecraft:apple", [
-        create.filling(incompleteApple, [incompleteApple, Fluid.of("create_enchantment_industry:experience", 120)]),
-        create.deploying(incompleteApple, [incompleteApple, "minecraft:gold_block"]),
-        create.deploying(incompleteApple, [incompleteApple, "minecraft:gold_block"]),
-        create_new_age.energising(incompleteApple, incompleteApple, 2000000)
-    ])
-    .loops(4)
-    .transitionalItem(incompleteApple)
-    .id("minecraft:enchanted_golden_apple")
+    enchanted_golden_food(e, "minecraft:enchanted_golden_apple", "minecraft:apple",
+        { gold: "minecraft:gold_block", experience: 120, energy: 2000000 },
+        "create_new_age:incomplete_enchanted_golden_apple"
+    ).id("minecraft:enchanted_golden_apple")
 })

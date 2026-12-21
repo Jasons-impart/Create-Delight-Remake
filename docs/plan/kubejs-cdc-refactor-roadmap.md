@@ -1,0 +1,161 @@
+# PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
+
+**下一步进入 5.4 公共能力与依赖调查**（以 5.3 完成后的整合包与 CDC 提交为快照，扫描 CDC Java 与 KubeJS 三端脚本并在 `docs/plan/` 输出公共能力与依赖清单；建议先提交 5.3 阶段成果以固定基线快照）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+
+## 进度与编号
+
+2026-12-21 核对本地分支 `codex/kubejs-layout-phase5`，起点为 `440fb79f`。本页跟踪后续执行进度，具体重复位置、工艺差异和历史读数见 [5.1 重构清单](kubejs-phase-5-1-audit.md)。已完成阶段沿用既有验收记录。未勾选项尚待执行或评估，代码入口只代表静态线索。
+
+| 阶段 | 进度 | 交付内容 |
+|---|---|---|
+| 1–4 | 已完成 | 目录迁移、命名统一、同类功能归并、大脚本拆分 |
+| 5.1 | 已完成 | 三端重复实现、配方和调用关系清单 |
+| 5.2 | 已完成 | 服务端配方工具分类 `2e9ed721`，另以 `440fb79f` 固定 49 条离心配方 ID |
+| 5.3 | 已完成 | 5.3.1 至 5.3.4 已全部完成并汇总，跨模块品质 NBT 与流体标签需求移交 5.4 |
+| 5.4 | 待调查 | CDC 和 KubeJS 三端公共能力、依赖与迁移清单 |
+| 6.1–6.6 | 候选 | 按调查结果逐项复用或提取公共能力，优先处理固定流体容器 |
+| 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
+| 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
+
+**分工原则**
+
+简单配方构建和局部工序留在 KubeJS。多个玩法需要相同运行机制时，优先复用 Forge、QF、QFF 和 CDC 已有接口，再考虑由 CDC 提供稳定接口、KubeJS 声明内容。仅在需要机器或物品通过 Forge 互操作时引入 Capability。醉酒、订单市场和反应堆公式等规则留在对应玩法。
+
+## 5.3 替换重复的 KubeJS 实现
+
+依赖 5.2 的工具和固定 ID 基线。前三项优先工作及具体源码见[原清单](kubejs-phase-5-1-audit.md#优先做的三项)。本阶段不新增物品能力，发现行为差异另列修复。
+
+### 5.3.1 复用现有工具
+
+- [x] [月背扫描](../../kubejs/server_scripts/mods/northstar/lunar_farside.js#L136) 已复用 [findSpaceAtlas](../../kubejs/server_scripts/mods/northstar/satellite/data.js#L99)。2026-12-21 与 `440fb79f` 离线对照及游戏内 KubeJS 检查各通过 11 个场景。无星图时只提示，多本时仅更新第一本，首次和再次扫描冷却分别为 200 和 40 tick。
+  - 游戏内使用独立星图物品和真实 NBT，模拟玩家、调度和服务器命令，未在存档中实际建站。26,725 个配方 ID 与修复后热重载基线一致，清除临时脚本后服务端加载 385/385。详见本地报告 `tmp-opencode/layout2659-531/atlas-report.md`。
+- [x] [AE2 移除试点](../../kubejs/server_scripts/mods/ae2/component.js#L299) 已在原位使用 `remove_recipes_id`。2026-12-21 离线核对 361 次方法调用，10 个 ID 及移除顺序不变。旧测试的 501 条记录含 140 次序列化操作，已在 5.3.3 复核。实机对照 2,560 个移除 ID、4,358 条新增配方及注册顺序、26,725 个最终 ID 和对应类型均一致。
+  - 其中 1,634 个最终 ID 仅对照 ID 和类型。管理器枚举顺序有变化，已另按 KubeJS 注册记录核对相邻配方。详见本地报告 `tmp-opencode/layout2659-531-ae2/ae2-report.md`。
+- [x] **其余 26 处纯 ID 移除**已在 8 个文件中改用 `remove_recipes_id`。2026-12-21 复扫 385 份服务端脚本，业务层纯 ID 直接移除已归零。离线核对烤串的 4 种模组组合及 Ratatouille 循环内 5 次先建后删，复合过滤器保持原样。
+  - 实机对照 2,560 个移除 ID、4,358 条新增配方的内容和注册顺序、26,725 个最终 ID 和类型均一致。肉粽仍按原 ID 重建。1,634 个最终 ID 仅核对 ID 和类型。详见本地报告 `tmp-opencode/layout2659-531-removals/removals-report.md`。
+- [x] **输入替换**已于 2026-12-21 复核 13 组共 30 处。9 个文件中连续的 23 处合并为 10 次 `replaceInput`，使用独立的精确 ID 过滤器数组。AE2 机器、玉米和香肠的另外 3 组共 7 处穿插其他操作，均保留原位。
+  - 实机核对 20 条目标配方的 23 项原料，两种燕麦棒和烤玉米片的双重替换均生效。26,725 个最终 ID 和类型、4,358 条新增配方的内容与注册顺序均一致。详见本地报告 `tmp-opencode/layout2659-531-inputs/inputs-report.md`。
+
+### 5.3.2 AE2 与 TACZ 共用构建函数
+
+- [x] **共用压印函数**已于 2026-12-21 提取至 [ae2.js](../../kubejs/server_scripts/util/recipes/ae2.js)。AE2 的 6 处调用显式指定 `inscribe`，TACZ 的 24 处沿用默认 `press` 并链式指定 ID。两端均传入当前事件，空槽仍补 air。
+  - 实机对照 15 条自动 ID 和 24 条显式 ID 的压印配方，内容和注册顺序一致，含 16 个空底槽、16 个强 NBT 和 10 个弱 NBT 原料槽。26,725 个最终 ID 和类型一致。清理探针后服务端加载 386/386，未实测机器加工。详见本地报告 `tmp-opencode/layout2659-532-inscriber/inscriber-report.md`。
+- [x] **爆炸和流体转化**已于 2026-12-21 迁移至 [ae2.js](../../kubejs/server_scripts/util/recipes/ae2.js)。5 处爆炸、7 处流体调用均传入当前事件，已移除两端共 4 个局部定义。手写的熔岩转化配方保持原样。
+  - 含压印共 42 处调用，实机核对 51 条配方的内容、注册顺序与 ID（18 个自动、33 个显式），全部一致。保留水和废液标签、龙钢任选槽、4 个独立弱 NBT 槽。单件输入在游戏内用模拟事件验证，未实际触发转化。清理探针后加载 386/386。详见本地报告 `tmp-opencode/layout2659-532-transform/transform-report.md`。
+
+### 5.3.3 同类加工工艺
+
+依照[工艺差异清单](kubejs-phase-5-1-audit.md#工艺相同且参数差异明确的候选)逐项选择，参数和例外必须能从调用处看清。
+
+- [x] **附魔金食物**已于 2026-12-21 在 5 个文件中原位复用 [enchanted_golden_food](../../kubejs/server_scripts/util/recipes/food.js#L93)。6 条配方保留两套消耗、苹果专属过渡物和原 ID，离线对照 48 次构建操作及两轮实机对照均通过。
+  - 首轮另有 7 条 Tetra 配方的零数量空气占位物 NBT 波动。复测时原脚本和新脚本的 4,358 条新增配方内容与注册顺序完全一致。两轮 26,725 个最终 ID 和类型均一致，未实际运行装配线。详见本地报告 `tmp-opencode/layout2659-533-golden-food/golden-food-report.md`。
+- [x] **AE2 存储元件**已于 2026-12-21 在 [component.js](../../kubejs/server_scripts/mods/ae2/component.js#L45) 内复用后段的三次部署和折弯。1k 至 1m 保留膏料、双部署、真空三种前段，4m 起仅保留双部署和真空，沿用各自的 ID 后缀。
+  - 离线核对 361 次方法调用、140 个步骤引用。实机核对 10 档共 26 条序列配方、4,358 条新增配方的内容及注册顺序均一致。清理后服务端加载 386/386，未实际运行装配线。详见本地报告 `tmp-opencode/layout2659-533-ae2-component/component-report.md`。
+- [x] **金属制板**已于 2026-12-21 在四处分支复用 [metal_block_to_plates](../../kubejs/server_scripts/util/recipes/metallurgy.js#L7)。`_3` 传入 `metal[2]`，其余传入 `metal[3]`。熔炼、浇铸和矿物处理保留原位。
+  - 离线核对 18 组参数，含未见直接调用的 `_2` 模拟样例。实机核对 5 条制板配方所在的 46 条冶金配方和 `_5` 的 91 条矿物配方，内容及注册顺序一致。未实际运行机器。详见本地报告 `tmp-opencode/layout2659-533-metallurgy/metallurgy-report.md`。
+- [x] **玻璃瓶装排液**于 2026-12-21 先核对 6.2 的 7 对，再将 10 个文件中的 15 对迁至 [glass_bottle_recipes](../../kubejs/server_scripts/util/recipes/processing.js#L88)。每个方向显式调用，保留注册顺序、终结龙血两向相反的数组次序及坚果奶的兼容路径。
+  - 验收前已独立提交 `7f5bbc06`。与删除前同种加载方式比较，冷启动和热重载均仅减少预期的 29 个 ID，剩余 26,696 个。旧存档会提示已删除方块和物品的缺失映射。大型离心机的注册和 36 条固定 ID 配方均保留。
+  - 在同一次启动内对照装排液改动，30 条目标配方及全部 4,329 条新增配方的内容、ID 和注册顺序一致。未实测机器装排液。全部双向 ID 及跨重启差异见本地报告 `tmp-opencode/layout2659-533-bottles/bottles-report.md`。
+- [x] **冰棍和动物屠宰**于 2026-12-21 在各自配方回调内复用工序。[冰棍](../../kubejs/server_scripts/features/food/popsicle.js#L75)保留 9 种灌液、2 种放入物品和单独使用原模具与原脱模配方的西瓜。[动物屠宰](../../kubejs/server_scripts/mods/butchercraft/recipes.js#L15)保留大动物肋排、专用屠刀与生切产物的参数形式。
+  - 首轮实机对照发现 18 条熟肉研磨误产生肉，改用生、熟两次独立调用后复验通过。59 条冰棍、64 条屠宰及原西瓜脱模配方均与改前一致。全部 4,329 条新增配方内容和注册顺序、26,696 个最终 ID 和类型不变。品质回归 384 组通过，未实际操作机器或在存档中手动脱模。详见本地报告 `tmp-opencode/layout2659-533-popsicle-butcher/report.md`。
+
+### 5.3.4 局部整理
+
+- [x] 分模块评估水果锅、食物返碗、提示文本等[局部候选](kubejs-phase-5-1-audit.md#其他重复与待核查项)。逐项记录提取或保留的理由，实测所涉交互、返还和显示顺序。
+  - [x] [水果锅](../../kubejs/server_scripts/mods/fruitsdelight/interaction.js#L22)于 2026-12-21 完成。两组水果只有命名差异，在文件内共用五种回调、热源判断和挥手发包逻辑。单列两种原版浆果的路径，保留柠檬片回调及 111 个回调的注册顺序。
+    - 离线核对 166,464 个场景及客户端音效参数。游戏内用真实物品、热源标签与方块状态值模拟 20,808 个场景，两版触发的 688 次挥手和发包均一致。用户另确认水果锅游戏内手测整体通过，未逐项列明结果。详见本地报告 `tmp-opencode/layout2659-534-fruit-pot/report.md`。
+  - [x] [食物返碗](../../kubejs/startup_scripts/registry/items/food.js#L41)于 2026-12-21 完成。三处回调仅返还物不同，在食物注册函数内共用 `returnAfterEating`。九转大肠和清水白菜返碗，纸包炸恶魂意面返脏纸。延迟一刻再判断创造模式，创造模式不返还，其他模式背包放不下时掉落。
+    - 冷启动核对 121 次注册操作和 48 个模拟返还场景，实物属性及 6 条相关配方不变。跨重启另有 28 条草药饼干配方顺序和 7 条 Tetra 空气占位物 NBT 变化。详见本地报告 `tmp-opencode/layout2659-534-food-bowl/report.md`。
+    - 用户确认游戏内手测全部通过。正常进食九转大肠和清水白菜各返还 1 个碗，纸包炸恶魂意面返还 1 张脏纸。满背包时，从成组的九转大肠或纸包炸恶魂意面中吃掉一份，返还物会掉落，腾出空间后可拾取。清水白菜不可堆叠，吃完会腾出原槽位。创造模式下三种食物均无额外返还物。
+  - [x] [提示文本](../../kubejs/client_scripts/util/tooltips.js#L1)于 2026-12-21 完成。五处按键提示共用 `registerModifierTooltip`，保留原 6 个函数签名、`Text.translate` 与 `Text.translatable` 差异及 `clearAddShiftCtrlTooltip` 先插 `ctrl` 再插 `shift`（Shift 块始终在前）的顺序。
+    - 离线 `vm` 对照通过：18 组注册顺序、200 个按键矩阵场景、7 个 `addAir` 回归、`items.js` 全部 74 条注册 × 4 种按键状态共 296 次回放均与 `HEAD` 一致，`node --check` 与 `git diff --check` 通过。详见本地报告 `tmp-opencode/layout2659-534-tooltips/report.md`（另附记 `items.js` 既有重复条目、`shift_capacitor` 缺失键与 `sell_bin` 保留原因）。
+    - 用户确认在游戏内执行 `/kubejs reload client_scripts` 后，`dreadsteel:kit_default`、`ratatouille:frozen_block`、`createdelight:order_deliverer_item` 与 `brewinandchewin:keg` 四项代表物品的清空、插入与四种按键组合显示顺序全部通过。
+  - **其余局部候选（保留原位）**：
+    - 包壳/拆壳（[encase.js](../../kubejs/server_scripts/features/encase.js)）：传送带（32 格、`setCasingType`）与传动杆（64 格、Shift/物品/方块校验与 `/setblock`）耦合度低，两段拆壳仅局部同构，保留原位。
+    - 配方 Schema 字段（[prelude.js](../../kubejs/startup_scripts/recipe_schemas/prelude.js)）：`ComplexKey.prototype.build` 与 `Schema.prototype.register` 仅 6 行同构且绑定启动期解析，保留原位。
+    - 极短函数：`linear` 三处各用一次且单位与钳位各异，两处酒类 `color` 仅单行拼标签，保留原位。
+    - Ponder 工具（[ponder.js](../../kubejs/client_scripts/util/ponder.js)）：15 个方法中仅 `modifyMeatHook` 与 `modifyButcherBlock` 同构，保留原位。
+- [x] 将砂轮与掉落物的品质 NBT、流体标签等跨模块需求交给 5.4 核查，避免在 JS 和 CDC 重复建设。汇总已替换、保留及暂缓项。
+  - **移交 5.4**：跨模块品质 NBT 清理（[mechanic_grinding_wheel.js](../../kubejs/server_scripts/machines/mbd2/events/mechanic_grinding_wheel.js)、[entity_drop_quality.js](../../kubejs/server_scripts/mods/quality_food/entity_drop_quality.js) 含屠宰胴体例外，以及核查发现的 [absorber.js](../../kubejs/server_scripts/mods/quality_food/absorber.js#L10) 均直接操作 `$QualityUtils.QUALITY_TAG` 与空 NBT 清理）与流体标签/容器能力，统一在 5.4 评估是否复用 CDC。
+  - **5.3 汇总**：已替换 14 项（5.3.1 4 项、5.3.2 2 项、5.3.3 5 项、5.3.4 水果锅/食物返碗/提示文本 3 项）；局部保留 4 类（`encase.js`、`prelude.js`、`linear`/`color`、`ponder.js`）；暂缓/后移至 5.4（品质 NBT 清理、流体标签与容器）、第 7 阶段（屠宰机/Tetra 宝石等数据化）与第 8 阶段（无调用证据函数、`items.js` 重复条目与缺失翻译键等）。
+
+## 5.4 公共能力与依赖调查
+
+以 5.3 完成后的整合包和 CDC 对应提交为快照。先交付调查清单，后决定第六阶段哪些项目值得实施。
+
+- [ ] 扫描 CDC Java 与启动端、服务端、客户端脚本。列出重复实现、第三方 API 和 NBT 直接访问、现有工具、调用者、别名、回调与跨端依赖。
+- [ ] 沿调用路径记录数据来源、状态所有者、读写副作用、初始化顺序、重载和同步边界。区分源码推断、测试覆盖和实机结果。
+- [ ] 在 `docs/plan/` 留存清单，每行包含「能力｜定义与消费者｜端与时序｜已有接口｜复用、抽取、留原模块或暂缓｜依赖与风险｜优先级｜验证和回退办法」。列出扫描范围与遗漏，给 6.1–6.6 各选首个可独立验证的用例或说明暂缓原因。
+
+## 6 按功能复用或提取 CDC 公共能力
+
+各项依赖 5.4 对应调查结论。6.1 只解决首个用例需要的数据问题，6.3–6.6 可独立安排。每项先验证旧功能等价，再另开批次扩展适用范围。下列接口方向和优先级均待调查确认。
+
+### 6.1 数据登记、校验与重载
+
+- [ ] 对照[订单数据管理与桥接](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/order/data/OrderDataManager.java)（`OrderDataManager`、`OrderDataKubeBridge`）、[SnowmanCoolerFuelManager](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/cooler/SnowmanCoolerFuelManager.java) 和 [ConfigurationModuleManager](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/configuration/ConfigurationModuleManager.java)，逐项标明启动冻结或允许重载、服务端权威数据和客户端所需字段。
+- [ ] 选一个有重复需求的入口复用 ID、字段和重复定义校验。按需引入版本、只读快照和客户端同步。用合法、重复、缺字段、连续重载及重新连接验证，检查报错可定位、失败不留下半份数据、启动期登记不随重载重复。
+
+### 6.2 P0 固定流体容器、品质、返容器和显示
+
+依赖 5.4 的消费者清单和 6.1 确认的生命周期。沿用[酒桶对外出料设计](kaleidoscope-tavern-external-fluid-output-plan.md)中的业务限制。
+
+- [ ] **记录现状**。从[启动登记](../../kubejs/startup_scripts/features/alcohol/04_alcohol_fluid_containers.js)、[alcohol_bottling](../../kubejs/server_scripts/features/alcohol/recipes.js#L11) 和 [pouring](../../kubejs/server_scripts/util/recipes/respite.js#L33) 追踪物品、流体、量、空容器、配方 ID 与使用者。可乐、汤力水和醋已有登记，用作对照。逐项区分登记、原生能力和实际配方。
+- [ ] **隔离出料资格**。[TavernBarrelFluidOutput.select](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/kaleidoscopetavern/TavernBarrelFluidOutput.java) 先检查 CGT，再查容器表并校验容器和容量。先记录原有可出料组合，独立控制酒桶资格。用符合与不符合条件的成品验证，普通饮品登记不能意外改变酒桶出料或触发醉酒。
+- [ ] **等价迁移**。核对 CDC 的 [ItemFluidContainers](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/alcohol/ItemFluidContainers.java)、[FixedItemFluidHandler](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/alcohol/FixedItemFluidHandler.java) 和 [ItemStackFixedFluidMixin](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/mixin/ItemStackFixedFluidMixin.java)，将固定容器机制与酒类业务分开。先迁移原登记，维持 common setup 冻结与原生能力探测时机，保留 CGT、醋瓶等原生能力、特殊变体和旧物品读取。固定容器只整份排液，不增加部分抽取或反向灌装。
+- [ ] **分别启用功能**。按物品明确选择固定能力、Create 灌装和排液各方向、FR 与 B&C 倾倒、QFF、客户端显示。复用同一份基础映射，按注册对象解析源流体及流动变体，核对标签和显示。单向、额外返物、动态 NBT 等特例保留在原模块。
+- [ ] **品质与返还**。参照 [CDC 品质兼容说明](../../CDC-mod-src/docs/dev-knowledge/quality-food.md#L115)，复用 QF/QFF 和现有 CDC 工具。固定 Handler 直接读物品品质并写流体，避免经 `applyEmptyingQuality` 再次查询自身。核对四档品质、无关 NBT、单件与堆叠、模拟无副作用、量不足、整份执行、重复抽取和只返一次空容器。另查同样读取映射的 `ShakerQualityMixin` 和 `SeasoningBottleFluidMixin`，验证雪克杯返容器与醋瓶部分排液、补液。
+- [ ] **逐瓶调查**。5.3.3 实机确认以下 7 对均为 250 mB 玻璃瓶配方，ID 为 `createdelight:filling/<物品路径>` 和 `createdelight:emptying/<物品路径>`。默认单件的 `FLUID_HANDLER_ITEM` 查询均为空，水桶对照为真。后续复核原生实现、品质变体、可抽取量、返瓶和是否需要适配。
+  - [ ] [Collectors Reap](../../kubejs/server_scripts/mods/collectorsreap/recipes.js#L178) 的 `limeade`、`berry_limeade`、`pink_limeade`、`mint_limeade`，核对先排后装。
+  - [ ] [Cosmopolitan](../../kubejs/server_scripts/mods/cosmopolitan/recipes.js#L314) 的 `spring_soda`、`summer_cordial`、`autumn_tea`，核对先装后排。
+- [ ] **独立扩展**。只给确认缺失且适用的物品补能力，先试一件，验证后按模组分批。核对原配方不增减、原生能力未被覆盖、无意外倾倒或酒桶出料。禁止扫描配方后自动登记全部容器或补齐反向配方。
+
+### 6.3 P1 物品储存与安全转移
+
+- [ ] 对照[订单提交口](../../kubejs/server_scripts/features/order/machines/submission/storage.js)、机械砂轮和 MBD2 的查询、快照、插入与抽取。用真实过滤器、槽位上限、物品 NBT 和方向复核模拟结果。
+- [ ] 先迁移一个调用者，按实际返回量结算。测试空仓、满仓、部分接收、模拟后库存变化及执行中断，核对来源、目标和剩余物品总量守恒，无丢失或复制。
+
+### 6.4 P1 货币支付与物品、流体价值
+
+- [ ] 对照 [JS MoneyUtil](../../kubejs/startup_scripts/util/money.js) 与 [CDC MoneyUtil](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/util/MoneyUtil.java)，先完成下方扣款语义核查，再决定复用入口。分别验证余额不足、足额、部分失败与退款，核对账前账后余额，避免重复退款。
+- [ ] 从[酒类价值数据](../../kubejs/startup_scripts/features/alcohol/alcohol_value_data.js) 复核原料估价、流体单位换算、品质倍率及取整。对照相同物品与流体样本，成本登记不授予出货资格，出货价、订单奖励和商店价格分别核验。平衡调整单独审查。
+
+### 6.5 P1 消耗品效果与展示
+
+- [ ] 核对 `AlcoholDrinks` 的效果来源、品质倍率及施加时机。将原生已施加、仅展示与额外施加分开，醉酒、陈酿和雪克杯留专用适配。
+- [ ] 以一种现有饮品为样本，逐档对照实际效果、等级、时长、Tooltip 和 [JEED 来源](../../kubejs/server_scripts/util/recipes/jeed.js)，覆盖无 JEED 的专服环境。再以普通饮品作对照，检查无重复施加或额外醉酒。
+
+### 6.6 P2 装备效果查询与机器资源管理
+
+- [ ] 对比三端 `TetraUtil` 和加载依赖，先核查下方键名差异。只共享安全查询，分别测试空装备、未知效果、有效装备及客户端显示，保留战斗公式和各端入口。
+- [ ] 分别记录 MBD2、装配线和反应堆的资源检查、消耗、暂停及恢复。仅提取共享步骤，按资源不足、中断和恢复测试实际扣除量，核对反应堆热量等专用公式不变。
+
+## 7 配方及玩法数据化（原第六阶段）
+
+依赖 5.3 已厘清的工艺差异，使用 CDC 能力的条目再依赖对应 6.x。每类在自己的模块中维护显式数据，保留特殊分支和原注册顺序。
+
+- [ ] **7.1 屠宰机**。对照 [22 处构建](../../kubejs/server_scripts/machines/mbd2/recipes/butchery.js)，先试同工艺的少量条目，再决定是否扩展局部数据表。逐项核对应力、时长、物品及流体数量。
+- [ ] **7.2 Tetra 宝石**。评估 [7 处激光切割与研磨](../../kubejs/server_scripts/mods/tetra/recipes.js)，逐项核对激光参数、概率、空气占位和 ID。
+- [ ] **7.3 其余候选**。按金属、AE2 元件、食品包装和其他玩法分别评估。只将规则一致且差异能明确列出的参数制表，复用 6.2 的已确认映射。验证不会因其他模组新增配方自动扩展范围。
+
+## 8 清理与交付（原第七阶段）
+
+- [ ] **8.1 清理**。在迁移结束后重扫[原 39 个缺乏调用证据的函数](kubejs-phase-5-1-audit.md#不在重构中悄悄修正的差异)、空文件与废弃调试代码。核对字符串分派、导出、回调及外部消费者后，仅移除确认无用的实现。
+- [ ] **8.2 格式化**。评估原 PR 的 Prettier 配置，单独处理格式，核对语法树与实际加载、注册顺序。
+- [ ] **8.3 自动检查**。复用现有校验，按缺口补语法、路径和命名、重复全局声明与配方 ID 检查。用已知正反例验证，区分不同加载域和合法覆盖。
+- [ ] **8.4 文档与全量回归**。更新 KubeJS 开发约定、技术索引及实际落地的 CDC 接口文档。按下方基线完成冷启动、连续重载及相关交互测试，整理各批提交、差异与回退说明供 PR 审查。
+
+## 单独核查的差异
+
+下列为源码或配方快照中的差异，尚未确认玩家可触发的故障。逐项查实际调用、复现和预期，结论可以是保留、独立修复或有证据后移除。行为修复与等价迁移分开验收。
+
+- [ ] **冶金**。锻钢调用方的 `superheated` 与工具中的 `superheat` 不同，5.3.3 实机快照中批量熔炼最低热量为 6，待核对预期。
+- [ ] **扣款**。JS `extractPlayerMoney` 使用 `containsValue(coinValue)`，CDC 使用 `remainder.isEmpty()`。暂未见 JS 业务直调，核对间接消费者以及未扣金额的返回语义。
+- [ ] **装备**。[启动端](../../kubejs/startup_scripts/util/tetra.js#L38)和[客户端](../../kubejs/client_scripts/util/tetra.js#L38)的 `getEffectFromKey(key)` 使用 `effect`，[服务端](../../kubejs/server_scripts/mods/tetra/effect/util.js#L44)使用 `key`，核对三端可达路径和返回值。
+
+## 每批验收与回退
+
+1. 记录整合包、CDC 版本和本批范围，先在同一环境留一份改前结果。以 [5.2 验收记录](kubejs-phase-5-1-audit.md#52-验收记录)为历史参考，离心按现有 36 个大型离心固定 ID 逐条比较。先前冷启动与热重载另有 4 对非目标 ID 差异，分开对比同种加载方式并追踪具体差异。
+2. 按[5.3 验收要点](kubejs-phase-5-1-audit.md#53-验收要点)核对配方 ID、类型、可导出的内容、配方和事件注册顺序、发酵编号及交互。仅能比对 ID 和类型的条目注明验证边界。确认 179 条抛光和 5 条 200 tick 手写烘焙仍在，腐肉烤皮革配方仍不存在。既有解析失败、回退和重复警告逐项比对。
+3. 按影响范围跑自动化及实机检查。启动端或 CDC 变更做冷启动，涉及可重载数据时连续重载两次，跨端改动核对专服与客户端。缺少实测的项保留待验状态。
+4. 每批独立记录变更与验证证据。CDC 先保留旧调用入口，再逐个迁移消费者，最后清理旧入口。失败时先退回该批调用与登记，再恢复匹配的 CDC 版本，重跑改前样本。新增玩法、缺陷修复和格式化分别处理。

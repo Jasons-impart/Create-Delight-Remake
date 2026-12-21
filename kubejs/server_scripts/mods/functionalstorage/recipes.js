@@ -54,14 +54,8 @@ ServerEvents.recipes((event) => {
     "#forge:ingots/iron"
   );
 
-  event.replaceInput(
+  event.replaceInput([
     { id: 'functionalstorage:compacting_drawer' },
-    'minecraft:stone',
-    '#forge:stone'
-  );
-  event.replaceInput(
-    { id: 'functionalstorage:simple_compacting_drawer' },
-    'minecraft:stone',
-    '#forge:stone'
-  )
+    { id: 'functionalstorage:simple_compacting_drawer' }
+  ], 'minecraft:stone', '#forge:stone')
 });

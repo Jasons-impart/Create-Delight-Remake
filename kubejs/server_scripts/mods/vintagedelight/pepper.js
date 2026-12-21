@@ -3,8 +3,10 @@ ServerEvents.recipes(e => {
     remove_recipes_id(e, [
         "farmersrespite:cooking/blazing_chili"
     ])
-    e.replaceInput({ id: "corn_delight:cooking/nachos_block" }, "farmersdelight:tomato_sauce", "#mynethersdelight:hot_spice")
-    e.replaceInput({ id: "culturaldelights:cooking/spicy_curry" }, "farmersdelight:tomato_sauce", "#mynethersdelight:hot_spice")
+    e.replaceInput([
+        { id: "corn_delight:cooking/nachos_block" },
+        { id: "culturaldelights:cooking/spicy_curry" }
+    ], "farmersdelight:tomato_sauce", "#mynethersdelight:hot_spice")
     e.replaceInput({ id: "casualness_delight:cooking/spicy_strips" }, "#forge:vegetables/onion", "#mynethersdelight:hot_spice")
     e.replaceInput({ id: "mynethersdelight:cooking/spicy_hoglin_stew" }, "mynethersdelight:bullet_pepper", "#mynethersdelight:hot_spice")
     kubejs.shapeless(

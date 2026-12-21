@@ -12,80 +12,42 @@ ServerEvents.recipes((e) => {
     Ingredient.of("#forge:gelatin").subtract("minecraft:slime_ball")
   ).id("createdelight:splashing/gelatin")
   // 机械动力兼容相关
-  const big_anms = [
-    "beef",
-    "pork",
-    "lamb",
-    "goat"
-  ]
-  big_anms.forEach(big_anm => {
-    cutting(e, `butchercraft:${big_anm}_ribs`, [
-      `butchercraft:${big_anm}_roast`,
+  function mill_meat(animal, prefix) {
+    const ground = `butchercraft:${prefix}ground_${animal}`
+    function mill(input, output) {
+      create.milling(output, `butchercraft:${input}`).id(`createdelight:milling/${input}`)
+    }
+    mill(`${prefix}${animal}_stewmeat`, ground)
+    mill(`${prefix}cubed_${animal}`, `2x ${ground}`)
+    mill(`${prefix}${animal}_scraps`, `4x ${ground}`)
+  }
+
+  function process_meat(animal, rawStewMeat) {
+    const knife = "butchercraft:butcher_knife"
+    farmersdelight.cutting(`butchercraft:cubed_${animal}`, knife, rawStewMeat)
+    farmersdelight.cutting(`butchercraft:cooked_cubed_${animal}`, knife, [`2x butchercraft:cooked_${animal}_stewmeat`])
+
+    mill_meat(animal, "")
+    mill_meat(animal, "cooked_")
+  }
+
+  const largeAnimals = ["beef", "pork", "lamb", "goat"]
+  largeAnimals.forEach(animal => {
+    cutting(e, `butchercraft:${animal}_ribs`, [
+      `butchercraft:${animal}_roast`,
       '4x minecraft:bone'
     ])
-    cutting(e, `butchercraft:cooked_${big_anm}_ribs`, [
-      `butchercraft:cooked_${big_anm}_roast`,
+    cutting(e, `butchercraft:cooked_${animal}_ribs`, [
+      `butchercraft:cooked_${animal}_roast`,
       '4x minecraft:bone'
     ])
-    farmersdelight.cutting(`butchercraft:cubed_${big_anm}`, 'butchercraft:butcher_knife', [`2x butchercraft:${big_anm}_stewmeat`])
-    farmersdelight.cutting(`butchercraft:cooked_cubed_${big_anm}`, 'butchercraft:butcher_knife', [`2x butchercraft:cooked_${big_anm}_stewmeat`])
-    create.milling(
-      `butchercraft:ground_${big_anm}`,
-      `butchercraft:${big_anm}_stewmeat`
-    ).id(`createdelight:milling/${big_anm}_stewmeat`)
-    create.milling(
-      `2x butchercraft:ground_${big_anm}`,
-      `butchercraft:cubed_${big_anm}`
-    ).id(`createdelight:milling/cubed_${big_anm}`)
-    create.milling(
-      `4x butchercraft:ground_${big_anm}`,
-      `butchercraft:${big_anm}_scraps`
-    ).id(`createdelight:milling/${big_anm}_scraps`)
-    create.milling(
-      `butchercraft:cooked_ground_${big_anm}`,
-      `butchercraft:cooked_${big_anm}_stewmeat`
-    ).id(`createdelight:milling/cooked_${big_anm}_stewmeat`)
-    create.milling(
-      `2x butchercraft:cooked_ground_${big_anm}`,
-      `butchercraft:cooked_cubed_${big_anm}`
-    ).id(`createdelight:milling/cooked_cubed_${big_anm}`)
-    create.milling(
-      `4x butchercraft:cooked_ground_${big_anm}`,
-      `butchercraft:cooked_${big_anm}_scraps`
-    ).id(`createdelight:milling/cooked_${big_anm}_scraps`)
-  });
-  const small_anms = [
-    "chicken",
-    "rabbit"
-  ]
-  small_anms.forEach(small_anm => {
-    farmersdelight.cutting(`butchercraft:cubed_${small_anm}`, 'butchercraft:butcher_knife', `2x butchercraft:${small_anm}_stewmeat`)
-    farmersdelight.cutting(`butchercraft:cooked_cubed_${small_anm}`, 'butchercraft:butcher_knife', [`2x butchercraft:cooked_${small_anm}_stewmeat`])
-    create.milling(
-      `butchercraft:ground_${small_anm}`,
-      `butchercraft:${small_anm}_stewmeat`
-    ).id(`createdelight:milling/${small_anm}_stewmeat`)
-    create.milling(
-      `2x butchercraft:ground_${small_anm}`,
-      `butchercraft:cubed_${small_anm}`
-    ).id(`createdelight:milling/cubed_${small_anm}`)
-    create.milling(
-      `4x butchercraft:ground_${small_anm}`,
-      `butchercraft:${small_anm}_scraps`
-    ).id(`createdelight:milling/${small_anm}_scraps`)
-    create.milling(
-      `butchercraft:cooked_ground_${small_anm}`,
-      `butchercraft:cooked_${small_anm}_stewmeat`
-    ).id(`createdelight:milling/cooked_${small_anm}_stewmeat`)
-    create.milling(
-      `2x butchercraft:cooked_ground_${small_anm}`,
-      `butchercraft:cooked_cubed_${small_anm}`
-    ).id(`createdelight:milling/cooked_cubed_${small_anm}`)
-    create.milling(
-      `4x butchercraft:cooked_ground_${small_anm}`,
-      `butchercraft:cooked_${small_anm}_scraps`
-    ).id(`createdelight:milling/cooked_${small_anm}_scraps`)
-  });
+    process_meat(animal, [`2x butchercraft:${animal}_stewmeat`])
+  })
+
+  const smallAnimals = ["chicken", "rabbit"]
+  smallAnimals.forEach(animal => {
+    process_meat(animal, `2x butchercraft:${animal}_stewmeat`)
+  })
   // 牛肉
   farmersdelight.cutting( 'butchercraft:beef_roast', 'butchercraft:butcher_knife', ['4x minecraft:beef'])
   farmersdelight.cutting( 'butchercraft:cooked_beef_roast', 'butchercraft:butcher_knife', ['4x minecraft:cooked_beef'])

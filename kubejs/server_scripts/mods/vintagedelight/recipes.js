@@ -187,20 +187,9 @@ ServerEvents.recipes(e => {
         600
     ).id("vintagedelight:fermenting/frost_fermenta")
     // 花生奶兼容
-    create.emptying(
-        [
-            Fluid.of("createdelight:nut_milk", 250),
-            "minecraft:glass_bottle"
-        ], 
-        "vintagedelight:nut_milk_bottle"
-    ).id("createdelight:emptying/compat/vintagedelight/nut_milk_bottle")
-    create.filling(
-        "vintagedelight:nut_milk_bottle",
-        [
-            Fluid.of("createdelight:nut_milk", 250),
-            "minecraft:glass_bottle"
-        ]
-    ).id("createdelight:filling/compat/vintagedelight/nut_milk_bottle")
+    glass_bottle_recipes(e, "vintagedelight:nut_milk_bottle", "createdelight:nut_milk", "compat/vintagedelight/nut_milk_bottle")
+        .emptying("fluid_first")
+        .filling("fluid_first")
     kubejs.shapeless(
         'createdelight:nut_milk_bucket',
         [

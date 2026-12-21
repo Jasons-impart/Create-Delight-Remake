@@ -144,7 +144,7 @@ ItemEvents.entityInteracted("createdelight:blood_collection_device", e => {
             e.player.cooldowns.addCooldown(e.player.mainHandItem.item, 60)
             e.player.mainHandItem.shrink(1)
             e.player.offHandItem.shrink(1)
-            player.swing()
+            e.player.swing()
         }
     }
 })

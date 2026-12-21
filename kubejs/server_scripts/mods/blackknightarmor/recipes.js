@@ -77,15 +77,9 @@ ServerEvents.recipes(e => {
   ]).superheated().id("createdelight:compacting/dragon_fire_ingot")
 
   // 终结龙血物品与流体保持 1:250 mB 的可逆转换。
-  create.emptying([
-    Fluid.of("createdelight:end_dragon_blood", 250),
-    "minecraft:glass_bottle"
-  ], "blackknightarmor:end_dragon_blood")
-    .id("createdelight:emptying/end_dragon_blood")
-  create.filling("blackknightarmor:end_dragon_blood", [
-    "minecraft:glass_bottle",
-    Fluid.of("createdelight:end_dragon_blood", 250)
-  ]).id("createdelight:filling/end_dragon_blood")
+  glass_bottle_recipes(e, "blackknightarmor:end_dragon_blood", "createdelight:end_dragon_blood")
+      .emptying("fluid_first")
+      .filling("bottle_first")
 
   create.compacting("blackknightarmor:end_dragon_ingot", [
     "dreadsteel:dreadsteel_ingot",

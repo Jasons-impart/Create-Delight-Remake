@@ -80,3 +80,25 @@ function make_cake(e, input, output) {
     ])
         .id(`neapolitan:deploying/${output.split(":")[1]}`)
 }
+
+/**
+ * 附魔金食物每轮灌注一次经验、放置两份金料，再充能。共循环四轮。
+ * @param {Internal.RecipesEventJS} e
+ * @param {Internal.ItemStack_} output
+ * @param {Internal.ItemStack_} input
+ * @param {{gold: string, experience: number, energy: number}} cost 每轮的金料种类、经验量（mB）和能量
+ * @param {Internal.ItemStack_} [transitionalItem] 默认使用原食材
+ * @returns {Internal.RecipeJS}
+ */
+function enchanted_golden_food(e, output, input, cost, transitionalItem) {
+    const { create, create_new_age } = e.recipes
+    const item = transitionalItem || input
+    return create.sequenced_assembly(output, input, [
+        create.filling(item, [item, Fluid.of("create_enchantment_industry:experience", cost.experience)]),
+        create.deploying(item, [item, cost.gold]),
+        create.deploying(item, [item, cost.gold]),
+        create_new_age.energising(item, item, cost.energy)
+    ])
+        .loops(4)
+        .transitionalItem(item)
+}
