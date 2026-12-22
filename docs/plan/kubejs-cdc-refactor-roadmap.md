@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步做 [6.2.2 隔离出料资格](#62-p0-固定流体容器品质返容器和显示)。** 先记录原有可出料组合，独立控制酒桶流体出料资格，再进入 6.2.3 等价迁移。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步做 [6.2.3 等价迁移](#62-p0-固定流体容器品质返容器和显示)。** 将固定流体容器机制与酒类业务分开，保持启动期冻结与原生能力探测顺序。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -14,7 +14,7 @@
 | 5.3 | 已完成 | 5.3.1 至 5.3.4 已全部完成并汇总，跨模块品质 NBT 与流体标签需求移交 5.4 |
 | 5.4 | 已完成 | 已以 `35486237` + CDC `dc492c6e` 为快照交付 [5.4 公共能力与依赖清单](kubejs-phase-5-4-capabilities-audit.md) |
 | 6.1 | 已完成 | 6.1.1 生命周期调查（`a5728fef`）、6.1.2 `DatapackJsonValidation` 迁移（Core #213 @ `8876a400`）及后续优化（Core #214 @ `0c837f9c` / `2f5b4ae4`）均已同步 |
-| 6.2 | 进行中 | 6.2.1 已交付固定容器现状与消费者/配方台账，待执行 6.2.2 隔离酒桶出料资格 |
+| 6.2 | 进行中 | 6.2.1 与 6.2.2 已完成，待执行 6.2.3 固定流体容器等价迁移 |
 | 6.3–6.6 | 待评估 | 依次评估物品转移、货币与价值、消耗品、装备与机器资源 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
@@ -141,8 +141,10 @@
   - 已于 2026-12-22 基于 `f4c81975` + CDC `8876a400` 交付 [6.2.1 固定流体容器现状报告](kubejs-phase-6-2-fluid-containers-audit.md)及本地交叉台账 `tmp-opencode/layout2659-621-containers/inventory.json`（已复核对齐至最新 `2f5b4ae4` + CDC `0c837f9c`，Core #214 仅影响冷却器，不影响本报告结论）。
   - 核对结果：55 项固定登记（全部 `250 mB`，含 12 项原生 + 43 项预期固定；醋无 `create:emptying`，软饮无倾倒/酒桶）、46 项 CGT 跳过登记（0/0 Create 配方、46/46 倾倒）、77 个酒桶产物（CGT 优先 60 + 固定登记 17［全 `16x` 且 `carrier` 100% 匹配］）、2 处有效 `pouring` 调用与 15 对 `glass_bottle_recipes`（含 6.2.6 的 7 对）。
   - 待补测边界：除妖归 11 款、醋瓶与 6.2.6 的 7 对外，其余 43 项已登记物品在游戏内是否全由 `FixedItemFluidHandler` 承接，尚未逐件执行实机 `getCapability` 探测，留待 6.2.2/6.2.3 核对。
-- [ ] **6.2.2 隔离出料资格**。[TavernBarrelFluidOutput.select](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/kaleidoscopetavern/TavernBarrelFluidOutput.java) 先检查 CGT，再查容器表并校验容器和容量。先记录原有可出料组合，独立控制酒桶资格。用符合与不符合条件的成品验证，普通饮品登记不能意外改变酒桶出料或触发醉酒。
-  - **2026-12-22 进展（Core PR #215 已合并并完成 `cdc-bump`，待实机复核）**：Core PR [Create-Delight-Core #215](https://github.com/Jasons-impart/Create-Delight-Core/pull/215) 已 squash 合并至 `1.20.1` @ `ec011cf2`（与已验证的 `fc94a76` 零差异）；父仓已完成 `cdc-bump`（同步 `CDC-mod-src`、`packwiz-files/mods/Create-Delight-Core-1.20.1-dev.jar`［51,548,771 bytes，SHA-256 `086315cc...`］、`mods/create-delight-core.pw.toml`、本地 `mods/` JAR 及 3 个带存在性守卫的 KubeJS 启动脚本）。改动新增独立 `allowFixedOutput`/`allowFixedOutputIfPresent`、`onLoadComplete` 冻结与 `isFixedOutputAllowed` 校验（保留 CGT 原生优先路径）；KubeJS 按启动优先级 `1200 → 1075 → 1000` 在 `00_java_classes.js`、`vinegar.js`、`02_alcohol_production.js` 显式授权。`check --offline`（含 `datapackJsonValidationTest` 7 组与 `verifyMixinRefmap`）、`GameTestServer` **111/111**（新增 `fixedContainerRegistrationAloneDoesNotEnableBarrelOutputOrDrunk`）及 `verify-622.cjs`（常规 55 固定 / **17** 授权精确对齐 6.2.1，排除 38 项含 `cola`/`tonic_water`；仅无 CGT 时 75 固定 / **37** 授权）均已通过。详见本地 `tmp-opencode/layout2659-622-barrel-eligibility/report.md`。待实机复核后勾选本项并推进至 6.2.3。
+- [x] **6.2.2 隔离出料资格**。[TavernBarrelFluidOutput.select](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/kaleidoscopetavern/TavernBarrelFluidOutput.java) 先检查 CGT，再查容器表并校验容器和容量。先记录原有可出料组合，独立控制酒桶资格。用符合与不符合条件的成品验证，普通饮品登记不能意外改变酒桶出料或触发醉酒。
+  - **2026-12-22 验收并同步**：Core PR [Create-Delight-Core #215](https://github.com/Jasons-impart/Create-Delight-Core/pull/215) 已 squash 合并至 `1.20.1` @ `ec011cf2`（与已验证的 `fc94a76` 零差异）；父仓已同批同步（`340dcfd8`，含 `CDC-mod-src`、`packwiz-files/mods/Create-Delight-Core-1.20.1-dev.jar`［51,548,771 bytes，SHA-256 `086315cc...`］、`mods/create-delight-core.pw.toml`、本地 `mods/` JAR 及 3 个带存在性守卫的 KubeJS 启动脚本）。改动新增独立 `allowFixedOutput`/`allowFixedOutputIfPresent`、`onLoadComplete` 冻结与 `isFixedOutputAllowed` 校验（保留 CGT 原生优先路径）；KubeJS 按启动优先级 `1200 → 1075 → 1000` 在 `00_java_classes.js`、`vinegar.js`、`02_alcohol_production.js` 显式授权。
+  - 验证结果：CDC `check --offline`（含 `datapackJsonValidationTest` 7 组与 `verifyMixinRefmap`）、`GameTestServer` **111/111**（新增 `fixedContainerRegistrationAloneDoesNotEnableBarrelOutputOrDrunk`）及 `verify-622.cjs`（常规 55 固定 / **17** 授权精确对齐 6.2.1，排除 38 项含 `cola`/`tonic_water`；仅无 CGT 时 75 固定 / **37** 授权）均已通过；实机冷启动日志核对 `ItemFluidContainers` 与 `TavernBarrelFluidOutput` 正常加载、三端 `143/143`、`47/47`、`386/386` 零报错零警告；用户实机手测确认通过（固定登记酒桶流体出料、CGT 原生酒桶出料、`cola`/`tonic_water` 分液池排液与无醉酒对照正常）。详见本地 `tmp-opencode/layout2659-622-barrel-eligibility/report.md`。
+  - 剩余核对边界：6.2.1 遗留的 43 项已登记物品未逐件执行运行时 `getCapability` 脚本探测，留待 6.2.3 核对。
 - [ ] **6.2.3 等价迁移**。核对 CDC 的 [ItemFluidContainers](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/alcohol/ItemFluidContainers.java)、[FixedItemFluidHandler](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/alcohol/FixedItemFluidHandler.java) 和 [ItemStackFixedFluidMixin](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/mixin/ItemStackFixedFluidMixin.java)，将固定容器机制与酒类业务分开。先迁移原登记，保持 `FMLLoadCompleteEvent` 的 `enqueueWork` 中先冻结规则、再探测原生能力的顺序，保留 CGT、醋瓶等原生能力、特殊变体和旧物品读取。固定容器只整份排液，不增加部分抽取或反向灌装。
 - [ ] **6.2.4 分别启用功能**。按物品明确选择固定能力、Create 灌装和排液各方向、FR 与 B&C 倾倒、QFF、客户端显示。复用同一份基础映射，按注册对象解析源流体及流动变体，核对标签和显示。单向、额外返物、动态 NBT 等特例保留在原模块。
 - [ ] **6.2.5 品质与返还**。参照 [CDC 品质兼容说明](../../CDC-mod-src/docs/dev-knowledge/quality-food.md#L115)，复用 QF/QFF 和现有 CDC 工具。固定 Handler 直接读物品品质并写流体，避免经 `applyEmptyingQuality` 再次查询自身。核对四档品质、无关 NBT、单件与堆叠、模拟无副作用、量不足、整份执行、重复抽取和只返一次空容器。另查同样读取映射的 `ShakerQualityMixin` 和 `SeasoningBottleFluidMixin`，验证雪克杯返容器与醋瓶部分排液、补液。
