@@ -49,39 +49,39 @@ ServerEvents.recipes(event => {
         const itemPath = entry.item.replace(":", "/")
 
         if (entry.filling) {
-            const cfg = entry.filling === true ? {} : entry.filling
+            const fillCfg = entry.filling === true ? {} : entry.filling
             let hasFilling = false
-            if (cfg.missingOnly) {
+            if (fillCfg.missingOnly) {
                 event.forEachRecipe({ type: "create:filling", output: entry.item }, () => { hasFilling = true })
             }
             if (!hasFilling) {
-                const contents = _fluid_container_contents(fluid, entry.amount, entry.container, cfg.order || "container_first")
-                event.recipes.create.filling(entry.item, contents)
-                    .id(cfg.id || "createdelight:filling/" + itemPath)
+                const fillContents = _fluid_container_contents(fluid, entry.amount, entry.container, fillCfg.order || "container_first")
+                event.recipes.create.filling(entry.item, fillContents)
+                    .id(fillCfg.id || "createdelight:filling/" + itemPath)
             }
         }
 
         if (entry.emptying) {
-            const cfg = entry.emptying === true ? {} : entry.emptying
+            const emptyCfg = entry.emptying === true ? {} : entry.emptying
             let hasEmptying = false
-            if (cfg.missingOnly) {
+            if (emptyCfg.missingOnly) {
                 event.forEachRecipe({ type: "create:emptying", input: entry.item }, () => { hasEmptying = true })
             }
             if (!hasEmptying) {
-                const contents = _fluid_container_contents(fluid, entry.amount, entry.container, cfg.order || "container_first")
-                event.recipes.create.emptying(contents, entry.item)
-                    .id(cfg.id || "createdelight:emptying/" + itemPath)
+                const emptyContents = _fluid_container_contents(fluid, entry.amount, entry.container, emptyCfg.order || "container_first")
+                event.recipes.create.emptying(emptyContents, entry.item)
+                    .id(emptyCfg.id || "createdelight:emptying/" + itemPath)
             }
         }
 
         if (entry.pouring) {
-            const cfg = entry.pouring === true ? {} : entry.pouring
-            const enableKettle = cfg.kettle !== false
-            const enableKeg = cfg.keg !== false
-            const recipePath = cfg.path || itemPath
+            const pourCfg = entry.pouring === true ? {} : entry.pouring
+            const enableKettle = pourCfg.kettle !== false
+            const enableKeg = pourCfg.keg !== false
+            const recipePath = pourCfg.path || itemPath
             let hasKettle = false
             let hasKeg = false
-            if (cfg.missingOnly) {
+            if (pourCfg.missingOnly) {
                 if (enableKettle) {
                     event.forEachRecipe({ type: "farmersrespite:kettle_pouring", output: entry.item }, () => { hasKettle = true })
                 }
