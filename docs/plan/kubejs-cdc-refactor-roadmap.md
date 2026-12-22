@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步进入 5.4 公共能力与依赖调查**（以 5.3 完成后的整合包与 CDC 提交为快照，扫描 CDC Java 与 KubeJS 三端脚本并在 `docs/plan/` 输出公共能力与依赖清单；建议先提交 5.3 阶段成果以固定基线快照）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步做 [6.1.1 生命周期与现有实现调查](#611-生命周期与现有实现调查)，只调查和记录。** 随后用雪人冷却器燃料验证 6.1.2，完成 6.1 后再进入 6.2.1 固定流体容器现状调查。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -12,8 +12,10 @@
 | 5.1 | 已完成 | 三端重复实现、配方和调用关系清单 |
 | 5.2 | 已完成 | 服务端配方工具分类 `2e9ed721`，另以 `440fb79f` 固定 49 条离心配方 ID |
 | 5.3 | 已完成 | 5.3.1 至 5.3.4 已全部完成并汇总，跨模块品质 NBT 与流体标签需求移交 5.4 |
-| 5.4 | 待调查 | CDC 和 KubeJS 三端公共能力、依赖与迁移清单 |
-| 6.1–6.6 | 候选 | 按调查结果逐项复用或提取公共能力，优先处理固定流体容器 |
+| 5.4 | 已完成 | 已以 `35486237` + CDC `dc492c6e` 为快照交付 [5.4 公共能力与依赖清单](kubejs-phase-5-4-capabilities-audit.md) |
+| 6.1 | 待开始 | 先确认数据生命周期，再用 `SnowmanCoolerFuelManager` 验证校验逻辑 |
+| 6.2 | 待 6.1 验收 | P0 固定流体容器，先记录现状，再隔离酒桶出料资格 |
+| 6.3–6.6 | 待评估 | 依次评估物品转移、货币与价值、消耗品、装备与机器资源 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
 
@@ -83,32 +85,60 @@
 
 以 5.3 完成后的整合包和 CDC 对应提交为快照。先交付调查清单，后决定第六阶段哪些项目值得实施。
 
-- [ ] 扫描 CDC Java 与启动端、服务端、客户端脚本。列出重复实现、第三方 API 和 NBT 直接访问、现有工具、调用者、别名、回调与跨端依赖。
-- [ ] 沿调用路径记录数据来源、状态所有者、读写副作用、初始化顺序、重载和同步边界。区分源码推断、测试覆盖和实机结果。
-- [ ] 在 `docs/plan/` 留存清单，每行包含「能力｜定义与消费者｜端与时序｜已有接口｜复用、抽取、留原模块或暂缓｜依赖与风险｜优先级｜验证和回退办法」。列出扫描范围与遗漏，给 6.1–6.6 各选首个可独立验证的用例或说明暂缓原因。
+- [x] 扫描 CDC Java 与启动端、服务端、客户端脚本。列出重复实现、第三方 API 和 NBT 直接访问、现有工具、调用者、别名、回调与跨端依赖。
+- [x] 沿调用路径记录数据来源、状态所有者、读写副作用、初始化顺序、重载和同步边界。区分源码推断、测试覆盖和实机结果。
+- [x] 在 `docs/plan/` 留存清单，每行包含「能力｜定义与消费者｜端与时序｜已有接口｜复用、抽取、留原模块或暂缓｜依赖与风险｜优先级｜验证和回退办法」。列出扫描范围与遗漏，给 6.1–6.6 各选首个可独立验证的用例或说明暂缓原因。
+  - 已于 2026-12-21 基于 `35486237` + CDC `dc492c6e` 交付 [5.4 公共能力与依赖清单](kubejs-phase-5-4-capabilities-audit.md)（含 8 列迁移决策总表、生命周期/同步边界表、6.1–6.6 首个验证用例、新发现 4 项跨端风险与 CDC 已有能力索引）。
 
 ## 6 按功能复用或提取 CDC 公共能力
 
-各项依赖 5.4 对应调查结论。6.1 只解决首个用例需要的数据问题，6.3–6.6 可独立安排。每项先验证旧功能等价，再另开批次扩展适用范围。下列接口方向和优先级均待调查确认。
+2026-12-22 确定先做 6.1，再做 6.2。沿用 [5.4 调查](kubejs-phase-5-4-capabilities-audit.md) 的 P0 评级，先厘清固定容器的启动登记与燃料数据重载有何区别，避免重载时重复登记。6.3–6.6 按编号逐项评估，各自可独立验收。每项先验证旧功能等价，再另开批次扩展适用范围。
 
 ### 6.1 数据登记、校验与重载
 
-- [ ] 对照[订单数据管理与桥接](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/order/data/OrderDataManager.java)（`OrderDataManager`、`OrderDataKubeBridge`）、[SnowmanCoolerFuelManager](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/cooler/SnowmanCoolerFuelManager.java) 和 [ConfigurationModuleManager](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/configuration/ConfigurationModuleManager.java)，逐项标明启动冻结或允许重载、服务端权威数据和客户端所需字段。
-- [ ] 选一个有重复需求的入口复用 ID、字段和重复定义校验。按需引入版本、只读快照和客户端同步。用合法、重复、缺字段、连续重载及重新连接验证，检查报错可定位、失败不留下半份数据、启动期登记不随重载重复。
+#### 6.1.1 生命周期与现有实现调查
+
+- [ ] **交付生命周期对照表和首个用例的改前基线**。以 [5.4 清单](kubejs-phase-5-4-capabilities-audit.md)第 3 节为起点，在 `docs/plan/kubejs-phase-6-1-data-lifecycle.md` 记录整合包与 CDC 提交、源码入口、验证方式和未确认项。本批只调查，不改 Java、脚本或数据。
+
+从[重载监听与数据同步事件](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/eventhandlers/ForgeEventsHandler.java)追到实际读写点。每行写清数据来源与键、谁能修改、何时生效、重复或非法条目如何处理、旧数据何时失效、客户端读取哪些字段及其副作用。
+
+| 对照对象 | 需要查明的问题 |
+|---|---|
+| [订单数据](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/order/data/OrderDataManager.java) → [桥接](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/order/data/OrderDataKubeBridge.java) → [脚本缓存](../../kubejs/startup_scripts/features/order/data.js) | 构建失败时旧数据和版本是否保持一致？脚本何时按版本刷新，客户端何时使用本地数据？ |
+| [雪人冷却器燃料](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/cooler/SnowmanCoolerFuelManager.java) → [同步包](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/network/SyncFuelMapsPacket.java) → 方块实体与 JEI | 区分物品标签与流体表。追踪登录、全服重载、退出及重连时服务端取值、客户端缓存替换和 JEI 刷新。 |
+| [配置模块](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/configuration/ConfigurationModuleManager.java) | 分别查定义和模式两个监听器的键、覆盖与排序规则。确认刷新玩家背包时写入哪些 NBT，何时广播菜单变动。 |
+| [固定容器登记](../../kubejs/startup_scripts/features/alcohol/04_alcohol_fluid_containers.js) → [冻结与原生能力探测](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/alcohol/ItemFluidContainers.java) | 作为启动期对照，核对两端登记、冻结、探测的顺序，以及连续重载是否重复执行。逐瓶配方留给 6.2.1。 |
+
+**验收**。从下表保存改前输入、实际输出和日志，区分源码推断、自动化结果和实机观察。报告需列出可复用的校验步骤、必须留在各模块的处理策略，以及供 6.2 引用的启动时序。无法复现的场景标为待验。
+
+#### 6.1.2 公共校验与雪人冷却器燃料验证
+
+- [ ] **只迁移一个入口并验证等价**。以 `SnowmanCoolerFuelManager` 为首个用例，复用已确认重复的 ID 解析、字段校验或重复键检测。覆盖顺序、错误处理和发布时机由各模块决定。保留原查询入口与同步协议，只有实际消费者需要时才增加版本、快照或同步字段。
+
+先复用 [SnowmanCoolerGameTests](../../CDC-mod-src/src/test/java/io/github/jasonsimpart/createdelightcore/content/cooler/SnowmanCoolerGameTests.java) 的解析和消耗用例。以下预期来自源码，6.1.1 记录实测基线，6.1.2 在同一环境复跑并逐项比较。
+
+| 场景 | 样本与验收要点 |
+|---|---|
+| 合法输入及兼容字段 | 对照 [cryo_fuel](../../kubejs/data/createdelight/snowman_cooler_fuel/cryo_fuel.json) 和 [powder_snow](../../kubejs/data/createdelight/snowman_cooler_fuel/powder_snow.json) 的流体 ID、燃时、冻结和每刻消耗。覆盖旧字段 `superHeat`、显式 `freezing` 优先及可选字段缺省。 |
+| 冲突与非法输入 | 两个不同资源 ID 指向同一流体，按资源键排序后最后一条合法定义生效。混入未知流体、缺 `fluid`、燃时为 0、消耗为 0 或 1001 的条目，核对跳过范围、日志级别及资源 ID。 |
+| 连续两次 `/reload` | 第一次改值并删除一条，第二次恢复。每轮只在构建完成后发布当轮合法集合，检查无旧键残留、无中间状态，固定容器不重复登记。区分单条跳过与整轮失败，分别记录旧表是否保留。 |
+| 专服与客户端 | 冷启动、登录、在线重载、退出、重连。核对服务端实际消耗、客户端燃料缓存和 JEI 展示，删除的条目不再显示，重连后无重复条目。 |
+
+**验收与回退**。在同一报告附上前后对照、日志和实机结果。若有差异，先恢复燃料旧入口并重跑对应样本。改变重复键策略、修复 `CreateDelight.goodsMap` 残留等另批处理。两项均验收后，将页首下一步更新为 6.2.1。
 
 ### 6.2 P0 固定流体容器、品质、返容器和显示
 
-依赖 5.4 的消费者清单和 6.1 确认的生命周期。沿用[酒桶对外出料设计](kaleidoscope-tavern-external-fluid-output-plan.md)中的业务限制。
+6.1.2 验收后，从 6.2.1 开始。用 5.4 的消费者清单和 6.1.1 确认的冻结时序核对现状。沿用[酒桶对外出料设计](kaleidoscope-tavern-external-fluid-output-plan.md)中的业务限制。
 
-- [ ] **记录现状**。从[启动登记](../../kubejs/startup_scripts/features/alcohol/04_alcohol_fluid_containers.js)、[alcohol_bottling](../../kubejs/server_scripts/features/alcohol/recipes.js#L11) 和 [pouring](../../kubejs/server_scripts/util/recipes/respite.js#L33) 追踪物品、流体、量、空容器、配方 ID 与使用者。可乐、汤力水和醋已有登记，用作对照。逐项区分登记、原生能力和实际配方。
-- [ ] **隔离出料资格**。[TavernBarrelFluidOutput.select](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/kaleidoscopetavern/TavernBarrelFluidOutput.java) 先检查 CGT，再查容器表并校验容器和容量。先记录原有可出料组合，独立控制酒桶资格。用符合与不符合条件的成品验证，普通饮品登记不能意外改变酒桶出料或触发醉酒。
-- [ ] **等价迁移**。核对 CDC 的 [ItemFluidContainers](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/alcohol/ItemFluidContainers.java)、[FixedItemFluidHandler](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/alcohol/FixedItemFluidHandler.java) 和 [ItemStackFixedFluidMixin](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/mixin/ItemStackFixedFluidMixin.java)，将固定容器机制与酒类业务分开。先迁移原登记，维持 common setup 冻结与原生能力探测时机，保留 CGT、醋瓶等原生能力、特殊变体和旧物品读取。固定容器只整份排液，不增加部分抽取或反向灌装。
-- [ ] **分别启用功能**。按物品明确选择固定能力、Create 灌装和排液各方向、FR 与 B&C 倾倒、QFF、客户端显示。复用同一份基础映射，按注册对象解析源流体及流动变体，核对标签和显示。单向、额外返物、动态 NBT 等特例保留在原模块。
-- [ ] **品质与返还**。参照 [CDC 品质兼容说明](../../CDC-mod-src/docs/dev-knowledge/quality-food.md#L115)，复用 QF/QFF 和现有 CDC 工具。固定 Handler 直接读物品品质并写流体，避免经 `applyEmptyingQuality` 再次查询自身。核对四档品质、无关 NBT、单件与堆叠、模拟无副作用、量不足、整份执行、重复抽取和只返一次空容器。另查同样读取映射的 `ShakerQualityMixin` 和 `SeasoningBottleFluidMixin`，验证雪克杯返容器与醋瓶部分排液、补液。
-- [ ] **逐瓶调查**。5.3.3 实机确认以下 7 对均为 250 mB 玻璃瓶配方，ID 为 `createdelight:filling/<物品路径>` 和 `createdelight:emptying/<物品路径>`。默认单件的 `FLUID_HANDLER_ITEM` 查询均为空，水桶对照为真。后续复核原生实现、品质变体、可抽取量、返瓶和是否需要适配。
+- [ ] **6.2.1 记录现状**。从[启动登记](../../kubejs/startup_scripts/features/alcohol/04_alcohol_fluid_containers.js)、[alcohol_bottling](../../kubejs/server_scripts/features/alcohol/recipes.js#L11) 和 [pouring](../../kubejs/server_scripts/util/recipes/respite.js#L33) 追踪物品、流体、量、空容器、配方 ID 与使用者。可乐、汤力水和醋已有登记，用作对照。逐项区分登记、原生能力和实际配方。
+- [ ] **6.2.2 隔离出料资格**。[TavernBarrelFluidOutput.select](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/kaleidoscopetavern/TavernBarrelFluidOutput.java) 先检查 CGT，再查容器表并校验容器和容量。先记录原有可出料组合，独立控制酒桶资格。用符合与不符合条件的成品验证，普通饮品登记不能意外改变酒桶出料或触发醉酒。
+- [ ] **6.2.3 等价迁移**。核对 CDC 的 [ItemFluidContainers](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/alcohol/ItemFluidContainers.java)、[FixedItemFluidHandler](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/alcohol/FixedItemFluidHandler.java) 和 [ItemStackFixedFluidMixin](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/mixin/ItemStackFixedFluidMixin.java)，将固定容器机制与酒类业务分开。先迁移原登记，保持 `FMLLoadCompleteEvent` 的 `enqueueWork` 中先冻结规则、再探测原生能力的顺序，保留 CGT、醋瓶等原生能力、特殊变体和旧物品读取。固定容器只整份排液，不增加部分抽取或反向灌装。
+- [ ] **6.2.4 分别启用功能**。按物品明确选择固定能力、Create 灌装和排液各方向、FR 与 B&C 倾倒、QFF、客户端显示。复用同一份基础映射，按注册对象解析源流体及流动变体，核对标签和显示。单向、额外返物、动态 NBT 等特例保留在原模块。
+- [ ] **6.2.5 品质与返还**。参照 [CDC 品质兼容说明](../../CDC-mod-src/docs/dev-knowledge/quality-food.md#L115)，复用 QF/QFF 和现有 CDC 工具。固定 Handler 直接读物品品质并写流体，避免经 `applyEmptyingQuality` 再次查询自身。核对四档品质、无关 NBT、单件与堆叠、模拟无副作用、量不足、整份执行、重复抽取和只返一次空容器。另查同样读取映射的 `ShakerQualityMixin` 和 `SeasoningBottleFluidMixin`，验证雪克杯返容器与醋瓶部分排液、补液。
+- [ ] **6.2.6 逐瓶调查**。5.3.3 实机确认以下 7 对均为 250 mB 玻璃瓶配方，ID 为 `createdelight:filling/<物品路径>` 和 `createdelight:emptying/<物品路径>`。默认单件的 `FLUID_HANDLER_ITEM` 查询均为空，水桶对照为真。后续复核原生实现、品质变体、可抽取量、返瓶和是否需要适配。
   - [ ] [Collectors Reap](../../kubejs/server_scripts/mods/collectorsreap/recipes.js#L178) 的 `limeade`、`berry_limeade`、`pink_limeade`、`mint_limeade`，核对先排后装。
   - [ ] [Cosmopolitan](../../kubejs/server_scripts/mods/cosmopolitan/recipes.js#L314) 的 `spring_soda`、`summer_cordial`、`autumn_tea`，核对先装后排。
-- [ ] **独立扩展**。只给确认缺失且适用的物品补能力，先试一件，验证后按模组分批。核对原配方不增减、原生能力未被覆盖、无意外倾倒或酒桶出料。禁止扫描配方后自动登记全部容器或补齐反向配方。
+- [ ] **6.2.7 独立扩展**。只给确认缺失且适用的物品补能力，先试一件，验证后按模组分批。核对原配方不增减、原生能力未被覆盖、无意外倾倒或酒桶出料。禁止扫描配方后自动登记全部容器或补齐反向配方。
 
 ### 6.3 P1 物品储存与安全转移
 
@@ -149,9 +179,9 @@
 
 下列为源码或配方快照中的差异，尚未确认玩家可触发的故障。逐项查实际调用、复现和预期，结论可以是保留、独立修复或有证据后移除。行为修复与等价迁移分开验收。
 
-- [ ] **冶金**。锻钢调用方的 `superheated` 与工具中的 `superheat` 不同，5.3.3 实机快照中批量熔炼最低热量为 6，待核对预期。
-- [ ] **扣款**。JS `extractPlayerMoney` 使用 `containsValue(coinValue)`，CDC 使用 `remainder.isEmpty()`。暂未见 JS 业务直调，核对间接消费者以及未扣金额的返回语义。
-- [ ] **装备**。[启动端](../../kubejs/startup_scripts/util/tetra.js#L38)和[客户端](../../kubejs/client_scripts/util/tetra.js#L38)的 `getEffectFromKey(key)` 使用 `effect`，[服务端](../../kubejs/server_scripts/mods/tetra/effect/util.js#L44)使用 `key`，核对三端可达路径和返回值。
+- [ ] **冶金**。锻钢调用方的 `superheated` 与工具中的 `superheat` 不同，5.3.3 实机快照中批量熔炼最低热量为 6，待核对预期。*(5.4 源码核查：`metallurgy.js` 共 5 处函数全判 `"superheat"`，全仓调用方无一传 `"superheat"`，详见 [5.4 清单](kubejs-phase-5-4-capabilities-audit.md#51-既有三项差异源码已坐实待另批修复与验收)。)*
+- [ ] **扣款**。JS `extractPlayerMoney` 使用 `containsValue(coinValue)`，CDC 使用 `remainder.isEmpty()`。暂未见 JS 业务直调，核对间接消费者以及未扣金额的返回语义。*(5.4 源码核查：`extractMoney` 返回未扣完余量，JS 存在语义反转 Bug 且全仓 0 调用，Java 正确。)*
+- [ ] **装备**。[启动端](../../kubejs/startup_scripts/util/tetra.js#L38)和[客户端](../../kubejs/client_scripts/util/tetra.js#L38)的 `getEffectFromKey(key)` 使用 `effect`，[服务端](../../kubejs/server_scripts/mods/tetra/effect/util.js#L44)使用 `key`，核对三端可达路径和返回值。*(5.4 源码核查：全仓 `getEffectFromKey` 0 调用，启动/客户端另缺空值防护。)*
 
 ## 每批验收与回退
 
