@@ -49,10 +49,4 @@ ServerEvents.tags("entity_type", event => {
 
 ServerEvents.tags("fluid", event => {
     event.remove("quality_food_fluids:quality_fluids", "cosmopolitan:birch_sap")
-    if (!global.CDWorldLiquorDrinks.length) return
-
-    event.add("quality_food_fluids:quality_fluids", [
-        "createdelight:cola",
-        "createdelight:tonic_water"
-    ])
 })

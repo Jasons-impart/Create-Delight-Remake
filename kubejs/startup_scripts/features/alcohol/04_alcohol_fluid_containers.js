@@ -1,11 +1,4 @@
 // priority: 1050
-global.CDAlcoholDrinks.forEach(drink => {
-    if (drink.cgt) return
-    global.CDFixedFluidContainers.registerIfPresent(
-        drink.item, drink.fluid, drink.amount, drink.container
-    )
-})
-
 // 客户端首次生成资源时也可能需要按物品解析 CGT 的重名酒液。
 global.CDAlcoholFluidId = drink => {
     if (!drink.cgt || drink.fluid) return drink.fluid
@@ -17,6 +10,26 @@ global.CDAlcoholFluidId = drink => {
     const id = global.CDStartupJavaClasses.ForgeRegistries.FLUIDS.getKey(entry.source())
     return id == null ? null : id.toString()
 }
+
+global.CDAlcoholDrinks.forEach(drink => {
+    const itemPath = drink.item.replace(":", "/")
+    global.CDFixedFluidContainers.define({
+        item: drink.item,
+        fluid: () => global.CDAlcoholFluidId(drink),
+        amount: drink.amount,
+        container: drink.container,
+        fixedCapability: !drink.cgt,
+        filling: !drink.cgt
+            ? { id: drink.fillingId || "createdelight:alcohol/filling/" + itemPath, missingOnly: true, order: "container_first" }
+            : false,
+        emptying: !drink.cgt
+            ? { id: drink.emptyingId || "createdelight:alcohol/emptying/" + itemPath, missingOnly: true, order: "container_first" }
+            : false,
+        pouring: { kettle: true, keg: true, path: "alcohol/" + itemPath, missingOnly: true },
+        qff: true,
+        clientDisplay: true
+    })
+})
 
 StartupEvents.postInit(() => {
     global.CDAlcoholDrinks.filter(drink => drink.cgt).forEach(drink => {

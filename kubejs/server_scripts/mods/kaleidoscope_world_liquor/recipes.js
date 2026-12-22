@@ -85,16 +85,6 @@ ServerEvents.recipes(event => {
             Fluid.of(drink.fluid, 1000),
             [Fluid.of("createdelight:spring_soda", 1000)].concat(drink.ingredients)
         ).id(`createdelight:mixing/${recipePath}`)
-
-        event.recipes.create.filling(
-            drink.item,
-            [Fluid.of(drink.fluid, 250), "minecraft:glass_bottle"]
-        ).id(`createdelight:filling/${recipePath}`)
-
-        event.recipes.create.emptying(
-            [Fluid.of(drink.fluid, 250), "minecraft:glass_bottle"],
-            drink.item
-        ).id(`createdelight:emptying/${recipePath}`)
     })
 
     const tavern = "kaleidoscope_tavern:"
