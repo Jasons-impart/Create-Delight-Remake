@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步做 [6.2.1 记录现状](#62-p0-固定流体容器品质返容器和显示)。** 先核对固定流体容器启动登记、原生能力与实际配方，再隔离酒桶出料资格。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步做 [6.2.2 隔离出料资格](#62-p0-固定流体容器品质返容器和显示)。** 先记录原有可出料组合，独立控制酒桶流体出料资格，再进入 6.2.3 等价迁移。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -13,8 +13,8 @@
 | 5.2 | 已完成 | 服务端配方工具分类 `2e9ed721`，另以 `440fb79f` 固定 49 条离心配方 ID |
 | 5.3 | 已完成 | 5.3.1 至 5.3.4 已全部完成并汇总，跨模块品质 NBT 与流体标签需求移交 5.4 |
 | 5.4 | 已完成 | 已以 `35486237` + CDC `dc492c6e` 为快照交付 [5.4 公共能力与依赖清单](kubejs-phase-5-4-capabilities-audit.md) |
-| 6.1 | 已完成 | 6.1.1 生命周期调查（`a5728fef`）与 6.1.2 `DatapackJsonValidation` + `SnowmanCoolerFuelManager` 迁移（Core #213 @ `8876a400`）已完成并同步 |
-| 6.2 | 待开始 | P0 固定流体容器，先记录现状，再隔离酒桶出料资格 |
+| 6.1 | 已完成 | 6.1.1 生命周期调查（`a5728fef`）、6.1.2 `DatapackJsonValidation` 迁移（Core #213 @ `8876a400`）及后续优化（Core #214 @ `0c837f9c` / `2f5b4ae4`）均已同步 |
+| 6.2 | 进行中 | 6.2.1 已交付固定容器现状与消费者/配方台账，待执行 6.2.2 隔离酒桶出料资格 |
 | 6.3–6.6 | 待评估 | 依次评估物品转移、货币与价值、消耗品、装备与机器资源 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
@@ -120,6 +120,7 @@
   - **2026-12-22 验收并同步**：CDC PR [Create-Delight-Core #213](https://github.com/Jasons-impart/Create-Delight-Core/pull/213) 已 squash 合并至 `1.20.1` @ `8876a400`（源码与已验证的 `d3f4f1e` 零差异）；父仓已同批同步 `CDC-mod-src` gitlink、`packwiz-files/mods/Create-Delight-Core-1.20.1-dev.jar`（SHA-256 `20677c5d...`）与 `mods/create-delight-core.pw.toml`。
   - 验证结果：`.\gradlew.bat check --no-daemon`（含新增 `datapackJsonValidationTest` 6 组与 `verifyMixinRefmap`）、6.1.1 离线探针逐字段比对（**0 差异**）、`GameTestServer` **109/109**（含新增 3 个燃料重载/冲突/同步包往返用例）及单机实机 MCP 5 轮 `/reload` 矩阵改前改后对照（**0 差异**，含 `r0`–`r3` 双端快照、`WARN`/`ERROR` 精确日志、`fixedContainers` 不变及 `r4_clean` `386/386` 零错误）均已通过。详见 [6.1 报告第 6 节](kubejs-phase-6-1-data-lifecycle.md#6-612-改后对照自动化结果与待验清单)与本地 `tmp-opencode/layout2659-612-cooler-fuel/report.md`。
   - 剩余风险与待验边界：独立专用服务器 + 远程客户端联机（登录、在线 `/reload`、退出、重连及 JEI 实时展示）尚未实测。
+  - 后续轻量优化（2026-12-22）：Core PR [Create-Delight-Core #214](https://github.com/Jasons-impart/Create-Delight-Core/pull/214)（`0c837f9c`，父仓 `2f5b4ae4`）补齐 `SyncFuelMapsPacket` 未知/`EMPTY` 流体过滤、`fuels` `volatile`、`CDJEI.onFuelCacheUpdated` 去重及标签迁至 `CDTags.AllItemTags`（解除静态初始化耦合）；`check` 与 `GameTestServer` **110/110** 通过。
 
 先复用 [SnowmanCoolerGameTests](../../CDC-mod-src/src/test/java/io/github/jasonsimpart/createdelightcore/content/cooler/SnowmanCoolerGameTests.java) 的解析和消耗用例。以下预期来自源码，6.1.1 记录实测基线，6.1.2 在同一环境复跑并逐项比较。
 
@@ -136,7 +137,10 @@
 
 6.1.2 验收后，从 6.2.1 开始。用 5.4 的消费者清单和 6.1.1 确认的冻结时序核对现状。沿用[酒桶对外出料设计](kaleidoscope-tavern-external-fluid-output-plan.md)中的业务限制。
 
-- [ ] **6.2.1 记录现状**。从[启动登记](../../kubejs/startup_scripts/features/alcohol/04_alcohol_fluid_containers.js)、[alcohol_bottling](../../kubejs/server_scripts/features/alcohol/recipes.js#L11) 和 [pouring](../../kubejs/server_scripts/util/recipes/respite.js#L33) 追踪物品、流体、量、空容器、配方 ID 与使用者。可乐、汤力水和醋已有登记，用作对照。逐项区分登记、原生能力和实际配方。
+- [x] **6.2.1 记录现状**。从[启动登记](../../kubejs/startup_scripts/features/alcohol/04_alcohol_fluid_containers.js)、[alcohol_bottling](../../kubejs/server_scripts/features/alcohol/recipes.js#L11) 和 [pouring](../../kubejs/server_scripts/util/recipes/respite.js#L33) 追踪物品、流体、量、空容器、配方 ID 与使用者。可乐、汤力水和醋已有登记，用作对照。逐项区分登记、原生能力和实际配方。
+  - 已于 2026-12-22 基于 `f4c81975` + CDC `8876a400` 交付 [6.2.1 固定流体容器现状报告](kubejs-phase-6-2-fluid-containers-audit.md)及本地交叉台账 `tmp-opencode/layout2659-621-containers/inventory.json`（已复核对齐至最新 `2f5b4ae4` + CDC `0c837f9c`，Core #214 仅影响冷却器，不影响本报告结论）。
+  - 核对结果：55 项固定登记（全部 `250 mB`，含 12 项原生 + 43 项预期固定；醋无 `create:emptying`，软饮无倾倒/酒桶）、46 项 CGT 跳过登记（0/0 Create 配方、46/46 倾倒）、77 个酒桶产物（CGT 优先 60 + 固定登记 17［全 `16x` 且 `carrier` 100% 匹配］）、2 处有效 `pouring` 调用与 15 对 `glass_bottle_recipes`（含 6.2.6 的 7 对）。
+  - 待补测边界：除妖归 11 款、醋瓶与 6.2.6 的 7 对外，其余 43 项已登记物品在游戏内是否全由 `FixedItemFluidHandler` 承接，尚未逐件执行实机 `getCapability` 探测，留待 6.2.2/6.2.3 核对。
 - [ ] **6.2.2 隔离出料资格**。[TavernBarrelFluidOutput.select](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/kaleidoscopetavern/TavernBarrelFluidOutput.java) 先检查 CGT，再查容器表并校验容器和容量。先记录原有可出料组合，独立控制酒桶资格。用符合与不符合条件的成品验证，普通饮品登记不能意外改变酒桶出料或触发醉酒。
 - [ ] **6.2.3 等价迁移**。核对 CDC 的 [ItemFluidContainers](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/alcohol/ItemFluidContainers.java)、[FixedItemFluidHandler](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/compat/alcohol/FixedItemFluidHandler.java) 和 [ItemStackFixedFluidMixin](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/mixin/ItemStackFixedFluidMixin.java)，将固定容器机制与酒类业务分开。先迁移原登记，保持 `FMLLoadCompleteEvent` 的 `enqueueWork` 中先冻结规则、再探测原生能力的顺序，保留 CGT、醋瓶等原生能力、特殊变体和旧物品读取。固定容器只整份排液，不增加部分抽取或反向灌装。
 - [ ] **6.2.4 分别启用功能**。按物品明确选择固定能力、Create 灌装和排液各方向、FR 与 B&C 倾倒、QFF、客户端显示。复用同一份基础映射，按注册对象解析源流体及流动变体，核对标签和显示。单向、额外返物、动态 NBT 等特例保留在原模块。
