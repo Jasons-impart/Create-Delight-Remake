@@ -64,8 +64,8 @@ if (global.CDVinegar) {
         fixedCapability: true,
         filling: { id: "createdelight:filling/" + recipePath, order: "fluid_first" },
         emptying: { id: "createdelight:emptying/" + recipePath, order: "fluid_first" },
-        pouring: false,
+        pouring: { kettle: true, keg: true, path: recipePath, missingOnly: true },
         qff: true,
-        clientDisplay: false
+        clientDisplay: true
     })
 })
