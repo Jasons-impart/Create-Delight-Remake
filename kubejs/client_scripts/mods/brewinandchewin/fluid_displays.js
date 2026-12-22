@@ -34,14 +34,14 @@ ClientEvents.highPriorityAssets(event => {
         displays[fluid] = {id: item, optional: true}
     }
 
-    global.CDAlcoholDrinks.forEach(drink => {
-        if (Item.exists(drink.item)) addDisplay(global.CDAlcoholFluidId(drink), drink.item)
+    global.CDFixedFluidContainers.entries.forEach(entry => {
+        if (!entry.clientDisplay || !Item.exists(entry.item)) return
+        addDisplay(global.CDFixedFluidContainers.resolveFluid(entry), entry.item)
     })
     addDisplay("creategearsandtavern:rum", "kaleidoscope_tavern:rum")
     addDisplay("creategearsandtavern:vodka", "kaleidoscope_tavern:vodka")
     addDisplay("create:honey", "minecraft:honey_bottle")
     addDisplay("cosmopolitan:condensed_milk", "cosmopolitan:condensed_milk_bucket")
-    addDisplay(global.CDVinegar.fluid, global.CDVinegar.item)
     addDisplay("northeast_china_delight:soy_sauce", "northeast_china_delight:soy_sauce")
     event.add("createdelight:brewinandchewin/fluid_item_displays/drinks", displays)
 })
