@@ -52,6 +52,13 @@ try {
 } catch (error) {
     console.warn("Fixed alcohol bottle fluids require a Create Delight Core build with ItemFluidContainers.")
 }
+try {
+    global.CDStartupJavaClasses.$TavernBarrelFluidOutput = Java.loadClass(
+        "io.github.jasonsimpart.createdelightcore.compat.kaleidoscopetavern.TavernBarrelFluidOutput"
+    )
+} catch (error) {
+    console.warn("Tavern barrel fixed fluid output allowlist requires a Create Delight Core build with TavernBarrelFluidOutput.")
+}
 
 global.CDLightmansCurrencyApi = {
     CoinValue: global.CDStartupJavaClasses.CoinValue,
