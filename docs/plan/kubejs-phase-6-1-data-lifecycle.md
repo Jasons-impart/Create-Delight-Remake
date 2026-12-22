@@ -129,3 +129,18 @@
 | 非法类型 / 缺字段 / 非法 ID | `burnTime:"not_a_number"`、`{}` 缺 `fluid`、`fluid:"bad id"`、`fluid:"MineCraft:Water"` | 依次抛 `JsonSyntaxException`、`JsonSyntaxException("Missing fluid, expected to find a string")`、`ResourceLocationException`（空格/大写） | `apply()` 捕获打 `ERROR` 跳过单条；未知流体打 `WARN "Skipping cooler fuel {}: unknown fluid {}"` | 离线探针实测通过（日志模板为源码推断） |
 | 连续两次 `/reload` | 修改一条并删除一条 → 恢复 | `ItemFluidContainers` 在实机连续 3 次 `/reload` 零重复执行；燃料表动态增删改待 6.1.2 实机注入样本测试 | 预期无旧键残留、无中间态 | **部分实机已验 / 动态改 JSON 待 6.1.2 实测** |
 | 专服与客户端同步 | 登录、在线 `/reload`、退出、重连 | 源码路径完整（`SyncFuelMapsPacket` + `ClientFuelCache` + `CDJEI.refreshFuelRecipes`） | 预期删除条目在 JEI 隐藏、重连无重复 | **源码推断 / 独立专服联机待 6.1.2 实测** |
+
+## 6. 6.1.2 改后对照、自动化结果与待验清单
+
+- **代码状态**：CDC PR [Create-Delight-Core #213](https://github.com/Jasons-impart/Create-Delight-Core/pull/213) 已 squash 合并至 `origin/1.20.1` @ `8876a400`（源码与已验证的 `d3f4f1e` 零差异）；父仓已同批同步 `CDC-mod-src` gitlink、`packwiz-files/mods/Create-Delight-Core-1.20.1-dev.jar`（SHA-256 `20677c5d...`）与 `mods/create-delight-core.pw.toml`。
+- **变更范围**：
+  - 新增纯函数工具类 `DatapackJsonValidation.java`（不静态引用 `CreateDelightCore`、`ItemTags` 或 Forge 注册表，纯 JVM 可单测）。
+  - 等价迁移唯一入口 `SnowmanCoolerFuelManager.java`（`Fuel` 紧凑构造器 + 提取 package-private `loadFuels(...)`），保留 `ResourceLocation.compareTo`（先 `path` 后 `namespace`）排序顺序、异常消息文本、`WARN`/`ERROR` 日志级别与 `apply`/`find`/`snapshot` 入口，重复覆盖补充 `DEBUG` 日志。
+  - 新增纯 JVM 单测 `DatapackJsonValidationTest.java` 并接入 `CDC-mod-src/build.gradle` 的 `check` 任务；`SnowmanCoolerGameTests.java` 新增 3 个 `@GameTest` 用例（8 → 11）。
+- **自动化与实机验证证据**（本地报告见 `tmp-opencode/layout2659-612-cooler-fuel/report.md`）：
+  - `.\gradlew.bat check --no-daemon`：**通过**（含 `datapackJsonValidationTest` 6 组、`baldEagleChunkTicketsTest` 6 场景、`extendedAeStartupTest` 10 场景、`villagerTradeRegressionTest`、`verifyMixinRefmap`）。
+  - 6.1.1 基线探针逐字段比对（`cooler-fuel-after.json` vs `cooler-fuel-baseline.json`）：**0 差异**（4 份数据包原文、7 组兼容/边界值、3 组跨命名空间冲突排序、8 组非法异常全部一致）。
+  - `.\gradlew.bat runGameTestServer --no-daemon --offline -I src/test/humidity-regression.gradle`：**109/109 全部通过**（注：首轮重跑中无关测试 `beheadingUsesBossTagAndMaximumHealth` 出现一次偶发波动 `135.0` vs `127.5`，复跑通过）。
+  - **实机 MCP 改前 / 改后对照**（方案 A，`live-before` `dc492c6e` vs `live-after` `d3f4f1e`）：冷启动零错误零警告（`143/143`、`47/47`、`386/386`）；5 轮实机 `/reload` 矩阵（`r0_default`、`r1_conflicts_invalid`、`r2_modify_delete`、`r3_restore`、`r4_clean`）**逐字段与日志 0 差异通过**，确认服务端 `snapshot()`、客户端 `ClientFuelCache.COOLER_MAP`、`fixedContainers`、1 条 `WARN` + 5 条 `ERROR` 精确资源 ID 顺序完全一致，且 `after` 实机 JVM 已加载 `DatapackJsonValidation`。
+- **剩余验证边界**：独立专用服务器 + 远程客户端联机（登录、在线 `/reload`、退出、重连及 JEI 实时展示）尚未实测（另注：测试途中发现打开 JEI `RecipesGui` 时执行 `/reload` 会触发既有 JEI 空状态崩溃，已在探针脚本用 `close_screen` 规避）。
+- **回退办法**：在父仓回退本次同步提交（同时恢复 `CDC-mod-src` 至 `dc492c6e`、旧版 JAR 与 `.pw.toml` hash），或在 CDC 侧还原 `SnowmanCoolerFuelManager.java` 对 `DatapackJsonValidation` 的调用。
