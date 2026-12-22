@@ -28,7 +28,7 @@ global.CDFixedFluidContainers = {
         }
         this.entries.push(entry)
         if (entry.fixedCapability) {
-            const fluidId = this.resolveFluid(entry)
+            let fluidId = this.resolveFluid(entry)
             this.registerIfPresent(entry.item, fluidId, entry.amount, entry.container)
         }
         return entry
