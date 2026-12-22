@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步做 [6.2.4 分别启用功能](#62-p0-固定流体容器品质返容器和显示)。** 按物品明确选择固定能力、Create 灌装/排液、FR/B&C 倾倒、QFF 与客户端显示。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步做 [6.2.5 品质与返还](#62-p0-固定流体容器品质返容器和显示)。** 参照 CDC 品质兼容说明，复用 QF/QFF 与现有 CDC 工具，让固定流体容器直接读物品品质写流体，并核对雪克杯与醋瓶的相关返还/部分排液行为。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -14,7 +14,7 @@
 | 5.3 | 已完成 | 5.3.1 至 5.3.4 已全部完成并汇总，跨模块品质 NBT 与流体标签需求移交 5.4 |
 | 5.4 | 已完成 | 已以 `35486237` + CDC `dc492c6e` 为快照交付 [5.4 公共能力与依赖清单](kubejs-phase-5-4-capabilities-audit.md) |
 | 6.1 | 已完成 | 6.1.1 生命周期调查（`a5728fef`）、6.1.2 `DatapackJsonValidation` 迁移（Core #213 @ `8876a400`）及后续优化（Core #214 @ `0c837f9c` / `2f5b4ae4`）均已同步 |
-| 6.2 | 进行中 | 6.2.1–6.2.3 已完成，待执行 6.2.4 分别启用功能 |
+| 6.2 | 进行中 | 6.2.1–6.2.4 已完成，待执行 6.2.5 品质与返还 |
 | 6.3–6.6 | 待评估 | 依次评估物品转移、货币与价值、消耗品、装备与机器资源 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
@@ -149,13 +149,16 @@
   - **2026-12-22 验收并同步**：Core PR [Create-Delight-Core #216](https://github.com/Jasons-impart/Create-Delight-Core/pull/216) 已 squash 合并至 `1.20.1` @ `954492df`（与已验证的 `ef72224` 零差异）；父仓已同批同步（`29687c5b`，含 `CDC-mod-src`、`packwiz-files/mods/Create-Delight-Core-1.20.1-dev.jar`［51,549,742 bytes，SHA-256 `3f3e16d3...`］、`mods/create-delight-core.pw.toml`、本地 `mods/` JAR 及 3 个 KubeJS 启动脚本：`00_java_classes.js`、`features/fluid_containers.js`、`features/alcohol/04_alcohol_fluid_containers.js`）。
   - 验证结果：CDC `check --offline`（1m 14s，含 `verifyMixinRefmap`）、`GameTestServer` **112/112**（1m 47s，含 `legacyCompatFacadeSharesCanonicalFixedFluidContainerRegistry`）与 KubeJS `verify-623.cjs`（常规 3 + 52 = **55** 项四元组与 6.2.1 完全相等、白名单精确 **17** 项；仅无 CGT 时 3 + 72 = **75** 项）均已通过；实机冷启动 `logs/latest.log` 核对 `00_java_classes.js#49` 成功加载 `content.fluid.ItemFluidContainers`、三端 `144/144`、`47/47`、`386/386` 零报错零警告；用户实机手测确认全部通过。详见本地 `tmp-opencode/layout2659-623-fixed-containers/report.md`。
   - 保留边界：`compat.alcohol.ItemFluidContainers` 暂保留为 `@Deprecated(forRemoval = false)` 委托门面，待后续统一清理。
-- [ ] **6.2.4 分别启用功能**。按物品明确选择固定能力、Create 灌装和排液各方向、FR 与 B&C 倾倒、QFF、客户端显示。复用同一份基础映射，按注册对象解析源流体及流动变体，核对标签和显示。单向、额外返物、动态 NBT 等特例保留在原模块。
-  - **2026-12-22 进展（纯 KubeJS 重构已提交，待实机手测）**：在 `startup_scripts/features/fluid_containers.js` 建立 `global.CDFixedFluidContainers.define(...)`（所有功能开关默认 `false`），迁移 `04_alcohol_fluid_containers.js`、新增 `server_scripts/features/fluid_containers.js`（`priority: -1000`，以 `ForgeRegistries.FLUIDS` + `FlowingFluid.getSource/getFlowing` 解析完整流体族），删除重复的 `server_scripts/features/alcohol/recipes.js`，精简 `alcohol/tags.js`、`kaleidoscope_world_liquor/{recipes,tags}.js`，并让客户端 `brewinandchewin/fluid_displays.js` 复用同一基础映射。`node --check`（7 个脚本）与 `verify-624.cjs` 全部通过（55 项四元组与 17 项酒桶白名单完全对齐 6.2.1，Create 装/排液 54/54、倾倒 98/98、QFF 流体族 216 ID、B&C 图标显示 76 项，独立开关及非 `flowing_` 命名流体族解析单测通过）。详见本地 `tmp-opencode/layout2659-624-feature-flags/report.md`。待实机手测确认后勾选本项并推进至 6.2.5。
+- [x] **6.2.4 分别启用功能**。按物品明确选择固定能力、Create 灌装和排液各方向、FR 与 B&C 倾倒、QFF、客户端显示。复用同一份基础映射，按注册对象解析源流体及流动变体，核对标签和显示。单向、额外返物、动态 NBT 等特例保留在原模块。
+  - **2026-12-23 验收并完成**：相关提交为 `ee06ee78`（按物品分别启用功能重构，引入 `global.CDFixedFluidContainers.define(...)`、服务端统一执行器及客户端 B&C 显示复用）、`40b758ad` / `45903caf`（消除 Rhino 闭包函数嵌套块 `const` 声明导致的 `SETCONST` 报错）及 `7fa14c4e`（为 `kaleidoscope_world_liquor:{cola,tonic_water}` 启用 FR 茶壶/B&C 发酵桶倾倒及 B&C 图标显示）。
+  - 验证结果：`node --check` 全部通过，`verify-624.cjs` 通过（55 项固定容器四元组、17 项酒桶白名单、Create 装/排液 54/54、FR/B&C 倾倒 100/100、QFF 流体族 216 ID、B&C 客户端显示 78 项、Rhino 嵌套块 `const` 静态扫描通过）。2026-12-23 用户冷启动实机手测确认通过：三端 KubeJS 脚本零报错加载；`cola` / `tonic_water` 在茶壶（FR）与发酵桶（B&C）的倒入/倾倒及 B&C 图标显示正常，且未进入森罗酒桶白名单或触发醉酒；常规酒类与醋的装排液、倾倒、QFF 流体标签和客户端显示无回退。详见本地 `tmp-opencode/layout2659-624-feature-flags/report.md`。
 - [ ] **6.2.5 品质与返还**。参照 [CDC 品质兼容说明](../../CDC-mod-src/docs/dev-knowledge/quality-food.md#L115)，复用 QF/QFF 和现有 CDC 工具。固定 Handler 直接读物品品质并写流体，避免经 `applyEmptyingQuality` 再次查询自身。核对四档品质、无关 NBT、单件与堆叠、模拟无副作用、量不足、整份执行、重复抽取和只返一次空容器。另查同样读取映射的 `ShakerQualityMixin` 和 `SeasoningBottleFluidMixin`，验证雪克杯返容器与醋瓶部分排液、补液。
 - [ ] **6.2.6 逐瓶调查**。5.3.3 实机确认以下 7 对均为 250 mB 玻璃瓶配方，ID 为 `createdelight:filling/<物品路径>` 和 `createdelight:emptying/<物品路径>`。默认单件的 `FLUID_HANDLER_ITEM` 查询均为空，水桶对照为真。后续复核原生实现、品质变体、可抽取量、返瓶和是否需要适配。
   - [ ] [Collectors Reap](../../kubejs/server_scripts/mods/collectorsreap/recipes.js#L178) 的 `limeade`、`berry_limeade`、`pink_limeade`、`mint_limeade`，核对先排后装。
   - [ ] [Cosmopolitan](../../kubejs/server_scripts/mods/cosmopolitan/recipes.js#L314) 的 `spring_soda`、`summer_cordial`、`autumn_tea`，核对先装后排。
 - [ ] **6.2.7 独立扩展**。只给确认缺失且适用的物品补能力，先试一件，验证后按模组分批。核对原配方不增减、原生能力未被覆盖、无意外倾倒或酒桶出料。禁止扫描配方后自动登记全部容器或补齐反向配方。
+  - **已定策略（2026-12-22 方案 A）**：仅给满瓶补只排不注的 `FixedItemFluidHandler`（经 `global.CDFixedFluidContainers.define(...)` 设 `fixedCapability: true`，已有配方时 `filling`/`emptying` 保持 `false` 或 `missingOnly: true`），**不删除原模组 `create:filling`/`create:emptying` 配方**（保证 OEV 服务端 `RecipeManager` 链路完整），**不给空玻璃瓶/空碗/空杯挂反向 `fill()`**（规避 Create 6.0.8 `SpoutCategory.consumeRecipes` 1000 mB 硬编码 Bug 及跨模组 `FluidUtil` 外溢）；按白名单逐模组扩展（实盘 `after.json` 全包精确 1:1 双向容器共 278 项，单向 196 项，动态 NBT 特例为 `cosmopolitan:berry_syrup_bottle`）。
+  - [ ] **6.2.7a CDC 客户端 Create JEI 排空/注液等价去重（方案 A 配套）**。`CreateJEI` 会将 `ItemDrainCategory.consumeRecipes` 扫 `IFluidHandlerItem` 生成的 `create:empty_*` 虚拟配方与数据包 `create:emptying` 直接并列且不去重（另全包既有 25 组重复 `emptying` / 61 组重复 `filling`）。后续在 CDC 客户端 JEI 插件（如 `CDJEI.onRuntimeAvailable`，参考 `CGTJeiPlugin` 的 `hideRecipes`）按 `(输入物品+NBT, 输出流体+NBT, 流体量, 输出物品+NBT, 概率)` 签名去重：优先保留真实数据包配方、隐藏等价虚拟条目，同时保留无数据包配方的特殊容器（如醋瓶）的虚拟条目。
 
 ### 6.3 P1 物品储存与安全转移
 
