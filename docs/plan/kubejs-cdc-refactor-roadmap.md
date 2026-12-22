@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步做 [6.1.2 公共校验与雪人冷却器燃料验证](#612-公共校验与雪人冷却器燃料验证)。** 以 6.1.1 基线对照只迁移 `SnowmanCoolerFuelManager` 一个入口，完成 6.1 后再进入 6.2.1 固定流体容器现状调查。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步做 [6.2.1 记录现状](#62-p0-固定流体容器品质返容器和显示)。** 先核对固定流体容器启动登记、原生能力与实际配方，再隔离酒桶出料资格。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -13,8 +13,8 @@
 | 5.2 | 已完成 | 服务端配方工具分类 `2e9ed721`，另以 `440fb79f` 固定 49 条离心配方 ID |
 | 5.3 | 已完成 | 5.3.1 至 5.3.4 已全部完成并汇总，跨模块品质 NBT 与流体标签需求移交 5.4 |
 | 5.4 | 已完成 | 已以 `35486237` + CDC `dc492c6e` 为快照交付 [5.4 公共能力与依赖清单](kubejs-phase-5-4-capabilities-audit.md) |
-| 6.1 | 进行中 | 6.1.1 已交付生命周期对照与冷却器燃料基线，待执行 6.1.2 |
-| 6.2 | 待 6.1 验收 | P0 固定流体容器，先记录现状，再隔离酒桶出料资格 |
+| 6.1 | 已完成 | 6.1.1 生命周期调查（`a5728fef`）与 6.1.2 `DatapackJsonValidation` + `SnowmanCoolerFuelManager` 迁移（Core #213 @ `8876a400`）已完成并同步 |
+| 6.2 | 待开始 | P0 固定流体容器，先记录现状，再隔离酒桶出料资格 |
 | 6.3–6.6 | 待评估 | 依次评估物品转移、货币与价值、消耗品、装备与机器资源 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
@@ -116,7 +116,10 @@
 
 #### 6.1.2 公共校验与雪人冷却器燃料验证
 
-- [ ] **只迁移一个入口并验证等价**。以 `SnowmanCoolerFuelManager` 为首个用例，复用已确认重复的 ID 解析、字段校验或重复键检测。覆盖顺序、错误处理和发布时机由各模块决定。保留原查询入口与同步协议，只有实际消费者需要时才增加版本、快照或同步字段。
+- [x] **只迁移一个入口并验证等价**。以 `SnowmanCoolerFuelManager` 为首个用例，复用已确认重复的 ID 解析、字段校验或重复键检测。覆盖顺序、错误处理和发布时机由各模块决定。保留原查询入口与同步协议，只有实际消费者需要时才增加版本、快照或同步字段。
+  - **2026-12-22 验收并同步**：CDC PR [Create-Delight-Core #213](https://github.com/Jasons-impart/Create-Delight-Core/pull/213) 已 squash 合并至 `1.20.1` @ `8876a400`（源码与已验证的 `d3f4f1e` 零差异）；父仓已同批同步 `CDC-mod-src` gitlink、`packwiz-files/mods/Create-Delight-Core-1.20.1-dev.jar`（SHA-256 `20677c5d...`）与 `mods/create-delight-core.pw.toml`。
+  - 验证结果：`.\gradlew.bat check --no-daemon`（含新增 `datapackJsonValidationTest` 6 组与 `verifyMixinRefmap`）、6.1.1 离线探针逐字段比对（**0 差异**）、`GameTestServer` **109/109**（含新增 3 个燃料重载/冲突/同步包往返用例）及单机实机 MCP 5 轮 `/reload` 矩阵改前改后对照（**0 差异**，含 `r0`–`r3` 双端快照、`WARN`/`ERROR` 精确日志、`fixedContainers` 不变及 `r4_clean` `386/386` 零错误）均已通过。详见 [6.1 报告第 6 节](kubejs-phase-6-1-data-lifecycle.md#6-612-改后对照自动化结果与待验清单)与本地 `tmp-opencode/layout2659-612-cooler-fuel/report.md`。
+  - 剩余风险与待验边界：独立专用服务器 + 远程客户端联机（登录、在线 `/reload`、退出、重连及 JEI 实时展示）尚未实测。
 
 先复用 [SnowmanCoolerGameTests](../../CDC-mod-src/src/test/java/io/github/jasonsimpart/createdelightcore/content/cooler/SnowmanCoolerGameTests.java) 的解析和消耗用例。以下预期来自源码，6.1.1 记录实测基线，6.1.2 在同一环境复跑并逐项比较。
 
