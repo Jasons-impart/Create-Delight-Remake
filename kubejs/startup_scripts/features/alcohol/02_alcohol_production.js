@@ -173,3 +173,13 @@ tavernBatches.tavern.concat(
         brew.id, brew.ingredients.map(() => brew.servings)
     )
 })
+if (global.CDStartupJavaClasses.$TavernBarrelFluidOutput) {
+    global.CDTavernFermentedDrinks.forEach(item => {
+        global.CDStartupJavaClasses.$TavernBarrelFluidOutput.allowFixedOutputIfPresent(item)
+    })
+    if (!Platform.isLoaded("creategearsandtavern")) {
+        tavernBatches.fruitBrew.forEach(drink => {
+            global.CDStartupJavaClasses.$TavernBarrelFluidOutput.allowFixedOutputIfPresent(drink.item)
+        })
+    }
+}

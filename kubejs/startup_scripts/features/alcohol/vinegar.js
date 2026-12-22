@@ -38,6 +38,9 @@ if (global.CDStartupJavaClasses.$TavernBarrelRecipes) {
         )
     })
 }
+if (global.CDStartupJavaClasses.$TavernBarrelFluidOutput) {
+    global.CDStartupJavaClasses.$TavernBarrelFluidOutput.allowFixedOutputIfPresent(global.CDVinegar.item)
+}
 
 ItemEvents.modification(event => {
     event.modify(global.CDVinegar.item, item => {
