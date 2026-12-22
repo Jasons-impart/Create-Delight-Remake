@@ -20,3 +20,5 @@
   - `farmers_spell` 的苹果挞、神莓派已有刀切配方，三明治也已有基础夹馅适配。按现有计划核对闪烁十字面包、紫晶糖、红丝绒蛋糕的原料和工序，补齐料理属性与紫晶甜菜的季节和湿度适配，并排查残留或重复配方。 [工作站兼容计划](workstation-compat-and-machine-fixes-plan.md)
 - [ ] 完善订单系统，制作模型并绘制贴图。
 - [ ] 重写 MC 百科（MCMod）和 CurseForge 的整合包介绍页。
+- [ ] 让流体过滤支持 QFF（Quality Food Fluids）流体品质。
+  - 核对整合包内常用流体过滤入口（如 Create 智能流体管道/属性与列表过滤器、FluidLogistics 流体代理过滤等）对带品质 NBT `FluidStack` 的匹配与过滤方式，明确默认按流体种类与按品质筛选的行为。 [流体品质附属设计](fluid-quality-mod-plan.md) · [CGT 流体与过滤器兼容记录](../dev-knowledge/fluid-jei-compat/README.md)
