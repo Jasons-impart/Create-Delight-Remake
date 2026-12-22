@@ -47,10 +47,16 @@ global.CDStartupJavaClasses = {
 // A missing optional class can fail inside client-side Java loading hooks.
 try {
     global.CDStartupJavaClasses.$ItemFluidContainers = Java.loadClass(
-        "io.github.jasonsimpart.createdelightcore.compat.alcohol.ItemFluidContainers"
+        "io.github.jasonsimpart.createdelightcore.content.fluid.ItemFluidContainers"
     )
 } catch (error) {
-    console.warn("Fixed alcohol bottle fluids require a Create Delight Core build with ItemFluidContainers.")
+    try {
+        global.CDStartupJavaClasses.$ItemFluidContainers = Java.loadClass(
+            "io.github.jasonsimpart.createdelightcore.compat.alcohol.ItemFluidContainers"
+        )
+    } catch (legacyError) {
+        console.warn("Fixed fluid containers require a Create Delight Core build with ItemFluidContainers.")
+    }
 }
 try {
     global.CDStartupJavaClasses.$TavernBarrelFluidOutput = Java.loadClass(
