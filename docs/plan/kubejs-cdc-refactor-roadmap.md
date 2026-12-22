@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步做 [6.1.1 生命周期与现有实现调查](#611-生命周期与现有实现调查)，只调查和记录。** 随后用雪人冷却器燃料验证 6.1.2，完成 6.1 后再进入 6.2.1 固定流体容器现状调查。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步做 [6.1.2 公共校验与雪人冷却器燃料验证](#612-公共校验与雪人冷却器燃料验证)。** 以 6.1.1 基线对照只迁移 `SnowmanCoolerFuelManager` 一个入口，完成 6.1 后再进入 6.2.1 固定流体容器现状调查。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -13,7 +13,7 @@
 | 5.2 | 已完成 | 服务端配方工具分类 `2e9ed721`，另以 `440fb79f` 固定 49 条离心配方 ID |
 | 5.3 | 已完成 | 5.3.1 至 5.3.4 已全部完成并汇总，跨模块品质 NBT 与流体标签需求移交 5.4 |
 | 5.4 | 已完成 | 已以 `35486237` + CDC `dc492c6e` 为快照交付 [5.4 公共能力与依赖清单](kubejs-phase-5-4-capabilities-audit.md) |
-| 6.1 | 待开始 | 先确认数据生命周期，再用 `SnowmanCoolerFuelManager` 验证校验逻辑 |
+| 6.1 | 进行中 | 6.1.1 已交付生命周期对照与冷却器燃料基线，待执行 6.1.2 |
 | 6.2 | 待 6.1 验收 | P0 固定流体容器，先记录现状，再隔离酒桶出料资格 |
 | 6.3–6.6 | 待评估 | 依次评估物品转移、货币与价值、消耗品、装备与机器资源 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
@@ -98,7 +98,10 @@
 
 #### 6.1.1 生命周期与现有实现调查
 
-- [ ] **交付生命周期对照表和首个用例的改前基线**。以 [5.4 清单](kubejs-phase-5-4-capabilities-audit.md)第 3 节为起点，在 `docs/plan/kubejs-phase-6-1-data-lifecycle.md` 记录整合包与 CDC 提交、源码入口、验证方式和未确认项。本批只调查，不改 Java、脚本或数据。
+- [x] **交付生命周期对照表和首个用例的改前基线**。以 [5.4 清单](kubejs-phase-5-4-capabilities-audit.md)第 3 节为起点，在 `docs/plan/kubejs-phase-6-1-data-lifecycle.md` 记录整合包与 CDC 提交、源码入口、验证方式和未确认项。本批只调查，不改 Java、脚本或数据。
+  - 已于 2026-12-22 基于 `3d3b477d` + CDC `dc492c6e` 交付 [6.1.1 生命周期对照与基线报告](kubejs-phase-6-1-data-lifecycle.md)及本地证据 `tmp-opencode/layout2659-611-lifecycle/`。
+  - 验证结果：`GameTestServer` 隔离回归 **106/106** 通过（含 `SnowmanCoolerGameTests` 8/8）；离线字节码探针完成数据包原文、兼容字段优先级、边界值、非法异常及 `ResourceLocation.compareTo`（先 `path` 后 `namespace`）排序矩阵；Node `vm` 核对 `04_alcohol_fluid_containers.js` 登记数（CGT 加载 55 / 未加载 44，勘误 5.4 中 75 项估算）与 `data.js` 本地兜底（`customerGroupPrefixes` 实为 4 项）；实机 `logs/latest.log` 核对冷启动与连续 3 次 `/reload`（配置模块稳定 5 定义 / 26 模式，单条隔离 `glass_fluid_pipe`）。
+  - 剩余风险与待验项：`SnowmanCoolerFuelManager.<clinit>` 经 `CreateDelightCore.id` 与 `ItemTags.create` 绑定注册表静态初始化，6.1.2 公共校验应保持纯 Gson + `ResourceLocation` 无静态耦合；动态改燃料 JSON 的连续两次 `/reload` 与独立专服 JEI 联机同步留待 6.1.2 实测对照。
 
 从[重载监听与数据同步事件](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/eventhandlers/ForgeEventsHandler.java)追到实际读写点。每行写清数据来源与键、谁能修改、何时生效、重复或非法条目如何处理、旧数据何时失效、客户端读取哪些字段及其副作用。
 
