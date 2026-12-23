@@ -1,4 +1,5 @@
 ServerEvents.recipes(e => {
+    const { create } = e.recipes
     remove_recipes_id(e, [
         "crabbersdelight:lanternfish_from_barrel",
         "crabbersdelight:lanternfish_barrel",
@@ -13,4 +14,8 @@ ServerEvents.recipes(e => {
         "crabbersdelight:glow_squid_from_barrel",
         "crabbersdelight:squid_from_barrel",
     ])
+    create.mixing(
+        Fluid.of("createdelight:coconut_milk", 1000),
+        ["2x crabbersdelight:coconut_halve"]
+    ).heated().id("createdelight:mixing/coconut_milk")
 })
