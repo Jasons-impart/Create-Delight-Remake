@@ -45,7 +45,7 @@ ServerEvents.tags("item", e => {
     "minecraft:apple",
     "minecraft:echo_shard",
     "minecraft:honeycomb",
-    "minecraft:milk_bucket",
+    "farmersdelight:milk_bottle",
     "minecraft:nether_wart",
     "minecraft:prismarine_shard",
     "minecraft:sculk",

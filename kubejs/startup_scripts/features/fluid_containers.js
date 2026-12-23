@@ -69,3 +69,16 @@ if (global.CDVinegar) {
         clientDisplay: true
     })
 })
+
+global.CDFixedFluidContainers.define({
+    item: "farmersdelight:milk_bottle",
+    fluid: "minecraft:milk",
+    amount: 250,
+    container: "minecraft:glass_bottle",
+    fixedCapability: true,
+    filling: false,
+    emptying: false,
+    pouring: false,
+    qff: false,
+    clientDisplay: false
+})
