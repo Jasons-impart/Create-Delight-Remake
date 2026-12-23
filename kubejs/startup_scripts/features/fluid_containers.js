@@ -84,7 +84,7 @@ global.CDFixedFluidContainers.define({
     clientDisplay: false
 })
 
-// 6.2.7 精准扩展：Collectors Reap 4 款 limeade（保留既有 glass_bottle_recipes 与 brewingAndPouring，映射 CCK 流体）。
+// 6.2.7 精准扩展：Collectors Reap 4 款 limeade（保留既有 glass_bottle_recipes 与 FR brewingAndPouring，补齐 B&C 发酵桶倾倒与图标显示）。
 const collectorsReapLimeades = ["limeade", "berry_limeade", "pink_limeade", "mint_limeade"]
 collectorsReapLimeades.forEach(name => {
     global.CDFixedFluidContainers.define({
@@ -95,9 +95,9 @@ collectorsReapLimeades.forEach(name => {
         fixedCapability: true,
         filling: false,
         emptying: false,
-        pouring: false,
+        pouring: { kettle: false, keg: true, missingOnly: true },
         qff: true,
-        clientDisplay: false
+        clientDisplay: true
     })
 })
 
