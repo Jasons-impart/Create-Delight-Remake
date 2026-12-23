@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步先做 [6.3 P1 物品储存与安全转移](#63-p1-物品储存与安全转移)**（6.2 全部 8 个勾选项均已完成实机验收）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步先做 [6.3.2 首个调用者安全转移迁移与守恒验证](#63-p1-物品储存与安全转移)**（先修 CDC `ItemStackTransferMixin.copy()` 非 distinct `slotLimit` 缺口并在 `CDItemTransfer` 提供按实际返回量结算的安全转移原语，首个迁移 `mechanic_grinding_wheel.js`，随后跟进 `submission/storage.js`）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -15,7 +15,8 @@
 | 5.4 | 已完成 | 已以 `35486237` + CDC `dc492c6e` 为快照交付 [5.4 公共能力与依赖清单](kubejs-phase-5-4-capabilities-audit.md) |
 | 6.1 | 已完成 | 6.1.1 生命周期调查（`a5728fef`）、6.1.2 `DatapackJsonValidation` 迁移（Core #213 @ `8876a400`）及后续优化（Core #214 @ `0c837f9c` / `2f5b4ae4`）均已同步 |
 | 6.2 | 已完成 | 6.2.1–6.2.7（含 6.2.5b 与 6.2.7a）均已完成并实机验收 |
-| 6.3–6.6 | 待评估 | 依次评估物品转移、货币与价值、消耗品、装备与机器资源 |
+| 6.3 | 进行中 | 6.3.1 已交付 [6.3 物品储存与安全转移现状对照报告](kubejs-phase-6-3-item-storage-audit.md)，待执行 6.3.2 首个调用者迁移与守恒验证 |
+| 6.4–6.6 | 待评估 | 依次评估货币与价值、消耗品、装备与机器资源 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
 
@@ -174,7 +175,8 @@
 
 ### 6.3 P1 物品储存与安全转移
 
-- [ ] 对照[订单提交口](../../kubejs/server_scripts/features/order/machines/submission/storage.js)、机械砂轮和 MBD2 的查询、快照、插入与抽取。用真实过滤器、槽位上限、物品 NBT 和方向复核模拟结果。
+- [x] 对照[订单提交口](../../kubejs/server_scripts/features/order/machines/submission/storage.js)、机械砂轮和 MBD2 的查询、快照、插入与抽取。用真实过滤器、槽位上限、物品 NBT 和方向复核模拟结果。
+  - **2026-12-23 完成调查**：基于 `29b58882` + CDC `26702523` 交付 [6.3 物品储存与安全转移现状对照报告](kubejs-phase-6-3-item-storage-audit.md)。核实 4 项核心发现：① CDC `ItemStackTransferMixin.copy()`（L43）对非 `distinctItems` 的匿名子类 `ItemStackTransfer` 仍会跳过 `copiedLimits` 导致丢 `slotLimit`（全包实测 `greenhouse_builder.sm :: item_slot` 为 `slotLimit = 1, isDistinct = 0`）；② `mechanic_grinding_wheel.js`（L15-26）存在品质 NBT 模拟与执行错配（卡死/吞物）且原地改写实时引用、忽略返回值；③ `submission/storage.js`（L118-162）快照手建丢 `filter`/`slotLimit`，且 `packages.js:94` 与 `process.js:42-45, 174-177` 忽略抽出/插入返回值；④ 另登记 `life_matter_extractor.js`、`mechanical_craft_encoder.js`、`greenhouse_builder.js`、`mortar.js`/`assembly_line.js`/`reactor_controller.js`/`sell_bin.js` 的具体缺口，选定 6.3.2 按“CDC 最小原语 → 6.3.2a `mechanic_grinding_wheel.js` → 6.3.2b `submission/{storage,packages,process}.js`”推进。
 - [ ] 先迁移一个调用者，按实际返回量结算。测试空仓、满仓、部分接收、模拟后库存变化及执行中断，核对来源、目标和剩余物品总量守恒，无丢失或复制。
 
 ### 6.4 P1 货币支付与物品、流体价值
