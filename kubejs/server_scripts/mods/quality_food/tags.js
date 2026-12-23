@@ -365,3 +365,78 @@ ServerEvents.tags("item", e => {
         'createdelightcore:ruby_chocolate_mold_solid',
     ])
 })
+
+// 补齐食物/饮品/调味品/果酱果冻流体族的 QFF 品质标签（排除 cosmopolitan:birch_sap 及水/熔岩/药水/血液/工业流体）。
+ServerEvents.tags("fluid", e => {
+    let qualityFluidFamilies = [
+        // collectorsreap (11)
+        "collectorsreap:lime_green_tea",
+        "collectorsreap:pomegranate_black_tea",
+        "collectorsreap:limbo_brew",
+        "collectorsreap:long_limbo_brew",
+        "collectorsreap:strong_limbo_brew",
+        "collectorsreap:sweet_recovery",
+        "collectorsreap:long_sweet_recovery",
+        "collectorsreap:strong_sweet_recovery",
+        "collectorsreap:vernal_purge",
+        "collectorsreap:strong_vernal_purge",
+        "collectorsreap:strong_lime_juice",
+        // fruitsdelight 茶饮、果汁与甜汤 (11)
+        "fruitsdelight:hawberry_tea",
+        "fruitsdelight:lychee_cherry_tea",
+        "fruitsdelight:mango_tea",
+        "fruitsdelight:mangosteen_tea",
+        "fruitsdelight:peach_tea",
+        "fruitsdelight:hamimelon_juice",
+        "fruitsdelight:kiwi_juice",
+        "fruitsdelight:lemon_juice",
+        "fruitsdelight:orange_juice",
+        "fruitsdelight:pear_juice",
+        "fruitsdelight:bayberry_soup",
+        // youkaishomecoming 茶饮、葡萄汁与乳品/酱料 (10)
+        "youkaishomecoming:black_tea",
+        "youkaishomecoming:dark_tea",
+        "youkaishomecoming:green_tea",
+        "youkaishomecoming:oolong_tea",
+        "youkaishomecoming:yellow_tea",
+        "youkaishomecoming:black_grape_juice",
+        "youkaishomecoming:red_grape_juice",
+        "youkaishomecoming:white_grape_juice",
+        "youkaishomecoming:cream",
+        "youkaishomecoming:mayonnaise",
+        // create (1)
+        "create:tea",
+        // northeast_china_delight (8)
+        "northeast_china_delight:peanut_butter",
+        "northeast_china_delight:animal_oil",
+        "northeast_china_delight:chili_sauce",
+        "northeast_china_delight:fish_sauce",
+        "northeast_china_delight:shrimp_paste",
+        "northeast_china_delight:sour_water",
+        "northeast_china_delight:soy_paste",
+        "northeast_china_delight:white_vinegar",
+        // 其他饮品/食品流体 (9)
+        "create_bic_bit:frying_oil",
+        "create_bic_bit:stamppot",
+        "create_confectionery:caramel",
+        "create_confectionery:hot_chocolate",
+        "createdelightcore:lush_confiture_jello",
+        "createdelightcore:lush_confiture_jelly",
+        "createdelight:chorus_sauce",
+        "alexscaves:purple_soda",
+        "the_bumblezone:sugar_water_still"
+    ]
+    let fruitsDelightJams = [
+        "apple", "bayberry", "blueberry", "chorus", "cranberry", "durian",
+        "fig", "glowberry", "hamimelon", "hawberry", "kiwi", "lemon",
+        "lychee", "mango", "mangosteen", "melon", "orange", "peach",
+        "pear", "persimmon", "pineapple", "sweetberry"
+    ]
+    fruitsDelightJams.forEach(fruit => {
+        qualityFluidFamilies.push("fruitsdelight:" + fruit + "_jam")
+        qualityFluidFamilies.push("fruitsdelight:" + fruit + "_jello")
+    })
+    qualityFluidFamilies.forEach(fluidId => {
+        add_quality_fluid_family(e, fluidId)
+    })
+})
