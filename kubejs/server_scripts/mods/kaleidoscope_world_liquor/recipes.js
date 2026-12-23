@@ -128,7 +128,7 @@ ServerEvents.recipes(event => {
         brass_heart: [color("orange"), "minecraft:honeycomb", "fruitsdelight:orange"],
         depth_charge: [color("dark_blue"), color("light_blue"), "minecraft:prismarine_shard"],
         godfather: [color("brown"), "neapolitan:vanilla_pods", "minecraft:sugar"],
-        grasshopper: [color("aqua"), "neapolitan:mint_candies", "minecraft:milk_bucket"],
+        grasshopper: [color("aqua"), "neapolitan:mint_candies", "farmersdelight:milk_bottle"],
         screwdriver: [color("white"), "fruitsdelight:orange", "minecraft:ice"],
         sculk_special: [color("dark_blue"), "minecraft:echo_shard", "minecraft:sculk"],
         white_lady: [color("aqua"), "fruitsdelight:lemon_slice", "minecraft:honeycomb"]

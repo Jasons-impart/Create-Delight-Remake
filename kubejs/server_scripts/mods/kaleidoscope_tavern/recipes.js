@@ -25,7 +25,7 @@ ServerEvents.recipes(event => {
         depth_charge: [color("blue"), color("light_purple"), "minecraft:ice"],
         emerald: [color("green"), lime, "minecraft:apple"],
         godfather: [color("red"), color("gold"), "neapolitan:vanilla_pods"],
-        grasshopper: [color("green"), mint, "minecraft:milk_bucket"],
+        grasshopper: [color("green"), mint, "farmersdelight:milk_bottle"],
         mojito: [color("white"), lime, mint],
         nether_special: [color("red"), "mynethersdelight:bullet_pepper", "minecraft:nether_wart"],
         screwdriver: [color("yellow"), "fruitsdelight:orange", sugar],

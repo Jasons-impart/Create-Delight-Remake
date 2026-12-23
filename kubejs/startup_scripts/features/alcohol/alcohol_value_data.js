@@ -53,6 +53,7 @@
         "minecraft:bone": 1,
         "minecraft:feather": 1,
         "minecraft:milk_bucket": 2,
+        "farmersdelight:milk_bottle": 1,
         "minecraft:glass_bottle": 0,
 
         // 非食物/矿产/怪物掉落/魔法辅料（仅内算）
@@ -562,8 +563,8 @@
             ["#color:brown", "neapolitan:vanilla_pods", "minecraft:sugar"]
         ],
         "kaleidoscope_tavern:grasshopper": [
-            ["#color:green", "neapolitan:mint_leaves", "minecraft:milk_bucket"],
-            ["#color:aqua", "neapolitan:mint_candies", "minecraft:milk_bucket"]
+            ["#color:green", "neapolitan:mint_leaves", "farmersdelight:milk_bottle"],
+            ["#color:aqua", "neapolitan:mint_candies", "farmersdelight:milk_bottle"]
         ],
         "kaleidoscope_tavern:mojito": [
             ["#color:white", "collectorsreap:lime_slice", "neapolitan:mint_leaves"]

@@ -14,7 +14,7 @@
 | 5.3 | 已完成 | 5.3.1 至 5.3.4 已全部完成并汇总，跨模块品质 NBT 与流体标签需求移交 5.4 |
 | 5.4 | 已完成 | 已以 `35486237` + CDC `dc492c6e` 为快照交付 [5.4 公共能力与依赖清单](kubejs-phase-5-4-capabilities-audit.md) |
 | 6.1 | 已完成 | 6.1.1 生命周期调查（`a5728fef`）、6.1.2 `DatapackJsonValidation` 迁移（Core #213 @ `8876a400`）及后续优化（Core #214 @ `0c837f9c` / `2f5b4ae4`）均已同步 |
-| 6.2 | 进行中 | 6.2.1–6.2.4 已完成，待执行 6.2.5 品质与返还 |
+| 6.2 | 进行中 | 6.2.1–6.2.4 已完成，6.2.5 待实机手测，6.2.5b Core PR #218 待合并 |
 | 6.3–6.6 | 待评估 | 依次评估物品转移、货币与价值、消耗品、装备与机器资源 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
@@ -155,6 +155,8 @@
 - [ ] **6.2.5 品质与返还**。参照 [CDC 品质兼容说明](../../CDC-mod-src/docs/dev-knowledge/quality-food.md#L115)，复用 QF/QFF 和现有 CDC 工具。固定 Handler 直接读物品品质并写流体，避免经 `applyEmptyingQuality` 再次查询自身。核对四档品质、无关 NBT、单件与堆叠、模拟无副作用、量不足、整份执行、重复抽取和只返一次空容器。另查同样读取映射的 `ShakerQualityMixin` 和 `SeasoningBottleFluidMixin`，验证雪克杯返容器与醋瓶部分排液、补液。
   - **2026-12-23 已同步 CDC，待实机手测**：Core PR [Create-Delight-Core #217](https://github.com/Jasons-impart/Create-Delight-Core/pull/217) 已 squash 合并至 `1.20.1` @ `3712c4be`（与已验证的 `8a51cf8` 零差异）；父仓已同批同步 `CDC-mod-src`、`packwiz-files/mods/Create-Delight-Core-1.20.1-dev.jar`（51,550,026 bytes，SHA-256 `c192b7ab...`）、`mods/create-delight-core.pw.toml` 与本地 `mods/` JAR。改动包括 `FixedItemFluidHandler` 改用 `copyItemQualityToFluid` 与 `isFluidEqual` / `null` 防御、`ShakerQualityMixin` 补跳过 `PotionItem` 防双返、`SeasoningBottleFluidMixin` 统一 `.isSame(rule.fluid())`、补齐堆叠拒绝与 `expected.getTag()` 校验及空瓶补液清旧标签。
   - 自动化验证：`.\gradlew.bat check --offline --no-daemon`（1m 7s，含 `verifyMixinRefmap`）与 `.\gradlew.bat runGameTestServer --no-daemon --offline -I src/test/humidity-regression.gradle`（2m 10s，**115/115**，含新增 3 组固定容器/雪克杯/醋瓶测试）全部通过。详见本地 `tmp-opencode/layout2659-625-quality-and-return/report.md`。待用户实机冷启动手测确认后勾选本项并推进至 6.2.6。
+- [ ] **6.2.5b 雪克杯品质统一、流体桥接与奶瓶替换**。所有进入雪克杯的可带品质物品（含原 `tavern_shaker_mixers` 中的可乐、汤力水、奶瓶、水果等）统一要求铁品质及以上并共同参与品质结算（无品质物品与原版药水放行且不拉低品质）；通过 `CgtShakerConversionsMixin` + `TavernShakerFluids` 统一 CGT 流体视图与 250 mB 液体灌排（含森罗原生酒按 QF 铁品质门控）；将雪克杯辅料与配方中的 `minecraft:milk_bucket` 替换为 `farmersdelight:milk_bottle` 并启用固定流体容器能力。
+  - **2026-12-23 进展**：Core PR [Create-Delight-Core #218](https://github.com/Jasons-impart/Create-Delight-Core/pull/218)（`143902a`）已提交并通过 `.\gradlew.bat check --offline --no-daemon`（1m 22s，含 `verifyMixinRefmap`）与 `.\gradlew.bat runGameTestServer --no-daemon --offline -I src/test/humidity-regression.gradle`（1m 52s，**117/117**，详见本地 `tmp-opencode/layout2659-625b-shaker-unification/report.md`）；父仓 KubeJS 奶瓶替换与固定容器定义已提交。待 PR #218 合并至 `1.20.1` 后，按 `cdc-bump` 同步子模块与打包 JAR 并完成实机手测。
 - [ ] **6.2.6 逐瓶调查**。5.3.3 实机确认以下 7 对均为 250 mB 玻璃瓶配方，ID 为 `createdelight:filling/<物品路径>` 和 `createdelight:emptying/<物品路径>`。默认单件的 `FLUID_HANDLER_ITEM` 查询均为空，水桶对照为真。后续复核原生实现、品质变体、可抽取量、返瓶和是否需要适配。
   - [ ] [Collectors Reap](../../kubejs/server_scripts/mods/collectorsreap/recipes.js#L178) 的 `limeade`、`berry_limeade`、`pink_limeade`、`mint_limeade`，核对先排后装。
   - [ ] [Cosmopolitan](../../kubejs/server_scripts/mods/cosmopolitan/recipes.js#L314) 的 `spring_soda`、`summer_cordial`、`autumn_tea`，核对先装后排。
