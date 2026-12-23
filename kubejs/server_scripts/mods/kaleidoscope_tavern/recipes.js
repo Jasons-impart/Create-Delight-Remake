@@ -22,7 +22,7 @@ ServerEvents.recipes(event => {
         allium_garden: [color("light_purple"), "minecraft:allium", sugar],
         bloody_mary: [color("red"), "farmersdelight:tomato", "vintagedelight:salt_dust"],
         brass_heart: [color("gold"), "minecraft:honeycomb", "minecraft:glow_berries"],
-        depth_charge: [color("blue"), color("light_purple"), "minecraft:ice"],
+        depth_charge: [color("blue"), color("light_purple"), "youkaishomecoming:ice_cube"],
         emerald: [color("green"), lime, "minecraft:apple"],
         godfather: [color("red"), color("gold"), "neapolitan:vanilla_pods"],
         grasshopper: [color("green"), mint, "farmersdelight:milk_bottle"],

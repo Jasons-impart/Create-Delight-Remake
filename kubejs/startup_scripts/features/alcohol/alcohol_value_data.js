@@ -552,7 +552,7 @@
             ["#color:orange", "minecraft:honeycomb", "fruitsdelight:orange"]
         ],
         "kaleidoscope_tavern:depth_charge": [
-            ["#color:blue", "#color:light_purple", "minecraft:ice"],
+            ["#color:blue", "#color:light_purple", "youkaishomecoming:ice_cube"],
             ["#color:dark_blue", "#color:light_blue", "minecraft:prismarine_shard"]
         ],
         "kaleidoscope_tavern:emerald": [
@@ -574,7 +574,7 @@
         ],
         "kaleidoscope_tavern:screwdriver": [
             ["#color:yellow", "fruitsdelight:orange", "minecraft:sugar"],
-            ["#color:white", "fruitsdelight:orange", "minecraft:ice"]
+            ["#color:white", "fruitsdelight:orange", "youkaishomecoming:ice_cube"]
         ],
         "kaleidoscope_tavern:sculk_special": [
             ["#color:blue", "minecraft:echo_shard", "minecraft:sculk_vein"],

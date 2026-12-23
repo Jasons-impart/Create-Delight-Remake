@@ -1,7 +1,7 @@
 ServerEvents.tags("item", event => {
     event.add("createdelight:tavern_shaker_mixers", [
         "cosmopolitan:spring_soda",
-        "minecraft:ice",
+        "youkaishomecoming:ice_cube",
         "crabbersdelight:coconut_milk",
         "fruitsdelight:pineapple_slice",
         "collectorsreap:lime_slice",
