@@ -51,10 +51,11 @@ if (global.CDVinegar) {
     })
 }
 
-[
+const worldLiquorSoftDrinks = [
     { id: "cola", item: "kaleidoscope_world_liquor:cola", fluid: "createdelight:cola" },
     { id: "tonic_water", item: "kaleidoscope_world_liquor:tonic_water", fluid: "createdelight:tonic_water" }
-].forEach(softDrink => {
+]
+worldLiquorSoftDrinks.forEach(softDrink => {
     const recipePath = "world_liquor_" + softDrink.id
     global.CDFixedFluidContainers.define({
         item: softDrink.item,
@@ -84,7 +85,8 @@ global.CDFixedFluidContainers.define({
 })
 
 // 6.2.7 精准扩展：Collectors Reap 4 款 limeade（保留既有 glass_bottle_recipes 与 brewingAndPouring，映射 CCK 流体）。
-["limeade", "berry_limeade", "pink_limeade", "mint_limeade"].forEach(name => {
+const collectorsReapLimeades = ["limeade", "berry_limeade", "pink_limeade", "mint_limeade"]
+collectorsReapLimeades.forEach(name => {
     global.CDFixedFluidContainers.define({
         item: "collectorsreap:" + name,
         fluid: "create_central_kitchen:" + name,
@@ -100,7 +102,8 @@ global.CDFixedFluidContainers.define({
 })
 
 // 6.2.7 精准扩展：Cosmopolitan 3 款季节饮品（保留既有 glass_bottle_recipes，补齐 FR/B&C 倾倒与 B&C 图标显示；不动 material_whitelist）。
-["spring_soda", "summer_cordial", "autumn_tea"].forEach(name => {
+const cosmopolitanSeasonalDrinks = ["spring_soda", "summer_cordial", "autumn_tea"]
+cosmopolitanSeasonalDrinks.forEach(name => {
     global.CDFixedFluidContainers.define({
         item: "cosmopolitan:" + name,
         fluid: "createdelight:" + name,
