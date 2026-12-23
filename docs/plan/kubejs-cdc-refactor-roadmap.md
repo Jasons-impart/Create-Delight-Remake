@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步先做 [6.2.7a CDC 客户端 Create JEI 排空/注液等价去重](#62-p0-固定流体容器品质返容器和显示)，再推进 6.2.7 独立扩展**（先以 `collectorsreap:limeade` 单件试水）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步先做 [6.3 P1 物品储存与安全转移](#63-p1-物品储存与安全转移)**（6.2 全部 8 个勾选项均已完成实机验收）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -14,7 +14,7 @@
 | 5.3 | 已完成 | 5.3.1 至 5.3.4 已全部完成并汇总，跨模块品质 NBT 与流体标签需求移交 5.4 |
 | 5.4 | 已完成 | 已以 `35486237` + CDC `dc492c6e` 为快照交付 [5.4 公共能力与依赖清单](kubejs-phase-5-4-capabilities-audit.md) |
 | 6.1 | 已完成 | 6.1.1 生命周期调查（`a5728fef`）、6.1.2 `DatapackJsonValidation` 迁移（Core #213 @ `8876a400`）及后续优化（Core #214 @ `0c837f9c` / `2f5b4ae4`）均已同步 |
-| 6.2 | 进行中 | 6.2.1–6.2.6 已完成，待执行 6.2.7a JEI 去重与 6.2.7 独立扩展 |
+| 6.2 | 已完成 | 6.2.1–6.2.7（含 6.2.5b 与 6.2.7a）均已完成并实机验收 |
 | 6.3–6.6 | 待评估 | 依次评估物品转移、货币与价值、消耗品、装备与机器资源 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
@@ -163,11 +163,14 @@
   - [x] [Cosmopolitan](../../kubejs/server_scripts/mods/cosmopolitan/recipes.js#L314) 的 `spring_soda`、`summer_cordial`、`autumn_tea`，核对先装后排。
   - **2026-12-23 完成调查**：基于 `505ba266` + CDC `811fbefa` 交付 [6.2.6 七对玻璃瓶逐瓶调查报告](kubejs-phase-6-2-6-seven-bottles-audit.md)。7 项均无原生 `IFluidHandlerItem`、最大堆叠 `16`、`craftRemainder` 与 `finishUsingItem` 均返 `minecraft:glass_bottle`、无影响流体的动态 NBT，全部适合按 **6.2.7 方案 A** 仅启用 `fixedCapability: true`（映射至整合包使用的 `create_central_kitchen:*` / `createdelight:*` 流体）。
   - 留待 6.2.7a / 6.2.7 处理的 3 项边界：① CR 4 款存在未移除的原生 `collectorsreap:{brewing,pouring}/*` 双套流体遗留（不顺带删旧配方）；② Cosmopolitan 3 款无天然 QF 品质资格（`0 / 0.0f` 且不在 `material_whitelist`），且仅 `spring_soda` 位于 `tavern_shaker_mixers`（开 `fixedCapability` 后需确认是否同步补 `pouring` 及是否加入 `material_whitelist`）；③ 避免 `CreateJEI` 重复展示 `create:empty_*` 虚拟配方，建议先完成 **6.2.7a** 再以 `collectorsreap:limeade` 单件试水。
-- [ ] **6.2.7 独立扩展**。只给确认缺失且适用的物品补能力，先试一件，验证后按模组分批。核对原配方不增减、原生能力未被覆盖、无意外倾倒或酒桶出料。禁止扫描配方后自动登记全部容器或补齐反向配方。
+- [x] **6.2.7 独立扩展**。只给确认缺失且适用的物品补能力，先试一件，验证后按模组分批。核对原配方不增减、原生能力未被覆盖、无意外倾倒或酒桶出料。禁止扫描配方后自动登记全部容器或补齐反向配方。
   - **已定策略（2026-12-22 方案 A）**：仅给满瓶补只排不注的 `FixedItemFluidHandler`（经 `global.CDFixedFluidContainers.define(...)` 设 `fixedCapability: true`，已有配方时 `filling`/`emptying` 保持 `false` 或 `missingOnly: true`），**不删除原模组 `create:filling`/`create:emptying` 配方**（保证 OEV 服务端 `RecipeManager` 链路完整），**不给空玻璃瓶/空碗/空杯挂反向 `fill()`**（规避 Create 6.0.8 `SpoutCategory.consumeRecipes` 1000 mB 硬编码 Bug 及跨模组 `FluidUtil` 外溢）；按白名单逐模组扩展（实盘 `after.json` 全包精确 1:1 双向容器共 278 项，单向 196 项，动态 NBT 特例为 `cosmopolitan:berry_syrup_bottle`）。
-  - **2026-12-23 进展（精准扩展 9 款，待冷启动实机手测）**：在 `kubejs/startup_scripts/features/fluid_containers.js` 新增 9 款高价值瓶装容器（不进入酒桶出料白名单、不触发醉酒，保留既有 Create 装排液配方）：Collectors Reap 4 款 `limeade`（→ `create_central_kitchen:*`，`fixedCapability` + `qff`）、Cosmopolitan 3 款季节饮品（→ `createdelight:*`，`fixedCapability` + `pouring(missingOnly)` + `qff` + `clientDisplay`，不动 `material_whitelist`）、`ends_delight:dragon_breath_soda`（→ `create_central_kitchen:dragon_breath_soda`，`fixedCapability` + `qff`）及 `crabbersdelight:coconut_milk`（于 `fluids.js` 新建无桶无方块 `createdelight:coconut_milk` 流体并补 `zh_cn.json`，启用 `fixedCapability` + `filling`/`emptying` + `pouring(missingOnly)` + `qff` + `clientDisplay`）。同步将标准接入流程沉淀至 [固定流体容器接入标准流程](../dev-knowledge/fixed-fluid-container/README.md)。
-  - [ ] **6.2.7a CDC 客户端 Create JEI 排空/注液等价去重（方案 A 配套）**。`CreateJEI` 会将 `ItemDrainCategory.consumeRecipes` 扫 `IFluidHandlerItem` 生成的 `create:empty_*` 虚拟配方与数据包 `create:emptying` 直接并列且不去重（另全包既有 25 组重复 `emptying` / 61 组重复 `filling`）。后续在 CDC 客户端 JEI 插件（如 `CDJEI.onRuntimeAvailable`，参考 `CGTJeiPlugin` 的 `hideRecipes`）按 `(输入物品+NBT, 输出流体+NBT, 流体量, 输出物品+NBT, 概率)` 签名去重：优先保留真实数据包配方、隐藏等价虚拟条目，同时保留无数据包配方的特殊容器（如醋瓶）的虚拟条目。
-    - **2026-12-23 已同步 CDC，待实机 JEI 验收**：Core PR [Create-Delight-Core #221](https://github.com/Jasons-impart/Create-Delight-Core/pull/221) 已 squash 合并至 `1.20.1` @ `26702523`（与 `4423067` 零差异）；父仓已同批同步 `CDC-mod-src`、`packwiz-files/mods/Create-Delight-Core-1.20.1-dev.jar`（51,569,603 bytes，SHA-256 `6f5247c5...`）、`mods/create-delight-core.pw.toml` 与本地 `mods/` JAR。新增 `CreateFluidJeiDeduplicator` 并在 `CDJEI.onRuntimeAvailable` 隐藏与真实数据包配方签名完全覆盖的 `create:empty_*_of_*` / `create:fill_*_with_*` 虚拟条目（跳过 `create:potions`）；CDC `check --offline --no-daemon`（1m 26s，含 `createFluidJeiDeduplicatorTest` 4 组与 `verifyMixinRefmap`）通过。详见本地 `tmp-opencode/layout2659-627a-jei-dedup/report.md`。
+  - **2026-12-23 验收并完成**：
+    - 提交链路：`1c136feb`（精准扩展 9 款高价值瓶装容器［不进入酒桶出料白名单、不触发醉酒，保留既有 Create 装排液配方］：Collectors Reap 4 款 `limeade`、Cosmopolitan 3 款季节饮品、`ends_delight:dragon_breath_soda`、`crabbersdelight:coconut_milk`；并于 `fluids.js` 新建无桶无方块 `createdelight:coconut_milk` 流体及补齐 `zh_cn.json`）、`c426d033`（将标准接入流程沉淀至 [固定流体容器接入标准流程](../dev-knowledge/fixed-fluid-container/README.md)）、`9912d37e`（修复 `fluid_containers.js` 裸数组触发 ASI 的启动报错）、`e2753b70`（补齐 `2× crabbersdelight:coconut_halve` 加热搅拌 → `1000 mB` 椰奶配方与 `#forge:milk` 流体标签；移除 8 条旧 CR `brewing`/`pouring` 配方并给 4 款 `collectorsreap:*limeade` 开启 `pouring: { kettle: false, keg: true, missingOnly: true }` + `clientDisplay: true`）、`794c8f95`（补删 3 条 CR 重复倾倒与 8 条妖归双流体碰撞排液配方，补齐 94 种食物/饮品流体族 `quality_food_fluids:quality_fluids` 标签）。
+    - 实机与日志验收：2026-12-23 冷启动实机手测确认全部通过（椰奶搅拌与 `#forge:milk`、星级青柠汁进空茶壶保星与进空发酵桶正常、水果茶/建筑师之茶/妖归茶抽测保星且无双流体冲突）；核对 `logs/kubejs/{startup,client,server}.log` 三端分别加载 `144/144`、`47/47`、`386/386` 零错误零警告，游戏内实测窗口零报错。
+    - 留存追踪：QFF `0.1.6` 上游 4 条字节码缺陷（异星混倒吞物、茶壶输出槽降星、`strict: true` 阻塞带星物品、空发酵桶 `IFluidHandlerItem` 分支 `isFluidEqual` 未剥离品质）已登记至 [#2703](https://github.com/Jasons-impart/Create-Delight-Remake/issues/2703)。
+  - [x] **6.2.7a CDC 客户端 Create JEI 排空/注液等价去重（方案 A 配套）**。`CreateJEI` 会将 `ItemDrainCategory.consumeRecipes` 扫 `IFluidHandlerItem` 生成的 `create:empty_*` 虚拟配方与数据包 `create:emptying` 直接并列且不去重（另全包既有 25 组重复 `emptying` / 61 组重复 `filling`）。后续在 CDC 客户端 JEI 插件（如 `CDJEI.onRuntimeAvailable`，参考 `CGTJeiPlugin` 的 `hideRecipes`）按 `(输入物品+NBT, 输出流体+NBT, 流体量, 输出物品+NBT, 概率)` 签名去重：优先保留真实数据包配方、隐藏等价虚拟条目，同时保留无数据包配方的特殊容器（如醋瓶）的虚拟条目。
+    - **2026-12-23 验收并完成**：Core PR [Create-Delight-Core #221](https://github.com/Jasons-impart/Create-Delight-Core/pull/221) 已 squash 合并至 `1.20.1` @ `26702523`（与 `4423067` 零差异）；父仓已在 `52b9be56` 同批同步 `CDC-mod-src`、`packwiz-files/mods/Create-Delight-Core-1.20.1-dev.jar`（51,569,603 bytes，SHA-256 `6f5247c5...`）、`mods/create-delight-core.pw.toml` 与本地 `mods/` JAR。新增 `CreateFluidJeiDeduplicator` 并在 `CDJEI.onRuntimeAvailable` 隐藏与真实数据包配方签名完全覆盖的 `create:empty_*_of_*` / `create:fill_*_with_*` 虚拟条目（跳过 `create:potions`）；CDC `check --offline --no-daemon`（1m 26s，含 `createFluidJeiDeduplicatorTest` 4 组与 `verifyMixinRefmap`）通过。实机 `logs/latest.log` 确认 `Sending Runtime: createdelightcore:jei_plugin took 35.27 milliseconds`，隐藏 `67` 条等价虚拟排液 + `2` 条等价虚拟注液（移除 8 条妖归双流体冲突排液配方前为 `75` / `2`），保留醋瓶等无数据包配方虚拟条目。详见本地 `tmp-opencode/layout2659-627a-jei-dedup/report.md`。
 
 ### 6.3 P1 物品储存与安全转移
 
