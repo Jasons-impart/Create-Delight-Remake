@@ -24,13 +24,9 @@ ServerEvents.tags("item", event => {
         "kaleidoscope_world_liquor:tonic_water"
     ])
     event.add("createdelight:tavern_shaker_mixers", [
-        "kaleidoscope_world_liquor:cola",
-        "kaleidoscope_world_liquor:tonic_water",
         "ends_delight:dragon_breath_soda",
         "iceandfire:pixie_dust"
     ])
-    event.remove("kaleidoscope_tavern:cocktail_ingredient_brown", "kaleidoscope_world_liquor:cola")
-    event.remove("kaleidoscope_tavern:cocktail_ingredient_white", "kaleidoscope_world_liquor:tonic_water")
 })
 
 ServerEvents.tags("block", event => {
