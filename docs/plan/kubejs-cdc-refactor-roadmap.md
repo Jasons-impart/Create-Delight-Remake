@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步做 [6.2.6 逐瓶调查](#62-p0-固定流体容器品质返容器和显示)。** 复核 Collectors Reap 4 款 `limeade` 与 Cosmopolitan 3 款饮品共 7 对 250 mB 玻璃瓶配方的原生实现、品质变体、可抽取量、返瓶和是否需要适配。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步先做 [6.2.7a CDC 客户端 Create JEI 排空/注液等价去重](#62-p0-固定流体容器品质返容器和显示)，再推进 6.2.7 独立扩展**（先以 `collectorsreap:limeade` 单件试水）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -14,7 +14,7 @@
 | 5.3 | 已完成 | 5.3.1 至 5.3.4 已全部完成并汇总，跨模块品质 NBT 与流体标签需求移交 5.4 |
 | 5.4 | 已完成 | 已以 `35486237` + CDC `dc492c6e` 为快照交付 [5.4 公共能力与依赖清单](kubejs-phase-5-4-capabilities-audit.md) |
 | 6.1 | 已完成 | 6.1.1 生命周期调查（`a5728fef`）、6.1.2 `DatapackJsonValidation` 迁移（Core #213 @ `8876a400`）及后续优化（Core #214 @ `0c837f9c` / `2f5b4ae4`）均已同步 |
-| 6.2 | 进行中 | 6.2.1–6.2.5b 已完成，待执行 6.2.6 逐瓶调查 |
+| 6.2 | 进行中 | 6.2.1–6.2.6 已完成，待执行 6.2.7a JEI 去重与 6.2.7 独立扩展 |
 | 6.3–6.6 | 待评估 | 依次评估物品转移、货币与价值、消耗品、装备与机器资源 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
@@ -158,9 +158,11 @@
 - [x] **6.2.5b 雪克杯品质统一、流体桥接与奶瓶替换**。所有进入雪克杯的可带品质物品（含原 `tavern_shaker_mixers` 中的可乐、汤力水、奶瓶、水果等）统一要求铁品质及以上并共同参与品质结算（无品质物品与原版药水放行且不拉低品质）；通过 `CgtShakerConversionsMixin` + `TavernShakerFluids` 统一 CGT 流体视图与 250 mB 液体灌排（含森罗原生酒按 QF 铁品质门控）；将雪克杯辅料与配方中的 `minecraft:milk_bucket` 替换为 `farmersdelight:milk_bottle` 并启用固定流体容器能力。
   - **2026-12-23 验收并完成**：Core PR [Create-Delight-Core #218](https://github.com/Jasons-impart/Create-Delight-Core/pull/218) 已 squash 合并至 `1.20.1` @ `cfd1ffa6`（与 `143902a` 零差异）；随后依实机反馈追加 Core PR [Create-Delight-Core #219](https://github.com/Jasons-impart/Create-Delight-Core/pull/219) @ `494ecb84`（特调鸡尾酒继承外部酒类效果与标准醉酒，与 `6cf8b34` 零差异）、Core PR [Create-Delight-Core #220](https://github.com/Jasons-impart/Create-Delight-Core/pull/220) @ `811fbefa`（修复外部 `FoodProperties` 双重 QF 品质缩放，与 `afbbf11` 零差异）、父仓 `913bd243`（恢复可乐/汤力水原生棕色/白色颜色基酒标签并移出 `tavern_shaker_mixers`）及父仓 `45bd548f`（雪克杯调酒原料 `minecraft:ice` → `youkaishomecoming:ice_cube`）。父仓已在 `9714dfe4` 同步 `CDC-mod-src`、`packwiz-files/mods/Create-Delight-Core-1.20.1-dev.jar`（51,557,202 bytes，SHA-256 `89967dad...`）、`mods/create-delight-core.pw.toml` 与本地 `mods/` JAR；此前已在 `37807e56` 完成父仓 KubeJS 奶瓶替换与固定容器定义。
   - 验证结果：PR #218 `check` + `GameTestServer` **117/117**（`tmp-opencode/layout2659-625b-shaker-unification/report.md`）；PR #219/#220 `check --offline --no-daemon`（含 `verifyMixinRefmap`）与 `runGameTestServer --no-daemon --offline -I src/test/humidity-regression.gradle`（PR #220 `2m 1s`，**118/118**，`tmp-opencode/layout2659-625c-cocktail-effects/report.md`）全部通过。2026-12-23 用户冷启动实机手测确认全部通过（含雪克杯流体桥接、可带品质原料铁星门控与统一结算、奶瓶与冰块替换、`cola`/`tonic_water` 颜色基酒及特调鸡尾酒外部酒效单次缩放与标准醉酒）。另记怪物掉落物品质兼容规划至 [#2702](https://github.com/Jasons-impart/Create-Delight-Remake/issues/2702)。
-- [ ] **6.2.6 逐瓶调查**。5.3.3 实机确认以下 7 对均为 250 mB 玻璃瓶配方，ID 为 `createdelight:filling/<物品路径>` 和 `createdelight:emptying/<物品路径>`。默认单件的 `FLUID_HANDLER_ITEM` 查询均为空，水桶对照为真。后续复核原生实现、品质变体、可抽取量、返瓶和是否需要适配。
-  - [ ] [Collectors Reap](../../kubejs/server_scripts/mods/collectorsreap/recipes.js#L178) 的 `limeade`、`berry_limeade`、`pink_limeade`、`mint_limeade`，核对先排后装。
-  - [ ] [Cosmopolitan](../../kubejs/server_scripts/mods/cosmopolitan/recipes.js#L314) 的 `spring_soda`、`summer_cordial`、`autumn_tea`，核对先装后排。
+- [x] **6.2.6 逐瓶调查**。5.3.3 实机确认以下 7 对均为 250 mB 玻璃瓶配方，ID 为 `createdelight:filling/<物品路径>` 和 `createdelight:emptying/<物品路径>`。默认单件的 `FLUID_HANDLER_ITEM` 查询均为空，水桶对照为真。后续复核原生实现、品质变体、可抽取量、返瓶和是否需要适配。
+  - [x] [Collectors Reap](../../kubejs/server_scripts/mods/collectorsreap/recipes.js#L178) 的 `limeade`、`berry_limeade`、`pink_limeade`、`mint_limeade`，核对先排后装。
+  - [x] [Cosmopolitan](../../kubejs/server_scripts/mods/cosmopolitan/recipes.js#L314) 的 `spring_soda`、`summer_cordial`、`autumn_tea`，核对先装后排。
+  - **2026-12-23 完成调查**：基于 `505ba266` + CDC `811fbefa` 交付 [6.2.6 七对玻璃瓶逐瓶调查报告](kubejs-phase-6-2-6-seven-bottles-audit.md)。7 项均无原生 `IFluidHandlerItem`、最大堆叠 `16`、`craftRemainder` 与 `finishUsingItem` 均返 `minecraft:glass_bottle`、无影响流体的动态 NBT，全部适合按 **6.2.7 方案 A** 仅启用 `fixedCapability: true`（映射至整合包使用的 `create_central_kitchen:*` / `createdelight:*` 流体）。
+  - 留待 6.2.7a / 6.2.7 处理的 3 项边界：① CR 4 款存在未移除的原生 `collectorsreap:{brewing,pouring}/*` 双套流体遗留（不顺带删旧配方）；② Cosmopolitan 3 款无天然 QF 品质资格（`0 / 0.0f` 且不在 `material_whitelist`），且仅 `spring_soda` 位于 `tavern_shaker_mixers`（开 `fixedCapability` 后需确认是否同步补 `pouring` 及是否加入 `material_whitelist`）；③ 避免 `CreateJEI` 重复展示 `create:empty_*` 虚拟配方，建议先完成 **6.2.7a** 再以 `collectorsreap:limeade` 单件试水。
 - [ ] **6.2.7 独立扩展**。只给确认缺失且适用的物品补能力，先试一件，验证后按模组分批。核对原配方不增减、原生能力未被覆盖、无意外倾倒或酒桶出料。禁止扫描配方后自动登记全部容器或补齐反向配方。
   - **已定策略（2026-12-22 方案 A）**：仅给满瓶补只排不注的 `FixedItemFluidHandler`（经 `global.CDFixedFluidContainers.define(...)` 设 `fixedCapability: true`，已有配方时 `filling`/`emptying` 保持 `false` 或 `missingOnly: true`），**不删除原模组 `create:filling`/`create:emptying` 配方**（保证 OEV 服务端 `RecipeManager` 链路完整），**不给空玻璃瓶/空碗/空杯挂反向 `fill()`**（规避 Create 6.0.8 `SpoutCategory.consumeRecipes` 1000 mB 硬编码 Bug 及跨模组 `FluidUtil` 外溢）；按白名单逐模组扩展（实盘 `after.json` 全包精确 1:1 双向容器共 278 项，单向 196 项，动态 NBT 特例为 `cosmopolitan:berry_syrup_bottle`）。
   - [ ] **6.2.7a CDC 客户端 Create JEI 排空/注液等价去重（方案 A 配套）**。`CreateJEI` 会将 `ItemDrainCategory.consumeRecipes` 扫 `IFluidHandlerItem` 生成的 `create:empty_*` 虚拟配方与数据包 `create:emptying` 直接并列且不去重（另全包既有 25 组重复 `emptying` / 61 组重复 `filling`）。后续在 CDC 客户端 JEI 插件（如 `CDJEI.onRuntimeAvailable`，参考 `CGTJeiPlugin` 的 `hideRecipes`）按 `(输入物品+NBT, 输出流体+NBT, 流体量, 输出物品+NBT, 概率)` 签名去重：优先保留真实数据包配方、隐藏等价虚拟条目，同时保留无数据包配方的特殊容器（如醋瓶）的虚拟条目。
