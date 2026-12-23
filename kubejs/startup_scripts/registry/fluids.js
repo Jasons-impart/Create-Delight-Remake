@@ -100,6 +100,7 @@ StartupEvents.registry("fluid", e => {
     simpleFluid("createdelight:soya_milk", 0xfef9c1, true, true, true)
         .tag("forge:milk")
     simpleFluid("createdelight:spring_soda", 0x7fe3b3, true, false, false)
+    simpleFluid("createdelight:coconut_milk", 0xf7f3e8, true, false, false)
     simpleFluid("createdelight:cola", 0x2b160c, true, false, false)
     simpleFluid("createdelight:tonic_water", 0xe8f6fc, true, false, false)
     simpleFluid("createdelight:summer_cordial", 0xf4b12e, true, false, false)
