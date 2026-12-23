@@ -70,6 +70,9 @@ ServerEvents.recipes(e => {
         "collectorsreap:pouring/berry_limeade",
         "collectorsreap:pouring/pink_limeade",
         "collectorsreap:pouring/mint_limeade",
+        "collectorsreap:pouring/limbo_brew",
+        "collectorsreap:pouring/lime_green_tea",
+        "collectorsreap:pouring/pomegranate_black_tea",
         "collectorsreap:food/stuffed_pasta_shells",
         "collectorsreap:food/lucuma_bread",
     ])
