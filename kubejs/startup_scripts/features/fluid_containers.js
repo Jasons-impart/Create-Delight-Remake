@@ -82,3 +82,62 @@ global.CDFixedFluidContainers.define({
     qff: false,
     clientDisplay: false
 })
+
+// 6.2.7 精准扩展：Collectors Reap 4 款 limeade（保留既有 glass_bottle_recipes 与 brewingAndPouring，映射 CCK 流体）。
+["limeade", "berry_limeade", "pink_limeade", "mint_limeade"].forEach(name => {
+    global.CDFixedFluidContainers.define({
+        item: "collectorsreap:" + name,
+        fluid: "create_central_kitchen:" + name,
+        amount: 250,
+        container: "minecraft:glass_bottle",
+        fixedCapability: true,
+        filling: false,
+        emptying: false,
+        pouring: false,
+        qff: true,
+        clientDisplay: false
+    })
+})
+
+// 6.2.7 精准扩展：Cosmopolitan 3 款季节饮品（保留既有 glass_bottle_recipes，补齐 FR/B&C 倾倒与 B&C 图标显示；不动 material_whitelist）。
+["spring_soda", "summer_cordial", "autumn_tea"].forEach(name => {
+    global.CDFixedFluidContainers.define({
+        item: "cosmopolitan:" + name,
+        fluid: "createdelight:" + name,
+        amount: 250,
+        container: "minecraft:glass_bottle",
+        fixedCapability: true,
+        filling: false,
+        emptying: false,
+        pouring: { kettle: true, keg: true, missingOnly: true },
+        qff: true,
+        clientDisplay: true
+    })
+})
+
+// 6.2.7 精准扩展：雪克杯剩余 2 款瓶装液体辅料（闭环 6.2.5b CGT 雪克杯 250 mB 流体视图与灌排）。
+global.CDFixedFluidContainers.define({
+    item: "ends_delight:dragon_breath_soda",
+    fluid: "create_central_kitchen:dragon_breath_soda",
+    amount: 250,
+    container: "minecraft:glass_bottle",
+    fixedCapability: true,
+    filling: false,
+    emptying: false,
+    pouring: false,
+    qff: true,
+    clientDisplay: false
+})
+
+global.CDFixedFluidContainers.define({
+    item: "crabbersdelight:coconut_milk",
+    fluid: "createdelight:coconut_milk",
+    amount: 250,
+    container: "minecraft:glass_bottle",
+    fixedCapability: true,
+    filling: { id: "createdelight:filling/coconut_milk", order: "fluid_first" },
+    emptying: { id: "createdelight:emptying/coconut_milk", order: "fluid_first" },
+    pouring: { kettle: true, keg: true, path: "coconut_milk", missingOnly: true },
+    qff: true,
+    clientDisplay: true
+})
