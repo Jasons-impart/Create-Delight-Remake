@@ -22,3 +22,5 @@
 - [ ] 重写 MC 百科（MCMod）和 CurseForge 的整合包介绍页。
 - [ ] 让流体过滤支持 QFF（Quality Food Fluids）流体品质。
   - 核对整合包内常用流体过滤入口（如 Create 智能流体管道/属性与列表过滤器、FluidLogistics 流体代理过滤等）对带品质 NBT `FluidStack` 的匹配与过滤方式，明确默认按流体种类与按品质筛选的行为。 [流体品质附属设计](fluid-quality-mod-plan.md) · [CGT 流体与过滤器兼容记录](../dev-knowledge/fluid-jei-compat/README.md)
+- [ ] 合并动力砂轮至 CEI 机械砂轮，新增萃取砂轮、生命质流体与 Ponder 思索，并退役旧动力砂轮与生命质萃取仓。
+  - 追踪 [Issue #2704](https://github.com/Jasons-impart/Create-Delight-Remake/issues/2704)。涵盖基础 CEI 砂轮接入 Tetra 手动打磨、品质吸收器右键升级双形态萃取砂轮、`createdelightcore:extraction` 配方与动态 JEI、`1 生命质 = 3 mB` 液固互转及两段 Ponder 教学。 [萃取砂轮与生命质流体化设计](extraction-grindstone-and-life-matter-fluid-plan.md) · [品质收割与生命质回收设计](quality-harvest-life-matter-plan.md)
