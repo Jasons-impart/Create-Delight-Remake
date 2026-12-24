@@ -7,23 +7,23 @@ MBDMachineEvents.onTick("createdelight:mechanic_grinding_wheel", e => {
     let interval = Math.max(5, Math.floor((40 - (35 * Math.abs(be.speed) / 256)) / 5) * 5)
     if (level.time % interval != 0 || Math.abs(be.speed) == 0)
         return
+    let inputTrait = machine.getTraitByName("item_input_slot")
+    let outputTrait = machine.getTraitByName("item_output_slot")
+    if (inputTrait == null || outputTrait == null)
+        return
     /**@type {ItemStackTransfer} */
-    let input = machine.getTraitByName("item_input_slot").storage
+    let input = inputTrait.storage
     /**@type {ItemStackTransfer} */
-    let output = machine.getTraitByName("item_output_slot").storage
+    let output = outputTrait.storage
+    let transfer = global.CDServerJavaClasses.$CDItemTransfer
+    let qualityFoodUtil = global.CDServerJavaClasses.$QualityFoodUtil
     for (let index = 0; index < input.slots; index++) {
         let item = input.getStackInSlot(index)
-        let quality = global.CDServerJavaClasses.$QualityUtils.getQuality(item)
-        let ret = ItemTransferHelper.insertItemStacked(output, item, true)
-        // console.log(ret)
-        if (ret.is("air")) {
-            if (quality.level() > 0) {
-                item.nbt.remove(global.CDServerJavaClasses.$QualityUtils.QUALITY_TAG)
-                if (item.nbt.empty)
-                    item.removeTag()
-            }
-            ItemTransferHelper.insertItemStacked(output, item, false)
-            input.extractItem(index, item.count, false, false)
+        if (item == null || item.empty || item.count <= 0)
+            continue
+        let result = transfer.moveSlot(input, index, item.count, output, stack => qualityFoodUtil.stripQualityCopy(stack), true)
+        if (result.hasUnreturnedRemainder()) {
+            transfer.dropRemainder(level, machine.pos, result.unreturnedRemainder())
         }
     }
 })
