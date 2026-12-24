@@ -85,6 +85,7 @@ global.CDServerJavaClasses = {
     $PlayerListing: Java.loadClass("io.github.lightman314.lightmanscurrency.common.traders.rules.types.PlayerListing"),
     $ProgressChange: Java.loadClass("dev.ftb.mods.ftbquests.util.ProgressChange"),
     $QualityConfig: Java.loadClass("de.cadentem.quality_food.config.QualityConfig"),
+    $QualityFoodUtil: Java.loadClass("io.github.jasonsimpart.createdelightcore.content.util.QualityFoodUtil"),
     $QualityUtils: Java.loadClass("de.cadentem.quality_food.util.QualityUtils"),
     $Quest: Java.loadClass("dev.ftb.mods.ftbquests.quest.Quest"),
     $RecipeType: Java.loadClass("net.minecraft.world.item.crafting.RecipeType"),
