@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步先做 [6.3.2 首个调用者安全转移迁移与守恒验证](#63-p1-物品储存与安全转移)**（先修 CDC `ItemStackTransferMixin.copy()` 非 distinct `slotLimit` 缺口并在 `CDItemTransfer` 提供按实际返回量结算的安全转移原语，首个迁移 `mechanic_grinding_wheel.js`，随后跟进 `submission/storage.js`）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步先做 [6.4 P1 货币支付与物品、流体价值](#64-p1-货币支付与物品流体价值)**（6.3 两项均已完成实机验收）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -15,7 +15,7 @@
 | 5.4 | 已完成 | 已以 `35486237` + CDC `dc492c6e` 为快照交付 [5.4 公共能力与依赖清单](kubejs-phase-5-4-capabilities-audit.md) |
 | 6.1 | 已完成 | 6.1.1 生命周期调查（`a5728fef`）、6.1.2 `DatapackJsonValidation` 迁移（Core #213 @ `8876a400`）及后续优化（Core #214 @ `0c837f9c` / `2f5b4ae4`）均已同步 |
 | 6.2 | 已完成 | 6.2.1–6.2.7（含 6.2.5b 与 6.2.7a）均已完成并实机验收 |
-| 6.3 | 进行中 | 6.3.1 已交付 [6.3 物品储存与安全转移现状对照报告](kubejs-phase-6-3-item-storage-audit.md)，待执行 6.3.2 首个调用者迁移与守恒验证 |
+| 6.3 | 已完成 | 6.3.1 现状对照（`4e597932`）与 6.3.2 CDC 安全转移原语（Core #224 @ `94a58214` / `f23cf10e`）+ 机械砂轮（`47fce900`）与订单提交口（`c0d333de`）迁移均已完成并实机验收 |
 | 6.4–6.6 | 待评估 | 依次评估货币与价值、消耗品、装备与机器资源 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
@@ -177,7 +177,12 @@
 
 - [x] 对照[订单提交口](../../kubejs/server_scripts/features/order/machines/submission/storage.js)、机械砂轮和 MBD2 的查询、快照、插入与抽取。用真实过滤器、槽位上限、物品 NBT 和方向复核模拟结果。
   - **2026-12-23 完成调查**：基于 `29b58882` + CDC `26702523` 交付 [6.3 物品储存与安全转移现状对照报告](kubejs-phase-6-3-item-storage-audit.md)。核实 4 项核心发现：① CDC `ItemStackTransferMixin.copy()`（L43）对非 `distinctItems` 的匿名子类 `ItemStackTransfer` 仍会跳过 `copiedLimits` 导致丢 `slotLimit`（全包实测 `greenhouse_builder.sm :: item_slot` 为 `slotLimit = 1, isDistinct = 0`）；② `mechanic_grinding_wheel.js`（L15-26）存在品质 NBT 模拟与执行错配（卡死/吞物）且原地改写实时引用、忽略返回值；③ `submission/storage.js`（L118-162）快照手建丢 `filter`/`slotLimit`，且 `packages.js:94` 与 `process.js:42-45, 174-177` 忽略抽出/插入返回值；④ 另登记 `life_matter_extractor.js`、`mechanical_craft_encoder.js`、`greenhouse_builder.js`、`mortar.js`/`assembly_line.js`/`reactor_controller.js`/`sell_bin.js` 的具体缺口，选定 6.3.2 按“CDC 最小原语 → 6.3.2a `mechanic_grinding_wheel.js` → 6.3.2b `submission/{storage,packages,process}.js`”推进。
-- [ ] 先迁移一个调用者，按实际返回量结算。测试空仓、满仓、部分接收、模拟后库存变化及执行中断，核对来源、目标和剩余物品总量守恒，无丢失或复制。
+- [x] 先迁移一个调用者，按实际返回量结算。测试空仓、满仓、部分接收、模拟后库存变化及执行中断，核对来源、目标和剩余物品总量守恒，无丢失或复制。
+  - **2026-12-24 验收并完成**：
+    - **CDC 同步**：Core PR [Create-Delight-Core #224](https://github.com/Jasons-impart/Create-Delight-Core/pull/224) 已 squash 合并至 `1.20.1` @ `94a58214`（与 `5b5d983` 零差异），父仓已在 `f23cf10e` 同批同步 `CDC-mod-src`、`packwiz-files/mods/Create-Delight-Core-1.20.1-dev.jar`（51,573,819 bytes，SHA-256 `4eeb2d1d...`）、`mods/create-delight-core.pw.toml` 与本地 `mods/` JAR（`scripts/check-cdc-submodule.sh` 通过）。Core `check`（1m 20s）与 `runGameTestServer`（**122/122**，含新增 4 组非独占自定义上限快照、空/满/部分接收、去星 NBT 模拟一致与执行中容量突降余量退回/掉落用例）全部通过。
+    - **6.3.2a 机械砂轮（`47fce900`）**：`00_java_classes.js` 补 `$QualityFoodUtil`，`mechanic_grinding_wheel.js` 迁至 `CDItemTransfer.moveSlot(..., stripQualityCopy, true)` 与 `dropRemainder`；Node `vm` 冒烟与 2026-12-24 实机验证全部通过（`logs/kubejs/server.log` `386/386` 零报错）。
+    - **6.3.2b 订单提交口（`c0d333de`）**：`submission/{storage,packages,process}.js` 迁至 `CDItemTransfer.{snapshot,canInsertAll,insertAll,dropRemainder}`、按实际返回量结算缓冲与订单并修复 `process.js:36` 误传包装对象缺陷；Node `vm` 6 组回归与 2026-12-24 `/reload` 实机验收（无效订单退还与满返还槽防吞物、包裹缓冲摄入与无订单退还守恒、正常订单提交发奖，`logs/kubejs/server.log` `386/386`、`0.199 s` 零错误零警告）全部通过。
+    - **留存边界**：6.3.1 报告登记的其余 MBD2 脚本（`life_matter_extractor.js`、`mechanical_craft_encoder.js`、`greenhouse_builder.js`、`mortar.js`/`assembly_line.js`/`reactor_controller.js`/`sell_bin.js`）按独立批次排期，不混入本项。详见本地 `tmp-opencode/layout2659-632-safe-item-transfer/report.md`。
 
 ### 6.4 P1 货币支付与物品、流体价值
 
