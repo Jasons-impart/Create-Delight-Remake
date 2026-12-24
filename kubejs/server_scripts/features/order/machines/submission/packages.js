@@ -88,11 +88,14 @@ function ingestOrderSubmissionPackages(machine, allowWhileReturning) {
     for (let refIndex = 0; refIndex < refs.length && packages.length < ORDER_SUBMISSION_PACKAGE_BUFFER_CAPACITY; refIndex++) {
         let ref = refs[refIndex]
         let accepted = Math.min(ref.stack.count, ORDER_SUBMISSION_PACKAGE_BUFFER_CAPACITY - packages.length)
-        for (let count = 0; count < accepted; count++)
-            packages.push(ref.stack.copyWithCount(1))
         if (accepted > 0) {
-            packageInput.extractItem(ref.slot, accepted, false, false)
-            moved += accepted
+            let extracted = packageInput.extractItem(ref.slot, accepted, false, true)
+            if (!isOrderSubmissionStackEmpty(extracted)) {
+                let actualCount = extracted.count
+                for (let count = 0; count < actualCount; count++)
+                    packages.push(extracted.copyWithCount(1))
+                moved += actualCount
+            }
         }
     }
 

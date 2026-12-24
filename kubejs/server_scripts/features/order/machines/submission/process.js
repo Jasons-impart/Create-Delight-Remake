@@ -33,16 +33,26 @@ function returnOrderSubmissionInputs(machine, orderRef, packageRefs, statusWidge
     let packageStacks = packageRefs.map(ref => ({ slot: ref.slot, stack: ref.stack.copy() }))
     let allPackageStacks = orderPackageStacks.concat(packageStacks)
 
-    if (!canOrderSubmissionInsertAll(orderReturn, rawOrderStacks) || !canOrderSubmissionInsertAll(packageReturn, allPackageStacks)) {
+    if (!canOrderSubmissionInsertAll(orderReturn, rawOrderStacks.map(ref => ref.stack))
+        || !canOrderSubmissionInsertAll(packageReturn, allPackageStacks.map(ref => ref.stack))) {
         setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.returnBlocked)
         return false
     }
 
-    if (orderRef != null)
-        orderInput.extractItem(orderRef.slot, 1, false, false)
-    extractOrderSubmissionStacks(packageInput, packageStacks)
-    insertOrderSubmissionStacks(orderReturn, rawOrderStacks.map(ref => ref.stack))
-    insertOrderSubmissionStacks(packageReturn, allPackageStacks.map(ref => ref.stack))
+    let actualRawOrders = []
+    let actualOrderPackages = []
+    if (orderRef != null && orderInput != null) {
+        let extractedOrder = orderInput.extractItem(orderRef.slot, 1, false, true)
+        if (!isOrderSubmissionStackEmpty(extractedOrder)) {
+            if (isOrderSubmissionPackage(extractedOrder))
+                actualOrderPackages.push(extractedOrder.copyWithCount(1))
+            else
+                actualRawOrders.push(extractedOrder.copyWithCount(1))
+        }
+    }
+    let actualPackages = extractOrderSubmissionStacks(packageInput, packageStacks)
+    insertOrderSubmissionStacks(orderReturn, actualRawOrders, machine)
+    insertOrderSubmissionStacks(packageReturn, actualOrderPackages.concat(actualPackages), machine)
     clearOrderSubmissionMilestone(machine)
     setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.returned)
     return true
@@ -171,10 +181,16 @@ function finishOrderSubmissionProcess(machine, statusWidget) {
         return false
     }
 
-    validation.orderInput.extractItem(validation.orderRef.slot, 1, false, false)
+    let extractedOrder = validation.orderInput.extractItem(validation.orderRef.slot, 1, false, true)
+    if (isOrderSubmissionStackEmpty(extractedOrder)) {
+        clearOrderSubmissionProcess(machine)
+        updateOrderSubmissionOutputSignal(machine)
+        setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.inputChanged)
+        return false
+    }
     clearOrderSubmissionBufferedPackages(machine)
     clearOrderSubmissionMilestone(machine)
-    insertOrderSubmissionStacks(rewardOutput, rewardBundles)
+    insertOrderSubmissionStacks(rewardOutput, rewardBundles, machine)
     clearOrderSubmissionProcess(machine)
     updateOrderSubmissionOutputSignal(machine)
 
