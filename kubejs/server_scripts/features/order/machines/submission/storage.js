@@ -36,7 +36,7 @@ function setOrderSubmissionStorageFilters(machine) {
 
     let orderReturn = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.orderReturn)
     if (orderReturn != null)
-        orderReturn.setFilter(item => item != null && item.is("createdelight:order"))
+        orderReturn.setFilter(item => !isOrderSubmissionStackEmpty(item) && item.is("createdelight:order"))
 
     let packageReturn = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.packageReturn)
     if (packageReturn != null)
@@ -115,48 +115,50 @@ function createCurrentOrderSubmissionInputFingerprint(machine) {
     return createOrderSubmissionInputFingerprint(orderRef, getOrderSubmissionBufferedPackages(machine))
 }
 
-function createOrderSubmissionStorageSnapshot(storage) {
-    let snapshot = new ItemStackTransfer()
-    snapshot.setSize(storage == null ? 0 : storage.slots)
-    if (storage == null)
-        return snapshot
-
-    for (let slot = 0; slot < storage.slots; slot++) {
-        let stack = storage.getStackInSlot(slot)
+function toOrderSubmissionStackList(stacks) {
+    let list = new global.CDServerJavaClasses.$ArrayList()
+    if (stacks == null)
+        return list
+    for (let i = 0; i < stacks.length; i++) {
+        let stack = stacks[i]
         if (!isOrderSubmissionStackEmpty(stack))
-            snapshot.setStackInSlot(slot, stack.copy())
+            list.add(stack.copy())
     }
-    return snapshot
+    return list
+}
+
+function createOrderSubmissionStorageSnapshot(storage) {
+    return global.CDServerJavaClasses.$CDItemTransfer.snapshot(storage)
 }
 
 function canOrderSubmissionInsertAll(storage, stacks) {
-    if (storage == null)
-        return stacks.length <= 0
-
-    let snapshot = createOrderSubmissionStorageSnapshot(storage)
-    for (let i = 0; i < stacks.length; i++) {
-        let remainder = ItemTransferHelper.insertItemStacked(snapshot, stacks[i].copy(), false)
-        if (!isOrderSubmissionStackEmpty(remainder))
-            return false
-    }
-    return true
+    return global.CDServerJavaClasses.$CDItemTransfer.canInsertAll(storage, toOrderSubmissionStackList(stacks))
 }
 
-function insertOrderSubmissionStacks(storage, stacks) {
-    if (storage == null)
-        return false
-    for (let i = 0; i < stacks.length; i++) {
-        let remainder = ItemTransferHelper.insertItemStacked(storage, stacks[i].copy(), false)
-        if (!isOrderSubmissionStackEmpty(remainder))
-            return false
+function insertOrderSubmissionStacks(storage, stacks, machine) {
+    let transfer = global.CDServerJavaClasses.$CDItemTransfer
+    let remainders = transfer.insertAll(storage, toOrderSubmissionStackList(stacks))
+    if (remainders.isEmpty())
+        return true
+    if (machine != null && machine.level != null) {
+        for (let i = 0; i < remainders.size(); i++) {
+            transfer.dropRemainder(machine.level, machine.pos, remainders.get(i))
+        }
     }
-    return true
+    return false
 }
 
 function extractOrderSubmissionStacks(storage, stacks) {
-    if (storage == null)
-        return
+    let extractedStacks = []
+    if (storage == null || stacks == null)
+        return extractedStacks
     for (let i = 0; i < stacks.length; i++) {
-        storage.extractItem(stacks[i].slot, stacks[i].stack.count, false, false)
+        let ref = stacks[i]
+        if (ref == null || isOrderSubmissionStackEmpty(ref.stack))
+            continue
+        let extracted = storage.extractItem(ref.slot, ref.stack.count, false, true)
+        if (!isOrderSubmissionStackEmpty(extracted))
+            extractedStacks.push(extracted.copy())
     }
+    return extractedStacks
 }
