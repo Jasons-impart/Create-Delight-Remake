@@ -24,3 +24,5 @@
   - 核对整合包内常用流体过滤入口（如 Create 智能流体管道/属性与列表过滤器、FluidLogistics 流体代理过滤等）对带品质 NBT `FluidStack` 的匹配与过滤方式，明确默认按流体种类与按品质筛选的行为。 [流体品质附属设计](fluid-quality-mod-plan.md) · [CGT 流体与过滤器兼容记录](../dev-knowledge/fluid-jei-compat/README.md)
 - [ ] 合并动力砂轮至 CEI 机械砂轮，新增萃取砂轮、生命质流体与 Ponder 思索，并退役旧动力砂轮与生命质萃取仓。
   - 追踪 [Issue #2704](https://github.com/Jasons-impart/Create-Delight-Remake/issues/2704)。涵盖基础 CEI 砂轮接入 Tetra 手动打磨、品质吸收器右键升级双形态萃取砂轮、`createdelightcore:extraction` 配方与动态 JEI、`1 生命质 = 3 mB` 液固互转及两段 Ponder 教学。 [萃取砂轮与生命质流体化设计](extraction-grindstone-and-life-matter-fluid-plan.md) · [品质收割与生命质回收设计](quality-harvest-life-matter-plan.md)
+- [ ] 在 CDC 中重构轻量数据驱动的物品与流体价值引擎，替代 OEV 与分散的 KubeJS 定价脚本。
+  - 追踪 [Issue #2706](https://github.com/Jasons-impart/Create-Delight-Remake/issues/2706)。采用 L1 数据规则（支持 `/reload`、成本与准入分离）、L2 插件化配方抽取（原生支持物品+流体）、L3 最小成本松弛求解与内建溯源、L4 品质单次缩放与精简同步，并配套 `/cdvalue explain / trace / audit / export` 与开发者 Tooltip。 [价值引擎重构设计规划](value-engine-refactor-plan.md)
