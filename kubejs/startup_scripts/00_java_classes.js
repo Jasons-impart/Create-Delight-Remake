@@ -65,8 +65,16 @@ try {
 } catch (error) {
     console.warn("Tavern barrel fixed fluid output allowlist requires a Create Delight Core build with TavernBarrelFluidOutput.")
 }
+try {
+    global.CDStartupJavaClasses.$MoneyUtil = Java.loadClass(
+        "io.github.jasonsimpart.createdelightcore.content.util.MoneyUtil"
+    )
+} catch (error) {
+    console.warn("Delegated money payment helpers require a Create Delight Core build with MoneyUtil.")
+}
 
 global.CDLightmansCurrencyApi = {
+    CDMoneyUtil: global.CDStartupJavaClasses.$MoneyUtil,
     CoinValue: global.CDStartupJavaClasses.CoinValue,
     MoneyAPI: global.CDStartupJavaClasses.MoneyAPI,
     CoinAPI: global.CDStartupJavaClasses.CoinAPI,

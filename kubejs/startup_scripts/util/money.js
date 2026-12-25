@@ -2,11 +2,22 @@
 
 let MoneyUtil = {}
 
+function getCDMoneyUtil() {
+    if (global.CDLightmansCurrencyApi && global.CDLightmansCurrencyApi.CDMoneyUtil) {
+        return global.CDLightmansCurrencyApi.CDMoneyUtil
+    }
+    return null
+}
+
 MoneyUtil.getMoneyChain = function () {
     return global.CDLightmansCurrencyApi.CDConfig.moneyChain
 }
 
 MoneyUtil.coinValueFromBase = function (value) {
+    let cdMoneyUtil = getCDMoneyUtil()
+    if (cdMoneyUtil && cdMoneyUtil["baseCoinNumberToCoinValue(long)"]) {
+        return cdMoneyUtil["baseCoinNumberToCoinValue(long)"](value)
+    }
     return global.CDLightmansCurrencyApi.CoinValue["fromNumber(java.lang.String,long)"](MoneyUtil.getMoneyChain(), value)
 }
 
@@ -15,22 +26,50 @@ MoneyUtil.coinValueFromItemOrValue = function (item, value) {
 }
 
 MoneyUtil.insertPlayerMoney = function (player, moneyValue) {
+    let cdMoneyUtil = getCDMoneyUtil()
+    if (cdMoneyUtil) {
+        cdMoneyUtil.insertPlayerMoney(player, moneyValue)
+        return
+    }
+    if (player == null || moneyValue == null || moneyValue.isEmpty() || moneyValue.isFree()) return
     global.CDLightmansCurrencyApi.MoneyAPI.getApi().GetPlayersMoneyHandler(player).insertMoney(moneyValue, false)
 }
 
 MoneyUtil.playerCanAfford = function (player, value) {
     let coinValue = MoneyUtil.coinValueFromBase(value)
+    let cdMoneyUtil = getCDMoneyUtil()
+    if (cdMoneyUtil) {
+        return cdMoneyUtil.playerCanAfford(player, coinValue)
+    }
+    if (coinValue == null) return false
+    if (coinValue.isEmpty() || coinValue.isFree()) return true
+    if (player == null) return false
     let handler = global.CDLightmansCurrencyApi.MoneyAPI.getApi().GetPlayersMoneyHandler(player)
-    return handler.getStoredMoney().containsValue(coinValue)
+    return handler != null && handler.getStoredMoney().containsValue(coinValue)
 }
 
 MoneyUtil.extractPlayerMoney = function (player, value) {
     let coinValue = MoneyUtil.coinValueFromBase(value)
+    let cdMoneyUtil = getCDMoneyUtil()
+    if (cdMoneyUtil) {
+        return cdMoneyUtil.extractPlayerMoney(player, coinValue)
+    }
+    if (coinValue == null) return false
+    if (coinValue.isEmpty() || coinValue.isFree()) return true
+    if (player == null) return false
     let handler = global.CDLightmansCurrencyApi.MoneyAPI.getApi().GetPlayersMoneyHandler(player)
-    if (!handler.getStoredMoney().containsValue(coinValue))
-        return false
-    let extracted = handler.extractMoney(coinValue, false)
-    return extracted != null && extracted.containsValue(coinValue)
+    if (handler == null || !handler.getStoredMoney().containsValue(coinValue)) return false
+    let simulatedRemainder = handler.extractMoney(coinValue, true)
+    if (simulatedRemainder == null || !simulatedRemainder.isEmpty()) return false
+    let remainder = handler.extractMoney(coinValue, false)
+    if (remainder != null && remainder.isEmpty()) return true
+    if (remainder != null) {
+        let taken = coinValue.subtractValue(remainder)
+        if (taken != null && !taken.isEmpty() && !taken.isFree()) {
+            handler.insertMoney(taken, false)
+        }
+    }
+    return false
 }
 
 MoneyUtil.getItemId = function (item) {
