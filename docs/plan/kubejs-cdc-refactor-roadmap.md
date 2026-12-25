@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步先做 [6.4.2 物品与流体价值核算](#64-p1-货币支付与物品流体价值)**（6.4.1 货币支付与 `MoneyUtil` 扣款语义已完成实机 MCP 验收）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步先做 [6.5 P1 消耗品效果与展示](#65-p1-消耗品效果与展示)**（6.4 两项均已完成实机 MCP 验收）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -16,7 +16,7 @@
 | 6.1 | 已完成 | 6.1.1 生命周期调查（`a5728fef`）、6.1.2 `DatapackJsonValidation` 迁移（Core #213 @ `8876a400`）及后续优化（Core #214 @ `0c837f9c` / `2f5b4ae4`）均已同步 |
 | 6.2 | 已完成 | 6.2.1–6.2.7（含 6.2.5b 与 6.2.7a）均已完成并实机验收 |
 | 6.3 | 已完成 | 6.3.1 现状对照（`4e597932`）与 6.3.2 CDC 安全转移原语（Core #224 @ `94a58214` / `f23cf10e`）+ 机械砂轮（`47fce900`）与订单提交口（`c0d333de`）迁移均已完成并实机验收 |
-| 6.4 | 进行中 | 6.4.1 已完成并实机验收（Core #226 @ `2bb3c08f` / `e32812b8` / `6420cad1`）；待做 6.4.2 物品与流体价值核算 |
+| 6.4 | 已完成 | 6.4.1（Core #226 @ `2bb3c08f` / `e32812b8` / `6420cad1`）与 6.4.2 价值核算实机复核均已完成并验收 |
 | 6.5–6.6 | 待评估 | 依次评估消耗品、装备与机器资源 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
@@ -193,7 +193,10 @@
     - **KubeJS 迁移（`6420cad1`）**：`00_java_classes.js` 暴露 `global.CDLightmansCurrencyApi.CDMoneyUtil`，`money.js` 的 `coinValueFromBase`/`insertPlayerMoney`/`playerCanAfford`/`extractPlayerMoney` 优先委托至 `CDMoneyUtil`，回退分支同步修复 `containsValue` 语义反转 Bug 并对齐模拟+回滚语义。
     - **验证结果**：Core `check`（含 `moneyUtilTest` 5 组与 `Verified Mixin refmap`）、`runGameTestServer -I src/test/humidity-regression.gradle`（首轮 `121/122`、`beheadingusesbosstagandmaximumhealth` 偶发波动，复核 `All 122 required tests passed :)`）、`node --check`、`verify-641.cjs`（委派与回退 12 组场景）全部通过。2026-12-25 实机 MCP 验收（`齿轮盛宴开发环境`）：冷启动加载 `MoneyUtil` 零报错；JS 桥接与玩家下界合金钱包（`1.1`–`1.10`）、订单板重随（`2.1`–`2.2`）、物资委托凭证不足/余额不足/提交/宽限期全额退款（`3.1`–`3.4`）、传送石扣款与取消（`4.1`–`4.2`）、出货箱估价发钱（`5.1`–`5.2`）共 21 项业务断言全部 PASS；真实 LC 容器句柄（`1.11`–`1.14`）验证溢出走 `overflow` 回调且实存 `10 -> 4 -> 10` 精确守恒；清理临时探针 `tmp_probe_641.js` 后 `/reload` 零错误。
     - **留存说明**：无钱包时 LC `CoinPlayerMoneyHandler.insertMoney` 会把硬币直接作为实物放进玩家背包（未吞钱），`getStoredMoney()` 仅读钱包/银行余额。详见本地 `tmp-opencode/layout2659-641-money-util/report.md`。
-- [ ] 从[酒类价值数据](../../kubejs/startup_scripts/features/alcohol/alcohol_value_data.js) 复核原料估价、流体单位换算、品质倍率及取整。对照相同物品与流体样本，成本登记不授予出货资格，出货价、订单奖励和商店价格分别核验。平衡调整单独审查。
+- [x] 从[酒类价值数据](../../kubejs/startup_scripts/features/alcohol/alcohol_value_data.js) 复核原料估价、流体单位换算、品质倍率及取整。对照相同物品与流体样本，成本登记不授予出货资格，出货价、订单奖励和商店价格分别核验。平衡调整单独审查。
+  - **2026-12-25 验收并完成**：维持「留原模块、不迁 CDC Java、不调整平衡数值」。
+  - **验证结果**：实机 MCP 只读探针 `tmp_probe_642.js`（清理后 `/reload` 零错误）核实：① `EXTRA_INGREDIENT_VALUES` 成本隔离生效（非食物 `iron_ingot` / `echo_shard` / `arcane_essence` / `wither_rose` 均 `inDict=false`、`accept=false`）；② 6 种 `JUICE_BUCKETS` 均 `inAlc=false`（自带 `#quality_food:material_whitelist` 标签而非成本回写授资格）；③ 14 种代表样本中 13 种四档品质价格严格匹配酒类 `[1,2,4,8]` / 普通 `[1,4,6,20]`，`kwas_chlebowy` 已移出 `AlcoholItemIdSet`；④ 出货价（`calculateFoodValue`）、订单奖励（`rewards.js` 仅读档位/客户/条目权重/品质/饱和度）与商店静态价（村民脚本与 `PersistentTraders.json`）三者零耦合。
+  - **留存观察（供后续独立平衡审查，本次不改数值）**：① 未入 OEV 表的食物（如 `minecraft:apple`，`oev=-1`）在 `money.js` 回退营养值公式时读取了已被 Quality Food 放大的 `FoodProperties`，随后又乘 `[1,4,6,20]` 形成双重品质倍率放大（实机 `[1.67, 12.5, 30.0, 145.83]`）；② `removed_drinks.js` 商店静态价与高星出货价存在倒挂（`kwas_chlebowy` 商店 `80` vs 出货 `17/68/102/340`、`apple_cider` 商店 `20` vs 出货 `15/30/60/120`）。详见本地 `tmp-opencode/layout2659-642-value-audit/report.md`。
 
 ### 6.5 P1 消耗品效果与展示
 
