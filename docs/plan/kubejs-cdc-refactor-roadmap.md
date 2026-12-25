@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步先做 [6.4 P1 货币支付与物品、流体价值](#64-p1-货币支付与物品流体价值)**（6.3 两项均已完成实机验收）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步先做 [6.4.2 物品与流体价值核算](#64-p1-货币支付与物品流体价值)**（6.4.1 货币支付与 `MoneyUtil` 扣款语义已完成实机 MCP 验收）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -16,7 +16,8 @@
 | 6.1 | 已完成 | 6.1.1 生命周期调查（`a5728fef`）、6.1.2 `DatapackJsonValidation` 迁移（Core #213 @ `8876a400`）及后续优化（Core #214 @ `0c837f9c` / `2f5b4ae4`）均已同步 |
 | 6.2 | 已完成 | 6.2.1–6.2.7（含 6.2.5b 与 6.2.7a）均已完成并实机验收 |
 | 6.3 | 已完成 | 6.3.1 现状对照（`4e597932`）与 6.3.2 CDC 安全转移原语（Core #224 @ `94a58214` / `f23cf10e`）+ 机械砂轮（`47fce900`）与订单提交口（`c0d333de`）迁移均已完成并实机验收 |
-| 6.4–6.6 | 待评估 | 依次评估货币与价值、消耗品、装备与机器资源 |
+| 6.4 | 进行中 | 6.4.1 已完成并实机验收（Core #226 @ `2bb3c08f` / `e32812b8` / `6420cad1`）；待做 6.4.2 物品与流体价值核算 |
+| 6.5–6.6 | 待评估 | 依次评估消耗品、装备与机器资源 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
 
@@ -186,7 +187,12 @@
 
 ### 6.4 P1 货币支付与物品、流体价值
 
-- [ ] 对照 [JS MoneyUtil](../../kubejs/startup_scripts/util/money.js) 与 [CDC MoneyUtil](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/util/MoneyUtil.java)，先完成下方扣款语义核查，再决定复用入口。分别验证余额不足、足额、部分失败与退款，核对账前账后余额，避免重复退款。
+- [x] 对照 [JS MoneyUtil](../../kubejs/startup_scripts/util/money.js) 与 [CDC MoneyUtil](../../CDC-mod-src/src/main/java/io/github/jasonsimpart/createdelightcore/content/util/MoneyUtil.java)，先完成下方扣款语义核查，再决定复用入口。分别验证余额不足、足额、部分失败与退款，核对账前账后余额，避免重复退款。
+  - **2026-12-25 验收并完成**：
+    - **CDC 同步**：Core PR [Create-Delight-Core #226](https://github.com/Jasons-impart/Create-Delight-Core/pull/226) 已合并至 `1.20.1` @ `2bb3c08f`（与已验证的 `e006890` 零差异），父仓已在 `e32812b8` 同批同步 `CDC-mod-src`、`packwiz-files/mods/Create-Delight-Core-1.20.1-dev.jar`（51,574,134 bytes，SHA-256 `9a029141...`）与 `mods/create-delight-core.pw.toml`（`scripts/check-cdc-submodule.sh` 通过）。改动新增 `IMoneyHandler` 核心原语（`canAfford`/`extractMoney`/`insertMoney`）与 `baseCoinNumberToCoinValue(long)`，固化 `null`/`empty`/`free` 边界、模拟前置校验与部分失败自动回滚一次（防丢钱、防重复退款），并统一 `OrderBoardState.java` 与 `TeleportHandler.java` 两处直接扣款入口；因 `humidity-regression.gradle` 排除 `lightmans-currency-472521`，新增独立 `JavaExec` 单测任务 `moneyUtilTest` 挂载至 `check`。
+    - **KubeJS 迁移（`6420cad1`）**：`00_java_classes.js` 暴露 `global.CDLightmansCurrencyApi.CDMoneyUtil`，`money.js` 的 `coinValueFromBase`/`insertPlayerMoney`/`playerCanAfford`/`extractPlayerMoney` 优先委托至 `CDMoneyUtil`，回退分支同步修复 `containsValue` 语义反转 Bug 并对齐模拟+回滚语义。
+    - **验证结果**：Core `check`（含 `moneyUtilTest` 5 组与 `Verified Mixin refmap`）、`runGameTestServer -I src/test/humidity-regression.gradle`（首轮 `121/122`、`beheadingusesbosstagandmaximumhealth` 偶发波动，复核 `All 122 required tests passed :)`）、`node --check`、`verify-641.cjs`（委派与回退 12 组场景）全部通过。2026-12-25 实机 MCP 验收（`齿轮盛宴开发环境`）：冷启动加载 `MoneyUtil` 零报错；JS 桥接与玩家下界合金钱包（`1.1`–`1.10`）、订单板重随（`2.1`–`2.2`）、物资委托凭证不足/余额不足/提交/宽限期全额退款（`3.1`–`3.4`）、传送石扣款与取消（`4.1`–`4.2`）、出货箱估价发钱（`5.1`–`5.2`）共 21 项业务断言全部 PASS；真实 LC 容器句柄（`1.11`–`1.14`）验证溢出走 `overflow` 回调且实存 `10 -> 4 -> 10` 精确守恒；清理临时探针 `tmp_probe_641.js` 后 `/reload` 零错误。
+    - **留存说明**：无钱包时 LC `CoinPlayerMoneyHandler.insertMoney` 会把硬币直接作为实物放进玩家背包（未吞钱），`getStoredMoney()` 仅读钱包/银行余额。详见本地 `tmp-opencode/layout2659-641-money-util/report.md`。
 - [ ] 从[酒类价值数据](../../kubejs/startup_scripts/features/alcohol/alcohol_value_data.js) 复核原料估价、流体单位换算、品质倍率及取整。对照相同物品与流体样本，成本登记不授予出货资格，出货价、订单奖励和商店价格分别核验。平衡调整单独审查。
 
 ### 6.5 P1 消耗品效果与展示
@@ -219,7 +225,7 @@
 下列为源码或配方快照中的差异，尚未确认玩家可触发的故障。逐项查实际调用、复现和预期，结论可以是保留、独立修复或有证据后移除。行为修复与等价迁移分开验收。
 
 - [ ] **冶金**。锻钢调用方的 `superheated` 与工具中的 `superheat` 不同，5.3.3 实机快照中批量熔炼最低热量为 6，待核对预期。*(5.4 源码核查：`metallurgy.js` 共 5 处函数全判 `"superheat"`，全仓调用方无一传 `"superheat"`，详见 [5.4 清单](kubejs-phase-5-4-capabilities-audit.md#51-既有三项差异源码已坐实待另批修复与验收)。)*
-- [ ] **扣款**。JS `extractPlayerMoney` 使用 `containsValue(coinValue)`，CDC 使用 `remainder.isEmpty()`。暂未见 JS 业务直调，核对间接消费者以及未扣金额的返回语义。*(5.4 源码核查：`extractMoney` 返回未扣完余量，JS 存在语义反转 Bug 且全仓 0 调用，Java 正确。)*
+- [x] **扣款**。JS `extractPlayerMoney` 使用 `containsValue(coinValue)`，CDC 使用 `remainder.isEmpty()`。暂未见 JS 业务直调，核对间接消费者以及未扣金额的返回语义。*(6.4.1 已修复并实机验收：JS 委派至 CDC `MoneyUtil`，回退分支修复反转 Bug 并补齐模拟校验与部分失败自动回滚，Core #226 @ `2bb3c08f` / `6420cad1`。)*
 - [ ] **装备**。[启动端](../../kubejs/startup_scripts/util/tetra.js#L38)和[客户端](../../kubejs/client_scripts/util/tetra.js#L38)的 `getEffectFromKey(key)` 使用 `effect`，[服务端](../../kubejs/server_scripts/mods/tetra/effect/util.js#L44)使用 `key`，核对三端可达路径和返回值。*(5.4 源码核查：全仓 `getEffectFromKey` 0 调用，启动/客户端另缺空值防护。)*
 
 ## 每批验收与回退
