@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步先做 [6.5 P1 消耗品效果与展示](#65-p1-消耗品效果与展示)**（6.4 两项均已完成实机 MCP 验收）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步先做 [6.5.2 消耗品样本四档实机与 JEED 对照](#65-p1-消耗品效果与展示)**（6.5.1 `AlcoholDrinks` 效果来源与施加时机核查已完成）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -17,7 +17,8 @@
 | 6.2 | 已完成 | 6.2.1–6.2.7（含 6.2.5b 与 6.2.7a）均已完成并实机验收 |
 | 6.3 | 已完成 | 6.3.1 现状对照（`4e597932`）与 6.3.2 CDC 安全转移原语（Core #224 @ `94a58214` / `f23cf10e`）+ 机械砂轮（`47fce900`）与订单提交口（`c0d333de`）迁移均已完成并实机验收 |
 | 6.4 | 已完成 | 6.4.1（Core #226 @ `2bb3c08f` / `e32812b8` / `6420cad1`）与 6.4.2 价值核算实机复核均已完成并验收 |
-| 6.5–6.6 | 待评估 | 依次评估消耗品、装备与机器资源 |
+| 6.5 | 进行中 | 6.5.1 `AlcoholDrinks` 效果来源、品质倍率与施加时机核查已完成；待做 6.5.2 样本实机与 JEED 对照 |
+| 6.6 | 待评估 | 评估装备效果查询与机器资源管理 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
 
@@ -200,7 +201,9 @@
 
 ### 6.5 P1 消耗品效果与展示
 
-- [ ] 核对 `AlcoholDrinks` 的效果来源、品质倍率及施加时机。将原生已施加、仅展示与额外施加分开，醉酒、陈酿和雪克杯留专用适配。
+- [x] 核对 `AlcoholDrinks` 的效果来源、品质倍率及施加时机。将原生已施加、仅展示与额外施加分开，醉酒、陈酿和雪克杯留专用适配。
+  - **2026-12-25 验收并完成**：维持「复用现有 CDC 机制、不做冗余再抽取」，无 Java/KubeJS 代码改动。
+  - **核查结论**：① **原生已施加**（普通饮品如 `cola` 走原生 `FoodProperties`；外部酒类在 `alcohol_effects.js` 仅剥离醉酒类与可选 `nausea`；`fire_ale` 由 `FireAleEffectMixin` 屏蔽原生 `BiConsumer`）；② **仅展示**（`nativeTooltips` 仅进 `tooltipEffects` 与 JEED，当前包配置 `0` 条，`tooltipEffectSources()` 全部 `3` 条均来自 `fire_ale` 非 `FIXED` `qualityBonuses`）；③ **额外施加**（`drunkDose` 按 `NONE→3/IRON→2/GOLD→1/DIAMOND→0` 固定 600t，伴随增益支持 `FIXED`/`QUALITY`/`DURATION_ONLY`）；④ **施加时机与双端/JEED**（`AlcoholConsumptionMixin` 仅服务端于原生消耗与返容器后调用 `consume`；`AlcoholTooltips` 仅 `Dist.CLIENT`；服务端 JEED 入口均有 `!Platform.isLoaded("jeed")` 保护，`AlcoholJeedClientRecipes` 于客户端按同 ID 本地补齐）；⑤ 醉酒/陈酿/泼溅/雪克杯保留在 `compat/kaleidoscopetavern/`。详见本地 `tmp-opencode/layout2659-651-alcohol-effects/report.md`。
 - [ ] 以一种现有饮品为样本，逐档对照实际效果、等级、时长、Tooltip 和 [JEED 来源](../../kubejs/server_scripts/util/recipes/jeed.js)，覆盖无 JEED 的专服环境。再以普通饮品作对照，检查无重复施加或额外醉酒。
 
 ### 6.6 P2 装备效果查询与机器资源管理
