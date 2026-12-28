@@ -232,7 +232,7 @@
   - **验证边界**：当前未运行游戏客户端，待下一次实机 `/reload` 顺带确认加载。
 - [x] **7.3 其余候选**。
   - **2026-12-28 重构与评估并收官第 7 阶段**：
-    - **AE2 元件（已数据化）**：[component.js](../../kubejs/server_scripts/mods/ae2/component.js)（311 行 → 229 行，纯 LF）将 10 档存储组件（`1k` → `256m`）收敛为显式 `cellTiers` 数据表并严格按原 4 轮顺序注册（保留 `1k` 动力合成特例、`_a/_b/_c` 后缀及开头 `event.remove` 循环，不动态扫描外部配方）；清理已注释的 `generateRandomStringWithNumbers` 死代码。`node --check`、`git diff --check` 与 `node tmp-opencode/layout2659-73-remaining/verify.cjs`（Node `vm` 对照 `HEAD`）**88/88** 条调用记录零差异。
+    - **AE2 元件（已数据化）**：[component.js](../../kubejs/server_scripts/mods/ae2/component.js)（311 行 → 229 行，纯 LF）将 10 档存储组件（`1k` → `256m`）收敛为显式 `cellTiers` 数据表并严格按原 4 轮顺序注册（保留 `1k` 动力合成特例、`_a/_b/_c` 后缀及开头 `event.remove` 循环，不动态扫描外部配方）；清理已注释的 `generateRandomStringWithNumbers` 死代码。`node --check`、`git diff --check` 与 `node tmp-opencode/layout2659-73-remaining/verify.cjs`（Node `vm` 对照 `HEAD`）**88/88** 条调用记录零差异。补充批次已将 [cell_housing_blanks.js](../../kubejs/server_scripts/mods/ae2/cell_housing_blanks.js)（251 行 → 158 行）与 [cell_housings.js](../../kubejs/server_scripts/mods/ae2/cell_housings.js)（232 行 → 147 行）的 7 种外壳收敛为局部显式数据表（保留原单步/数组形态与历史步骤占位 ID），`node tmp-opencode/layout2659-73-remaining/verify-housings.cjs` **64/64** 条配方零差异（`45` + `42` 次 builder 调用完全一致）。
     - **金属 / 食品包装 / 其他玩法（保留原位）**：`metallurgy.js` 变体存在独立时长与合成差异，保留原位（零调用 `_2`/`_4` 及全注释 `melting_block.js` 移交 **8.1**，`superheat` 差异留单独核查）；食品装排液已复用 5.3.3/6.2 映射；其余大脚本以异构单条魔改为主，不做过度制表。详见本地报告 `tmp-opencode/layout2659-73-remaining/report.md`。
   - **验证边界**：当前未运行游戏客户端，待下一次实机 `/reload` 顺带确认加载。
 
