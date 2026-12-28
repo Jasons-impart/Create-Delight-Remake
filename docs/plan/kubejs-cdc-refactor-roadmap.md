@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步先做 [6.6.2 机器资源管理（MBD2、装配线与反应堆）](#66-p2-装备效果查询与机器资源管理)**（6.6.1 三端 Tetra 装备效果安全查询已收官）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步先做 [7 配方及玩法数据化（7.1 屠宰机）](#7-配方及玩法数据化原第六阶段)**（第 6 阶段 6.1–6.6 已全部收官）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -18,7 +18,7 @@
 | 6.3 | 已完成 | 6.3.1 现状对照（`4e597932`）与 6.3.2 CDC 安全转移原语（Core #224 @ `94a58214` / `f23cf10e`）+ 机械砂轮（`47fce900`）与订单提交口（`c0d333de`）迁移均已完成并实机验收 |
 | 6.4 | 已完成 | 6.4.1（Core #226 @ `2bb3c08f` / `e32812b8` / `6420cad1`）与 6.4.2 价值核算实机复核均已完成并验收 |
 | 6.5 | 已完成 | 6.5.1 `AlcoholDrinks` 核查与 6.5.2 `fire_ale`/`cola`/无 JEED 专服与实机 Tooltip/JEI 对照均已验收 |
-| 6.6 | 进行中 | 6.6.1 三端 Tetra 装备效果安全查询已完成并收官；6.6.2 机器资源管理待评估 |
+| 6.6 | 已完成 | 6.6.1（`28da6888`）与 6.6.2 机器资源管理核查均已完成并收官（维持各机器原位、不抽取跨机器框架） |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
 
@@ -214,7 +214,9 @@
   - **2026-12-28 验收并收官**：启动端 `startup_scripts/util/tetra.js` 和客户端 `client_scripts/util/tetra.js` 修复 `getEffectFromKey(key)` 误引 `effect` 的参数错误，并在 `getItem` / `getItemEffects` / `itemHasEffect` / `getEffectEfficiency` / `getEffectLevel` 补齐 `null`、空物品及非 Tetra 物品安全默认值（服务端 `server_scripts/mods/tetra/effect/util.js` 保持原样）。
   - **验证结果**：`node --check` 两端、`tmp-opencode/layout2659-661-tetra/verify.cjs`（Node `vm` 回放覆盖空/非 Tetra/未知键/有效装备）与 `git diff --check` 全部通过；2026-12-26 20:12–22:26 实机日志（晚于文件修改时间 `09:30:20`）核对冷启动与客户端重载：`startup.log` `144/144`（含 `item_capabilities.js`、`util/tetra.js`）、`server.log` `386/386`、`client.log`（含冷启动及 9 次重载，最晚 `22:17:40`）`47/47` 均 `0 errors and 0 warnings`，`logs/latest.log` 无相关报错/异常。详见本地报告 `tmp-opencode/layout2659-661-tetra/report.md`。
   - **验证边界**：客户端 `util/tetra.js` 当前 0 活跃调用，启动端唯一活跃调用为 `startup_scripts/events/item_capabilities.js:3`；本次未单独进存档手测带 `createdelight:charge` 效果的 Tetra 物品能量条交互。
-- [ ] 分别记录 MBD2、装配线和反应堆的资源检查、消耗、暂停及恢复。仅提取共享步骤，按资源不足、中断和恢复测试实际扣除量，核对反应堆热量等专用公式不变。
+- [x] **6.6.2 机器资源管理（MBD2、装配线与反应堆）**。
+  - **2026-12-28 核查并收官**：维持「暂缓跨机器抽取、零业务代码改动」。逐一盘点 `kubejs/server_scripts/machines/mbd2/events/` 全部 14 个事件脚本及 `util/reactor.js`、`util/energy.js`：核反应堆与控制器（热量/冷却/损坏度/倍率公式、空配方恢复与红石信号）、装配线（按朝向排序后的固定索引严格校验）、契约执行器（四向烈焰人燃烧室）、大型离心机（转速线性缩放）、水电站（扇叶启停）、研钵（`progress--` 与手动右键推进）、机械砂轮（已迁至 `CDItemTransfer`）、生命质萃取仓、机械合成编码器、温室建造机、出货箱、合金电炉与屠宰室的资源模型、扣除方式与暂停/恢复机制高度异构，无安全同构的共享步骤值得抽取；`util/reactor.js` 保留原位专用公式。
+  - **归口边界（本次不混改）**：`util/energy.js`（`getEnergyStuffFromPlayerInventory`）全仓 0 调用，移交 **8.1** 清理；`hydropower_station.js:24` `i <= fan_count` 越界与 `reactor.js:124` / `reactor_controller.js:93,102,110` 能力句柄未判空归口 **Issue #2692**；`life_matter_extractor.js`、`mechanical_craft_encoder.js`、`greenhouse_builder.js` 库存转移边界归口 **6.3.1 独立批次 / Issue #2692**。详见本地报告 `tmp-opencode/layout2659-662-machine-resources/report.md`。
 
 ## 7 配方及玩法数据化（原第六阶段）
 
