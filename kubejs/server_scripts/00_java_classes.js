@@ -17,10 +17,14 @@ global.CDServerJavaClasses = {
     $BlockPos: Java.loadClass("net.minecraft.core.BlockPos"),
     $BlockStateProperties: Java.loadClass("net.minecraft.world.level.block.state.properties.BlockStateProperties"),
     $Boolean: Java.loadClass("java.lang.Boolean"),
-    $ButcherBlockBlockEntity: Java.loadClass("com.lance5057.butchercraft.workstations.butcherblock.ButcherBlockBlockEntity"),
+    $ButcherBlockBlockEntity: Java.loadClass(
+        "com.lance5057.butchercraft.workstations.butcherblock.ButcherBlockBlockEntity"
+    ),
     $CDItemTransfer: Java.loadClass("io.github.jasonsimpart.createdelightcore.compat.ldlib.CDItemTransfer"),
     $CheeseWheelBlock: Java.loadClass("umpaz.brewinandchewin.common.block.CheeseWheelBlock"),
-    $ClientboundSetSubtitleTextPacket: Java.loadClass("net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket"),
+    $ClientboundSetSubtitleTextPacket: Java.loadClass(
+        "net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket"
+    ),
     $ClientboundSetTitleTextPacket: Java.loadClass("net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket"),
     $CrossPlatformStuff: Java.loadClass("io.github.flemmli97.improvedmobs.platform.CrossPlatformStuff"),
     $CompoundTag: Java.loadClass("net.minecraft.nbt.CompoundTag"),
@@ -36,7 +40,9 @@ global.CDServerJavaClasses = {
     $FluidStackJS: Java.loadClass("dev.latvian.mods.kubejs.fluid.FluidStackJS"),
     $FoodList: Java.loadClass("com.tarinoita.solsweetpotato.tracking.FoodList"),
     $FoodModelHelper: Java.loadClass("dev.xkmc.youkaishomecoming.content.pot.table.food.FoodModelHelper"),
-    $ForgeEnergyRecipeCapability: Java.loadClass("com.lowdragmc.mbd2.common.capability.recipe.ForgeEnergyRecipeCapability"),
+    $ForgeEnergyRecipeCapability: Java.loadClass(
+        "com.lowdragmc.mbd2.common.capability.recipe.ForgeEnergyRecipeCapability"
+    ),
     $ForgeRegistries: Java.loadClass("net.minecraftforge.registries.ForgeRegistries"),
     $GrowthDetectorItem: Java.loadClass("com.teamtea.eclipticseasons.common.item.GrowthDetectorItem"),
     $TetrawearArmorHelper: Java.loadClass("se.mickelus.tetrawear.util.ArmorHelper"),
@@ -54,12 +60,16 @@ global.CDServerJavaClasses = {
     $ItemRecipeCapability: Java.loadClass("com.lowdragmc.mbd2.common.capability.recipe.ItemRecipeCapability"),
     $ItemStack: Java.loadClass("net.minecraft.world.item.ItemStack"),
     $ItemStackHandler: Java.loadClass("net.minecraftforge.items.ItemStackHandler"),
-    $ItemTradeData: Java.loadClass("io.github.lightman314.lightmanscurrency.common.traders.item.tradedata.ItemTradeData"),
+    $ItemTradeData: Java.loadClass(
+        "io.github.lightman314.lightmanscurrency.common.traders.item.tradedata.ItemTradeData"
+    ),
     $KineticBlockEntity: Java.loadClass("com.simibubi.create.content.kinetics.base.KineticBlockEntity"),
     $LootContextParamSets: Java.loadClass("net.minecraft.world.level.storage.loot.parameters.LootContextParamSets"),
     $LootParams$Builder: Java.loadClass("net.minecraft.world.level.storage.loot.LootParams$Builder"),
     $mbdFluidStack: Java.loadClass("com.lowdragmc.lowdraglib.side.fluid.FluidStack"),
-    $MBDKineticMachineBlockEntity: Java.loadClass("com.lowdragmc.mbd2.integration.create.machine.MBDKineticMachineBlockEntity"),
+    $MBDKineticMachineBlockEntity: Java.loadClass(
+        "com.lowdragmc.mbd2.integration.create.machine.MBDKineticMachineBlockEntity"
+    ),
     $MBDMultiblockMachine: Java.loadClass("com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine"),
     $MBDPartMachine: Java.loadClass("com.lowdragmc.mbd2.common.machine.MBDPartMachine"),
     $MeatHookBlockEntity: Java.loadClass("com.lance5057.butchercraft.workstations.hook.MeatHookBlockEntity"),

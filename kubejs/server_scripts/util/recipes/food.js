@@ -1,10 +1,15 @@
 // priority: 100
 
 function add_tavern_barrel_batch(event, item, container, brew) {
-    event.recipes.kaleidoscope_tavern.barrel(
-        Item.of(item, brew.servings), container,
-        brew.ingredients.map(input => Ingredient.of(input)), brew.base, brew.unitTime
-    ).id(brew.id)
+    event.recipes.kaleidoscope_tavern
+        .barrel(
+            Item.of(item, brew.servings),
+            container,
+            brew.ingredients.map(input => Ingredient.of(input)),
+            brew.base,
+            brew.unitTime
+        )
+        .id(brew.id)
 }
 
 /**
@@ -14,7 +19,7 @@ function add_tavern_barrel_batch(event, item, container, brew) {
  */
 function cutting(event, input, outputs) {
     const { farmersdelight } = event.recipes
-    event.remove({type: "farmersdelight:cutting", input: input})
+    event.remove({ type: "farmersdelight:cutting", input: input })
     if (!(outputs instanceof Array)) {
         outputs = [outputs]
     }
@@ -32,21 +37,17 @@ function cutting(event, input, outputs) {
 
         if (typeof output.getStack == "function") {
             stack = output.getStack()
-        }
-        else if (output.stack) {
+        } else if (output.stack) {
             stack = output.stack
-        }
-        else if (typeof output.getItem == "function") {
+        } else if (typeof output.getItem == "function") {
             stack = output
-        }
-        else {
+        } else {
             stack = Item.of(output)
         }
 
         if (typeof output.getChance == "function") {
             chance = output.getChance()
-        }
-        else if (typeof output.chance == "number") {
+        } else if (typeof output.chance == "number") {
             chance = output.chance
         }
 
@@ -58,11 +59,13 @@ function cutting(event, input, outputs) {
             chance: chance
         })
         result.push(output)
-    });
+    })
     let inputId = String(input)
     let inputNamespace = inputId.split(":")[0]
     let inputPath = inputId.split(":")[1]
-    farmersdelight.cutting(input, "#forge:tools/knives", result).id(`createdelight:knives_cutting/${inputNamespace}/${inputPath}`)
+    farmersdelight
+        .cutting(input, "#forge:tools/knives", result)
+        .id(`createdelight:knives_cutting/${inputNamespace}/${inputPath}`)
     event.custom(recipe).id(`createdelight:knives_cutting/${inputNamespace}/${inputPath}_2`)
 }
 
@@ -74,11 +77,7 @@ function cutting(event, input, outputs) {
  */
 function make_cake(e, input, output) {
     const { create } = e.recipes
-    create.deploying(output, [
-        "minecraft:cake",
-        input
-    ])
-        .id(`neapolitan:deploying/${output.split(":")[1]}`)
+    create.deploying(output, ["minecraft:cake", input]).id(`neapolitan:deploying/${output.split(":")[1]}`)
 }
 
 /**
@@ -93,12 +92,13 @@ function make_cake(e, input, output) {
 function enchanted_golden_food(e, output, input, cost, transitionalItem) {
     const { create, create_new_age } = e.recipes
     const item = transitionalItem || input
-    return create.sequenced_assembly(output, input, [
-        create.filling(item, [item, Fluid.of("create_enchantment_industry:experience", cost.experience)]),
-        create.deploying(item, [item, cost.gold]),
-        create.deploying(item, [item, cost.gold]),
-        create_new_age.energising(item, item, cost.energy)
-    ])
+    return create
+        .sequenced_assembly(output, input, [
+            create.filling(item, [item, Fluid.of("create_enchantment_industry:experience", cost.experience)]),
+            create.deploying(item, [item, cost.gold]),
+            create.deploying(item, [item, cost.gold]),
+            create_new_age.energising(item, item, cost.energy)
+        ])
         .loops(4)
         .transitionalItem(item)
 }

@@ -3,18 +3,12 @@ function orderSubmissionTranslate(key) {
 }
 
 function orderSubmissionTranslateArgs(key, args) {
-    if (args == null || args.length <= 0)
-        return Component.translate(key)
-    if (args.length == 1)
-        return Component.translate(key, args[0])
-    if (args.length == 2)
-        return Component.translate(key, args[0], args[1])
-    if (args.length == 3)
-        return Component.translate(key, args[0], args[1], args[2])
-    if (args.length == 4)
-        return Component.translate(key, args[0], args[1], args[2], args[3])
-    if (args.length == 5)
-        return Component.translate(key, args[0], args[1], args[2], args[3], args[4])
+    if (args == null || args.length <= 0) return Component.translate(key)
+    if (args.length == 1) return Component.translate(key, args[0])
+    if (args.length == 2) return Component.translate(key, args[0], args[1])
+    if (args.length == 3) return Component.translate(key, args[0], args[1], args[2])
+    if (args.length == 4) return Component.translate(key, args[0], args[1], args[2], args[3])
+    if (args.length == 5) return Component.translate(key, args[0], args[1], args[2], args[3], args[4])
     return Component.translate(key, args)
 }
 
@@ -28,10 +22,8 @@ function orderSubmissionTranslateStringArgs(key, args) {
 
 function setOrderSubmissionStatus(statusWidget, key, args) {
     if (statusWidget != null && statusWidget.setText != null) {
-        if (args == null)
-            statusWidget.setText(orderSubmissionTranslateString(key))
-        else
-            statusWidget.setText(orderSubmissionTranslateStringArgs(key, args))
+        if (args == null) statusWidget.setText(orderSubmissionTranslateString(key))
+        else statusWidget.setText(orderSubmissionTranslateStringArgs(key, args))
     }
 }
 
@@ -46,46 +38,48 @@ function setOrderSubmissionProcessStatus(machine, statusWidget) {
     if (!isOrderSubmissionProcessing(machine)) {
         let buffered = getOrderSubmissionBufferedPackageCount(machine)
         if (isOrderSubmissionReturningPackages(machine))
-            setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.returningPackages,
-                [getOrderSubmissionPendingPackageReturnCount(machine)])
+            setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.returningPackages, [
+                getOrderSubmissionPendingPackageReturnCount(machine)
+            ])
         else if (buffered >= ORDER_SUBMISSION_PACKAGE_BUFFER_CAPACITY)
-            setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.bufferFull, [buffered, ORDER_SUBMISSION_PACKAGE_BUFFER_CAPACITY])
+            setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.bufferFull, [
+                buffered,
+                ORDER_SUBMISSION_PACKAGE_BUFFER_CAPACITY
+            ])
         else if (buffered > 0) {
             let analysis = getOrderSubmissionProgress(machine)
-            if (analysis != null)
-                setOrderSubmissionProgressStatus(statusWidget, analysis)
+            if (analysis != null) setOrderSubmissionProgressStatus(statusWidget, analysis)
             else
-                setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.buffered, [buffered, ORDER_SUBMISSION_PACKAGE_BUFFER_CAPACITY])
-        }
-        else
-            setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.ready)
+                setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.buffered, [
+                    buffered,
+                    ORDER_SUBMISSION_PACKAGE_BUFFER_CAPACITY
+                ])
+        } else setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.ready)
         return
     }
 
     let remaining = getOrderSubmissionRemainingTicks(machine)
     if (remaining > 0)
-        setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.processing, [formatOrderSubmissionDuration(remaining)])
-    else
-        setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.finishedWaitingOutput)
+        setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.processing, [
+            formatOrderSubmissionDuration(remaining)
+        ])
+    else setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.finishedWaitingOutput)
 }
 
 function getOrderSubmissionProgress(machine) {
     let orderInput = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.orderInput)
     let orderRef = getFirstOrderSubmissionStack(orderInput, stack => isOrderSubmissionOrderStack(stack))
-    if (orderRef == null)
-        return null
+    if (orderRef == null) return null
     let orderInfo = getOrderSubmissionOrderInfo(orderRef.stack)
     let packages = getOrderSubmissionBufferedPackages(machine)
-    if (orderInfo == null || packages.length <= 0)
-        return null
+    if (orderInfo == null || packages.length <= 0) return null
     let analysis = global.Order.analyzePackages(orderInfo, createOrderSubmissionPackageTransfer(packages))
     analysis.milestone = machine.customData.getInt(ORDER_SUBMISSION_DATA.milestoneStage)
     return analysis
 }
 
 function clearOrderSubmissionMilestone(machine) {
-    if (machine == null)
-        return
+    if (machine == null) return
     machine.customData.putString(ORDER_SUBMISSION_DATA.milestoneOrderFingerprint, "")
     machine.customData.putInt(ORDER_SUBMISSION_DATA.milestoneStage, 0)
 }
@@ -94,29 +88,19 @@ function getOrderSubmissionMilestoneForProgress(progress) {
     let percent = Math.floor(Math.max(0, Math.min(1, Number(progress) || 0)) * 100)
     let stage = 0
     ORDER_SUBMISSION_MILESTONES.forEach(milestone => {
-        if (percent >= milestone)
-            stage = milestone
+        if (percent >= milestone) stage = milestone
     })
     return stage
 }
 
 function notifyOrderSubmissionMilestone(machine, milestone) {
-    if (machine == null || machine.level == null)
-        return
-    let player = machine.level.getNearestPlayer(
-        machine.pos.x + 0.5,
-        machine.pos.y + 0.5,
-        machine.pos.z + 0.5,
-        8,
-        false
-    )
-    if (player != null)
-        player.tell(Text.translate(ORDER_SUBMISSION_LANG.milestoneReached, [milestone]))
+    if (machine == null || machine.level == null) return
+    let player = machine.level.getNearestPlayer(machine.pos.x + 0.5, machine.pos.y + 0.5, machine.pos.z + 0.5, 8, false)
+    if (player != null) player.tell(Text.translate(ORDER_SUBMISSION_LANG.milestoneReached, [milestone]))
 }
 
 function updateOrderSubmissionMilestones(machine) {
-    if (machine == null || isOrderSubmissionProcessing(machine) || isOrderSubmissionReturningPackages(machine))
-        return
+    if (machine == null || isOrderSubmissionProcessing(machine) || isOrderSubmissionReturningPackages(machine)) return
 
     let orderInput = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.orderInput)
     let orderRef = getFirstOrderSubmissionStack(orderInput, stack => isOrderSubmissionOrderStack(stack))
@@ -133,23 +117,19 @@ function updateOrderSubmissionMilestones(machine) {
     }
 
     let analysis = getOrderSubmissionProgress(machine)
-    if (analysis == null)
-        return
+    if (analysis == null) return
     let previousStage = machine.customData.getInt(ORDER_SUBMISSION_DATA.milestoneStage)
     let nextStage = getOrderSubmissionMilestoneForProgress(analysis.progress)
-    if (nextStage <= previousStage)
-        return
+    if (nextStage <= previousStage) return
 
     ORDER_SUBMISSION_MILESTONES.forEach(milestone => {
-        if (milestone > previousStage && milestone <= nextStage)
-            notifyOrderSubmissionMilestone(machine, milestone)
+        if (milestone > previousStage && milestone <= nextStage) notifyOrderSubmissionMilestone(machine, milestone)
     })
     machine.customData.putInt(ORDER_SUBMISSION_DATA.milestoneStage, nextStage)
 }
 
 function setOrderSubmissionProgressStatus(statusWidget, analysis) {
-    if (analysis == null)
-        return
+    if (analysis == null) return
     let args = [
         Math.floor(Math.max(0, Math.min(1, analysis.progress)) * 100),
         analysis.matched,
@@ -160,16 +140,14 @@ function setOrderSubmissionProgressStatus(statusWidget, analysis) {
     if (milestone > 0) {
         args.push(milestone)
         setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.progressMilestone, args)
-    } else
-        setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.progress, args)
+    } else setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.progress, args)
 }
 
 function setOrderSubmissionButtonText(button, label) {
-    if (button == null)
-        return
+    if (button == null) return
     try {
         let text = new global.CDServerJavaClasses.$TextTexture(label)
-        text.setColor(0xFFFFFF)
+        text.setColor(0xffffff)
         text.setDropShadow(false)
         button.setButtonTexture(global.CDServerJavaClasses.$ResourceBorderTexture.BUTTON_COMMON, text)
     } catch (error) {

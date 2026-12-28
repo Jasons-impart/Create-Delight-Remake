@@ -1,6 +1,5 @@
 function isSatelliteWater(fluidState) {
-    if (fluidState.isEmpty())
-        return false
+    if (fluidState.isEmpty()) return false
     let fluidId = global.CDServerJavaClasses.$ForgeRegistries.FLUIDS.getKey(fluidState.getType())
     return fluidId != null && (`${fluidId}` == "minecraft:water" || `${fluidId}` == "minecraft:flowing_water")
 }
@@ -8,38 +7,36 @@ function isSatelliteWater(fluidState) {
 function isSafeLandingColumn(level, x, z) {
     // The scan entry point generates only the requested chunk. Risk samples crossing
     // its edge must not synchronously generate more chunks on the server thread.
-    if (!level.hasChunk(Math.floor(x / 16), Math.floor(z / 16)))
-        return null
+    if (!level.hasChunk(Math.floor(x / 16), Math.floor(z / 16))) return null
     let surfaceY = level.getHeight(global.CDServerJavaClasses.$HeightmapTypes.MOTION_BLOCKING_NO_LEAVES, x, z) - 1
-    if (surfaceY <= level.minBuildHeight || surfaceY >= level.maxBuildHeight - 2)
-        return null
+    if (surfaceY <= level.minBuildHeight || surfaceY >= level.maxBuildHeight - 2) return null
 
     let groundPos = new global.CDServerJavaClasses.$BlockPos(x, surfaceY, z)
-    if (!level.worldBorder.isWithinBounds(x + 0.5, z + 0.5))
-        return null
+    if (!level.worldBorder.isWithinBounds(x + 0.5, z + 0.5)) return null
 
     let groundState = level.getBlockState(groundPos)
     let groundId = `${level.getBlock(groundPos).id}`
     let fluidState = groundState.getFluidState()
-    if (groundState.isAir() || SATELLITE_HAZARDOUS_BLOCKS[groundId])
-        return null
-    if (!fluidState.isEmpty() && !isSatelliteWater(fluidState))
-        return null
+    if (groundState.isAir() || SATELLITE_HAZARDOUS_BLOCKS[groundId]) return null
+    if (!fluidState.isEmpty() && !isSatelliteWater(fluidState)) return null
     return surfaceY
 }
 
 function evaluateLandingSite(level, centerX, centerZ) {
     let centerY = isSafeLandingColumn(level, centerX, centerZ)
-    if (centerY == null)
-        return null
+    if (centerY == null) return null
 
     let centerPos = new global.CDServerJavaClasses.$BlockPos(centerX, centerY, centerZ)
     let waterLanding = isSatelliteWater(level.getBlockState(centerPos).getFluidState())
     if (waterLanding) {
         let localX = ((centerX % 16) + 16) % 16
         let localZ = ((centerZ % 16) + 16) % 16
-        if (localX < SATELLITE_LANDING_PLATFORM_RADIUS || localX > 15 - SATELLITE_LANDING_PLATFORM_RADIUS ||
-            localZ < SATELLITE_LANDING_PLATFORM_RADIUS || localZ > 15 - SATELLITE_LANDING_PLATFORM_RADIUS)
+        if (
+            localX < SATELLITE_LANDING_PLATFORM_RADIUS ||
+            localX > 15 - SATELLITE_LANDING_PLATFORM_RADIUS ||
+            localZ < SATELLITE_LANDING_PLATFORM_RADIUS ||
+            localZ > 15 - SATELLITE_LANDING_PLATFORM_RADIUS
+        )
             return null
     }
 
@@ -51,15 +48,14 @@ function evaluateLandingSite(level, centerX, centerZ) {
         for (let offsetZ = -SATELLITE_RISK_SAMPLE_RADIUS; offsetZ <= SATELLITE_RISK_SAMPLE_RADIUS; offsetZ++) {
             totalColumns++
             let y = isSafeLandingColumn(level, centerX + offsetX, centerZ + offsetZ)
-            if (y == null)
-                continue
+            if (y == null) continue
             validColumns++
             minY = Math.min(minY, y)
             maxY = Math.max(maxY, y)
         }
     }
     let heightDelta = validColumns > 0 ? maxY - minY : 0
-    let safetyScore = Math.max(1, Math.round(validColumns / totalColumns * 60 + Math.max(0, 40 - heightDelta * 4)))
+    let safetyScore = Math.max(1, Math.round((validColumns / totalColumns) * 60 + Math.max(0, 40 - heightDelta * 4)))
     return {
         x: centerX,
         y: centerY,
@@ -78,8 +74,7 @@ function searchSafeLandingSite(level, requestedX, requestedZ) {
     level.getChunk(requestedChunkX, requestedChunkZ)
 
     let direct = evaluateLandingSite(level, requestedX, requestedZ)
-    if (direct != null)
-        return direct
+    if (direct != null) return direct
 
     let chunkMinX = requestedChunkX * 16
     let chunkMinZ = requestedChunkZ * 16
@@ -99,8 +94,7 @@ function searchSafeLandingSite(level, requestedX, requestedZ) {
     candidates.sort((a, b) => a.distance - b.distance)
     for (let i = 0; i < candidates.length; i++) {
         let candidate = evaluateLandingSite(level, candidates[i].x, candidates[i].z)
-        if (candidate != null)
-            return candidate
+        if (candidate != null) return candidate
     }
     return null
 }
@@ -138,8 +132,7 @@ function writeSatelliteWaypoint(atlas, dimension, landing, label) {
 
     let exists = destinations.containsKey(destination)
     let maxWaypoints = global.CDServerJavaClasses.$NorthstarConfigs.server().spaceAtlasMaxWaypoints.get()
-    if (!exists && destinations.size() >= maxWaypoints)
-        return false
+    if (!exists && destinations.size() >= maxWaypoints) return false
 
     content.addDestination(destination, Component.literal(label))
     content.build().toTag(root)
@@ -147,47 +140,43 @@ function writeSatelliteWaypoint(atlas, dimension, landing, label) {
 }
 
 function rollbackSatelliteBlocks(level, changes) {
-    if (changes == null)
-        return
-    for (let i = changes.length - 1; i >= 0; i--)
-        level.setBlockAndUpdate(changes[i].pos, changes[i].state)
+    if (changes == null) return
+    for (let i = changes.length - 1; i >= 0; i--) level.setBlockAndUpdate(changes[i].pos, changes[i].state)
 }
 
 function placeSatelliteLandingPlatform(level, landing) {
-    if (!landing.waterLanding)
-        return { changes: [] }
+    if (!landing.waterLanding) return { changes: [] }
 
     let platformBlock = global.CDServerJavaClasses.$ForgeRegistries.BLOCKS.getValue(
         new global.CDServerJavaClasses.$ResourceLocation(SATELLITE_LANDING_PLATFORM_BLOCK)
     )
-    if (platformBlock == null)
-        return null
+    if (platformBlock == null) return null
 
     let platformState = platformBlock.defaultBlockState()
     let changes = []
     for (let offsetX = -SATELLITE_LANDING_PLATFORM_RADIUS; offsetX <= SATELLITE_LANDING_PLATFORM_RADIUS; offsetX++) {
-        for (let offsetZ = -SATELLITE_LANDING_PLATFORM_RADIUS; offsetZ <= SATELLITE_LANDING_PLATFORM_RADIUS; offsetZ++) {
-            let pos = new global.CDServerJavaClasses.$BlockPos(
-                landing.x + offsetX,
-                landing.y,
-                landing.z + offsetZ
-            )
-            if (!level.hasChunk(Math.floor(pos.x / 16), Math.floor(pos.z / 16)) ||
-                !level.worldBorder.isWithinBounds(pos.x + 0.5, pos.z + 0.5)) {
+        for (
+            let offsetZ = -SATELLITE_LANDING_PLATFORM_RADIUS;
+            offsetZ <= SATELLITE_LANDING_PLATFORM_RADIUS;
+            offsetZ++
+        ) {
+            let pos = new global.CDServerJavaClasses.$BlockPos(landing.x + offsetX, landing.y, landing.z + offsetZ)
+            if (
+                !level.hasChunk(Math.floor(pos.x / 16), Math.floor(pos.z / 16)) ||
+                !level.worldBorder.isWithinBounds(pos.x + 0.5, pos.z + 0.5)
+            ) {
                 rollbackSatelliteBlocks(level, changes)
                 return null
             }
 
             let previousState = level.getBlockState(pos)
             let fluidState = previousState.getFluidState()
-            if (!previousState.isAir() && fluidState.isEmpty())
-                continue
+            if (!previousState.isAir() && fluidState.isEmpty()) continue
             if (!fluidState.isEmpty() && !isSatelliteWater(fluidState)) {
                 rollbackSatelliteBlocks(level, changes)
                 return null
             }
-            if (previousState == platformState)
-                continue
+            if (previousState == platformState) continue
 
             if (!level.setBlockAndUpdate(pos, platformState)) {
                 rollbackSatelliteBlocks(level, changes)
@@ -204,18 +193,15 @@ function placeSatelliteWaypoint(level, landing) {
     let waypointBlock = global.CDServerJavaClasses.$ForgeRegistries.BLOCKS.getValue(
         new global.CDServerJavaClasses.$ResourceLocation(SATELLITE_WAYPOINT_BLOCK)
     )
-    if (waypointBlock == null)
-        return null
+    if (waypointBlock == null) return null
 
     let previousState = level.getBlockState(waypointPos)
     let previousId = `${level.getBlock(waypointPos).id}`
     let changed = previousId != SATELLITE_WAYPOINT_BLOCK
-    if (changed)
-        level.setBlockAndUpdate(waypointPos, waypointBlock.defaultBlockState())
+    if (changed) level.setBlockAndUpdate(waypointPos, waypointBlock.defaultBlockState())
 
     let placedId = `${level.getBlock(waypointPos).id}`
-    if (placedId != SATELLITE_WAYPOINT_BLOCK)
-        return null
+    if (placedId != SATELLITE_WAYPOINT_BLOCK) return null
 
     return {
         landing: {

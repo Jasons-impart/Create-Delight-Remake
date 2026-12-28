@@ -1,12 +1,8 @@
 ServerEvents.tags("item", e => {
     // 爆米花
-    e.add("forge:popcorn", [
-        'corn_delight:caramel_popcorn'
-    ])
+    e.add("forge:popcorn", ["corn_delight:caramel_popcorn"])
     // 香草标签
-    e.add("neapolitan:vanilla", [
-        'neapolitan:dried_vanilla_pods'
-    ])
+    e.add("neapolitan:vanilla", ["neapolitan:dried_vanilla_pods"])
     // 白菜兼容
     e.add("forge:salad_ingredients/cabbage", [
         "festival_delicacies:chinese_cabbage",
@@ -16,29 +12,13 @@ ServerEvents.tags("item", e => {
         "festival_delicacies:chinese_cabbage",
         "festival_delicacies:chinese_cabbage_leaf"
     ])
-    e.add("forge:crops/cabbage", [
-        "festival_delicacies:chinese_cabbage",
-        "festival_delicacies:chinese_cabbage_leaf"
-    ])
-    e.add("createdelight:cabbage_leaves", [
-        'festival_delicacies:chinese_cabbage_leaf',
-        'farmersdelight:cabbage_leaf'
-    ])
+    e.add("forge:crops/cabbage", ["festival_delicacies:chinese_cabbage", "festival_delicacies:chinese_cabbage_leaf"])
+    e.add("createdelight:cabbage_leaves", ["festival_delicacies:chinese_cabbage_leaf", "farmersdelight:cabbage_leaf"])
     // 茄子兼容
-    e.add("culturaldelights:all_eggplants", [
-        "festival_delicacies:eggplant"
-    ])
-    e.add("culturaldelights:regular_eggplants", [
-        "festival_delicacies:eggplant"
-    ])
-    e.add("forge:vegetables/eggplant", [
-        "culturaldelights:eggplant",
-        "culturaldelights:cut_eggplant"
-    ])
-    e.add("forge:crops/eggplant", [
-        "culturaldelights:eggplant",
-        "culturaldelights:cut_eggplant"
-    ])
+    e.add("culturaldelights:all_eggplants", ["festival_delicacies:eggplant"])
+    e.add("culturaldelights:regular_eggplants", ["festival_delicacies:eggplant"])
+    e.add("forge:vegetables/eggplant", ["culturaldelights:eggplant", "culturaldelights:cut_eggplant"])
+    e.add("forge:crops/eggplant", ["culturaldelights:eggplant", "culturaldelights:cut_eggplant"])
     // 肉类标签
     e.add("forge:meat/raw", [
         "farmersdelight:chicken_cuts",
@@ -61,7 +41,7 @@ ServerEvents.tags("item", e => {
         "silentsdelight:minced_warden_heart",
         "casualness_delight:raw_donkey_meat",
         "luncheonmeatsdelight:minced_pork",
-        'miners_delight:arthropod'  
+        "miners_delight:arthropod"
     ])
     e.add("forge:meat/processed/raw", [
         "#forge:meat/processed/raw/beef",
@@ -72,111 +52,77 @@ ServerEvents.tags("item", e => {
         "#forge:meat/processed/raw/goat"
     ])
     e.add("forge:meat/processed/raw/beef", [
-        'alexsdelight:bison_mince',
-        'farmersdelight:minced_beef',
-        'butchercraft:beef_scraps',
-        'butchercraft:ground_beef',
-        'butchercraft:cubed_beef',
-        'butchercraft:beef_stewmeat'
+        "alexsdelight:bison_mince",
+        "farmersdelight:minced_beef",
+        "butchercraft:beef_scraps",
+        "butchercraft:ground_beef",
+        "butchercraft:cubed_beef",
+        "butchercraft:beef_stewmeat"
     ])
     e.add("forge:meat/processed/raw/pork", [
-        'butchercraft:pork_scraps',
-        'butchercraft:ground_pork',
-        'butchercraft:cubed_pork',
-        'butchercraft:pork_stewmeat',
-        'farmersdelight:bacon',
-        'luncheonmeatsdelight:minced_pork'
+        "butchercraft:pork_scraps",
+        "butchercraft:ground_pork",
+        "butchercraft:cubed_pork",
+        "butchercraft:pork_stewmeat",
+        "farmersdelight:bacon",
+        "luncheonmeatsdelight:minced_pork"
     ])
     e.add("forge:meat/processed/raw/chicken", [
-        'farmersdelight:chicken_cuts',
-        'butchercraft:chicken_scraps',
-        'butchercraft:ground_chicken',
-        'butchercraft:cubed_chicken',
-        'butchercraft:chicken_stewmeat'
+        "farmersdelight:chicken_cuts",
+        "butchercraft:chicken_scraps",
+        "butchercraft:ground_chicken",
+        "butchercraft:cubed_chicken",
+        "butchercraft:chicken_stewmeat"
     ])
     e.add("forge:meat/processed/raw/rabbit", [
-        'butchercraft:rabbit_scraps',
-        'butchercraft:ground_rabbit',
-        'butchercraft:cubed_rabbit',
-        'butchercraft:rabbit_stewmeat'
+        "butchercraft:rabbit_scraps",
+        "butchercraft:ground_rabbit",
+        "butchercraft:cubed_rabbit",
+        "butchercraft:rabbit_stewmeat"
     ])
     e.add("forge:meat/processed/raw/lamb", [
-        'butchercraft:lamb_scraps',
-        'butchercraft:ground_lamb',
-        'butchercraft:cubed_lamb',
-        'butchercraft:lamb_stewmeat'
+        "butchercraft:lamb_scraps",
+        "butchercraft:ground_lamb",
+        "butchercraft:cubed_lamb",
+        "butchercraft:lamb_stewmeat"
     ])
     e.add("forge:meat/processed/raw/goat", [
-        'butchercraft:goat_scraps',
-        'butchercraft:ground_goat',
-        'butchercraft:cubed_goat',
-        'butchercraft:goat_stewmeat'
+        "butchercraft:goat_scraps",
+        "butchercraft:ground_goat",
+        "butchercraft:cubed_goat",
+        "butchercraft:goat_stewmeat"
     ])
-    e.add("mynethersdelight:curry_meats", [
-        "ratatouille:raw_sausage",
-    ])
-    e.add("forge:beef/cooked", [
-        'minecraft:cooked_beef',
-        'farmersdelight:beef_patty'
-    ])
+    e.add("mynethersdelight:curry_meats", ["ratatouille:raw_sausage"])
+    e.add("forge:beef/cooked", ["minecraft:cooked_beef", "farmersdelight:beef_patty"])
     // 奶类标签
-    e.add("forge:milk/milk_bottle", [
-        'vintagedelight:nut_milk_bottle'
-    ])
+    e.add("forge:milk/milk_bottle", ["vintagedelight:nut_milk_bottle"])
     // 奶酪
-    e.add("forge:cheese", [
-        "trailandtales_delight:cheese_slice"
-    ])
+    e.add("forge:cheese", ["trailandtales_delight:cheese_slice"])
     // 黄瓜
-    e.add("culturaldelights:cucumbers", [
-        "vintagedelight:cucumber"
-    ])
-    e.add("forge:crops", [
-        "vintagedelight:cucumber"
-    ])
-    e.add("forge:vegetables/cucumber", [
-        "culturaldelights:cut_cucumber"
-    ])
-    e.add("forge:cucumber", [
-        "culturaldelights:cut_cucumber"
-    ])
-    e.add("forge:pickle", [
-        "culturaldelights:pickle",
-        "culturaldelights:cut_pickle"
-    ])
-    e.add("forge:seeds/corn", [
-        "culturaldelights:corn_kernels"
-    ])
-    e.add("forge:crops", [
-        "kinetic_pixel:graycotton"
-    ])
-    e.add("forge:crops/graycotton", [
-        "kinetic_pixel:graycotton"
-    ])
-    e.add("forge:seeds", [
-        "createdelight:graycotton_seed"
-    ])
-    e.add("forge:seeds/graycotton", [
-        "createdelight:graycotton_seed"
-    ])
+    e.add("culturaldelights:cucumbers", ["vintagedelight:cucumber"])
+    e.add("forge:crops", ["vintagedelight:cucumber"])
+    e.add("forge:vegetables/cucumber", ["culturaldelights:cut_cucumber"])
+    e.add("forge:cucumber", ["culturaldelights:cut_cucumber"])
+    e.add("forge:pickle", ["culturaldelights:pickle", "culturaldelights:cut_pickle"])
+    e.add("forge:seeds/corn", ["culturaldelights:corn_kernels"])
+    e.add("forge:crops", ["kinetic_pixel:graycotton"])
+    e.add("forge:crops/graycotton", ["kinetic_pixel:graycotton"])
+    e.add("forge:seeds", ["createdelight:graycotton_seed"])
+    e.add("forge:seeds/graycotton", ["createdelight:graycotton_seed"])
     // 香肠
     e.add("forge:sausage/cooked", [
         "ratatouille:sausage",
         "createdelight:salami",
-        'butchercraft:cooked_blood_sausage',
-        'dungeonsdelight:cooked_snifferwurst',
+        "butchercraft:cooked_blood_sausage",
+        "dungeonsdelight:cooked_snifferwurst"
     ])
     e.add("forge:sausage/raw", [
         "ratatouille:raw_sausage",
-        'butchercraft:blood_sausage',
-        'dungeonsdelight:snifferwurst'
+        "butchercraft:blood_sausage",
+        "dungeonsdelight:snifferwurst"
     ])
-    e.remove("forge:vegetables/ghost_pepper", [
-        "vintagedelight:ghost_pepper"
-    ])
-    e.add("mynethersdelight:hot_spice", [
-        "vintagedelight:ghost_pepper"
-    ])
+    e.remove("forge:vegetables/ghost_pepper", ["vintagedelight:ghost_pepper"])
+    e.add("mynethersdelight:hot_spice", ["vintagedelight:ghost_pepper"])
     e.removeAllTagsFrom([
         "mynethersdelight:hoglin_sausage",
         "butchercraft:sausage",

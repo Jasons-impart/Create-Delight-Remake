@@ -90,13 +90,25 @@ MoreJSEvents.villagerTrades(event => {
     TradeUtil.removeVillagerTradesByItems(event, retiredDrinkItems)
 
     if (Item.exists("kaleidoscope_world_liquor:kwas_chlebowy")) {
-        event.addTrade("northeast_china_delight:side_dish_merchant", 5,
-            ["8x createdelightcore:copper_coin"], "kaleidoscope_world_liquor:kwas_chlebowy"
-        ).maxUses(12).villagerExperience(30)
+        event
+            .addTrade(
+                "northeast_china_delight:side_dish_merchant",
+                5,
+                ["8x createdelightcore:copper_coin"],
+                "kaleidoscope_world_liquor:kwas_chlebowy"
+            )
+            .maxUses(12)
+            .villagerExperience(30)
     }
     if (Item.exists("kaleidoscope_fruit_brew:apple_cider")) {
-        event.addTrade("chefsdelight:delightcook", 3,
-            ["2x createdelightcore:copper_coin"], "kaleidoscope_fruit_brew:apple_cider"
-        ).maxUses(12).villagerExperience(10)
+        event
+            .addTrade(
+                "chefsdelight:delightcook",
+                3,
+                ["2x createdelightcore:copper_coin"],
+                "kaleidoscope_fruit_brew:apple_cider"
+            )
+            .maxUses(12)
+            .villagerExperience(10)
     }
 })

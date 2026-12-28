@@ -1,8 +1,7 @@
 const ORDER_MARKET_SYNC_PACKET = "createdelight_order_market_saturation"
 
-global.syncOrderMarketSaturation = function(player) {
-    if (player == null)
-        return
+global.syncOrderMarketSaturation = function (player) {
+    if (player == null) return
 
     global.Order.ensureDataLoaded()
     let config = global.Order.marketSaturationConfig
@@ -19,8 +18,7 @@ PlayerEvents.loggedIn(e => {
 })
 
 PlayerEvents.tick(e => {
-    if (e.level.time % 200 != 0)
-        return
+    if (e.level.time % 200 != 0) return
     global.syncOrderMarketSaturation(e.player)
 })
 
@@ -29,8 +27,10 @@ ItemEvents.rightClicked("createdelight:unopened_order", e => {
     let otherStack = `${e.hand}` == "MAIN_HAND" ? e.player.offHandItem : e.player.mainHandItem
 
     // 配对操作只由主手事件处理，避免副手事件再次添加同一份材料。
-    if (`${e.hand}` != "MAIN_HAND"
-        && (otherStack.is("createdelight:order_seal") || otherStack.is("createdelight:order_clause")))
+    if (
+        `${e.hand}` != "MAIN_HAND" &&
+        (otherStack.is("createdelight:order_seal") || otherStack.is("createdelight:order_clause"))
+    )
         return
 
     if (e.player.isShiftKeyDown() && otherStack.empty) {
@@ -49,8 +49,7 @@ ItemEvents.rightClicked("createdelight:unopened_order", e => {
             e.cancel()
             return
         }
-        if (!e.player.isCreative())
-            otherStack.shrink(1)
+        if (!e.player.isCreative()) otherStack.shrink(1)
         e.player.tell(Text.translate("message.createdelight.order_draft_sealed"))
         e.cancel()
         return
@@ -62,8 +61,7 @@ ItemEvents.rightClicked("createdelight:unopened_order", e => {
             e.cancel()
             return
         }
-        if (!e.player.isCreative())
-            otherStack.shrink(1)
+        if (!e.player.isCreative()) otherStack.shrink(1)
         e.player.tell(Text.translate("message.createdelight.order_draft_clause_applied"))
         e.cancel()
         return
@@ -77,10 +75,8 @@ ItemEvents.rightClicked("createdelight:order_seal", e => {
     let sealStack = e.player.getItemInHand(e.hand)
     let draftStack = `${e.hand}` == "MAIN_HAND" ? e.player.offHandItem : e.player.mainHandItem
 
-    if (!draftStack.is("createdelight:unopened_order"))
-        return
-    if (`${e.hand}` != "MAIN_HAND")
-        return
+    if (!draftStack.is("createdelight:unopened_order")) return
+    if (`${e.hand}` != "MAIN_HAND") return
 
     if (!global.Order.applyDraftSeal(draftStack, sealStack)) {
         e.player.tell(Text.translate("message.createdelight.order_draft_material_failed"))
@@ -88,8 +84,7 @@ ItemEvents.rightClicked("createdelight:order_seal", e => {
         return
     }
 
-    if (!e.player.isCreative())
-        sealStack.shrink(1)
+    if (!e.player.isCreative()) sealStack.shrink(1)
     e.player.tell(Text.translate("message.createdelight.order_draft_sealed"))
     e.cancel()
 })
@@ -98,18 +93,15 @@ ItemEvents.rightClicked("createdelight:order_clause", e => {
     let clauseStack = e.player.getItemInHand(e.hand)
     let draftStack = `${e.hand}` == "MAIN_HAND" ? e.player.offHandItem : e.player.mainHandItem
 
-    if (!draftStack.is("createdelight:unopened_order"))
-        return
-    if (`${e.hand}` != "MAIN_HAND")
-        return
+    if (!draftStack.is("createdelight:unopened_order")) return
+    if (`${e.hand}` != "MAIN_HAND") return
     if (!global.Order.applyDraftClause(draftStack, clauseStack)) {
         e.player.tell(Text.translate("message.createdelight.order_draft_clause_failed"))
         e.cancel()
         return
     }
 
-    if (!e.player.isCreative())
-        clauseStack.shrink(1)
+    if (!e.player.isCreative()) clauseStack.shrink(1)
     e.player.tell(Text.translate("message.createdelight.order_draft_clause_applied"))
     e.cancel()
 })
@@ -122,10 +114,12 @@ ItemEvents.rightClicked("createdelight:order_reputation_certificate", e => {
             certificate.nbt = global.Order.reputation.createCertificateNbt(e.player)
             e.player.persistentData.putBoolean(global.Order.reputation.certificateIssuedKey, true)
             e.player.getInventory().setChanged()
-            e.player.tell(Text.translate(
-                "message.createdelight.order_reputation_certificate.refreshed",
-                global.Order.reputation.getLevel(e.player)
-            ))
+            e.player.tell(
+                Text.translate(
+                    "message.createdelight.order_reputation_certificate.refreshed",
+                    global.Order.reputation.getLevel(e.player)
+                )
+            )
             e.player.swing()
             e.cancel()
             return
@@ -136,10 +130,12 @@ ItemEvents.rightClicked("createdelight:order_reputation_certificate", e => {
     }
 
     global.Order.reputation.refreshCertificate(e.player, certificate)
-    e.player.tell(Text.translate(
-        "message.createdelight.order_reputation_certificate.refreshed",
-        global.Order.reputation.getLevel(e.player)
-    ))
+    e.player.tell(
+        Text.translate(
+            "message.createdelight.order_reputation_certificate.refreshed",
+            global.Order.reputation.getLevel(e.player)
+        )
+    )
     e.player.swing()
     e.cancel()
 })

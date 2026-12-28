@@ -61,27 +61,22 @@ const ORDER_SUBMISSION_DATA = {
 
 function hasOrderSubmissionRewardOutput(machine) {
     let rewardOutput = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.rewardOutput)
-    if (rewardOutput == null)
-        return false
+    if (rewardOutput == null) return false
     for (let slot = 0; slot < rewardOutput.slots; slot++) {
-        if (!isOrderSubmissionStackEmpty(rewardOutput.getStackInSlot(slot)))
-            return true
+        if (!isOrderSubmissionStackEmpty(rewardOutput.getStackInSlot(slot))) return true
     }
     return false
 }
 
 function getOrderSubmissionOutputSignal(machine) {
-    if (isOrderSubmissionProcessing(machine) && getOrderSubmissionRemainingTicks(machine) <= 0)
-        return 0
+    if (isOrderSubmissionProcessing(machine) && getOrderSubmissionRemainingTicks(machine) <= 0) return 0
     return hasOrderSubmissionRewardOutput(machine) ? 0 : 15
 }
 
 function updateOrderSubmissionOutputSignal(machine) {
-    if (machine == null)
-        return
+    if (machine == null) return
     let signal = getOrderSubmissionOutputSignal(machine)
-    if (machine.customData.getInt(ORDER_SUBMISSION_DATA.outputSignal) == signal)
-        return
+    if (machine.customData.getInt(ORDER_SUBMISSION_DATA.outputSignal) == signal) return
     machine.customData.putInt(ORDER_SUBMISSION_DATA.outputSignal, signal)
     machine.setOutputSignal(signal, machine.getFrontFacing().get())
     machine.updateSignal()
@@ -91,8 +86,7 @@ function handleOrderSubmissionPulse(machine) {
     let powered = machine.level.hasNeighborSignal(machine.pos)
     let wasPowered = machine.customData.getBoolean(ORDER_SUBMISSION_DATA.powered)
     machine.customData.putBoolean(ORDER_SUBMISSION_DATA.powered, powered)
-    if (powered && !wasPowered)
-        startOrderSubmissionProcess(machine, null, false)
+    if (powered && !wasPowered) startOrderSubmissionProcess(machine, null, false)
 }
 
 MBDMachineEvents.onLoad(ORDER_SUBMISSION_PORT, e => {
@@ -116,16 +110,11 @@ MBDMachineEvents.onNeighborChanged(ORDER_SUBMISSION_PORT, e => {
 
 MBDMachineEvents.onTick(ORDER_SUBMISSION_PORT, e => {
     const { machine } = e.event
-    if (isOrderSubmissionReturningPackages(machine))
-        pumpOrderSubmissionPackageReturns(machine)
-    else if (!isOrderSubmissionProcessing(machine))
-        ingestOrderSubmissionPackages(machine)
-    if (machine.level.time % 20 != 0)
-        return
-    if (!isOrderSubmissionProcessing(machine))
-        updateOrderSubmissionMilestones(machine)
-    if (isOrderSubmissionProcessing(machine))
-        finishOrderSubmissionProcess(machine, null)
+    if (isOrderSubmissionReturningPackages(machine)) pumpOrderSubmissionPackageReturns(machine)
+    else if (!isOrderSubmissionProcessing(machine)) ingestOrderSubmissionPackages(machine)
+    if (machine.level.time % 20 != 0) return
+    if (!isOrderSubmissionProcessing(machine)) updateOrderSubmissionMilestones(machine)
+    if (isOrderSubmissionProcessing(machine)) finishOrderSubmissionProcess(machine, null)
     updateOrderSubmissionOutputSignal(machine)
 })
 
@@ -147,8 +136,7 @@ MBDMachineEvents.onUI(ORDER_SUBMISSION_PORT, e => {
 
     if (submitButton != null) {
         submitButton.setOnPressCallback(clickData => {
-            if (!clickData.isRemote)
-                startOrderSubmissionProcess(machine, statusText, true)
+            if (!clickData.isRemote) startOrderSubmissionProcess(machine, statusText, true)
         })
     }
 })

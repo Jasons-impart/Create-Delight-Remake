@@ -1,10 +1,10 @@
 let TradeUtil = {}
 /**
- * 
- * @param {Internal.VillagerTradingEventJS} e 
- * @param {Internal.VillagerProfession_} villager 
+ *
+ * @param {Internal.VillagerTradingEventJS} e
+ * @param {Internal.VillagerProfession_} villager
  * @param {[InputItem_[], InputItem_][]} trades
- * @param {number} index 
+ * @param {number} index
  */
 TradeUtil.replaceVillageTradeIndex = function (e, villager, trades, index) {
     // if (villager.startsWith("minecraft:") || !villager.includes(":"))
@@ -14,11 +14,11 @@ TradeUtil.replaceVillageTradeIndex = function (e, villager, trades, index) {
     this.addVillageTradeIndex(e, villager, trades, index)
 }
 /**
- * 
- * @param {Internal.VillagerTradingEventJS} e 
- * @param {Internal.VillagerProfession_} villager 
+ *
+ * @param {Internal.VillagerTradingEventJS} e
+ * @param {Internal.VillagerProfession_} villager
  * @param {[InputItem_[], InputItem_][]} trades
- * @param {number} index 
+ * @param {number} index
  */
 TradeUtil.addVillageTradeIndex = function (e, villager, trades, index) {
     trades.forEach(trade => {
@@ -37,9 +37,15 @@ TradeUtil.removeVillagerTradesByItems = function (e, itemIds, options) {
     const matchResult = opts.matchResult !== false
     const matchCost = opts.matchCost !== false
     const professionFilter = opts.professions ? {} : null
-    if (professionFilter) opts.professions.forEach(id => { professionFilter[id] = true })
+    if (professionFilter)
+        opts.professions.forEach(id => {
+            professionFilter[id] = true
+        })
     const levelFilter = opts.levels ? {} : null
-    if (levelFilter) opts.levels.forEach(lvl => { levelFilter[lvl] = true })
+    if (levelFilter)
+        opts.levels.forEach(lvl => {
+            levelFilter[lvl] = true
+        })
 
     const targetMap = {}
     itemIds.forEach(id => {
@@ -67,12 +73,16 @@ TradeUtil.removeVillagerTradesByItems = function (e, itemIds, options) {
             let listing = listings.get(i)
             try {
                 // 生产环境合成 Lambda 类使用 SRG 方法名 m_213663_。
-                let offer = typeof listing.getOffer === "function"
-                    ? listing.getOffer(null, random)
-                    : (typeof listing.m_213663_ === "function" ? listing.m_213663_(null, random) : null)
+                let offer =
+                    typeof listing.getOffer === "function"
+                        ? listing.getOffer(null, random)
+                        : typeof listing.m_213663_ === "function"
+                          ? listing.m_213663_(null, random)
+                          : null
                 if (!offer) continue
-                let hit = (matchResult && matchesTarget(offer.getResult()))
-                    || (matchCost && (matchesTarget(offer.getBaseCostA()) || matchesTarget(offer.getCostB())))
+                let hit =
+                    (matchResult && matchesTarget(offer.getResult())) ||
+                    (matchCost && (matchesTarget(offer.getBaseCostA()) || matchesTarget(offer.getCostB())))
                 if (hit) {
                     listings.remove(i)
                     removedCount++
@@ -85,7 +95,7 @@ TradeUtil.removeVillagerTradesByItems = function (e, itemIds, options) {
     return removedCount
 }
 /**
- * 
+ *
  * @returns {Internal.TraderAPIImpl}
  */
 TradeUtil.getTradeAPI = function () {

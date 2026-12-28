@@ -3,12 +3,13 @@ ServerEvents.recipes(e => {
     const { create } = e.recipes
     {
         let iner = "createdelight:potato_stew_beef"
-        create.sequenced_assembly("farmersdelight:stuffed_potato", "minecraft:potato", [
-            create.deploying(iner, [iner, "#forge:beef/cooked"]),
-            create.filling(iner, [iner, FluidIngredients("forge:milk", 50)])
-        ])
-        .loops(1)
-        .transitionalItem(iner)
-        .id("createdelight:stuffed_potato")
+        create
+            .sequenced_assembly("farmersdelight:stuffed_potato", "minecraft:potato", [
+                create.deploying(iner, [iner, "#forge:beef/cooked"]),
+                create.filling(iner, [iner, FluidIngredients("forge:milk", 50)])
+            ])
+            .loops(1)
+            .transitionalItem(iner)
+            .id("createdelight:stuffed_potato")
     }
 })

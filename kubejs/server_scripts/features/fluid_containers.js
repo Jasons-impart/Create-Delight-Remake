@@ -45,12 +45,13 @@ function _apply_fluid_container_filling(event, entry, fluid, itemPath) {
     let cfg = entry.filling === true ? {} : entry.filling
     let hasFilling = false
     if (cfg.missingOnly) {
-        event.forEachRecipe({ type: "create:filling", output: entry.item }, () => { hasFilling = true })
+        event.forEachRecipe({ type: "create:filling", output: entry.item }, () => {
+            hasFilling = true
+        })
     }
     if (!hasFilling) {
         let contents = _fluid_container_contents(fluid, entry.amount, entry.container, cfg.order || "container_first")
-        event.recipes.create.filling(entry.item, contents)
-            .id(cfg.id || "createdelight:filling/" + itemPath)
+        event.recipes.create.filling(entry.item, contents).id(cfg.id || "createdelight:filling/" + itemPath)
     }
 }
 
@@ -58,12 +59,13 @@ function _apply_fluid_container_emptying(event, entry, fluid, itemPath) {
     let cfg = entry.emptying === true ? {} : entry.emptying
     let hasEmptying = false
     if (cfg.missingOnly) {
-        event.forEachRecipe({ type: "create:emptying", input: entry.item }, () => { hasEmptying = true })
+        event.forEachRecipe({ type: "create:emptying", input: entry.item }, () => {
+            hasEmptying = true
+        })
     }
     if (!hasEmptying) {
         let contents = _fluid_container_contents(fluid, entry.amount, entry.container, cfg.order || "container_first")
-        event.recipes.create.emptying(contents, entry.item)
-            .id(cfg.id || "createdelight:emptying/" + itemPath)
+        event.recipes.create.emptying(contents, entry.item).id(cfg.id || "createdelight:emptying/" + itemPath)
     }
 }
 
@@ -76,18 +78,24 @@ function _apply_fluid_container_pouring(event, entry, fluid, itemPath) {
     let hasKeg = false
     if (cfg.missingOnly) {
         if (enableKettle) {
-            event.forEachRecipe({ type: "farmersrespite:kettle_pouring", output: entry.item }, () => { hasKettle = true })
+            event.forEachRecipe({ type: "farmersrespite:kettle_pouring", output: entry.item }, () => {
+                hasKettle = true
+            })
         }
         if (enableKeg) {
-            event.forEachRecipe({ type: "brewinandchewin:keg_pouring", output: entry.item }, () => { hasKeg = true })
+            event.forEachRecipe({ type: "brewinandchewin:keg_pouring", output: entry.item }, () => {
+                hasKeg = true
+            })
         }
     }
     if (enableKettle && !hasKettle) {
-        event.recipes.farmersrespite.kettle_pouring(fluid, entry.item, entry.container, entry.amount)
+        event.recipes.farmersrespite
+            .kettle_pouring(fluid, entry.item, entry.container, entry.amount)
             .id("createdelight:pouring/" + recipePath)
     }
     if (enableKeg && !hasKeg) {
-        event.recipes.brewinandchewin.keg_pouring(fluid, entry.item, entry.amount, true, entry.container, false)
+        event.recipes.brewinandchewin
+            .keg_pouring(fluid, entry.item, entry.amount, true, entry.container, false)
             .id("createdelight:keg_pouring/" + recipePath)
     }
 }

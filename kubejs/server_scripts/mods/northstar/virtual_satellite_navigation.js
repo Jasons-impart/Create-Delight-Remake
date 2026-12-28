@@ -85,8 +85,7 @@ PlayerEvents.loggedIn(event => {
 })
 
 ItemEvents.firstRightClicked("createdelight:satellite_navigation_data_card", event => {
-    if (event.level.clientSide)
-        return
+    if (event.level.clientSide) return
     if (SATELLITE_NAVIGATION_UI_CREATOR == null) {
         event.player.setStatusMessage(Component.literal("卫星导航界面加载失败。"))
         return
@@ -97,8 +96,7 @@ ItemEvents.firstRightClicked("createdelight:satellite_navigation_data_card", eve
     // KubeJS and LDLib use separate client packet handlers. Give the snapshot time
     // to populate the client player's local persistentData before building the UI.
     player.server.scheduleInTicks(2, () => {
-        if (player.getItemInHand(hand).id != "createdelight:satellite_navigation_data_card")
-            return
+        if (player.getItemInHand(hand).id != "createdelight:satellite_navigation_data_card") return
         ItemUIFactory.INSTANCE.openUI(player, hand, SATELLITE_UI_NAME)
         player.swing()
     })
@@ -121,26 +119,22 @@ LDLibUI.item(SATELLITE_UI_NAME, event => {
 })
 
 ServerEvents.recipes(event => {
-    event.shaped("createdelight:folded_mapping_satellite", [
-        "PTP",
-        "ACA",
-        "PBP"
-    ], {
-        P: "northstar:titanium_sheet",
-        T: "minecraft:spyglass",
-        A: "northstar:advanced_circuit",
-        C: "create:precision_mechanism",
-        B: "create:brass_casing"
-    }).id("createdelight:shaped/folded_mapping_satellite")
+    event
+        .shaped("createdelight:folded_mapping_satellite", ["PTP", "ACA", "PBP"], {
+            P: "northstar:titanium_sheet",
+            T: "minecraft:spyglass",
+            A: "northstar:advanced_circuit",
+            C: "create:precision_mechanism",
+            B: "create:brass_casing"
+        })
+        .id("createdelight:shaped/folded_mapping_satellite")
 
-    event.shaped("createdelight:satellite_navigation_data_card", [
-        " T ",
-        "ACA",
-        " P "
-    ], {
-        T: "minecraft:compass",
-        A: "northstar:circuit",
-        C: "create:precision_mechanism",
-        P: "minecraft:paper"
-    }).id("createdelight:shaped/satellite_navigation_data_card")
+    event
+        .shaped("createdelight:satellite_navigation_data_card", [" T ", "ACA", " P "], {
+            T: "minecraft:compass",
+            A: "northstar:circuit",
+            C: "create:precision_mechanism",
+            P: "minecraft:paper"
+        })
+        .id("createdelight:shaped/satellite_navigation_data_card")
 })

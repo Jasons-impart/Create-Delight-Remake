@@ -7,8 +7,7 @@ function isOrderSubmissionProcessing(machine) {
 }
 
 function clearOrderSubmissionProcess(machine) {
-    if (machine == null)
-        return
+    if (machine == null) return
     machine.customData.putBoolean(ORDER_SUBMISSION_DATA.processing, false)
     machine.customData.putDouble(ORDER_SUBMISSION_DATA.startedTime, 0)
     machine.customData.putDouble(ORDER_SUBMISSION_DATA.finishTime, 0)
@@ -17,8 +16,7 @@ function clearOrderSubmissionProcess(machine) {
 }
 
 function getOrderSubmissionRemainingTicks(machine) {
-    if (!isOrderSubmissionProcessing(machine))
-        return 0
+    if (!isOrderSubmissionProcessing(machine)) return 0
     return Math.max(0, machine.customData.getDouble(ORDER_SUBMISSION_DATA.finishTime) - getOrderSubmissionTime(machine))
 }
 
@@ -28,13 +26,27 @@ function returnOrderSubmissionInputs(machine, orderRef, packageRefs, statusWidge
     let orderReturn = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.orderReturn)
     let packageReturn = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.packageReturn)
 
-    let rawOrderStacks = orderRef == null || isOrderSubmissionPackage(orderRef.stack) ? [] : [{ slot: orderRef.slot, stack: orderRef.stack.copyWithCount(1) }]
-    let orderPackageStacks = orderRef == null || !isOrderSubmissionPackage(orderRef.stack) ? [] : [{ slot: orderRef.slot, stack: orderRef.stack.copyWithCount(1) }]
+    let rawOrderStacks =
+        orderRef == null || isOrderSubmissionPackage(orderRef.stack)
+            ? []
+            : [{ slot: orderRef.slot, stack: orderRef.stack.copyWithCount(1) }]
+    let orderPackageStacks =
+        orderRef == null || !isOrderSubmissionPackage(orderRef.stack)
+            ? []
+            : [{ slot: orderRef.slot, stack: orderRef.stack.copyWithCount(1) }]
     let packageStacks = packageRefs.map(ref => ({ slot: ref.slot, stack: ref.stack.copy() }))
     let allPackageStacks = orderPackageStacks.concat(packageStacks)
 
-    if (!canOrderSubmissionInsertAll(orderReturn, rawOrderStacks.map(ref => ref.stack))
-        || !canOrderSubmissionInsertAll(packageReturn, allPackageStacks.map(ref => ref.stack))) {
+    if (
+        !canOrderSubmissionInsertAll(
+            orderReturn,
+            rawOrderStacks.map(ref => ref.stack)
+        ) ||
+        !canOrderSubmissionInsertAll(
+            packageReturn,
+            allPackageStacks.map(ref => ref.stack)
+        )
+    ) {
         setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.returnBlocked)
         return false
     }
@@ -44,10 +56,8 @@ function returnOrderSubmissionInputs(machine, orderRef, packageRefs, statusWidge
     if (orderRef != null && orderInput != null) {
         let extractedOrder = orderInput.extractItem(orderRef.slot, 1, false, true)
         if (!isOrderSubmissionStackEmpty(extractedOrder)) {
-            if (isOrderSubmissionPackage(extractedOrder))
-                actualOrderPackages.push(extractedOrder.copyWithCount(1))
-            else
-                actualRawOrders.push(extractedOrder.copyWithCount(1))
+            if (isOrderSubmissionPackage(extractedOrder)) actualOrderPackages.push(extractedOrder.copyWithCount(1))
+            else actualRawOrders.push(extractedOrder.copyWithCount(1))
         }
     }
     let actualPackages = extractOrderSubmissionStacks(packageInput, packageStacks)
@@ -89,8 +99,10 @@ function validateOrderSubmissionInputs(machine, statusWidget, returnInvalidInput
     }
     let score = global.Order.checkAllPackages([orderInfo], packageTransfer)[0]
     if (score <= 0) {
-        setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.incompleteBuffered,
-            [packages.length, ORDER_SUBMISSION_PACKAGE_BUFFER_CAPACITY])
+        setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.incompleteBuffered, [
+            packages.length,
+            ORDER_SUBMISSION_PACKAGE_BUFFER_CAPACITY
+        ])
         return null
     }
 
@@ -115,9 +127,10 @@ function startOrderSubmissionProcess(machine, statusWidget, returnBufferedWithou
     if (isOrderSubmissionProcessing(machine)) {
         let remaining = getOrderSubmissionRemainingTicks(machine)
         if (remaining > 0)
-            setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.alreadyProcessing, [formatOrderSubmissionDuration(remaining)])
-        else
-            finishOrderSubmissionProcess(machine, statusWidget)
+            setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.alreadyProcessing, [
+                formatOrderSubmissionDuration(remaining)
+            ])
+        else finishOrderSubmissionProcess(machine, statusWidget)
         return false
     }
 
@@ -129,8 +142,7 @@ function startOrderSubmissionProcess(machine, statusWidget, returnBufferedWithou
         return false
 
     let validation = validateOrderSubmissionInputs(machine, statusWidget, true)
-    if (validation == null)
-        return false
+    if (validation == null) return false
 
     let startedTime = getOrderSubmissionTime(machine)
     let finishTime = startedTime + ORDER_SUBMISSION_PROCESS_TICKS
@@ -142,17 +154,20 @@ function startOrderSubmissionProcess(machine, statusWidget, returnBufferedWithou
     setOrderSubmissionStorageFilters(machine)
     updateOrderSubmissionOutputSignal(machine)
 
-    setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.accepted, [formatOrderSubmissionDuration(ORDER_SUBMISSION_PROCESS_TICKS)])
+    setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.accepted, [
+        formatOrderSubmissionDuration(ORDER_SUBMISSION_PROCESS_TICKS)
+    ])
     return true
 }
 
 function finishOrderSubmissionProcess(machine, statusWidget) {
-    if (!isOrderSubmissionProcessing(machine))
-        return false
+    if (!isOrderSubmissionProcessing(machine)) return false
 
     let remaining = getOrderSubmissionRemainingTicks(machine)
     if (remaining > 0) {
-        setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.processing, [formatOrderSubmissionDuration(remaining)])
+        setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.processing, [
+            formatOrderSubmissionDuration(remaining)
+        ])
         return false
     }
 
@@ -174,7 +189,12 @@ function finishOrderSubmissionProcess(machine, statusWidget) {
 
     let rewardOutput = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.rewardOutput)
     let marketModifier = validation.settlement.getMarketModifier(machine.level, validation.orderInfo)
-    let rewardBundles = validation.settlement.buildRewardBundles(machine.level, validation.orderInfo, validation.score, marketModifier)
+    let rewardBundles = validation.settlement.buildRewardBundles(
+        machine.level,
+        validation.orderInfo,
+        validation.score,
+        marketModifier
+    )
     if (!canOrderSubmissionInsertAll(rewardOutput, rewardBundles)) {
         setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.finishedWaitingOutput)
         updateOrderSubmissionOutputSignal(machine)
@@ -195,8 +215,17 @@ function finishOrderSubmissionProcess(machine, statusWidget) {
     updateOrderSubmissionOutputSignal(machine)
 
     let summaries = {}
-    validation.settlement.recordSettlement(machine.level, validation.orderInfo, validation.score, marketModifier, summaries)
+    validation.settlement.recordSettlement(
+        machine.level,
+        validation.orderInfo,
+        validation.score,
+        marketModifier,
+        summaries
+    )
     validation.settlement.flushSummaries(summaries)
-    setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.submitted, [validation.score.toFixed(2), rewardBundles.length])
+    setOrderSubmissionStatus(statusWidget, ORDER_SUBMISSION_LANG.submitted, [
+        validation.score.toFixed(2),
+        rewardBundles.length
+    ])
     return true
 }

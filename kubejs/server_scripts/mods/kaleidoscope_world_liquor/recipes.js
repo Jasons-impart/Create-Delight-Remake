@@ -5,7 +5,8 @@ ServerEvents.recipes(event => {
     const worldLiquor = "kaleidoscope_world_liquor:"
     remove_recipes_id(event, [
         // 原配方引用本包未安装的森罗物语物品，先按 ID 移除，避免解析原配方。
-        worldLiquor + "barrel/dassai", worldLiquor + "barrel/maotai",
+        worldLiquor + "barrel/dassai",
+        worldLiquor + "barrel/maotai",
         worldLiquor + "barrel/cool_tea",
         worldLiquor + "barrel/sour_plum",
         worldLiquor + "barrel/ice_tea",
@@ -41,13 +42,15 @@ ServerEvents.recipes(event => {
         if (!drink || !drink.fluid) return
 
         const recipePath = "world_liquor_" + recipe.item.split(":")[1]
-        event.recipes.farmersrespite.brewing(
-            { fluid: recipe.base, count: 1000 },
-            recipe.ingredients,
-            { fluid: drink.fluid, count: 1000 },
-            200,
-            0.35
-        ).id(`createdelight:brewing/${recipePath}`)
+        event.recipes.farmersrespite
+            .brewing(
+                { fluid: recipe.base, count: 1000 },
+                recipe.ingredients,
+                { fluid: drink.fluid, count: 1000 },
+                200,
+                0.35
+            )
+            .id(`createdelight:brewing/${recipePath}`)
 
         const mixing = event.recipes.create.mixing(
             Fluid.of(drink.fluid, 500),
@@ -72,19 +75,17 @@ ServerEvents.recipes(event => {
             id: "tonic_water",
             item: worldLiquor + "tonic_water",
             fluid: "createdelight:tonic_water",
-            ingredients: [
-                "farmersdelight:tree_bark",
-                "collectorsreap:lime_slice",
-                "minecraft:glow_lichen"
-            ]
+            ingredients: ["farmersdelight:tree_bark", "collectorsreap:lime_slice", "minecraft:glow_lichen"]
         }
     ]
     softDrinks.forEach(drink => {
         const recipePath = "world_liquor_" + drink.id
-        event.recipes.create.mixing(
-            Fluid.of(drink.fluid, 1000),
-            [Fluid.of("createdelight:spring_soda", 1000)].concat(drink.ingredients)
-        ).id(`createdelight:mixing/${recipePath}`)
+        event.recipes.create
+            .mixing(
+                Fluid.of(drink.fluid, 1000),
+                [Fluid.of("createdelight:spring_soda", 1000)].concat(drink.ingredients)
+            )
+            .id(`createdelight:mixing/${recipePath}`)
     })
 
     const tavern = "kaleidoscope_tavern:"
@@ -98,28 +99,39 @@ ServerEvents.recipes(event => {
     const shrimp = "crabbersdelight:shrimp"
 
     shaker(worldLiquor + "around_the_world", [
-        worldLiquor + "maotai", worldLiquor + "skyy_vodka", "ends_delight:chorus_fruit_grain"
+        worldLiquor + "maotai",
+        worldLiquor + "skyy_vodka",
+        "ends_delight:chorus_fruit_grain"
     ]).id(worldLiquor + "shaker/around_the_world")
-    shaker(worldLiquor + "gin_tonic", [gin, worldLiquor + "tonic_water", lime])
-        .id(worldLiquor + "shaker/gin_tonic")
-    shaker(worldLiquor + "highball", [worldLiquor + "jack_daniel", dragonBreathSoda, pixieDust])
-        .id(worldLiquor + "shaker/highball")
-    shaker(worldLiquor + "highball", [worldLiquor + "johnnie_walker", dragonBreathSoda, pixieDust])
-        .id(worldLiquor + "shaker/highball1")
+    shaker(worldLiquor + "gin_tonic", [gin, worldLiquor + "tonic_water", lime]).id(worldLiquor + "shaker/gin_tonic")
+    shaker(worldLiquor + "highball", [worldLiquor + "jack_daniel", dragonBreathSoda, pixieDust]).id(
+        worldLiquor + "shaker/highball"
+    )
+    shaker(worldLiquor + "highball", [worldLiquor + "johnnie_walker", dragonBreathSoda, pixieDust]).id(
+        worldLiquor + "shaker/highball1"
+    )
     shaker(worldLiquor + "jerk", [
-        worldLiquor + "bamboo_leaf_green_liquor", hotPepper, "irons_spellbooks:arcane_essence"
+        worldLiquor + "bamboo_leaf_green_liquor",
+        hotPepper,
+        "irons_spellbooks:arcane_essence"
     ]).id(worldLiquor + "shaker/jerk")
-    shaker(worldLiquor + "long_island_iced_tea", [cola, gin, worldLiquor + "spiryt_vodka"])
-        .id(worldLiquor + "shaker/long_island_iced_tea")
+    shaker(worldLiquor + "long_island_iced_tea", [cola, gin, worldLiquor + "spiryt_vodka"]).id(
+        worldLiquor + "shaker/long_island_iced_tea"
+    )
     shaker(worldLiquor + "long_island_iced_tea", [
-        worldLiquor + "bacardi_carta_blanca", "kaleidoscope_fruit_brew:tequila", worldLiquor + "absolut_vodka"
+        worldLiquor + "bacardi_carta_blanca",
+        "kaleidoscope_fruit_brew:tequila",
+        worldLiquor + "absolut_vodka"
     ]).id(worldLiquor + "shaker/long_island_iced_tea1")
-    shaker(worldLiquor + "pine_colada", [worldLiquor + "pina_colada", "crabbersdelight:coconut_milk", hotPepper])
-        .id(worldLiquor + "shaker/pine_colada")
-    shaker(worldLiquor + "shrimp_cocktail", [worldLiquor + "smirnoff_red_vodka", shrimp, lime])
-        .id(worldLiquor + "shaker/shrimp_cocktail")
-    shaker(worldLiquor + "shrimp_cocktail", [worldLiquor + "dassai", shrimp, hotPepper])
-        .id(worldLiquor + "shaker/shrimp_cocktail1")
+    shaker(worldLiquor + "pine_colada", [worldLiquor + "pina_colada", "crabbersdelight:coconut_milk", hotPepper]).id(
+        worldLiquor + "shaker/pine_colada"
+    )
+    shaker(worldLiquor + "shrimp_cocktail", [worldLiquor + "smirnoff_red_vodka", shrimp, lime]).id(
+        worldLiquor + "shaker/shrimp_cocktail"
+    )
+    shaker(worldLiquor + "shrimp_cocktail", [worldLiquor + "dassai", shrimp, hotPepper]).id(
+        worldLiquor + "shaker/shrimp_cocktail1"
+    )
 
     // 世界名酒也为森罗特调提供原生替代配方，与酒馆的配方分别覆写。
     const color = name => "#" + tavern + "cocktail_ingredient_" + name

@@ -32,13 +32,9 @@ ServerEvents.recipes(e => {
         "steam_letters:fluid_fuel/compat/plantoil"
     ])
 
-    create.filling(
-        "steam_letters:bronze_boiler",
-        [
-            "create:fluid_tank",
-            Fluid.of("createmetallurgy:molten_bronze", 270)
-        ]
-    ).id("createdelight:bronze_boiler")
+    create
+        .filling("steam_letters:bronze_boiler", ["create:fluid_tank", Fluid.of("createmetallurgy:molten_bronze", 270)])
+        .id("createdelight:bronze_boiler")
 
     const solidFuels = [
         ["minecraft:blaze_rod", 2400, false],
@@ -55,12 +51,11 @@ ServerEvents.recipes(e => {
         const [item, burnTime, superheated] = fuel
         if (!Item.exists(item)) return
         const name = item.split(":")[1]
-        steam_letters.solid_fuel(item, burnTime, superheated)
-            .id(`createdelight:steam_letters/solid_fuel/${name}`)
+        steam_letters.solid_fuel(item, burnTime, superheated).id(`createdelight:steam_letters/solid_fuel/${name}`)
     })
-    steam_letters.solid_fuel("#forge:gems/diamond", 1200, true)
-        .id("createdelight:steam_letters/solid_fuel/diamond")
-    steam_letters.solid_fuel("#forge:storage_blocks/diamond", 10800, true)
+    steam_letters.solid_fuel("#forge:gems/diamond", 1200, true).id("createdelight:steam_letters/solid_fuel/diamond")
+    steam_letters
+        .solid_fuel("#forge:storage_blocks/diamond", 10800, true)
         .id("createdelight:steam_letters/solid_fuel/diamond_block")
 
     // 流体、每桶时长（tick）、是否超级燃烧、可作为固体燃料的桶。
@@ -85,11 +80,11 @@ ServerEvents.recipes(e => {
         const [fluid, burnTime, superheated, bucket] = fuel
         if (!fluid.startsWith("#") && !Fluid.exists(fluid)) return
         const name = fluid.split(":")[1]
-        steam_letters.fluid_fuel(fluid, burnTime, superheated)
-            .id(`createdelight:steam_letters/fluid_fuel/${name}`)
+        steam_letters.fluid_fuel(fluid, burnTime, superheated).id(`createdelight:steam_letters/fluid_fuel/${name}`)
 
         if (bucket && Item.exists(bucket)) {
-            steam_letters.solid_fuel(bucket, burnTime, superheated)
+            steam_letters
+                .solid_fuel(bucket, burnTime, superheated)
                 .id(`createdelight:steam_letters/solid_fuel/${name}_bucket`)
         }
     })
@@ -110,11 +105,13 @@ ServerEvents.highPriorityData(e => {
         for (let usedMb = 0; usedMb <= 250; usedMb++) {
             e.addJson(`createdelight:recipes/steam_letters/solid_fuel/${name}_bottle/damage_${usedMb}.json`, {
                 type: "steam_letters:solid_fuel",
-                ingredients: [{
-                    type: "forge:partial_nbt",
-                    item: `northeast_china_delight:${name}`,
-                    nbt: `{Damage:${usedMb}}`
-                }],
+                ingredients: [
+                    {
+                        type: "forge:partial_nbt",
+                        item: `northeast_china_delight:${name}`,
+                        nbt: `{Damage:${usedMb}}`
+                    }
+                ],
                 processingTime: (250 - usedMb) * 5,
                 results: []
             })

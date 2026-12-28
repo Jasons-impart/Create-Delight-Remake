@@ -14,9 +14,11 @@ function brewingAndPouring(event, base, inputs, fluid, output, amount, time, exp
     amount = amount || 1000
     time = time || 200
     exp = exp || 0.35
-    farmersrespite.brewing({ fluid: base, count: amount }, inputs, { fluid: fluid, count: amount }, time, exp)
+    farmersrespite
+        .brewing({ fluid: base, count: amount }, inputs, { fluid: fluid, count: amount }, time, exp)
         .id(`createdelight:brewing/${output.split(":")[1]}_from_${base.split(":")[1]}`)
-    farmersrespite.kettle_pouring(fluid, output, "minecraft:glass_bottle", 250)
+    farmersrespite
+        .kettle_pouring(fluid, output, "minecraft:glass_bottle", 250)
         .id(`createdelight:pouring/${output.split(":")[1]}_from_${base.split(":")[1]}`)
 }
 
@@ -39,11 +41,16 @@ function pouring(event, input, fluid, container, amount, recipePath, missingOnly
     let hasKettle = false
     let hasKeg = false
     if (missingOnly) {
-        event.forEachRecipe({type: "farmersrespite:kettle_pouring", output: input}, () => { hasKettle = true })
-        event.forEachRecipe({type: "brewinandchewin:keg_pouring", output: input}, () => { hasKeg = true })
+        event.forEachRecipe({ type: "farmersrespite:kettle_pouring", output: input }, () => {
+            hasKettle = true
+        })
+        event.forEachRecipe({ type: "brewinandchewin:keg_pouring", output: input }, () => {
+            hasKeg = true
+        })
     }
-    if (!hasKettle) farmersrespite.kettle_pouring(fluid, input, con, amount)
-        .id(`createdelight:pouring/${recipePath}`)
-    if (!hasKeg) brewinandchewin.keg_pouring(fluid, input, amount, true, con, false)
-        .id(`createdelight:keg_pouring/${recipePath}`)
+    if (!hasKettle) farmersrespite.kettle_pouring(fluid, input, con, amount).id(`createdelight:pouring/${recipePath}`)
+    if (!hasKeg)
+        brewinandchewin
+            .keg_pouring(fluid, input, amount, true, con, false)
+            .id(`createdelight:keg_pouring/${recipePath}`)
 }

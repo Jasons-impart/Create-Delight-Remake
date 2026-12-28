@@ -5,7 +5,7 @@ global.CDBlackKnightTetraEffectConfig = {
     solarReductionCap: 0.24,
     rageBonusPerStep: 0.01,
     rageBonusStepsCap: 5,
-    rageBonusCap: 0.30,
+    rageBonusCap: 0.3,
     frostBonusPerLevel: 0.03,
     frostBonusCap: 0.18,
     dragonFireBonusPerLevel: 0.04,
@@ -19,17 +19,14 @@ global.CDBlackKnightTetraEffectConfig = {
  *
  * @param {Internal.LivingHurtEvent} e
  */
-global.TetraBlackKnightMaterialAttackEffects = function(e) {
-    if (e.source.indirect)
-        return
+global.TetraBlackKnightMaterialAttackEffects = function (e) {
+    if (e.source.indirect) return
 
     let player = e.getSource().getPlayer()
-    if (player == null || !player.isPlayer())
-        return
+    if (player == null || !player.isPlayer()) return
 
     let item = player.mainHandItem
-    if (TetraUtil.getItem(item) == null)
-        return
+    if (TetraUtil.getItem(item) == null) return
 
     let target = e.entity
     let config = global.CDBlackKnightTetraEffectConfig
@@ -48,8 +45,7 @@ global.TetraBlackKnightMaterialAttackEffects = function(e) {
         let missingHealth = Math.max(0, 1 - player.health / player.maxHealth)
         let missingHealthSteps = Math.min(config.rageBonusStepsCap, Math.floor(missingHealth * 10 + 0.0001))
         let bonus = Math.min(config.rageBonusCap, missingHealthSteps * level * config.rageBonusPerStep)
-        if (bonus > 0)
-            e.setAmount(e.amount * (1 + bonus))
+        if (bonus > 0) e.setAmount(e.amount * (1 + bonus))
     }
 
     if (TetraUtil.itemHasEffect(item, "createdelight:frost_tooth")) {
@@ -62,11 +58,7 @@ global.TetraBlackKnightMaterialAttackEffects = function(e) {
             let level = TetraUtil.getEffectLevel(item, "createdelight:frost_tooth")
             let bonus = Math.min(config.frostBonusCap, level * config.frostBonusPerLevel)
             e.setAmount(e.amount * (1 + bonus))
-            target.knockback(
-                Math.min(0.6, level * 0.1),
-                player.x - target.x,
-                player.z - target.z
-            )
+            target.knockback(Math.min(0.6, level * 0.1), player.x - target.x, player.z - target.z)
         }
     }
 
@@ -93,26 +85,23 @@ global.TetraBlackKnightMaterialAttackEffects = function(e) {
  *
  * @param {Internal.LivingHurtEvent} e
  */
-global.TetraSolarGuardDefenseEffect = function(e) {
+global.TetraSolarGuardDefenseEffect = function (e) {
     let player = e.entity
-    if (player == null || !player.isPlayer())
-        return
+    if (player == null || !player.isPlayer()) return
 
     let now = player.level.time
     let ghostLevel = TetraUtil.getArmorEffectLevel(player, "createdelight:ghoststeel")
-    if (ghostLevel > 0)
-        player.persistentData.putLong("tetra_ghoststeel_last_activity", now)
+    if (ghostLevel > 0) player.persistentData.putLong("tetra_ghoststeel_last_activity", now)
 
-    let level = TetraUtil.getArmorEffectLevel(player, "createdelight:solar_guard")
-        + TetraUtil.getHeldEffectLevel(player, "createdelight:solar_guard")
-    if (level <= 0)
-        return
+    let level =
+        TetraUtil.getArmorEffectLevel(player, "createdelight:solar_guard") +
+        TetraUtil.getHeldEffectLevel(player, "createdelight:solar_guard")
+    if (level <= 0) return
 
     let config = global.CDBlackKnightTetraEffectConfig
     let charges = player.persistentData.getInt("tetra_solar_guard_charges")
     player.persistentData.putLong("tetra_solar_guard_next_charge", now + config.solarRechargeTicks)
-    if (charges <= 0)
-        return
+    if (charges <= 0) return
 
     let incomingDamage = e.amount
     let reduction = Math.min(config.solarReductionCap, level * config.solarReductionPerLevel)
@@ -131,12 +120,12 @@ global.TetraSolarGuardDefenseEffect = function(e) {
 PlayerEvents.tick(e => {
     let player = e.player
     let now = e.level.time
-    if (now % 10 != 0)
-        return
+    if (now % 10 != 0) return
 
     let config = global.CDBlackKnightTetraEffectConfig
-    let solarLevel = TetraUtil.getArmorEffectLevel(player, "createdelight:solar_guard")
-        + TetraUtil.getHeldEffectLevel(player, "createdelight:solar_guard")
+    let solarLevel =
+        TetraUtil.getArmorEffectLevel(player, "createdelight:solar_guard") +
+        TetraUtil.getHeldEffectLevel(player, "createdelight:solar_guard")
     if (solarLevel > 0) {
         let maxCharges = Math.min(config.solarMaxCharges, Math.max(1, Math.ceil(solarLevel / 2)))
         let charges = Math.min(maxCharges, player.persistentData.getInt("tetra_solar_guard_charges"))
@@ -151,8 +140,7 @@ PlayerEvents.tick(e => {
 
         player.persistentData.putInt("tetra_solar_guard_charges", charges)
         player.persistentData.putLong("tetra_solar_guard_next_charge", nextCharge)
-        if (charges > 0)
-            player.potionEffects.add("createdelight:solar_guard", 30, charges - 1, false, true)
+        if (charges > 0) player.potionEffects.add("createdelight:solar_guard", 30, charges - 1, false, true)
     } else {
         player.persistentData.putInt("tetra_solar_guard_charges", 0)
         player.persistentData.putLong("tetra_solar_guard_next_charge", now + config.solarRechargeTicks)
@@ -172,8 +160,7 @@ PlayerEvents.tick(e => {
 
     player.potionEffects.add("blackknightarmor:ghost", 30, Math.min(2, ghostLevel - 1), false, true)
     let safeTicks = Math.max(config.ghostMinSafeTicks, config.ghostBaseSafeTicks - (ghostLevel - 1) * 5)
-    if (now - lastActivity < safeTicks)
-        return
+    if (now - lastActivity < safeTicks) return
 
     player.potionEffects.add("minecraft:speed", 30, 0, true, false)
     let radius = Math.min(24, 8 + ghostLevel * 2)

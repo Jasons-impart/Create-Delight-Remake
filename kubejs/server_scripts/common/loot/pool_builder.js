@@ -59,10 +59,7 @@ function buildWeightedItems(entries) {
         entryWasMerged = false
         for (mergedKeyIndex = 0; mergedKeyIndex < mergedEntries.length; mergedKeyIndex++) {
             mergedEntry = mergedEntries[mergedKeyIndex]
-            if (
-                mergedEntry.itemId === sourceItemId &&
-                countSpecsMatch(mergedEntry.countSpec, sourceCountSpec)
-            ) {
+            if (mergedEntry.itemId === sourceItemId && countSpecsMatch(mergedEntry.countSpec, sourceCountSpec)) {
                 mergedEntry.weight += sourceWeightValue
                 entryWasMerged = true
                 break
@@ -73,7 +70,7 @@ function buildWeightedItems(entries) {
             mergedEntries.push({
                 itemId: sourceItemId,
                 countSpec: sourceCountSpec,
-                weight: sourceWeightValue,
+                weight: sourceWeightValue
             })
         }
     }
@@ -90,13 +87,15 @@ function buildWeightedItems(entries) {
                     "count": {
                         "type": "minecraft:uniform",
                         "min": pooledItemCountSpec[0],
-                        "max": pooledItemCountSpec[1],
+                        "max": pooledItemCountSpec[1]
                     },
-                    "add": false,
+                    "add": false
                 }
                 lootEntry.customFunction(countFunctionJson)
             } else {
-                lootEntry = LootEntry.of(Item.of(pooledEntry.itemId, pooledItemCountSpec)).withWeight(pooledEntry.weight)
+                lootEntry = LootEntry.of(Item.of(pooledEntry.itemId, pooledItemCountSpec)).withWeight(
+                    pooledEntry.weight
+                )
             }
 
             weightedItems.push(lootEntry)
@@ -142,12 +141,14 @@ function addLootPools(event, tableId, poolConfigs) {
             modifier = event.addLootTableModifier(normalizedTableId)
         }
 
-        modifier.pool((function(rollRangeValue, weightedItemsValue) {
-            return function(groupedPool) {
-                groupedPool.rolls(rollRangeValue)
-                groupedPool.addWeightedLoot(weightedItemsValue)
-            }
-        })(currentRollRange, currentWeightedItems))
+        modifier.pool(
+            (function (rollRangeValue, weightedItemsValue) {
+                return function (groupedPool) {
+                    groupedPool.rolls(rollRangeValue)
+                    groupedPool.addWeightedLoot(weightedItemsValue)
+                }
+            })(currentRollRange, currentWeightedItems)
+        )
 
         appliedPoolCount += 1
         // console.info(

@@ -7,41 +7,38 @@
  * @param {string} [borderColor] 边框颜色（HEX 颜色代码）
  */
 function createBackpack(inventorySlots, upgradeSlots, name, clothColor, borderColor) {
-  let backpackNBT = `{inventorySlots:${inventorySlots},upgradeSlots:${upgradeSlots}`;
+    let backpackNBT = `{inventorySlots:${inventorySlots},upgradeSlots:${upgradeSlots}`
 
-  if (name !== undefined) {
-    backpackNBT += `,display:{Name:'{"italic":false,"extra":[{"text":""},{"text":"${name}"}],"text":""}'}`;
-  }
+    if (name !== undefined) {
+        backpackNBT += `,display:{Name:'{"italic":false,"extra":[{"text":""},{"text":"${name}"}],"text":""}'}`
+    }
 
-  if (clothColor !== undefined) {
-    let clothColorDecimal = hexToDecimal(clothColor);
-    backpackNBT += `,clothColor:${clothColorDecimal}`;
-  }
+    if (clothColor !== undefined) {
+        let clothColorDecimal = hexToDecimal(clothColor)
+        backpackNBT += `,clothColor:${clothColorDecimal}`
+    }
 
-  if (borderColor !== undefined) {
-    let borderColorDecimal = hexToDecimal(borderColor);
-    backpackNBT += `,borderColor:${borderColorDecimal}`;
-  }
+    if (borderColor !== undefined) {
+        let borderColorDecimal = hexToDecimal(borderColor)
+        backpackNBT += `,borderColor:${borderColorDecimal}`
+    }
 
-  backpackNBT += `}`;
+    backpackNBT += `}`
 
-  return Item.of("sophisticatedbackpacks:backpack", backpackNBT);
+    return Item.of("sophisticatedbackpacks:backpack", backpackNBT)
 }
 
 function hexToDecimal(hex) {
-  hex = hex.replace(/^#/, "");
-  return parseInt(hex, 16);
+    hex = hex.replace(/^#/, "")
+    return parseInt(hex, 16)
 }
 
-ServerEvents.recipes((e) => {
-  const { sophisticatedbackpacks } = e.recipes;
-  sophisticatedbackpacks.backpack_upgrade("sophisticatedbackpacks:diamond_backpack", [
-    "DDD",
-    "DBD",
-    "DDD",
-  ], {
-    B: "sophisticatedbackpacks:gold_backpack",
-    D: "minecraft:diamond",
-  })
-    .id("sophisticatedbackpacks:diamond_backpack");
-});
+ServerEvents.recipes(e => {
+    const { sophisticatedbackpacks } = e.recipes
+    sophisticatedbackpacks
+        .backpack_upgrade("sophisticatedbackpacks:diamond_backpack", ["DDD", "DBD", "DDD"], {
+            B: "sophisticatedbackpacks:gold_backpack",
+            D: "minecraft:diamond"
+        })
+        .id("sophisticatedbackpacks:diamond_backpack")
+})

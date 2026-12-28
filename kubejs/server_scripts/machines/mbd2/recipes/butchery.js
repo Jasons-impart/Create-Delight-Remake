@@ -3,11 +3,10 @@ ServerEvents.recipes(e => {
     let BUTCHERY_STRESS = 1024
 
     function registerButcheryRecipe(entry) {
-        let recipe = createdelight.butchery()
+        let recipe = createdelight
+            .butchery()
             .inputItems(entry.input)
-            .perTick(builder => builder
-                .inputStress(entry.stress != null ? entry.stress : BUTCHERY_STRESS)
-            )
+            .perTick(builder => builder.inputStress(entry.stress != null ? entry.stress : BUTCHERY_STRESS))
             .duration(entry.duration)
         entry.outputs.forEach(item => recipe.outputItems(item))
         if (entry.fluid != null) {

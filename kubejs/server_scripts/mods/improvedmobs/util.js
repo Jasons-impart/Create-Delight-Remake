@@ -1,7 +1,7 @@
 // priority: 100
 
 /**
- * 
+ *
  * @param {Internal.ServerPlayer} player
  * @returns {number}
  */

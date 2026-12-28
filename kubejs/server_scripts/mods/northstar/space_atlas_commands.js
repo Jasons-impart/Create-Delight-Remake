@@ -23,32 +23,31 @@ function unlockAllAtlasPlanets(player, atlas) {
     for (let i = 0; i < planetIds.length; i++) {
         let planetId = planetIds[i]
         let properties = registry.get(planetId)
-        if (properties == null)
-            continue
+        if (properties == null) continue
 
         let requiredScience = Number(properties.requiredScience())
-        if (!Number.isFinite(requiredScience))
-            continue
+        if (!Number.isFinite(requiredScience)) continue
 
         let atlasPlanet = content.getPlanets().get(planetId)
-        let planetBuilder = atlasPlanet == null
-            ? global.CDServerJavaClasses.$AtlasPlanet.builder().planetId(planetId)
-            : atlasPlanet.toBuilder()
+        let planetBuilder =
+            atlasPlanet == null
+                ? global.CDServerJavaClasses.$AtlasPlanet.builder().planetId(planetId)
+                : atlasPlanet.toBuilder()
         let wasUnlocked = (atlasPlanet == null ? 0 : atlasPlanet.science()) >= requiredScience
         let commandReading = atlasPlanet == null ? null : findCommandUnlockReading(atlasPlanet)
         // Readings are immutable records; replace our entry on the builder.
-        if (commandReading != null)
-            planetBuilder.getReadings().remove(commandReading)
-        planetBuilder.addReading(new global.CDServerJavaClasses.$AtlasReading(
-            ATLAS_COMMAND_READING_ORIGIN,
-            Math.max(0, requiredScience),
-            ATLAS_COMMAND_READING_DAY
-        ))
+        if (commandReading != null) planetBuilder.getReadings().remove(commandReading)
+        planetBuilder.addReading(
+            new global.CDServerJavaClasses.$AtlasReading(
+                ATLAS_COMMAND_READING_ORIGIN,
+                Math.max(0, requiredScience),
+                ATLAS_COMMAND_READING_DAY
+            )
+        )
 
         atlasPlanet = planetBuilder.calculateScience(properties.scienceDecayExp()).build()
         content.addPlanet(atlasPlanet)
-        if (!wasUnlocked && atlasPlanet.science() >= requiredScience)
-            unlocked++
+        if (!wasUnlocked && atlasPlanet.science() >= requiredScience) unlocked++
     }
 
     content.build().toTag(atlas.getOrCreateTag())
@@ -63,8 +62,8 @@ ServerEvents.commandRegistry(event => {
     event.register(
         Commands.literal("cd_atlas")
             .requires(source => source.hasPermission(2))
-            .then(Commands.literal("unlock_all")
-                .executes(context => {
+            .then(
+                Commands.literal("unlock_all").executes(context => {
                     let player = context.source.getPlayerOrException()
                     let atlas = player.mainHandItem
                     if (`${atlas.id}` != SPACE_ATLAS_ITEM) {
