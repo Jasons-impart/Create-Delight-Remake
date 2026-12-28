@@ -1,6 +1,6 @@
 RenderJSEvents.RegisterItemDecorations(e => {
     e.register("expatternprovider:infinity_cell", c => {
-        if(!c.itemStack.nbt) return
+        if (!c.itemStack.nbt) return
         let record = c.itemStack.nbt.getCompound("record")
         let type = record.getString("#c")
         let id = record.getString("id")
@@ -10,8 +10,7 @@ RenderJSEvents.RegisterItemDecorations(e => {
         global.CDClientJavaClasses.$Lighting.setupForFlatItems()
         if (type == "ae2:i") {
             c.renderGuiItem(Item.of(id), 0, 0)
-        }
-        else if (type == "ae2:f") {
+        } else if (type == "ae2:f") {
             c.renderGuiItem(Fluid.of(id).fluid.bucket.defaultInstance, 0, 0)
         }
         global.CDClientJavaClasses.$Lighting.setupFor3DItems()

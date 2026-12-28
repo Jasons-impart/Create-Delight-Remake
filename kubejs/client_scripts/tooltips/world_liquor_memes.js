@@ -6,6 +6,11 @@ ItemEvents.tooltip(event => {
     }
     Object.keys(tooltips).forEach(itemId => {
         if (!Item.exists(itemId)) return
-        event.add(itemId, Text.translate("tooltip.createdelight.world_liquor." + tooltips[itemId]).gray().italic())
+        event.add(
+            itemId,
+            Text.translate("tooltip.createdelight.world_liquor." + tooltips[itemId])
+                .gray()
+                .italic()
+        )
     })
 })
