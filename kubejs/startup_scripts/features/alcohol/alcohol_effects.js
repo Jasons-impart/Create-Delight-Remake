@@ -1,17 +1,20 @@
 // priority: -100
 // 森罗瓶酒在酒效入口结算，其他酒由 CDC 通用饮用钩子处理。
 ItemEvents.modification(event => {
-    event.modify(global.CDRetiredDrinkItems.filter(id => Item.exists(id)), item => {
-        if (item.getFoodProperties() !== null) {
-            item.foodProperties = new global.CDStartupJavaClasses.$FoodBuilder()
-                .hunger(item.getFoodProperties().getNutrition())
-                .saturation(item.getFoodProperties().getSaturationModifier())
-                .meat(item.getFoodProperties().isMeat())
-                .alwaysEdible(item.getFoodProperties().canAlwaysEat())
-                .fastToEat(item.getFoodProperties().isFastFood())
-                .build()
+    event.modify(
+        global.CDRetiredDrinkItems.filter(id => Item.exists(id)),
+        item => {
+            if (item.getFoodProperties() !== null) {
+                item.foodProperties = new global.CDStartupJavaClasses.$FoodBuilder()
+                    .hunger(item.getFoodProperties().getNutrition())
+                    .saturation(item.getFoodProperties().getSaturationModifier())
+                    .meat(item.getFoodProperties().isMeat())
+                    .alwaysEdible(item.getFoodProperties().canAlwaysEat())
+                    .fastToEat(item.getFoodProperties().isFastFood())
+                    .build()
+            }
         }
-    })
+    )
 
     if (!Platform.isLoaded("youkaishomecoming")) return
     global.CDAlcoholDrinks.forEach(drink => {
@@ -20,15 +23,28 @@ ItemEvents.modification(event => {
         if (drink.tavernEffects) return
         event.modify(drink.item, item => {
             global.CDStartupJavaClasses.$AlcoholDrinks.registerDrink(
-                drink.item, global.CDStartupJavaClasses.$AlcoholDrinks.STANDARD_DURATION)
-            if (drink.qualityBonuses) drink.qualityBonuses.forEach(effect => {
-                global.CDStartupJavaClasses.$AlcoholDrinks.registerQualityBonus(
-                    drink.item, effect.effect, effect.duration, effect.amplifier, effect.durationOnly)
-            })
-            if (drink.tooltipEffects) drink.tooltipEffects.forEach(effect => {
-                global.CDStartupJavaClasses.$AlcoholDrinks.registerTooltipEffect(
-                    drink.item, effect.effect, effect.duration, effect.amplifier)
-            })
+                drink.item,
+                global.CDStartupJavaClasses.$AlcoholDrinks.STANDARD_DURATION
+            )
+            if (drink.qualityBonuses)
+                drink.qualityBonuses.forEach(effect => {
+                    global.CDStartupJavaClasses.$AlcoholDrinks.registerQualityBonus(
+                        drink.item,
+                        effect.effect,
+                        effect.duration,
+                        effect.amplifier,
+                        effect.durationOnly
+                    )
+                })
+            if (drink.tooltipEffects)
+                drink.tooltipEffects.forEach(effect => {
+                    global.CDStartupJavaClasses.$AlcoholDrinks.registerTooltipEffect(
+                        drink.item,
+                        effect.effect,
+                        effect.duration,
+                        effect.amplifier
+                    )
+                })
             if (item.getFoodProperties() !== null) {
                 item.foodProperties = new global.CDStartupJavaClasses.$FoodBuilder(item.getFoodProperties())
                     .removeEffect("youkaishomecoming:drunk")

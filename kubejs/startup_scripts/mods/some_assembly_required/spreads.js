@@ -13,8 +13,7 @@ function sarGameFile(rel) {
     let segs = String(rel).split("/")
     for (let i = 0; i < segs.length; i++) {
         let seg = segs[i]
-        if (seg.length > 0 && seg !== ".")
-            p = p['resolve(java.lang.String)'](new SarJavaString(seg))
+        if (seg.length > 0 && seg !== ".") p = p["resolve(java.lang.String)"](new SarJavaString(seg))
     }
     return p
 }
@@ -33,14 +32,12 @@ function spread(item, color, opts) {
     let container = opts.container === undefined ? "minecraft:glass_bottle" : opts.container
 
     let json = {}
-    if (container)
-        json.container = { item: container }
+    if (container) json.container = { item: container }
     json.displayItem = {
         item: "some_assembly_required:spread",
         nbt: { Color: color }
     }
-    if (opts.fullName)
-        json.fullName = { translate: opts.fullName }
+    if (opts.fullName) json.fullName = { translate: opts.fullName }
     json.item = item
     json.soundEvent = SOUND_MOIST
 
@@ -57,44 +54,59 @@ function spread(item, color, opts) {
     }
 }
 
-spread("trailandtales_delight:cheese_slice", 0xEDAE25, { container: null, path: "ad_astra/cheese" })
-spread("trailandtales_delight:cherry_cheese_slice", 0xE878A8, { container: null })
-spread("brewinandchewin:scarlet_cheese_wedge", 0xC82838, { container: null })
-spread("create_bic_bit:ketchup_bottle", 0xDA4930, { fullName: "some_assembly_required.ingredient.ketchup" })
-spread("create_bic_bit:mayonnaise_bottle", 0xE1E7A8, { fullName: "some_assembly_required.ingredient.mayonnaise" })
-spread("createdelightcore:lush_confiture_jelly_bottle", 0xF0612E)
-spread("dungeonsdelight:wardenzola_crumbles", 0x0E7A68, { container: null })
+spread("trailandtales_delight:cheese_slice", 0xedae25, { container: null, path: "ad_astra/cheese" })
+spread("trailandtales_delight:cherry_cheese_slice", 0xe878a8, { container: null })
+spread("brewinandchewin:scarlet_cheese_wedge", 0xc82838, { container: null })
+spread("create_bic_bit:ketchup_bottle", 0xda4930, { fullName: "some_assembly_required.ingredient.ketchup" })
+spread("create_bic_bit:mayonnaise_bottle", 0xe1e7a8, { fullName: "some_assembly_required.ingredient.mayonnaise" })
+spread("createdelightcore:lush_confiture_jelly_bottle", 0xf0612e)
+spread("dungeonsdelight:wardenzola_crumbles", 0x0e7a68, { container: null })
 spread("ends_delight:chorus_sauce", 0x883787, { container: "minecraft:bowl" })
-spread("fruitsdelight:apple_jelly", 0xA34C13)
-spread("fruitsdelight:bayberry_jelly", 0x35020D)
-spread("fruitsdelight:blueberry_jelly", 0x0B0240)
-spread("fruitsdelight:chorus_jelly", 0xC59ECB)
-spread("fruitsdelight:cranberry_jelly", 0xBF1213)
-spread("fruitsdelight:durian_jelly", 0xDAB61C)
-spread("fruitsdelight:fig_jelly", 0xC24502)
-spread("fruitsdelight:glowberry_jelly", 0xEC9409)
-spread("fruitsdelight:hamimelon_jelly", 0xEC9409)
-spread("fruitsdelight:hawberry_jelly", 0x5C0201)
-spread("fruitsdelight:kiwi_jelly", 0x5FCA02)
-spread("fruitsdelight:lemon_jelly", 0xFCE037)
-spread("fruitsdelight:lychee_jelly", 0xF4C3E4)
-spread("fruitsdelight:mango_jelly", 0xFCB019)
-spread("fruitsdelight:mangosteen_jelly", 0xEECBA4)
-spread("fruitsdelight:melon_jelly", 0x920A05)
-spread("fruitsdelight:orange_jelly", 0xEB7707)
-spread("fruitsdelight:peach_jelly", 0xE2694A)
-spread("fruitsdelight:pear_jelly", 0xB8C126)
-spread("fruitsdelight:persimmon_jelly", 0xDE4A14)
-spread("fruitsdelight:pineapple_jelly", 0xFACC1C)
-spread("fruitsdelight:sweetberry_jelly", 0xA90727)
-spread("the_bumblezone:royal_jelly_bottle", 0xAE32DB)
-spread("vintagedelight:honey_mason_jar", 0xFC8F16, { container: "vintagedelight:mason_jar", fullName: "some_assembly_required.ingredient.honey_bottle" })
-spread("vintagedelight:nut_mash_bottle", 0x96754E, { fullName: "some_assembly_required.ingredient.nut_mash" })
-spread("vintagedelight:nut_mash_mason_jar", 0x96754E, { container: "vintagedelight:mason_jar", fullName: "some_assembly_required.ingredient.nut_mash" })
-spread("vintagedelight:nut_milk_bottle", 0xEDD8C6, { fullName: "some_assembly_required.ingredient.nut_milk" })
-spread("vintagedelight:pepper_jam_bottle", 0x9E250D, { fullName: "some_assembly_required.ingredient.pepper_jam" })
-spread("vintagedelight:pepper_jam_mason_jar", 0x9E250D, { container: "vintagedelight:mason_jar", fullName: "some_assembly_required.ingredient.pepper_jam" })
-spread("vintagedelight:relish_bottle", 0x6D8D0D, { fullName: "some_assembly_required.ingredient.relish" })
-spread("vintagedelight:relish_mason_jar", 0x6D8D0D, { container: "vintagedelight:mason_jar", fullName: "some_assembly_required.ingredient.relish" })
-spread("vintagedelight:vinegar_bottle", 0xB99A7B, { fullName: "some_assembly_required.ingredient.vinegar" })
-spread("vintagedelight:vinegar_mason_jar", 0xB99A7B, { container: "vintagedelight:mason_jar", fullName: "some_assembly_required.ingredient.vinegar" })
+spread("fruitsdelight:apple_jelly", 0xa34c13)
+spread("fruitsdelight:bayberry_jelly", 0x35020d)
+spread("fruitsdelight:blueberry_jelly", 0x0b0240)
+spread("fruitsdelight:chorus_jelly", 0xc59ecb)
+spread("fruitsdelight:cranberry_jelly", 0xbf1213)
+spread("fruitsdelight:durian_jelly", 0xdab61c)
+spread("fruitsdelight:fig_jelly", 0xc24502)
+spread("fruitsdelight:glowberry_jelly", 0xec9409)
+spread("fruitsdelight:hamimelon_jelly", 0xec9409)
+spread("fruitsdelight:hawberry_jelly", 0x5c0201)
+spread("fruitsdelight:kiwi_jelly", 0x5fca02)
+spread("fruitsdelight:lemon_jelly", 0xfce037)
+spread("fruitsdelight:lychee_jelly", 0xf4c3e4)
+spread("fruitsdelight:mango_jelly", 0xfcb019)
+spread("fruitsdelight:mangosteen_jelly", 0xeecba4)
+spread("fruitsdelight:melon_jelly", 0x920a05)
+spread("fruitsdelight:orange_jelly", 0xeb7707)
+spread("fruitsdelight:peach_jelly", 0xe2694a)
+spread("fruitsdelight:pear_jelly", 0xb8c126)
+spread("fruitsdelight:persimmon_jelly", 0xde4a14)
+spread("fruitsdelight:pineapple_jelly", 0xfacc1c)
+spread("fruitsdelight:sweetberry_jelly", 0xa90727)
+spread("the_bumblezone:royal_jelly_bottle", 0xae32db)
+spread("vintagedelight:honey_mason_jar", 0xfc8f16, {
+    container: "vintagedelight:mason_jar",
+    fullName: "some_assembly_required.ingredient.honey_bottle"
+})
+spread("vintagedelight:nut_mash_bottle", 0x96754e, { fullName: "some_assembly_required.ingredient.nut_mash" })
+spread("vintagedelight:nut_mash_mason_jar", 0x96754e, {
+    container: "vintagedelight:mason_jar",
+    fullName: "some_assembly_required.ingredient.nut_mash"
+})
+spread("vintagedelight:nut_milk_bottle", 0xedd8c6, { fullName: "some_assembly_required.ingredient.nut_milk" })
+spread("vintagedelight:pepper_jam_bottle", 0x9e250d, { fullName: "some_assembly_required.ingredient.pepper_jam" })
+spread("vintagedelight:pepper_jam_mason_jar", 0x9e250d, {
+    container: "vintagedelight:mason_jar",
+    fullName: "some_assembly_required.ingredient.pepper_jam"
+})
+spread("vintagedelight:relish_bottle", 0x6d8d0d, { fullName: "some_assembly_required.ingredient.relish" })
+spread("vintagedelight:relish_mason_jar", 0x6d8d0d, {
+    container: "vintagedelight:mason_jar",
+    fullName: "some_assembly_required.ingredient.relish"
+})
+spread("vintagedelight:vinegar_bottle", 0xb99a7b, { fullName: "some_assembly_required.ingredient.vinegar" })
+spread("vintagedelight:vinegar_mason_jar", 0xb99a7b, {
+    container: "vintagedelight:mason_jar",
+    fullName: "some_assembly_required.ingredient.vinegar"
+})

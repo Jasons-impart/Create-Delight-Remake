@@ -2,16 +2,13 @@ function registerCDNoodlesAndSushi(e) {
     // 土豆加牛肉
     e.create("createdelight:potato_stew_beef", "create:sequenced_assembly")
         .food(food => {
-            food.hunger(7)
-                .saturation(0.6)
-                .meat()
+            food.hunger(7).saturation(0.6).meat()
         })
         .translationKey("item.createdelight.potato_stew_beef")
     // 河豚寿司
     e.create("createdelight:fugu_roll")
         .food(food => {
-            food.hunger(7)
-                .saturation(1)
+            food.hunger(7).saturation(1)
         })
         .translationKey("item.createdelight.fugu_roll")
     //辐鳃鱼寿司
@@ -27,14 +24,11 @@ function registerCDNoodlesAndSushi(e) {
     // 深海寿司卷切片
     e.create("createdelight:deep_sea_sushi_roll_slice")
         .food(food => {
-            food.hunger(7)
-                .saturation(1)
-                .effect("alexscaves:deepsight", 1200, 0, 1.0)
+            food.hunger(7).saturation(1).effect("alexscaves:deepsight", 1200, 0, 1.0)
         })
         .translationKey("item.createdelight.deep_sea_sushi_roll_slice")
     // 注册挂面
-    e.create("createdelight:vermicelli")
-        .translationKey("item.createdelight.vermicelli")
+    e.create("createdelight:vermicelli").translationKey("item.createdelight.vermicelli")
 }
 
 function registerCDPreparedFoods(e) {
@@ -48,66 +42,53 @@ function registerCDPreparedFoods(e) {
     }
 
     // 板面
-    e.create("createdelight:board_noodles")
-        .translationKey("item.createdelight.board_noodles")
+    e.create("createdelight:board_noodles").translationKey("item.createdelight.board_noodles")
     // 老冰棍
     e.create("createdelight:empty_popsicle")
         .translationKey("item.createdelight.empty_popsicle")
         .food(food => {
-            food.hunger(2)
-                .saturation(0.25)
-                .fastToEat()
+            food.hunger(2).saturation(0.25).fastToEat()
         })
     // 鱿鱼圈
     e.create("createdelight:raw_calamari")
         .translationKey("item.createdelight.raw_calamari")
         .food(food => {
-            food.hunger(1)
-                .saturation(1)
+            food.hunger(1).saturation(1)
         })
     //生恶魂圈
     e.create("createdelight:raw_ghast_calamari")
         .translationKey("item.createdelight.raw_ghast_calamari")
         .food(food => {
-            food.hunger(1)
-                .saturation(1)
+            food.hunger(1).saturation(1)
         })
     // 生潘恩达炸饺
     e.create("createdelight:raw_empanada")
         .translationKey("item.createdelight.raw_empanada")
         .food(food => {
-            food.hunger(4)
-                .saturation(0.25)
+            food.hunger(4).saturation(0.25)
         })
     // 燕麦面包
     e.create("createdelight:oat_bread")
         .translationKey("item.createdelight.oat_bread")
         .food(food => {
-            food.hunger(5)
-                .saturation(0.5)
-                .effect("minecraft:regeneration", 60, 1, 1.0)
+            food.hunger(5).saturation(0.5).effect("minecraft:regeneration", 60, 1, 1.0)
         })
     // 玉米粉
-    e.create("createdelight:corn_flour")
-        .translationKey("item.createdelight.corn_flour")
+    e.create("createdelight:corn_flour").translationKey("item.createdelight.corn_flour")
     // 腊肠
     e.create("createdelight:salami")
         .translationKey("item.createdelight.salami")
         .food(food => {
-            food.hunger(6)
-                .saturation(0.7)
-                .effect("farmersdelight:nourishment", 600, 1, 1.0)
+            food.hunger(6).saturation(0.7).effect("farmersdelight:nourishment", 600, 1, 1.0)
         })
     // 生土豆饼
     e.create("createdelight:raw_potato_pancake")
         .translationKey("item.createdelight.raw_potato_pancake")
         .food(food => {
-            food.hunger(2)
-                .saturation(0.5)
+            food.hunger(2).saturation(0.5)
         })
     // 威化面团
-    e.create("createdelight:wafer_dough")
-        .translationKey("item.createdelight.wafer_dough")
+    e.create("createdelight:wafer_dough").translationKey("item.createdelight.wafer_dough")
     // 九转大肠
     e.create("createdelight:braised_intestines_in_brown_sauce")
         .rarity("epic")
@@ -134,23 +115,18 @@ function registerCDPreparedFoods(e) {
     // 玉米热狗相关
     e.create("createdelight:mayo_corn_dog")
         .food(food => {
-            food.hunger(8)
-                .saturation(0.6)
-                .effect("minecraft:resistance", 200, 0, 1.0)
+            food.hunger(8).saturation(0.6).effect("minecraft:resistance", 200, 0, 1.0)
         })
         .translationKey("item.createdelight.mayo_corn_dog")
     e.create("createdelight:ketchup_corn_dog")
         .food(food => {
-            food.hunger(8)
-                .saturation(0.6)
-                .effect("minecraft:fire_resistance", 200, 0, 1.0)
+            food.hunger(8).saturation(0.6).effect("minecraft:fire_resistance", 200, 0, 1.0)
         })
         .translationKey("item.createdelight.ketchup_corn_dog")
     //空饭团
     e.create("createdelight:empty_riceball")
         .food(food => {
-            food.hunger(4)
-                .saturation(0.6)
+            food.hunger(4).saturation(0.6)
         })
         .translationKey("item.createdelight.empty_riceball")
     //纸包炸恶魂意面
@@ -208,17 +184,21 @@ function registerCDIncompleteSushi(e) {
     //未完成的寿司
     // e.create("createdelight:sushi_unrolledroll", "create:sequenced_assembly")
     //     .translationKey("item.createdelight.sushi_unrolledroll")
-    e.create("createdelight:incomplete_gunkan", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_gunkan")
+    e.create("createdelight:incomplete_gunkan", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_gunkan"
+    )
     e.create("createdelight:incomplete_nigiri", "create:sequenced_assembly")
         .texture("createdelight:item/empty_riceball")
         .translationKey("item.createdelight.incomplete_nigiri")
-    e.create("createdelight:incomplete_hosomaki", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_hosomaki")
-    e.create("createdelight:incomplete_futomaki", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_futomaki")
-    e.create("createdelight:incomplete_california", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_california")
+    e.create("createdelight:incomplete_hosomaki", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_hosomaki"
+    )
+    e.create("createdelight:incomplete_futomaki", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_futomaki"
+    )
+    e.create("createdelight:incomplete_california", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_california"
+    )
 }
 
 function registerCDIncompleteSandwiches(e) {

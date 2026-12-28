@@ -4,9 +4,7 @@ global.CDFixedFluidContainers = {
     entries: [],
     registerIfPresent(item, fluid, amount, emptyContainer) {
         if (!global.CDStartupJavaClasses.$ItemFluidContainers) return false
-        global.CDStartupJavaClasses.$ItemFluidContainers.registerIfPresent(
-            item, fluid, amount, emptyContainer
-        )
+        global.CDStartupJavaClasses.$ItemFluidContainers.registerIfPresent(item, fluid, amount, emptyContainer)
         return true
     },
     resolveFluid(entry) {

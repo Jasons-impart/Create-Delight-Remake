@@ -4,22 +4,22 @@ global.CDVinegar = {
     fluid: "createdelight:vinegar",
     amount: 250,
     container: "minecraft:glass_bottle",
-    barrels: [{
-        id: "createdelight:tavern_barrel/vinegar",
-        base: "minecraft:water",
-        ingredients: [
-            "#createdelight:vinegar_grains",
-            "createdelight:dry_yeast"
-        ],
-        servings: 16,
-        unitTime: 2400
-    }, {
-        id: "createdelight:tavern_barrel/vinegar_from_mio",
-        base: "youkaishomecoming:mio",
-        ingredients: ["createdelight:dry_yeast"],
-        servings: 16,
-        unitTime: 1200
-    }],
+    barrels: [
+        {
+            id: "createdelight:tavern_barrel/vinegar",
+            base: "minecraft:water",
+            ingredients: ["#createdelight:vinegar_grains", "createdelight:dry_yeast"],
+            servings: 16,
+            unitTime: 2400
+        },
+        {
+            id: "createdelight:tavern_barrel/vinegar_from_mio",
+            base: "youkaishomecoming:mio",
+            ingredients: ["createdelight:dry_yeast"],
+            servings: 16,
+            unitTime: 1200
+        }
+    ],
     // 东北乐事大缸最多容纳 12 份原料，粮食和干酵母各占 6 份。
     vat: {
         id: "northeast_china_delight:vat/vinegar",
@@ -34,7 +34,8 @@ global.CDVinegar = {
 if (global.CDStartupJavaClasses.$TavernBarrelRecipes) {
     global.CDVinegar.barrels.forEach(brew => {
         global.CDStartupJavaClasses.$TavernBarrelRecipes.registerFixedBatch(
-            brew.id, brew.ingredients.map(() => brew.servings)
+            brew.id,
+            brew.ingredients.map(() => brew.servings)
         )
     })
 }

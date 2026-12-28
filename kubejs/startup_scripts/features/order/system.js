@@ -20,21 +20,93 @@ Order.customerRarityRanks = {
 }
 
 Order.gradeProfiles = {
-    1: { key: "trial", minTotal: 32, maxTotal: 96, minEntries: 1, maxEntries: 1, qualityBonus: -1, maxCustomerRarity: 0, baseMoney: 100 },
-    2: { key: "regular", minTotal: 64, maxTotal: 160, minEntries: 1, maxEntries: 2, qualityBonus: 0, maxCustomerRarity: 1, baseMoney: 200 },
-    3: { key: "guild", minTotal: 128, maxTotal: 320, minEntries: 2, maxEntries: 3, qualityBonus: 0, maxCustomerRarity: 2, baseMoney: 400 },
-    4: { key: "professional", minTotal: 192, maxTotal: 512, minEntries: 2, maxEntries: 4, qualityBonus: 0, maxCustomerRarity: 2, baseMoney: 700 },
-    5: { key: "major", minTotal: 320, maxTotal: 768, minEntries: 3, maxEntries: 4, qualityBonus: 1, maxCustomerRarity: 3, baseMoney: 1100 },
-    6: { key: "festival", minTotal: 512, maxTotal: 1024, minEntries: 3, maxEntries: 5, qualityBonus: 1, maxCustomerRarity: 3, baseMoney: 1700 }
+    1: {
+        key: "trial",
+        minTotal: 32,
+        maxTotal: 96,
+        minEntries: 1,
+        maxEntries: 1,
+        qualityBonus: -1,
+        maxCustomerRarity: 0,
+        baseMoney: 100
+    },
+    2: {
+        key: "regular",
+        minTotal: 64,
+        maxTotal: 160,
+        minEntries: 1,
+        maxEntries: 2,
+        qualityBonus: 0,
+        maxCustomerRarity: 1,
+        baseMoney: 200
+    },
+    3: {
+        key: "guild",
+        minTotal: 128,
+        maxTotal: 320,
+        minEntries: 2,
+        maxEntries: 3,
+        qualityBonus: 0,
+        maxCustomerRarity: 2,
+        baseMoney: 400
+    },
+    4: {
+        key: "professional",
+        minTotal: 192,
+        maxTotal: 512,
+        minEntries: 2,
+        maxEntries: 4,
+        qualityBonus: 0,
+        maxCustomerRarity: 2,
+        baseMoney: 700
+    },
+    5: {
+        key: "major",
+        minTotal: 320,
+        maxTotal: 768,
+        minEntries: 3,
+        maxEntries: 4,
+        qualityBonus: 1,
+        maxCustomerRarity: 3,
+        baseMoney: 1100
+    },
+    6: {
+        key: "festival",
+        minTotal: 512,
+        maxTotal: 1024,
+        minEntries: 3,
+        maxEntries: 5,
+        qualityBonus: 1,
+        maxCustomerRarity: 3,
+        baseMoney: 1700
+    }
 }
 
 Order.gradeWeightsByReputation = {
     1: [[1, 1]],
-    2: [[1, 0.45], [2, 0.55]],
-    3: [[2, 0.55], [3, 0.45]],
-    4: [[2, 0.2], [3, 0.5], [4, 0.3]],
-    5: [[3, 0.2], [4, 0.5], [5, 0.3]],
-    6: [[4, 0.2], [5, 0.5], [6, 0.3]]
+    2: [
+        [1, 0.45],
+        [2, 0.55]
+    ],
+    3: [
+        [2, 0.55],
+        [3, 0.45]
+    ],
+    4: [
+        [2, 0.2],
+        [3, 0.5],
+        [4, 0.3]
+    ],
+    5: [
+        [3, 0.2],
+        [4, 0.5],
+        [5, 0.3]
+    ],
+    6: [
+        [4, 0.2],
+        [5, 0.5],
+        [6, 0.3]
+    ]
 }
 
 Order.orderClauses = {
@@ -61,7 +133,13 @@ Order.orderClauses = {
     banquet_assortment: {
         category: "menu",
         minGrade: 2,
-        spec: { countMultiplier: 0.55, entryCountMultiplier: 1.5, moneyMultiplier: 1.1, reputationMultiplier: 1.15, minEntries: 2 }
+        spec: {
+            countMultiplier: 0.55,
+            entryCountMultiplier: 1.5,
+            moneyMultiplier: 1.1,
+            reputationMultiplier: 1.15,
+            minEntries: 2
+        }
     },
     small_premium: {
         category: "scale",
@@ -94,57 +172,47 @@ Order.orderClauses = {
 }
 
 Order.getCustomerUnlockLevel = function (customer) {
-    if (customer == null || customer.rarity == null)
-        return 1
+    if (customer == null || customer.rarity == null) return 1
     let unlockLevel = this.customerUnlockLevels[customer.rarity]
-    if (unlockLevel == null)
-        return 1
+    if (unlockLevel == null) return 1
     return unlockLevel
 }
 
 Order.toTextValue = function (value) {
-    if (value == null)
-        return ""
-    if (value.getAsString != null)
-        return `${value.getAsString()}`
+    if (value == null) return ""
+    if (value.getAsString != null) return `${value.getAsString()}`
     return `${value}`
 }
 
 Order.toArray = function (value) {
-    if (value == null)
-        return []
+    if (value == null) return []
     let result = []
     try {
         if (value.size != null && value.get != null) {
             let size = Math.max(0, Number(value.size()) || 0)
-            for (let index = 0; index < size; index++)
-                result.push(this.toTextValue(value.get(index)))
+            for (let index = 0; index < size; index++) result.push(this.toTextValue(value.get(index)))
             return result
         }
     } catch (ignored) {}
     if (Array.isArray(value)) {
-        for (let index = 0; index < value.length; index++)
-            result.push(this.toTextValue(value[index]))
+        for (let index = 0; index < value.length; index++) result.push(this.toTextValue(value[index]))
         return result
     }
     return [this.toTextValue(value)]
 }
 
 Order.toObjectArray = function (value) {
-    if (value == null)
-        return []
+    if (value == null) return []
     let result = []
     try {
         if (value.size != null && value.get != null) {
             let size = Math.max(0, Number(value.size()) || 0)
-            for (let index = 0; index < size; index++)
-                result.push(value.get(index))
+            for (let index = 0; index < size; index++) result.push(value.get(index))
             return result
         }
     } catch (ignored) {}
     if (Array.isArray(value)) {
-        for (let index = 0; index < value.length; index++)
-            result.push(value[index])
+        for (let index = 0; index < value.length; index++) result.push(value[index])
         return result
     }
     return [value]
@@ -152,8 +220,7 @@ Order.toObjectArray = function (value) {
 
 Order.mergeSpec = function (base, addition) {
     let result = base || {}
-    if (addition == null)
-        return result
+    if (addition == null) return result
 
     if (addition.customerGroups != null)
         result.customerGroups = this.toArray(result.customerGroups).concat(this.toArray(addition.customerGroups))
@@ -163,8 +230,7 @@ Order.mergeSpec = function (base, addition) {
         let requiredCategories = this.toArray(result.requiredCategories).map(value => `${value}`)
         this.toArray(addition.requiredCategories).forEach(value => {
             let category = `${value}`
-            if (requiredCategories.indexOf(category) < 0)
-                requiredCategories.push(category)
+            if (requiredCategories.indexOf(category) < 0) requiredCategories.push(category)
         })
         result.requiredCategories = requiredCategories
     }
@@ -175,25 +241,28 @@ Order.mergeSpec = function (base, addition) {
         result.categoryWeightBonus = Object.assign(result.categoryWeightBonus || {}, addition.categoryWeightBonus)
 
     if (addition.countMultiplier != null)
-        result.countMultiplier = (result.countMultiplier == null ? 1 : result.countMultiplier) * addition.countMultiplier
+        result.countMultiplier =
+            (result.countMultiplier == null ? 1 : result.countMultiplier) * addition.countMultiplier
     if (addition.entryCountMultiplier != null)
-        result.entryCountMultiplier = (result.entryCountMultiplier == null ? 1 : result.entryCountMultiplier) * addition.entryCountMultiplier
+        result.entryCountMultiplier =
+            (result.entryCountMultiplier == null ? 1 : result.entryCountMultiplier) * addition.entryCountMultiplier
     if (addition.minQualityBonus != null)
         result.minQualityBonus = (result.minQualityBonus || 0) + addition.minQualityBonus
     if (addition.moneyMultiplier != null)
-        result.moneyMultiplier = (result.moneyMultiplier == null ? 1 : result.moneyMultiplier) * addition.moneyMultiplier
+        result.moneyMultiplier =
+            (result.moneyMultiplier == null ? 1 : result.moneyMultiplier) * addition.moneyMultiplier
     if (addition.reputationMultiplier != null)
-        result.reputationMultiplier = (result.reputationMultiplier == null ? 1 : result.reputationMultiplier) * addition.reputationMultiplier
+        result.reputationMultiplier =
+            (result.reputationMultiplier == null ? 1 : result.reputationMultiplier) * addition.reputationMultiplier
     if (addition.rewardMultiplier != null)
-        result.rewardMultiplier = (result.rewardMultiplier == null ? 1 : result.rewardMultiplier) * addition.rewardMultiplier
-    if (addition.timeRewardBonus != null)
-        result.timeRewardBonus = Math.max(0, Number(addition.timeRewardBonus) || 0)
+        result.rewardMultiplier =
+            (result.rewardMultiplier == null ? 1 : result.rewardMultiplier) * addition.rewardMultiplier
+    if (addition.timeRewardBonus != null) result.timeRewardBonus = Math.max(0, Number(addition.timeRewardBonus) || 0)
     if (addition.timeRewardDecayTicks != null)
         result.timeRewardDecayTicks = Math.max(1, Math.round(Number(addition.timeRewardDecayTicks) || 1))
     if (addition.marketMultiplierFloor != null)
         result.marketMultiplierFloor = Math.max(1, Math.min(2, Number(addition.marketMultiplierFloor) || 1))
-    if (addition.marketGapSelection === true)
-        result.marketGapSelection = true
+    if (addition.marketGapSelection === true) result.marketGapSelection = true
     if (addition.minGrade != null)
         result.minGrade = Math.max(result.minGrade == null ? 1 : result.minGrade, addition.minGrade)
     if (addition.maxGrade != null)

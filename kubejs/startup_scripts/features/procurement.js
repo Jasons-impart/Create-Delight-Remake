@@ -6,7 +6,7 @@
  * @return {boolean}
  */
 global.isAcceptableToSellBin = function (itemStack) {
-    return itemStack.isEdible() || haveSellBinAcceptableTag(itemStack) || isAlcoholSellable(itemStack);
+    return itemStack.isEdible() || haveSellBinAcceptableTag(itemStack) || isAlcoholSellable(itemStack)
 }
 
 /**
@@ -16,9 +16,7 @@ global.isAcceptableToSellBin = function (itemStack) {
  */
 function haveSellBinAcceptableTag(itemStack) {
     //  I choose tag quality_food:material_whitelist for bakeries:flour.
-    return itemStack
-        .getTags()
-        .anyMatch(tag => tag.location().toString().equals("quality_food:material_whitelist"));
+    return itemStack.getTags().anyMatch(tag => tag.location().toString().equals("quality_food:material_whitelist"))
 }
 
 /**
@@ -27,5 +25,5 @@ function haveSellBinAcceptableTag(itemStack) {
  * @return {boolean}
  */
 function isAlcoholSellable(itemStack) {
-    return !!(global.AlcoholItemIdSet && global.AlcoholItemIdSet.has(String(itemStack.getItem().getId())));
+    return !!(global.AlcoholItemIdSet && global.AlcoholItemIdSet.has(String(itemStack.getItem().getId())))
 }

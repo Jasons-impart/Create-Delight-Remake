@@ -1,9 +1,5 @@
 StartupEvents.registry("item", e => {
-    let metals = [
-        "tin",
-        "silver",
-        "titanium",
-    ]
+    let metals = ["tin", "silver", "titanium"]
     metals.forEach(metal => {
         e.create(`createdelight:${metal}_dust`)
             .maxStackSize(64)
@@ -16,7 +12,7 @@ StartupEvents.registry("item", e => {
             .tag(`forge:dirty_dusts/${metal}`)
             .tag(`forge:dirty_dusts`)
     })
-    
+
     e.create("createdelight:uranium_dust")
         .maxStackSize(64)
         .translationKey("item.createdelight.uranium_dust")

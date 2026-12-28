@@ -10,18 +10,17 @@
  */
 function custom_scroll(glyphs, intricate, key, material, schematics, ribbon) {
     return Item.of("tetra:scroll_rolled", {
-      BlockEntityTag: {
-        data: [
-          {
-            glyphs: glyphs,
-            intricate: intricate,
-            key: key,
-            material: material,
-            schematics: schematics,
-            ribbon: ribbon,
-          },
-        ],
-      },
-    });
-  }
-  
+        BlockEntityTag: {
+            data: [
+                {
+                    glyphs: glyphs,
+                    intricate: intricate,
+                    key: key,
+                    material: material,
+                    schematics: schematics,
+                    ribbon: ribbon
+                }
+            ]
+        }
+    })
+}
