@@ -19,8 +19,8 @@
 | 6.4 | 已完成 | 6.4.1（Core #226 @ `2bb3c08f` / `e32812b8` / `6420cad1`）与 6.4.2 价值核算实机复核均已完成并验收 |
 | 6.5 | 已完成 | 6.5.1 `AlcoholDrinks` 核查与 6.5.2 `fire_ale`/`cola`/无 JEED 专服与实机 Tooltip/JEI 对照均已验收 |
 | 6.6 | 已完成 | 6.6.1（`28da6888`）与 6.6.2 机器资源管理核查均已完成并收官（维持各机器原位、不抽取跨机器框架） |
-| 7 | 已完成 | 7.1 屠宰机（`a5ac0d92`）、7.2 Tetra 宝石（`b1fdf99e`）与 7.3 AE2 元件数据化及金属/食品/其他候选评估均已完成离线等价校验 |
-| 8 | 进行中 | 8.1 清理已完成（移除 9 个死文件与 4 个死函数）；8.2 格式化、8.3 自动检查与 8.4 文档回归待开始 |
+| 7 | 已完成 | 7.1 屠宰机（`a5ac0d92` + `#2708` `67910876`）、7.2 Tetra 宝石（`b1fdf99e`）与 7.3 AE2 元件（`b58c9834`）及外壳（`492cb1e9`）均已完成离线等价校验与实机配方探针验收 |
+| 8 | 进行中 | 8.1 清理（`0ed922cb`）已完成离线与实机验收；8.2 格式化、8.3 自动检查与 8.4 文档回归待开始 |
 
 **分工原则**
 
@@ -225,23 +225,23 @@
 - [x] **7.1 屠宰机**。
   - **2026-12-28 重构并完成离线等价校验**：[butchery.js](../../kubejs/server_scripts/machines/mbd2/recipes/butchery.js)（419 行 → 281 行，纯 LF）全部保留在 `ServerEvents.recipes` 回调内，以局部 `BUTCHERY_STRESS = 1024`、`registerButcheryRecipe(entry)` 及 4 组显式数据表（5 大型/家禽胴体、6 兔胴体、5 非兔头、6 兔头，保持各自原注册顺序及 `goat`/`sheep` 字符串流体形态与兔耳/兔尾 `{Damage:0}` NBT）替代重复构建；未混入 **Issue #2708**（兔子皮）玩法改动。
   - **验证结果**：`node --check`、`git diff --check` 与 `node tmp-opencode/layout2659-71-butchery/verify.cjs`（Node `vm` 对照 `HEAD` 深比对）全部通过，**22/22** 条配方的调用顺序、参数、类型、NBT、应力、时长与流体完全一致。详见本地报告 `tmp-opencode/layout2659-71-butchery/report.md`。
-  - **验证边界**：当前未运行游戏客户端，待下一次实机 `/reload` 顺带确认加载。
+  - **实机验收（2026-12-28）**：冷启动加载 `server 378/378`（`0 errors and 0 warnings`）；`/reload` 探针 `tmp_probe_p78.js`（**19/19 PASS**，探针已清理）验收 `7.1_butchery_22`（**22/22 present**）及 `#2708`（`67910876`）6 种兔胴体全部 `count=12, hide=true, head=true` **PASS**。
 - [x] **7.2 Tetra 宝石**。
   - **2026-12-28 重构并完成离线等价校验**：[recipes.js](../../kubejs/server_scripts/mods/tetra/recipes.js)（230 行 → 188 行，纯 LF）将 7 条激光切割+研磨序列组装与 4 条无暇宝石切割重构为局部显式数据表（`pristineGemAssemblyRecipes`、`pristineGemCuttingRecipes`），保留原注册顺序、`minecraft:air` 占位、`raw_emerald`/`raw_diamond` 纯字符串产物形态、激光参数 `(10000, 1000)` 与 `loops = 1`；其余锻造方块、`remove_recipes_id` 与灾变核心保持原样。
   - **验证结果**：`node --check`、`git diff --check` 与 `node tmp-opencode/layout2659-72-tetra-gems/verify.cjs`（Node `vm` 对照 `HEAD` 全部两个 `ServerEvents.recipes` 回调）全部通过，**25/25** 条调用记录零差异。详见本地报告 `tmp-opencode/layout2659-72-tetra-gems/report.md`。
-  - **验证边界**：当前未运行游戏客户端，待下一次实机 `/reload` 顺带确认加载。
+  - **实机验收（2026-12-28）**：`/reload` 探针 `tmp_probe_p78.js` 验收 `7.2_tetra_seq_7`（**7/7 present**）与 `7.2_tetra_cut_4`（**4/4 present**）全部 **PASS**。
 - [x] **7.3 其余候选**。
   - **2026-12-28 重构与评估并收官第 7 阶段**：
     - **AE2 元件（已数据化）**：[component.js](../../kubejs/server_scripts/mods/ae2/component.js)（311 行 → 229 行，纯 LF）将 10 档存储组件（`1k` → `256m`）收敛为显式 `cellTiers` 数据表并严格按原 4 轮顺序注册（保留 `1k` 动力合成特例、`_a/_b/_c` 后缀及开头 `event.remove` 循环，不动态扫描外部配方）；清理已注释的 `generateRandomStringWithNumbers` 死代码。`node --check`、`git diff --check` 与 `node tmp-opencode/layout2659-73-remaining/verify.cjs`（Node `vm` 对照 `HEAD`）**88/88** 条调用记录零差异。补充批次已将 [cell_housing_blanks.js](../../kubejs/server_scripts/mods/ae2/cell_housing_blanks.js)（251 行 → 158 行）与 [cell_housings.js](../../kubejs/server_scripts/mods/ae2/cell_housings.js)（232 行 → 147 行）的 7 种外壳收敛为局部显式数据表（保留原单步/数组形态与历史步骤占位 ID），`node tmp-opencode/layout2659-73-remaining/verify-housings.cjs` **64/64** 条配方零差异（`45` + `42` 次 builder 调用完全一致）。
     - **金属 / 食品包装 / 其他玩法（保留原位）**：`metallurgy.js` 变体存在独立时长与合成差异，保留原位（零调用 `_2`/`_4` 及全注释 `melting_block.js` 移交 **8.1**，`superheat` 差异留单独核查）；食品装排液已复用 5.3.3/6.2 映射；其余大脚本以异构单条魔改为主，不做过度制表。详见本地报告 `tmp-opencode/layout2659-73-remaining/report.md`。
-  - **验证边界**：当前未运行游戏客户端，待下一次实机 `/reload` 顺带确认加载。
+  - **实机验收（2026-12-28）**：`/reload` 探针 `tmp_probe_p78.js` 验收 AE2 `shaped 10/10`、`seq 26/26`、`mech 10/10`、`removed 10/10 absent`、外壳坯件 `curving 7/7` + `seq 7/7`、外壳 `seq 7/7` + `deploy 4/4` + `final 7/7` 全部 **PASS**。
 
 ## 8 清理与交付（原第七阶段）
 
 - [x] **8.1 清理**。
   - **2026-12-28 完成重扫与清理**：删除 **9 个**确认无用的文件（空文件 `create_connected/tags.js`；全注释 `debug/{export_food,mbd2_event_examples}.js`、`createmetallurgy/melting_block.js`、`everyxhotpot/recipes.js`、`minecraft/end_crystal_spawn.js`、`client_scripts/ponder/tags/reactor_tag_removal.js`；纯死代码工具 `util/energy.js`、`mods/brewinandchewin/util.js`）及 **4 个**零调用死函数（`metallurgy.js` 的 `metal_production_line_2`/`_4`、`processing.js` 的 `crushing_ore`、`brewinandchewin.js` 的 `frementing_2`），并同步更新 `kubejs/AGENTS.md`。保留 `recipe_schemas/cuisinedelight.js`（防踩坑说明）、`client_scripts/util/tetra.js`（三端对称）、现役 debug 工具及成对公共工具方法；`butchery_room.js`/`sell_bin.js` 维持归口 **Issue #2692**。
   - **验证结果**：`node --check`（3 个工具文件）、`git diff --check` 及 `git grep -n -w` 复核 6 个已删符号在 `kubejs/` 下全部 **0 命中**。详见本地报告 `tmp-opencode/layout2659-81-cleanup/report.md`。
-  - **验证边界**：待下一次实机冷启动/重载核对脚本计数变化（服务端 `-8` 文件、客户端 `-1` 文件）。
+  - **实机验收（2026-12-28）**：冷启动计数精确对齐（`startup 144/144`、`server 378/378`［`-8`］、`client 46/46`［`-1`］均 `0 errors and 0 warnings`）；`/reload` 探针 `8.1_dead_symbols_absent` **6/6 undefined PASS**（探针已清理）。
 - [ ] **8.2 格式化**。评估原 PR 的 Prettier 配置，单独处理格式，核对语法树与实际加载、注册顺序。
 - [ ] **8.3 自动检查**。复用现有校验，按缺口补语法、路径和命名、重复全局声明与配方 ID 检查。用已知正反例验证，区分不同加载域和合法覆盖。
 - [ ] **8.4 文档与全量回归**。更新 KubeJS 开发约定、技术索引及实际落地的 CDC 接口文档。按下方基线完成冷启动、连续重载及相关交互测试，整理各批提交、差异与回退说明供 PR 审查。
