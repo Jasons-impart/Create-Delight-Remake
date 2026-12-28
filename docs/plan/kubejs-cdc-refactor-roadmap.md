@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步先做 [8.2 格式化](#8-清理与交付原第七阶段)**（8.1 清理已完成：移除 9 个死文件与 4 个零调用死函数）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步先做 [8.3 自动检查](#8-清理与交付原第七阶段)**（8.2 全量格式化已完成：568/568 文件 AST 等价与幂等校验通过）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -20,7 +20,7 @@
 | 6.5 | 已完成 | 6.5.1 `AlcoholDrinks` 核查与 6.5.2 `fire_ale`/`cola`/无 JEED 专服与实机 Tooltip/JEI 对照均已验收 |
 | 6.6 | 已完成 | 6.6.1（`28da6888`）与 6.6.2 机器资源管理核查均已完成并收官（维持各机器原位、不抽取跨机器框架） |
 | 7 | 已完成 | 7.1 屠宰机（`a5ac0d92` + `#2708` `67910876`）、7.2 Tetra 宝石（`b1fdf99e`）与 7.3 AE2 元件（`b58c9834`）及外壳（`492cb1e9`）均已完成离线等价校验与实机配方探针验收 |
-| 8 | 进行中 | 8.1 清理（`0ed922cb`）已完成离线与实机验收；8.2 格式化、8.3 自动检查与 8.4 文档回归待开始 |
+| 8 | 进行中 | 8.1 清理（`0ed922cb`）与 8.2 全量格式化（`5e5cdc09`/`330267e0`/`a6e0225f`/`2e3e9500`，568/568 AST 通过）已完成；8.3 自动检查与 8.4 文档回归待开始 |
 
 **分工原则**
 
@@ -242,7 +242,10 @@
   - **2026-12-28 完成重扫与清理**：删除 **9 个**确认无用的文件（空文件 `create_connected/tags.js`；全注释 `debug/{export_food,mbd2_event_examples}.js`、`createmetallurgy/melting_block.js`、`everyxhotpot/recipes.js`、`minecraft/end_crystal_spawn.js`、`client_scripts/ponder/tags/reactor_tag_removal.js`；纯死代码工具 `util/energy.js`、`mods/brewinandchewin/util.js`）及 **4 个**零调用死函数（`metallurgy.js` 的 `metal_production_line_2`/`_4`、`processing.js` 的 `crushing_ore`、`brewinandchewin.js` 的 `frementing_2`），并同步更新 `kubejs/AGENTS.md`。保留 `recipe_schemas/cuisinedelight.js`（防踩坑说明）、`client_scripts/util/tetra.js`（三端对称）、现役 debug 工具及成对公共工具方法；`butchery_room.js`/`sell_bin.js` 维持归口 **Issue #2692**。
   - **验证结果**：`node --check`（3 个工具文件）、`git diff --check` 及 `git grep -n -w` 复核 6 个已删符号在 `kubejs/` 下全部 **0 命中**。详见本地报告 `tmp-opencode/layout2659-81-cleanup/report.md`。
   - **实机验收（2026-12-28）**：冷启动计数精确对齐（`startup 144/144`、`server 378/378`［`-8`］、`client 46/46`［`-1`］均 `0 errors and 0 warnings`）；`/reload` 探针 `8.1_dead_symbols_absent` **6/6 undefined PASS**（探针已清理）。
-- [ ] **8.2 格式化**。评估原 PR 的 Prettier 配置，单独处理格式，核对语法树与实际加载、注册顺序。
+- [x] **8.2 格式化**。
+  - **2026-12-28 完成全量格式化**：引入原 PR #2659 配置 [kubejs.prettierrc.json](../../scripts/format/kubejs.prettierrc.json)（`5e5cdc09`，同步更新 `kubejs/AGENTS.md`），按三端分批独立格式化并提交：`startup_scripts`（`330267e0`，144 文件 / 变动 128）、`client_scripts`（`a6e0225f`，46 文件 / 变动 44）、`server_scripts`（`2e3e9500`，378 文件 / 变动 361），合计 **568** 个文件 / 变动 **533** 个（`+24967/-22936`）。
+  - **验证结果**：`verify-ast.cjs` 三端合计 `Directives=568/568`、`AST=568/568`、`Syntax=568/568`、`Failures=0`（忽略 `semi: false` 自动插入的防 ASI `EmptyStatement`）；全仓 `prettier --check` 幂等性与 `git diff --check` 全部通过。详见本地报告 `tmp-opencode/layout2659-82-format/report.md`。
+  - **验证边界**：待 **8.4** 全量回归时完成实机冷启动与 `/reload` 复核真实 Rhino 加载。
 - [ ] **8.3 自动检查**。复用现有校验，按缺口补语法、路径和命名、重复全局声明与配方 ID 检查。用已知正反例验证，区分不同加载域和合法覆盖。
 - [ ] **8.4 文档与全量回归**。更新 KubeJS 开发约定、技术索引及实际落地的 CDC 接口文档。按下方基线完成冷启动、连续重载及相关交互测试，整理各批提交、差异与回退说明供 PR 审查。
 
