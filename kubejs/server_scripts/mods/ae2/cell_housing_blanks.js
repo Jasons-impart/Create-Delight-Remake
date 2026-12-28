@@ -1,251 +1,158 @@
 function registerAE2CellHousingBlanks(event) {
-  const { kubejs, vintageimprovements, create } = event.recipes
+  let kubejs = event.recipes.kubejs
+  let vintageimprovements = event.recipes.vintageimprovements
+  let create = event.recipes.create
+  let CURVING_HEAD = "createdelight:cell_housing_curving_head"
+
+  let housingBlanks = [
+    {
+      key: "item",
+      ingot: "#forge:ingots/iron",
+      shapelessExtras: ["3x #forge:dusts/redstone"],
+      pastes: ["createdelight:redstone_paste"],
+      assembly: {
+        singleStep: true,
+        loops: 2,
+        steps: [["createdelight:item_cell_housing_blank", "#forge:dusts/redstone"]],
+      },
+      vacuumExtras: ["#forge:dusts/redstone"],
+    },
+    {
+      key: "fluid",
+      ingot: "#forge:ingots/copper",
+      shapelessExtras: ["3x #forge:dusts/redstone"],
+      pastes: ["createdelight:redstone_paste"],
+      assembly: {
+        singleStep: true,
+        loops: 2,
+        steps: [["createdelight:fluid_cell_housing_blank", "#forge:dusts/redstone"]],
+      },
+      vacuumExtras: ["#forge:dusts/redstone"],
+    },
+    {
+      key: "mega_item",
+      ingot: "#forge:ingots/sky_steel",
+      shapelessExtras: ["3x #forge:dusts/redstone", "3x ae2:sky_dust"],
+      pastes: ["createdelight:redstone_paste", "createdelight:sky_stone_paste"],
+      assembly: {
+        singleStep: false,
+        loops: 2,
+        steps: [
+          ["createdelight:mega_item_cell_housing_blank", "#forge:dusts/redstone"],
+          ["createdelight:mega_item_cell_housing_blank", "ae2:sky_dust"],
+        ],
+      },
+      vacuumExtras: ["#forge:dusts/redstone", "ae2:sky_dust"],
+    },
+    {
+      key: "mega_fluid",
+      ingot: "createdelight:sky_copper_ingot",
+      shapelessExtras: ["3x #forge:dusts/redstone", "3x ae2:sky_dust"],
+      pastes: ["createdelight:redstone_paste", "createdelight:sky_stone_paste"],
+      assembly: {
+        singleStep: false,
+        loops: 2,
+        // 保留原脚本步骤占位物品 ID（mega_item）以维持调用等价
+        steps: [
+          ["createdelight:mega_item_cell_housing_blank", "#forge:dusts/redstone"],
+          ["createdelight:mega_item_cell_housing_blank", "ae2:sky_dust"],
+        ],
+      },
+      vacuumExtras: ["#forge:dusts/redstone", "ae2:sky_dust"],
+    },
+    {
+      key: "omni",
+      ingot: "createutilities:void_steel_ingot",
+      shapelessExtras: ["3x #forge:dusts/ender_pearl"],
+      pastes: null,
+      assembly: {
+        singleStep: false,
+        loops: 2,
+        steps: [["createdelight:omni_cell_housing_blank", "#forge:dusts/ender_pearl"]],
+      },
+      vacuumExtras: ["#forge:dusts/ender_pearl"],
+    },
+    {
+      key: "complex_omni",
+      ingot: "createdelight:forged_steel_ingot",
+      shapelessExtras: ["3x #forge:dusts/ender_pearl", "ae2omnicells:complex_link_processor"],
+      pastes: null,
+      assembly: {
+        singleStep: false,
+        loops: 1,
+        // 保留原脚本前两步占位物品 ID（omni）以维持调用等价
+        steps: [
+          ["createdelight:omni_cell_housing_blank", "#forge:dusts/ender_pearl"],
+          ["createdelight:omni_cell_housing_blank", "#forge:dusts/ender_pearl"],
+          ["createdelight:complex_omni_cell_housing_blank", "ae2omnicells:complex_link_processor"],
+        ],
+      },
+      vacuumExtras: ["#forge:dusts/ender_pearl", "ae2omnicells:complex_link_processor"],
+    },
+    {
+      key: "quantum_omni",
+      ingot: "ae2omnicells:charged_ender_ingot",
+      shapelessExtras: ["3x #forge:dusts/ender_pearl", "ae2omnicells:multidimensional_expansion_processor"],
+      pastes: null,
+      assembly: {
+        singleStep: false,
+        loops: 1,
+        // 保留原脚本步骤占位物品 ID（omni / complex_omni）以维持调用等价
+        steps: [
+          ["createdelight:omni_cell_housing_blank", "#forge:dusts/ender_pearl"],
+          ["createdelight:omni_cell_housing_blank", "#forge:dusts/ender_pearl"],
+          ["createdelight:complex_omni_cell_housing_blank", "ae2omnicells:multidimensional_expansion_processor"],
+        ],
+      },
+      vacuumExtras: ["#forge:dusts/ender_pearl", "ae2omnicells:multidimensional_expansion_processor"],
+    },
+  ]
+
+  function blankId(key) {
+    return "createdelight:" + key + "_cell_housing_blank"
+  }
+
+  function initialId(key) {
+    return "createdelight:initial_processing_of_" + key + "_cell_housing"
+  }
+
   // ME元件外壳坯件
-  vintageimprovements
-    .curving("4x createdelight:item_cell_housing_blank", "#forge:ingots/iron")
-    .head("createdelight:cell_housing_curving_head")
-    .id("createdelight:item_cell_housing_blank_curving");
-  vintageimprovements
-    .curving("4x createdelight:fluid_cell_housing_blank", "#forge:ingots/copper")
-    .head("createdelight:cell_housing_curving_head")
-    .id("createdelight:fluid_cell_housing_blank_curving");
-  vintageimprovements
-    .curving("4x createdelight:mega_item_cell_housing_blank", "#forge:ingots/sky_steel")
-    .head("createdelight:cell_housing_curving_head")
-    .id("createdelight:mega_item_cell_housing_blank_curving");
-  vintageimprovements
-    .curving("4x createdelight:mega_fluid_cell_housing_blank", "createdelight:sky_copper_ingot")
-    .head("createdelight:cell_housing_curving_head")
-    .id("createdelight:mega_fluid_cell_housing_blank_curving");
-  vintageimprovements
-    .curving("4x createdelight:omni_cell_housing_blank", "createutilities:void_steel_ingot")
-    .head("createdelight:cell_housing_curving_head")
-    .id("createdelight:omni_cell_housing_blank_curving");
-  vintageimprovements
-    .curving("4x createdelight:complex_omni_cell_housing_blank", "createdelight:forged_steel_ingot")
-    .head("createdelight:cell_housing_curving_head")
-    .id("createdelight:complex_omni_cell_housing_blank_curving");
-  vintageimprovements
-    .curving("4x createdelight:quantum_omni_cell_housing_blank", "ae2omnicells:charged_ender_ingot")
-    .head("createdelight:cell_housing_curving_head")
-    .id("createdelight:quantum_omni_cell_housing_blank_curving");
+  housingBlanks.forEach(entry => {
+    let blank = blankId(entry.key)
+    vintageimprovements
+      .curving("4x " + blank, entry.ingot)
+      .head(CURVING_HEAD)
+      .id(blank + "_curving")
+  })
 
-  // 未加工的元件外壳
-  kubejs.shapeless("createdelight:initial_processing_of_item_cell_housing", [
-    "createdelight:item_cell_housing_blank",
-    "3x #forge:dusts/redstone",
-  ]);
-  kubejs.shapeless("createdelight:initial_processing_of_fluid_cell_housing", [
-    "createdelight:fluid_cell_housing_blank",
-    "3x #forge:dusts/redstone",
-  ]);
-  kubejs.shapeless("createdelight:initial_processing_of_mega_item_cell_housing", [
-    "createdelight:mega_item_cell_housing_blank",
-    "3x #forge:dusts/redstone",
-    "3x ae2:sky_dust",
-  ]);
-  kubejs.shapeless("createdelight:initial_processing_of_mega_fluid_cell_housing", [
-    "createdelight:mega_fluid_cell_housing_blank",
-    "3x #forge:dusts/redstone",
-    "3x ae2:sky_dust",
-  ]);
+  // 未加工的元件外壳：无序合成
+  housingBlanks.forEach(entry => {
+    kubejs.shapeless(initialId(entry.key), [blankId(entry.key)].concat(entry.shapelessExtras))
+  })
 
-  kubejs.shapeless("createdelight:initial_processing_of_omni_cell_housing", [
-    "createdelight:omni_cell_housing_blank",
-    "3x #forge:dusts/ender_pearl"
-  ]);
-  kubejs.shapeless("createdelight:initial_processing_of_complex_omni_cell_housing", [
-    "createdelight:complex_omni_cell_housing_blank",
-    "3x #forge:dusts/ender_pearl",
-    "ae2omnicells:complex_link_processor",
-  ]);
-  kubejs.shapeless("createdelight:initial_processing_of_quantum_omni_cell_housing", [
-    "createdelight:quantum_omni_cell_housing_blank",
-    "3x #forge:dusts/ender_pearl",
-    "ae2omnicells:multidimensional_expansion_processor",
-  ]);
+  // 未加工的元件外壳：膏料合成
+  housingBlanks.forEach(entry => {
+    if (entry.pastes == null) return
+    let recipe = kubejs.shapeless(initialId(entry.key), [blankId(entry.key)].concat(entry.pastes))
+    entry.pastes.forEach(paste => {
+      recipe.damageIngredient(paste)
+    })
+  })
 
-  kubejs
-    .shapeless("createdelight:initial_processing_of_item_cell_housing", [
-      "createdelight:item_cell_housing_blank",
-      "createdelight:redstone_paste",
-    ])
-    .damageIngredient("createdelight:redstone_paste");
-  kubejs
-    .shapeless("createdelight:initial_processing_of_fluid_cell_housing", [
-      "createdelight:fluid_cell_housing_blank",
-      "createdelight:redstone_paste",
-    ])
-    .damageIngredient("createdelight:redstone_paste");
-  kubejs
-    .shapeless("createdelight:initial_processing_of_mega_item_cell_housing", [
-      "createdelight:mega_item_cell_housing_blank",
-      "createdelight:redstone_paste",
-      "createdelight:sky_stone_paste",
-    ])
-    .damageIngredient("createdelight:redstone_paste")
-    .damageIngredient("createdelight:sky_stone_paste");
+  // 未加工的元件外壳：序列组装
+  housingBlanks.forEach(entry => {
+    let blank = blankId(entry.key)
+    let initial = initialId(entry.key)
+    let builtSteps = entry.assembly.steps.map(step => create.deploying(step[0], [step[0], step[1]]))
+    create
+      .sequenced_assembly(initial, blank, entry.assembly.singleStep ? builtSteps[0] : builtSteps)
+      .loops(entry.assembly.loops)
+      .transitionalItem(blank)
+      .id(initial + "_sequenced_assembly")
+  })
 
-  kubejs
-    .shapeless("createdelight:initial_processing_of_mega_fluid_cell_housing", [
-      "createdelight:mega_fluid_cell_housing_blank",
-      "createdelight:redstone_paste",
-      "createdelight:sky_stone_paste",
-    ])
-    .damageIngredient("createdelight:redstone_paste")
-    .damageIngredient("createdelight:sky_stone_paste");
-
-  create
-    .sequenced_assembly(
-      "createdelight:initial_processing_of_item_cell_housing",
-      "createdelight:item_cell_housing_blank",
-      create.deploying("createdelight:item_cell_housing_blank", [
-        "createdelight:item_cell_housing_blank",
-        "#forge:dusts/redstone",
-      ])
-    )
-    .loops(2)
-    .transitionalItem("createdelight:item_cell_housing_blank")
-    .id("createdelight:initial_processing_of_item_cell_housing_sequenced_assembly");
-  create
-    .sequenced_assembly(
-      "createdelight:initial_processing_of_fluid_cell_housing",
-      "createdelight:fluid_cell_housing_blank",
-      create.deploying("createdelight:fluid_cell_housing_blank", [
-        "createdelight:fluid_cell_housing_blank",
-        "#forge:dusts/redstone",
-      ])
-    )
-    .loops(2)
-    .transitionalItem("createdelight:fluid_cell_housing_blank")
-    .id("createdelight:initial_processing_of_fluid_cell_housing_sequenced_assembly");
-  create
-    .sequenced_assembly(
-      "createdelight:initial_processing_of_mega_item_cell_housing",
-      "createdelight:mega_item_cell_housing_blank",
-      [
-        create.deploying("createdelight:mega_item_cell_housing_blank", [
-          "createdelight:mega_item_cell_housing_blank",
-          "#forge:dusts/redstone",
-        ]),
-        create.deploying("createdelight:mega_item_cell_housing_blank", [
-          "createdelight:mega_item_cell_housing_blank",
-          "ae2:sky_dust",
-        ]),
-      ]
-    )
-    .loops(2)
-    .transitionalItem("createdelight:mega_item_cell_housing_blank")
-    .id("createdelight:initial_processing_of_mega_item_cell_housing_sequenced_assembly");
-  create
-    .sequenced_assembly(
-      "createdelight:initial_processing_of_mega_fluid_cell_housing",
-      "createdelight:mega_fluid_cell_housing_blank",
-      [
-        create.deploying("createdelight:mega_item_cell_housing_blank", [
-          "createdelight:mega_item_cell_housing_blank",
-          "#forge:dusts/redstone",
-        ]),
-        create.deploying("createdelight:mega_item_cell_housing_blank", [
-          "createdelight:mega_item_cell_housing_blank",
-          "ae2:sky_dust",
-        ]),
-      ]
-    )
-    .loops(2)
-    .transitionalItem("createdelight:mega_fluid_cell_housing_blank")
-    .id("createdelight:initial_processing_of_mega_fluid_cell_housing_sequenced_assembly");
-
-  create
-    .sequenced_assembly(
-      "createdelight:initial_processing_of_omni_cell_housing",
-      "createdelight:omni_cell_housing_blank",
-      [
-        create.deploying("createdelight:omni_cell_housing_blank", [
-          "createdelight:omni_cell_housing_blank",
-          "#forge:dusts/ender_pearl",
-        ])
-      ]
-    )
-    .loops(2)
-    .transitionalItem("createdelight:omni_cell_housing_blank")
-    .id("createdelight:initial_processing_of_omni_cell_housing_sequenced_assembly");
-  create
-    .sequenced_assembly(
-      "createdelight:initial_processing_of_complex_omni_cell_housing",
-      "createdelight:complex_omni_cell_housing_blank",
-      [
-        create.deploying("createdelight:omni_cell_housing_blank", [
-          "createdelight:omni_cell_housing_blank",
-          "#forge:dusts/ender_pearl",
-        ]),
-        create.deploying("createdelight:omni_cell_housing_blank", [
-          "createdelight:omni_cell_housing_blank",
-          "#forge:dusts/ender_pearl",
-        ]),
-        create.deploying("createdelight:complex_omni_cell_housing_blank", [
-          "createdelight:complex_omni_cell_housing_blank",
-          "ae2omnicells:complex_link_processor",
-        ]),
-      ]
-    )
-    .loops(1)
-    .transitionalItem("createdelight:complex_omni_cell_housing_blank")
-    .id("createdelight:initial_processing_of_complex_omni_cell_housing_sequenced_assembly");
-  create
-    .sequenced_assembly(
-      "createdelight:initial_processing_of_quantum_omni_cell_housing",
-      "createdelight:quantum_omni_cell_housing_blank",
-      [
-        create.deploying("createdelight:omni_cell_housing_blank", [
-          "createdelight:omni_cell_housing_blank",
-          "#forge:dusts/ender_pearl",
-        ]),
-        create.deploying("createdelight:omni_cell_housing_blank", [
-          "createdelight:omni_cell_housing_blank",
-          "#forge:dusts/ender_pearl",
-        ]),
-        create.deploying("createdelight:complex_omni_cell_housing_blank", [
-          "createdelight:complex_omni_cell_housing_blank",
-          "ae2omnicells:multidimensional_expansion_processor",
-        ]),
-      ]
-    )
-    .loops(1)
-    .transitionalItem("createdelight:quantum_omni_cell_housing_blank")
-    .id("createdelight:initial_processing_of_quantum_omni_cell_housing_sequenced_assembly");
-
-  vintageimprovements.vacuumizing("createdelight:initial_processing_of_item_cell_housing", [
-    "createdelight:item_cell_housing_blank",
-    "#forge:dusts/redstone",
-  ]);
-  vintageimprovements.vacuumizing("createdelight:initial_processing_of_fluid_cell_housing", [
-    "createdelight:fluid_cell_housing_blank",
-    "#forge:dusts/redstone",
-  ]);
-  vintageimprovements.vacuumizing("createdelight:initial_processing_of_mega_item_cell_housing", [
-    "createdelight:mega_item_cell_housing_blank",
-    "#forge:dusts/redstone",
-    "ae2:sky_dust",
-  ]);
-  vintageimprovements.vacuumizing("createdelight:initial_processing_of_mega_fluid_cell_housing", [
-    "createdelight:mega_fluid_cell_housing_blank",
-    "#forge:dusts/redstone",
-    "ae2:sky_dust",
-  ]);
-
-  vintageimprovements.vacuumizing("createdelight:initial_processing_of_omni_cell_housing", [
-    "createdelight:omni_cell_housing_blank",
-    "#forge:dusts/ender_pearl"
-  ]);
-  vintageimprovements.vacuumizing("createdelight:initial_processing_of_complex_omni_cell_housing", [
-    "createdelight:complex_omni_cell_housing_blank",
-    "#forge:dusts/ender_pearl",
-    "ae2omnicells:complex_link_processor",
-  ]);
-  vintageimprovements.vacuumizing("createdelight:initial_processing_of_quantum_omni_cell_housing", [
-    "createdelight:quantum_omni_cell_housing_blank",
-    "#forge:dusts/ender_pearl",
-    "ae2omnicells:multidimensional_expansion_processor",
-  ]);
+  // 未加工的元件外壳：真空压制
+  housingBlanks.forEach(entry => {
+    vintageimprovements.vacuumizing(initialId(entry.key), [blankId(entry.key)].concat(entry.vacuumExtras))
+  })
 }
