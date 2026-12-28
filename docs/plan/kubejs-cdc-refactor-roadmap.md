@@ -250,6 +250,8 @@
   - **2026-12-28 完成并接入 CI**：新增零依赖 [validate-kubejs.cjs](../../scripts/validate-kubejs.cjs)（语法与 Rhino 箭头解构、路径与 `snake_case`/禁 `tmp_*.js`、按加载域隔离的重复顶层全局声明、配方 ID 格式/合法覆盖/禁 `.removeById(`）、正反例测试 [test-validate-kubejs.cjs](../../scripts/test-validate-kubejs.cjs) 及 CI 工作流 [validate-kubejs.yml](../../.github/workflows/validate-kubejs.yml)，同步更新 `kubejs/AGENTS.md`。
   - **验证结果**：`node scripts/test-validate-kubejs.cjs` **13/13 PASS**；`node scripts/validate-kubejs.cjs` 扫描 **568** 个脚本（`startup=144, client=46, server=378`）、`staticRecipeIds=1438`、**`errors=0`（PASS）**。详见本地报告 `tmp-opencode/layout2659-83-checks/report.md`（另记 4 条既有无命名空间静态配方 ID 与若干无 `.js` 的历史空目录）。
 - [ ] **8.4 文档与全量回归**。更新 KubeJS 开发约定、技术索引及实际落地的 CDC 接口文档。按下方基线完成冷启动、连续重载及相关交互测试，整理各批提交、差异与回退说明供 PR 审查。
+  - **2026-12-28 文档与全量离线校验已完成**：精简 `kubejs/AGENTS.md` 修复 `validate-knowledge-base.py` 80 行上限，并在 `docs/dev-knowledge/how-to-index.md` 补录 KubeJS 自动检查/Prettier 与 CDC `CDItemTransfer`/`MoneyUtil` 索引；`validate-knowledge-base.py`、`test-validate-kubejs.cjs`（13/13）、`validate-kubejs.cjs`（568/568）、全仓 `prettier --check` 全部通过；完整各批提交与回退说明见 `tmp-opencode/layout2659-84-delivery/report.md`。
+  - **待完成收官项**：**8.2** 全量格式化后的实机冷启动 + 连续两次 `/reload`（及 `/kubejs reload client_scripts`）回归验收。
 
 ## 单独核查的差异
 

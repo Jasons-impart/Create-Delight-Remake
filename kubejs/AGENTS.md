@@ -26,14 +26,7 @@ config/             # KubeJS config files
 | Utility functions | 配方工具见 `server_scripts/util/recipes/`，其他工具见 `server_scripts/util/` |
 
 ## SEARCH PITFALLS
-
-**KubeJS recipes are in `.js` files, NOT `.json` files!**
-
-- ❌ Searching `kubejs/data/**/*.json` → won't find KubeJS recipes
-- ✅ Search `kubejs/server_scripts/**/*.js` for recipe definitions
-- ✅ Use: `rg "recipe_id" kubejs/server_scripts -g "*.js"`
-
-**Root cause**: KubeJS generates recipes at runtime from JS scripts, unlike vanilla datapacks.
+**KubeJS recipes are in `.js` files, NOT `.json` files!** Search `kubejs/server_scripts/**/*.js` (e.g., `rg "recipe_id" kubejs/server_scripts -g "*.js"`), not `kubejs/data/**/*.json` (recipes are generated at runtime from JS).
 
 ## CONVENTIONS
 
@@ -49,8 +42,7 @@ config/             # KubeJS config files
 - 标签改动默认用 server script：物品/流体 tag 的增删写在 `ServerEvents.tags("item"/"fluid", ...)`；**新增或调整群系标签必须使用 `ServerEvents.tags("minecraft:worldgen/biome", ...)`，禁止用 `kubejs/data/` 数据包 JSON 添加 biome tags**；按模组放在 `server_scripts/mods/{modid}/tags.js`。其他标签仅在确需数据包语义（如 `replace: true` 清空上游 tag）时使用 JSON，并在提交说明中说明理由。
 - Hot reload: `/kubejs reload server_scripts` (in-game); LDLib 的 `event.success(root)` 会用 `EventExit` 正常结束事件，不要包进宽泛的 `try/catch`；物品 UI 回调会在服务端和客户端分别构建组件，玩家 `persistentData` 只在服务端有权威内容，客户端只读状态用 `player.sendData()` 写入本地镜像；LDLib 1.0.50 从 `.ui` 反序列化 `SelectorWidget` 会替换其构造器子组件却不重绑 final 内部引用，应在代码中用原位置和尺寸重建原生 Selector，服务端再校验实际状态；服务端世界时间读取用 `level.time`，脚本层没有暴露 `ServerLevel#getGameTime()`。
 - Registry changes require game restart; `ServerEvents.commandRegistry` callback changes require restarting the integrated/dedicated server because `/kubejs reload server_scripts` does not rebuild the Brigadier command tree；KubeJS 的 `CommandSourceStack.sendSuccess` 直接接收 `Component`，传箭头函数会被 Rhino 转成 `ArrowFunction` 聊天文本；当前 KubeJS/Rhino 不接受箭头函数参数对象解构（如 `forEach(({ item }) => ...)`），应在回调体内读取 `food.item` 等属性以避免 `SyntaxError: invalid object initializer`；重复调用的 `e.modify` 回调不要声明 `const`/`let` 局部变量，否则 Rhino 可能报重声明，改用无局部变量的链式调用。
-- KJS `Java.loadClass` facades are per script domain (`CDStartupJavaClasses`, `CDServerJavaClasses`, `CDClientJavaClasses`); startup is not a shared replacement for server/client because each domain has distinct load timing and side safety.
-- Business scripts should access facade members directly, e.g. `global.CDServerJavaClasses.$ModularItem`; top-level aliases still share Rhino scope and can redeclare across files.
+- KJS `Java.loadClass` facades are per script domain (`CDStartupJavaClasses`, `CDServerJavaClasses`, `CDClientJavaClasses`); startup is not a shared replacement for server/client due to distinct load timing and side safety. Business scripts access facade members directly (e.g. `global.CDServerJavaClasses.$ModularItem`); top-level aliases still share Rhino scope and can redeclare across files.
 - Alex's Caves placement is split: magnetic caves are in `data/northstar/dimension/moon.json`, toxic caves are in `data/northstar/dimension/venus.json`, abyssal chasm is in `data/northstar/dimension/europa.json`, forlorn hollows is in `data/createdelight/dimension/lunar_farside.json`; only primordial caves and candy cavity remain independent dimensions, and `../config/alexscaves_biome_generation/*.json` is disabled so do not infer placement from it.
 
 ## UNIQUE STYLES
@@ -72,16 +64,8 @@ config/             # KubeJS config files
 战利品、交易等非配方工具保留在 `server_scripts/util/` 下，如 `loot.js`、`trades.js`。
 
 ## COMMANDS
-
 ```bash
-/kubejs reload server_scripts   # 重载服务端脚本
-/reload                         # 重新注册配方并刷新标签、战利品等数据
-
-# KubeJS 脚本格式检查与格式化
-npx --yes prettier --config scripts/format/kubejs.prettierrc.json --check "kubejs/{startup_scripts,client_scripts,server_scripts}/**/*.js"
-npx --yes prettier --config scripts/format/kubejs.prettierrc.json --write "kubejs/{startup_scripts,client_scripts,server_scripts}/**/*.js"
-
-# KubeJS 静态自动检查与自测
-node scripts/test-validate-kubejs.cjs
-node scripts/validate-kubejs.cjs
+/kubejs reload server_scripts   # 重载服务端脚本 | /reload 重新注册配方/标签/战利品
+npx --yes prettier --config scripts/format/kubejs.prettierrc.json --check "kubejs/{startup_scripts,client_scripts,server_scripts}/**/*.js"  # --write 写入
+node scripts/test-validate-kubejs.cjs && node scripts/validate-kubejs.cjs  # 静态自测与全仓检查
 ```
