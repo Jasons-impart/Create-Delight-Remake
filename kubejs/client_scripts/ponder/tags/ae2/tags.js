@@ -1,29 +1,24 @@
 Ponder.tags(event => {
-    event.createTag(
-        "createdelight:ae2",
+    event.createTag("createdelight:ae2", "ae2:controller", "应用能源2", "集存储，物流，自动化一身的强大mod", [
+        "ae2:interface",
+        "ae2:pattern_provider",
+        "ae2:molecular_assembler",
+        "ae2:crafting_unit",
+        "ae2:storage_bus",
+        "ae2:certus_quartz_crystal",
+        "ae2:annihilation_plane",
+        "ae2:formation_plane",
+        "ae2:fluix_glass_cable",
+        "ae2:fluix_covered_cable",
+        "ae2:fluix_covered_dense_cable",
+        "ae2:fluix_smart_cable",
+        "ae2:fluix_smart_dense_cable",
+        "ae2:io_port",
+        "ae2:import_bus",
+        "ae2:export_bus",
         "ae2:controller",
-        "应用能源2",
-        "集存储，物流，自动化一身的强大mod",
-        [
-            "ae2:interface",
-            "ae2:pattern_provider",
-            "ae2:molecular_assembler",
-            "ae2:crafting_unit",
-            "ae2:storage_bus",
-            "ae2:certus_quartz_crystal",
-            "ae2:annihilation_plane",
-            "ae2:formation_plane",
-            "ae2:fluix_glass_cable",
-            "ae2:fluix_covered_cable",
-            "ae2:fluix_covered_dense_cable",
-            "ae2:fluix_smart_cable",
-            "ae2:fluix_smart_dense_cable",
-            "ae2:io_port",
-            "ae2:import_bus",
-            "ae2:export_bus",
-            "ae2:controller",
-            "ae2:quantum_ring"]
-    )
+        "ae2:quantum_ring"
+    ])
 })
 
 Ponder.tags(event => {
@@ -49,11 +44,11 @@ Ponder.tags(event => {
             "ae2:formation_plane",
             "ae2:terminal",
             "ae2:me_p2p_tunnel"
-        ])
+        ]
+    )
 })
 
 Ponder.tags(event => {
-
     event.createTag(
         "createdelight:ae2_machine_non_cost_channel",
         "ae2:inscriber",
@@ -71,5 +66,6 @@ Ponder.tags(event => {
             "ae2:condenser",
             "ae2:semi_dark_monitor",
             "ae2:controller"
-        ])
+        ]
+    )
 })

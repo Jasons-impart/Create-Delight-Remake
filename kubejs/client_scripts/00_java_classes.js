@@ -22,5 +22,7 @@ global.CDClientJavaClasses = {
     $ResourceLocation: Java.loadClass("net.minecraft.resources.ResourceLocation"),
     $SequencedAssemblyItem: Java.loadClass("com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem"),
     BetterCombat$KeyBindings: Java.loadClass("net.bettercombat.client.BetterCombatKeybindings"),
-    improvedMobs$CapabilityProvider: Java.loadClass("io.github.flemmli97.improvedmobs.forge.capability.CapabilityProvider")
+    improvedMobs$CapabilityProvider: Java.loadClass(
+        "io.github.flemmli97.improvedmobs.forge.capability.CapabilityProvider"
+    )
 }

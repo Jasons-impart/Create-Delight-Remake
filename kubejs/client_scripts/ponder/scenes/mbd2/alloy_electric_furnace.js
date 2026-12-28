@@ -1,13 +1,10 @@
 Ponder.registry(e => {
-    e.create([
-        "createdelight:alloy_electric_furnace",
-        "createdelight:copper_coil"
-    ])
+    e.create(["createdelight:alloy_electric_furnace", "createdelight:copper_coil"])
         .scene(
             "createdelight:alloy_electric_furnace",
             "合金电炉的搭建",
             "createdelight:ponder_alloy_electric_furnace",
-            
+
             (builder, util) => {
                 let scene = new global.CDClientJavaClasses.$CreateSceneBuilder(builder)
                 scene.showBasePlate()
@@ -26,16 +23,60 @@ Ponder.registry(e => {
                 scene.idle(40)
                 scene.rotateCameraY(-90)
                 scene.idle(40)
-                scene.text(40, "在这个多方块结构中, 任意的锻造钢机壳都可以被锻造钢输入/输出总线代替", [2, 2.5, 4.5]).attachKeyFrame()
-                scene.world.replaceBlocks([2, 2, 3], Block.id("createdelight:forged_steel_export_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.WEST), true)
-                scene.world.replaceBlocks([2, 2, 4], Block.id("createdelight:forged_steel_export_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.WEST), true)
-                scene.world.replaceBlocks([2, 2, 5], Block.id("createdelight:forged_steel_export_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.WEST), true)
+                scene
+                    .text(40, "在这个多方块结构中, 任意的锻造钢机壳都可以被锻造钢输入/输出总线代替", [2, 2.5, 4.5])
+                    .attachKeyFrame()
+                scene.world.replaceBlocks(
+                    [2, 2, 3],
+                    Block.id("createdelight:forged_steel_export_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.WEST
+                    ),
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [2, 2, 4],
+                    Block.id("createdelight:forged_steel_export_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.WEST
+                    ),
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [2, 2, 5],
+                    Block.id("createdelight:forged_steel_export_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.WEST
+                    ),
+                    true
+                )
                 scene.idle(40)
                 scene.rotateCameraY(90)
                 scene.text(40, "在这个多方块结构中, 任意的锻造钢机壳都可以被锻造钢输入/输出总线代替", [7, 2.5, 4.5])
-                scene.world.replaceBlocks([6, 2, 3], Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.EAST), true)
-                scene.world.replaceBlocks([6, 2, 4], Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.EAST), true)
-                scene.world.replaceBlocks([6, 2, 5], Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.EAST), true)
+                scene.world.replaceBlocks(
+                    [6, 2, 3],
+                    Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.EAST
+                    ),
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [6, 2, 4],
+                    Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.EAST
+                    ),
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [6, 2, 5],
+                    Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.EAST
+                    ),
+                    true
+                )
                 scene.idle(40)
                 scene.text(40, "合金电炉基础并行数为8").attachKeyFrame()
                 scene.text(40, "其中线圈层可以叠加, 最多两层, 此时运行速度*2, 配方并行*4", [4.5, 5.5, 4.5])
@@ -47,7 +88,8 @@ Ponder.registry(e => {
                 scene.idle(20)
                 scene.rotateCameraY(-90)
                 scene.markAsFinished()
-            })
+            }
+        )
         .scene(
             "createdelight:using_alloy_electric_furnace",
             "合金电炉的使用",
@@ -62,13 +104,41 @@ Ponder.registry(e => {
                 scene.world.showSection([2, 1, 2, 6, 9, 6], Direction.DOWN)
                 scene.idle(20)
                 scene.text(40, "首先你需要几个输入/输出总线...", [2, 2.5, 4.5]).attachKeyFrame()
-                scene.world.replaceBlocks([2, 2, 4], Block.id("createdelight:forged_steel_export_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.WEST), true)
+                scene.world.replaceBlocks(
+                    [2, 2, 4],
+                    Block.id("createdelight:forged_steel_export_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.WEST
+                    ),
+                    true
+                )
                 scene.idle(20)
                 scene.rotateCameraY(90)
                 scene.idle(20)
-                scene.world.replaceBlocks([6, 2, 3], Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.EAST), true)
-                scene.world.replaceBlocks([6, 2, 4], Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.EAST), true)
-                scene.world.replaceBlocks([6, 2, 5], Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.EAST), true)
+                scene.world.replaceBlocks(
+                    [6, 2, 3],
+                    Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.EAST
+                    ),
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [6, 2, 4],
+                    Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.EAST
+                    ),
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [6, 2, 5],
+                    Block.id("createdelight:forged_steel_import_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.EAST
+                    ),
+                    true
+                )
                 scene.idle(20)
                 scene.rotateCameraY(-90)
                 scene.idle(20)
@@ -87,16 +157,8 @@ Ponder.registry(e => {
                 scene.showControls(40, [8.5, 1.5, 3.6], "up").withItem("minecraft:iron_ingot")
                 scene.showControls(40, [8.5, 1.5, 5.4], "up").withItem("createmetallurgy:coke")
                 scene.text(40, "输入铁和焦炭")
-                let iron_ingot = scene.world.createItemEntity(
-                    [8.5, 4, 3.5],
-                    [0, 0, 0],
-                    "3x minecraft:iron_ingot"
-                )
-                let coke = scene.world.createItemEntity(
-                    [8.5, 4, 5.5],
-                    [0, 0, 0],
-                    "createmetallurgy:coke"
-                )
+                let iron_ingot = scene.world.createItemEntity([8.5, 4, 3.5], [0, 0, 0], "3x minecraft:iron_ingot")
+                let coke = scene.world.createItemEntity([8.5, 4, 5.5], [0, 0, 0], "createmetallurgy:coke")
                 scene.idle(10)
                 PonderUtil.removeEntity(scene, iron_ingot)
                 PonderUtil.removeEntity(scene, coke)
@@ -113,12 +175,8 @@ Ponder.registry(e => {
                 scene.text(40, "等待一段时间后, 产出钢").attachKeyFrame()
                 scene.idle(20)
                 PonderUtil.flapFunnel(scene, [1, 2, 4], true)
-                scene.world.createItemEntity(
-                    [1.5, 2.3, 4.5],
-                    [0, 0, 0],
-                    "3x createmetallurgy:steel_ingot"
-                )
-                scene.showControls(40, [1.5, 2.5, 4.6], "down").withItem('createmetallurgy:steel_ingot')
+                scene.world.createItemEntity([1.5, 2.3, 4.5], [0, 0, 0], "3x createmetallurgy:steel_ingot")
+                scene.showControls(40, [1.5, 2.5, 4.6], "down").withItem("createmetallurgy:steel_ingot")
                 scene.idle(20)
                 scene.markAsFinished()
             }

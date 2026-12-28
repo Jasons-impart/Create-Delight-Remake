@@ -1,13 +1,11 @@
 Ponder.registry(event => {
-    event.create([
-        "createdelight:big_centrifuge",
-        "createdelight:centrifuge_rotor"
-    ])
+    event
+        .create(["createdelight:big_centrifuge", "createdelight:centrifuge_rotor"])
         .scene(
             "createdelight:big_centrifuge",
             "大型离心机",
             "createdelight:ponder_big_centrifuge",
-            
+
             (builder, util) => {
                 let scene = new global.CDClientJavaClasses.$CreateSceneBuilder(builder)
                 scene.showBasePlate()
@@ -20,19 +18,63 @@ Ponder.registry(event => {
                 }
                 scene.text(40, "OK,搭建完毕!").attachKeyFrame()
                 scene.idle(40)
-                scene.text(40, "在这个多方块结构中, 任意的钢制机壳都可以被钢制输入/输出总线代替", [2, 3.5, 4.5]).attachKeyFrame()
-                scene.world.replaceBlocks([2, 3, 4], Block.id("createdelight:steel_export_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.WEST), true)
-                scene.world.replaceBlocks([2, 6, 4], Block.id("createdelight:steel_export_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.WEST), true)
+                scene
+                    .text(40, "在这个多方块结构中, 任意的钢制机壳都可以被钢制输入/输出总线代替", [2, 3.5, 4.5])
+                    .attachKeyFrame()
+                scene.world.replaceBlocks(
+                    [2, 3, 4],
+                    Block.id("createdelight:steel_export_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.WEST
+                    ),
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [2, 6, 4],
+                    Block.id("createdelight:steel_export_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.WEST
+                    ),
+                    true
+                )
                 scene.idle(40)
                 scene.rotateCameraY(90)
                 scene.text(40, "在这个多方块结构中, 任意的钢制机壳都可以被钢制输入/输出总线代替", [7, 3.5, 4.5])
-                scene.world.replaceBlocks([6, 3, 4], Block.id("createdelight:steel_export_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.EAST), true)
-                scene.world.replaceBlocks([6, 6, 4], Block.id("createdelight:steel_export_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.EAST), true)
+                scene.world.replaceBlocks(
+                    [6, 3, 4],
+                    Block.id("createdelight:steel_export_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.EAST
+                    ),
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [6, 6, 4],
+                    Block.id("createdelight:steel_export_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.EAST
+                    ),
+                    true
+                )
                 scene.idle(40)
                 scene.rotateCameraY(90)
                 scene.text(40, "在这个多方块结构中, 任意的钢制机壳都可以被钢制输入/输出总线代替", [4.5, 3.5, 7])
-                scene.world.replaceBlocks([4, 3, 6], Block.id("createdelight:steel_export_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.SOUTH), true)
-                scene.world.replaceBlocks([4, 6, 6], Block.id("createdelight:steel_export_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.SOUTH), true)
+                scene.world.replaceBlocks(
+                    [4, 3, 6],
+                    Block.id("createdelight:steel_export_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.SOUTH
+                    ),
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [4, 6, 6],
+                    Block.id("createdelight:steel_export_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.SOUTH
+                    ),
+                    true
+                )
                 scene.idle(40)
                 scene.rotateCameraY(180)
                 scene.idle(40)
@@ -57,19 +99,51 @@ Ponder.registry(event => {
                 scene.overlay.showOutline("blue", {}, [6, 3, 5], 40)
                 scene.overlay.showOutline("blue", {}, [6, 6, 5], 40)
                 scene.text(40, "其中的钢制通透玻璃机壳也可以使用钢制玻璃机壳/普通钢制机壳", [4, 4.5, 2.5])
-                scene.world.replaceBlocks([3, 3, 2, 5, 6, 2], Block.id("createdelightcore:steel_glass_casing").blockState, true)
-                scene.world.replaceBlocks([2, 4, 3, 2, 5, 5], Block.id("createdelightcore:steel_casing").blockState, true)
+                scene.world.replaceBlocks(
+                    [3, 3, 2, 5, 6, 2],
+                    Block.id("createdelightcore:steel_glass_casing").blockState,
+                    true
+                )
+                scene.world.replaceBlocks(
+                    [2, 4, 3, 2, 5, 5],
+                    Block.id("createdelightcore:steel_casing").blockState,
+                    true
+                )
                 scene.world.replaceBlocks([2, 3, 3], Block.id("createdelightcore:steel_casing").blockState, true)
                 scene.world.replaceBlocks([2, 6, 3], Block.id("createdelightcore:steel_casing").blockState, true)
                 scene.world.replaceBlocks([2, 3, 5], Block.id("createdelightcore:steel_casing").blockState, true)
                 scene.world.replaceBlocks([2, 6, 5], Block.id("createdelightcore:steel_casing").blockState, true)
                 scene.idle(40)
-                scene.world.replaceBlocks([3, 3, 2, 5, 6, 2], Block.id("createdelightcore:steel_clear_glass_casing").blockState, false)
-                scene.world.replaceBlocks([2, 4, 3, 2, 5, 5], Block.id("createdelightcore:steel_clear_glass_casing").blockState, false)
-                scene.world.replaceBlocks([2, 3, 3], Block.id("createdelightcore:steel_clear_glass_casing").blockState, false)
-                scene.world.replaceBlocks([2, 6, 3], Block.id("createdelightcore:steel_clear_glass_casing").blockState, false)
-                scene.world.replaceBlocks([2, 3, 5], Block.id("createdelightcore:steel_clear_glass_casing").blockState, false)
-                scene.world.replaceBlocks([2, 6, 5], Block.id("createdelightcore:steel_clear_glass_casing").blockState, false)
+                scene.world.replaceBlocks(
+                    [3, 3, 2, 5, 6, 2],
+                    Block.id("createdelightcore:steel_clear_glass_casing").blockState,
+                    false
+                )
+                scene.world.replaceBlocks(
+                    [2, 4, 3, 2, 5, 5],
+                    Block.id("createdelightcore:steel_clear_glass_casing").blockState,
+                    false
+                )
+                scene.world.replaceBlocks(
+                    [2, 3, 3],
+                    Block.id("createdelightcore:steel_clear_glass_casing").blockState,
+                    false
+                )
+                scene.world.replaceBlocks(
+                    [2, 6, 3],
+                    Block.id("createdelightcore:steel_clear_glass_casing").blockState,
+                    false
+                )
+                scene.world.replaceBlocks(
+                    [2, 3, 5],
+                    Block.id("createdelightcore:steel_clear_glass_casing").blockState,
+                    false
+                )
+                scene.world.replaceBlocks(
+                    [2, 6, 5],
+                    Block.id("createdelightcore:steel_clear_glass_casing").blockState,
+                    false
+                )
                 scene.idle(40)
                 scene.addKeyframe()
                 scene.world.hideSection([3, 3, 2, 5, 7, 2], Direction.NORTH)
@@ -80,7 +154,11 @@ Ponder.registry(event => {
                 scene.text(40, "注意, 离心机转子扭矩为64", [4.5, 4.5, 4.5])
                 scene.idle(40)
                 scene.text(140, "离心机基础并行数为16")
-                scene.text(140, "其中离心机转子可以叠加, 最少一层, 最多三层, 每层离心机转子使得配方速度*4, 且可与转速叠加", [4.5, 4.5, 4.5])
+                scene.text(
+                    140,
+                    "其中离心机转子可以叠加, 最少一层, 最多三层, 每层离心机转子使得配方速度*4, 且可与转速叠加",
+                    [4.5, 4.5, 4.5]
+                )
                 scene.idle(20)
                 let top = scene.world.makeSectionIndependent([4, 5, 4, 4, 5, 4])
                 scene.world.hideSection([4, 4, 4], Direction.EAST)
@@ -99,12 +177,13 @@ Ponder.registry(event => {
                 scene.world.showSection([3, 3, 3, 5, 7, 5], Direction.DOWN)
                 scene.idle(20)
                 scene.markAsFinished()
-            })
+            }
+        )
         .scene(
             "createdelight:using_big_centrifuge",
             "大型离心机的使用",
             "createdelight:ponder_big_centrifuge_use",
-            
+
             (builder, util) => {
                 let scene = new global.CDClientJavaClasses.$CreateSceneBuilder(builder)
                 scene.showBasePlate()
@@ -114,11 +193,25 @@ Ponder.registry(event => {
                 scene.world.showSection([2, 1, 2, 6, 7, 6], Direction.DOWN)
                 scene.idle(20)
                 scene.text(40, "首先你需要几个输入/输出总线...", [2, 2.5, 4.5]).attachKeyFrame()
-                scene.world.replaceBlocks([2, 2, 4], Block.id("createdelight:steel_export_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.WEST), true)
+                scene.world.replaceBlocks(
+                    [2, 2, 4],
+                    Block.id("createdelight:steel_export_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.WEST
+                    ),
+                    true
+                )
                 scene.idle(20)
                 scene.rotateCameraY(90)
                 scene.idle(20)
-                scene.world.replaceBlocks([6, 2, 4], Block.id("createdelight:steel_import_bus").blockState.trySetValue(global.CDClientJavaClasses.$BlockStateProperties.FACING, Direction.EAST), true)
+                scene.world.replaceBlocks(
+                    [6, 2, 4],
+                    Block.id("createdelight:steel_import_bus").blockState.trySetValue(
+                        global.CDClientJavaClasses.$BlockStateProperties.FACING,
+                        Direction.EAST
+                    ),
+                    true
+                )
                 scene.idle(20)
                 scene.rotateCameraY(-90)
                 scene.idle(20)
@@ -140,7 +233,12 @@ Ponder.registry(event => {
                 )
                 scene.idle(10)
                 PonderUtil.removeEntity(scene, dirty_iron_dust)
-                PonderUtil.createItemOnBelt(scene, [8, 1, 4], Direction.UP, Item.of("64x createmetallurgy:dirty_iron_dust"))
+                PonderUtil.createItemOnBelt(
+                    scene,
+                    [8, 1, 4],
+                    Direction.UP,
+                    Item.of("64x createmetallurgy:dirty_iron_dust")
+                )
                 scene.idle(20)
                 PonderUtil.flapFunnel(scene, [7, 2, 4], false)
                 PonderUtil.setKineticSpeed(scene, [4, 2, 4, 4, 5, 4], 128)
@@ -148,39 +246,28 @@ Ponder.registry(event => {
                 scene.idle(40)
                 scene.rotateCameraY(-90)
                 scene.idle(40)
-                PonderUtil.multiplyKineticSpeed(scene, [4, 2, 4, 4, 5, 4], 1/2)
+                PonderUtil.multiplyKineticSpeed(scene, [4, 2, 4, 4, 5, 4], 1 / 2)
                 scene.idle(2)
-                PonderUtil.multiplyKineticSpeed(scene, [4, 2, 4, 4, 5, 4], 1/2)
+                PonderUtil.multiplyKineticSpeed(scene, [4, 2, 4, 4, 5, 4], 1 / 2)
                 scene.idle(2)
-                PonderUtil.multiplyKineticSpeed(scene, [4, 2, 4, 4, 5, 4], 1/2)
+                PonderUtil.multiplyKineticSpeed(scene, [4, 2, 4, 4, 5, 4], 1 / 2)
                 scene.idle(2)
                 PonderUtil.multiplyKineticSpeed(scene, [4, 2, 4, 4, 5, 4], 0)
                 scene.text(40, "等待一段时间后, 产出铁粉及其副产物").attachKeyFrame()
                 scene.idle(20)
-                scene.showControls(40, [1.5, 2.5, 4.6], "down").withItem('createmetallurgy:iron_dust')
+                scene.showControls(40, [1.5, 2.5, 4.6], "down").withItem("createmetallurgy:iron_dust")
                 PonderUtil.flapFunnel(scene, [1, 2, 4], true)
-                scene.world.createItemEntity(
-                    [1.5, 2.3, 4.5],
-                    [0, 0, 0],
-                    "64x createmetallurgy:iron_dust"
-                )
+                scene.world.createItemEntity([1.5, 2.3, 4.5], [0, 0, 0], "64x createmetallurgy:iron_dust")
                 scene.idle(20)
                 PonderUtil.flapFunnel(scene, [1, 2, 4], true)
-                scene.world.createItemEntity(
-                    [1.5, 2.3, 4.5],
-                    [0, 0, 0],
-                    "16x createmetallurgy:iron_dust"
-                )
+                scene.world.createItemEntity([1.5, 2.3, 4.5], [0, 0, 0], "16x createmetallurgy:iron_dust")
                 scene.idle(20)
                 PonderUtil.flapFunnel(scene, [1, 2, 4], true)
-                scene.world.createItemEntity(
-                    [1.5, 2.3, 4.5],
-                    [0, 0, 0],
-                    "48x minecraft:redstone"
-                )
+                scene.world.createItemEntity([1.5, 2.3, 4.5], [0, 0, 0], "48x minecraft:redstone")
                 scene.idle(5)
-                scene.showControls(20, [1.5, 2.5, 4.6], "down").withItem('minecraft:redstone')
+                scene.showControls(20, [1.5, 2.5, 4.6], "down").withItem("minecraft:redstone")
                 scene.idle(20)
                 scene.markAsFinished()
-            })
+            }
+        )
 })
