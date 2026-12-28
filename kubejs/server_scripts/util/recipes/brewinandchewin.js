@@ -38,48 +38,6 @@ function brewinandchewin_cdg_fermenting(event, base, inputs, fluid, output, time
  * @param { Internal.FluidStackJS_ } base 
  * @param { InputItem_[] } inputs 最多输入为4个
  * @param { Internal.FluidStackJS_ } fluid 
- * @param { OutputItem_ } container 
- * @param { InputItem_ } [amount]
- * @param { number } [temperature] 默认为3
- * @param { number } [amount] 默认1000
- * @param { number } [time] 默认9600
- */
-function frementing_2(event, base, inputs, fluid, output, container, temperature, time, amount) {
-  const { brewinandchewin } = event.recipes
-  temperature = temperature || 3
-  amount = amount || 1000
-  time = time || 9600
-  let ingrs = []
-  inputs.forEach(input => {
-  ingrs.push(brewinandchewin_fermenting_item_ingredient(input))
-  });
-  let frementing_receipe = {
-    "type": "brewinandchewin:fermenting",
-    "basefluid": {
-      "count": amount,
-      "fluid": base
-    },
-    "fermentingtime": time,
-    "experience": 1.0,
-    "ingredients": ingrs,
-    "result": {
-      "count": amount,
-      "fluid": fluid
-    },
-    "recipe_book_tab": "drinks",
-    "temperature": temperature
-  }
-  event.custom(frementing_receipe).id(`createdelight:fermenting/${output.split(":")[1]}_from_${base.split(":")[1]}`)
-  brewinandchewin_cdg_fermenting(event, base, inputs, fluid, output, time, amount)
-  // keg_pouring(fluid, output, amount, filling, container, strict)
-  brewinandchewin.keg_pouring(fluid, output, 250, true, container, false).id(`createdelight:pouring/${output.split(":")[1]}`)
-}
-
-/**
- * @param { Internal.RecipesEventJS_ } event 
- * @param { Internal.FluidStackJS_ } base 
- * @param { InputItem_[] } inputs 最多输入为4个
- * @param { Internal.FluidStackJS_ } fluid 
  * @param { InputItem_ } [amount]
  * @param { number } [temperature] 默认为3
  * @param { number } [amount] 默认1000

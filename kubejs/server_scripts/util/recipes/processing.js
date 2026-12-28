@@ -2,23 +2,6 @@
 
 /**
  * @param { Internal.RecipesEventJS } event
- * @param { InputItem_ } input
- * @param { number } number
- * @param { OutputItem_ } output
- * @param { OutputItem_ } stone
- */
-function crushing_ore(event, input, output, number, stone) {
-    const { create } = event.recipes
-    create.crushing([
-        Item.of(`${number}x ${output}`),
-        Item.of(output).withChance(0.75),
-        Item.of("create:experience_nugget").withChance(0.75),
-        Item.of(stone).withChance(0.12)
-    ], input).id(`createdelight:crushing_${input.split(":")[1]}`)
-}
-
-/**
- * @param { Internal.RecipesEventJS } event
  * @param { Item_ } item
  * @param { Item_ } storage_block
  * @param { number } package_item_number

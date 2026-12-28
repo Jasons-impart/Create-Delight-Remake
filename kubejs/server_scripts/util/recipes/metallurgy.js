@@ -66,44 +66,6 @@ function metal_production_line(event, metal, heat, time) {
 }
 /**
  * @param { Internal.RecipesEventJS_ } event 
- * @param { InputItem_[] } metal // block, ingot, nugget, plate, fluid
- * @param { String } heat // heated, superheated
- * @param { number } time // default 80ticks
- */
-function metal_production_line_2(event, metal, heat, time) {
-    // event.recipes.createmetallurgy.melting(Fluid.of(`${metal[4]}`, 810), metal[0])
-    //     .heatRequirement(heat).processingTime(2 * time).id(`createdelight:melting/${metal[0].split(":")[1]}`)
-    const { createmetallurgy } = event.recipes
-    let bulk = createmetallurgy.bulk_melting(Fluid.of(`${metal[4]}`, 810), metal[0])
-        .minHeatRequirement(6)
-        .processingTime(100)
-    if (heat == "superheat")
-        bulk.minHeatRequirement(9)
-    bulk.id(`createdelight:bulk_melting/${metal[0].split(":")[1]}`)
-    
-    // event.recipes.createmetallurgy.bulk_melting(metal[0], Fluid.of(`${metal[4]}`, 810))
-    // .maxHeatRequirement(0)
-    // .minHeatRequirement(-50)
-    // .processingTime(time)
-    // .id(`createdelight:bulk_melting/${metal[4].split(":")[1]}`)
-    createmetallurgy.melting(Fluid.of(`${metal[4]}`, 90), metal[1])
-        .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[1].split(":")[1]}`)
-    createmetallurgy.melting(Fluid.of(`${metal[4]}`, 10), metal[2])
-        .heatRequirement(heat).processingTime(0.5 * time).id(`createdelight:melting/${metal[2].split(":")[1]}`)
-    createmetallurgy.melting(Fluid.of(`${metal[4]}`, 90), metal[3])
-        .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[3].split(":")[1]}`)
-    createmetallurgy.casting_in_basin(metal[0], Fluid.of(`${metal[4]}`, 810))
-        .processingTime(2 * time).id(`createdelight:casting_in_basin/${metal[0].split(":")[1]}`)
-    createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[4]}`, 90), "createmetallurgy:graphite_ingot_mold"])
-        .processingTime(time).id(`createdelight:casting_in_table/${metal[1].split(":")[1]}`)
-    createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[4]}`, 10), "createmetallurgy:graphite_nugget_mold"])
-        .processingTime(0.5 * time).id(`createdelight:casting_in_table/${metal[2].split(":")[1]}`)
-    createmetallurgy.casting_in_table(metal[3], [Fluid.of(`${metal[4]}`, 90), "createmetallurgy:graphite_plate_mold"])
-        .processingTime(time).id(`createdelight:casting_in_table/${metal[3].split(":")[1]}`)
-    metal_block_to_plates(event, metal[0], metal[3])
-}
-/**
- * @param { Internal.RecipesEventJS_ } event 
  * @param { InputItem_[] } metal // block, ingot, plate, fluid
  * @param { String } heat // heated, superheated
  * @param { number } time // default 80ticks
@@ -135,27 +97,6 @@ function metal_production_line_3(event, metal, heat, time) {
     createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[3]}`, 90), "createmetallurgy:graphite_plate_mold"])
         .processingTime(time).id(`createdelight:casting_in_table/${metal[2].split(":")[1]}`)
     metal_block_to_plates(event, metal[0], metal[2])
-}
-/**
- * @param { Internal.RecipesEventJS_ } event 
- * @param { InputItem_[] } metal // ingot, nugget, plate, fluid
- * @param { String } heat // heated, superheated
- * @param { number } time // default 80ticks
- */
-function metal_production_line_4(event, metal, heat, time) {
-    const { createmetallurgy } = event.recipes
-    createmetallurgy.melting(Fluid.of(`${metal[3]}`, 90), metal[0])
-        .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[0].split(":")[1]}`)
-    createmetallurgy.melting(Fluid.of(`${metal[3]}`, 10), metal[1])
-        .heatRequirement(heat).processingTime(0.5 * time).id(`createdelight:melting/${metal[1].split(":")[1]}`)
-    createmetallurgy.melting(Fluid.of(`${metal[3]}`, 90), metal[2])
-        .heatRequirement(heat).processingTime(time).id(`createdelight:melting/${metal[2].split(":")[1]}`)
-    createmetallurgy.casting_in_table(metal[0], [Fluid.of(`${metal[3]}`, 90), "createmetallurgy:graphite_ingot_mold"])
-        .processingTime(time).id(`createdelight:casting_in_table/${metal[0].split(":")[1]}`)
-    createmetallurgy.casting_in_table(metal[1], [Fluid.of(`${metal[3]}`, 10), "createmetallurgy:graphite_nugget_mold"])
-        .processingTime(0.5 * time).id(`createdelight:casting_in_table/${metal[1].split(":")[1]}`)
-    createmetallurgy.casting_in_table(metal[2], [Fluid.of(`${metal[3]}`, 90), "createmetallurgy:graphite_plate_mold"])
-        .processingTime(time).id(`createdelight:casting_in_table/${metal[2].split(":")[1]}`)
 }
 
 /**
