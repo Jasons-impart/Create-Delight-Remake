@@ -12,9 +12,15 @@ const GREENHOUSE_SIZE_KEYS = {
  */
 function ensureGreenhouseDefaults(machine) {
     let customData = machine.customData
-    let length = customData.contains(GREENHOUSE_SIZE_KEYS.length) ? customData.getInt(GREENHOUSE_SIZE_KEYS.length) : GREENHOUSE_DEFAULT_SIZE
-    let width = customData.contains(GREENHOUSE_SIZE_KEYS.width) ? customData.getInt(GREENHOUSE_SIZE_KEYS.width) : GREENHOUSE_DEFAULT_SIZE
-    let height = customData.contains(GREENHOUSE_SIZE_KEYS.height) ? customData.getInt(GREENHOUSE_SIZE_KEYS.height) : GREENHOUSE_DEFAULT_SIZE
+    let length = customData.contains(GREENHOUSE_SIZE_KEYS.length)
+        ? customData.getInt(GREENHOUSE_SIZE_KEYS.length)
+        : GREENHOUSE_DEFAULT_SIZE
+    let width = customData.contains(GREENHOUSE_SIZE_KEYS.width)
+        ? customData.getInt(GREENHOUSE_SIZE_KEYS.width)
+        : GREENHOUSE_DEFAULT_SIZE
+    let height = customData.contains(GREENHOUSE_SIZE_KEYS.height)
+        ? customData.getInt(GREENHOUSE_SIZE_KEYS.height)
+        : GREENHOUSE_DEFAULT_SIZE
 
     customData.putInt(GREENHOUSE_SIZE_KEYS.length, parseGreenhouseSize(length, GREENHOUSE_DEFAULT_SIZE))
     customData.putInt(GREENHOUSE_SIZE_KEYS.width, parseGreenhouseSize(width, GREENHOUSE_DEFAULT_SIZE))
@@ -224,7 +230,15 @@ function buildGreenhouse(machine, player, length, width, height) {
 
     let available = countMatchingItems(itemHandlers, sampleStack)
     if (available < targets.length) {
-        tellGreenhouse(player, Component.translate("message.createdelight.greenhouse_builder.not_enough_material", targets.length, sampleStack.id, available))
+        tellGreenhouse(
+            player,
+            Component.translate(
+                "message.createdelight.greenhouse_builder.not_enough_material",
+                targets.length,
+                sampleStack.id,
+                available
+            )
+        )
         return
     }
 
@@ -238,8 +252,20 @@ function buildGreenhouse(machine, player, length, width, height) {
         machine.level.getBlock(pos).setBlockState(blockState, 3)
     })
 
-    machine.level.playSound(null, machine.pos.x, machine.pos.y, machine.pos.z, "minecraft:block.stone.place", "blocks", 1, 1)
-    tellGreenhouse(player, Component.translate("message.createdelight.greenhouse_builder.success", targets.length, skipped))
+    machine.level.playSound(
+        null,
+        machine.pos.x,
+        machine.pos.y,
+        machine.pos.z,
+        "minecraft:block.stone.place",
+        "blocks",
+        1,
+        1
+    )
+    tellGreenhouse(
+        player,
+        Component.translate("message.createdelight.greenhouse_builder.success", targets.length, skipped)
+    )
 }
 
 MBDMachineEvents.onPlaced("createdelight:greenhouse_builder", e => {
@@ -269,9 +295,13 @@ MBDMachineEvents.onUI("createdelight:greenhouse_builder", e => {
         return
     }
 
-    houseLength.currentString = String(machine.customData.getInt(GREENHOUSE_SIZE_KEYS.length) || GREENHOUSE_DEFAULT_SIZE)
+    houseLength.currentString = String(
+        machine.customData.getInt(GREENHOUSE_SIZE_KEYS.length) || GREENHOUSE_DEFAULT_SIZE
+    )
     houseWidth.currentString = String(machine.customData.getInt(GREENHOUSE_SIZE_KEYS.width) || GREENHOUSE_DEFAULT_SIZE)
-    houseHeight.currentString = String(machine.customData.getInt(GREENHOUSE_SIZE_KEYS.height) || GREENHOUSE_DEFAULT_SIZE)
+    houseHeight.currentString = String(
+        machine.customData.getInt(GREENHOUSE_SIZE_KEYS.height) || GREENHOUSE_DEFAULT_SIZE
+    )
 
     houseLength.setNumbersOnlyInt(GREENHOUSE_MIN_SIZE, GREENHOUSE_MAX_SIZE)
     houseWidth.setNumbersOnlyInt(GREENHOUSE_MIN_SIZE, GREENHOUSE_MAX_SIZE)
@@ -292,9 +322,18 @@ MBDMachineEvents.onUI("createdelight:greenhouse_builder", e => {
             return
         }
 
-        let length = parseGreenhouseSize(houseLength.getCurrentString(), machine.customData.getInt(GREENHOUSE_SIZE_KEYS.length) || GREENHOUSE_DEFAULT_SIZE)
-        let width = parseGreenhouseSize(houseWidth.getCurrentString(), machine.customData.getInt(GREENHOUSE_SIZE_KEYS.width) || GREENHOUSE_DEFAULT_SIZE)
-        let height = parseGreenhouseSize(houseHeight.getCurrentString(), machine.customData.getInt(GREENHOUSE_SIZE_KEYS.height) || GREENHOUSE_DEFAULT_SIZE)
+        let length = parseGreenhouseSize(
+            houseLength.getCurrentString(),
+            machine.customData.getInt(GREENHOUSE_SIZE_KEYS.length) || GREENHOUSE_DEFAULT_SIZE
+        )
+        let width = parseGreenhouseSize(
+            houseWidth.getCurrentString(),
+            machine.customData.getInt(GREENHOUSE_SIZE_KEYS.width) || GREENHOUSE_DEFAULT_SIZE
+        )
+        let height = parseGreenhouseSize(
+            houseHeight.getCurrentString(),
+            machine.customData.getInt(GREENHOUSE_SIZE_KEYS.height) || GREENHOUSE_DEFAULT_SIZE
+        )
 
         machine.customData.putInt(GREENHOUSE_SIZE_KEYS.length, length)
         machine.customData.putInt(GREENHOUSE_SIZE_KEYS.width, width)

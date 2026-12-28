@@ -1,19 +1,19 @@
 let SeasonUtil = {}
 /**
- * 
- * @param {Internal.Level_} level 
- * @returns 
+ *
+ * @param {Internal.Level_} level
+ * @returns
  */
-SeasonUtil.getSaveData = function(level) {
+SeasonUtil.getSaveData = function (level) {
     return global.CDServerJavaClasses.$SolarHolder.getSaveData(level)
 }
 /**
- * 
+ *
  * @param {number} level 湿度等级（正数为增加负数为减少）
  * @param {number} range 范围
  * @param {number} remainTime 存续时间
  */
-SeasonUtil.createHumidityControlProvider = function(level, range, remainTime) {
+SeasonUtil.createHumidityControlProvider = function (level, range, remainTime) {
     return new global.CDServerJavaClasses.$HumidityControlProvider(level, range, remainTime)
 }
 
@@ -23,9 +23,9 @@ SeasonUtil.createHumidityControlProvider = function(level, range, remainTime) {
  * @param {BlockPos} pos blockpos
  * @param {number} maxRange number
  */
-SeasonUtil.belowSolidBlockY = function(level, pos, maxRange) {
+SeasonUtil.belowSolidBlockY = function (level, pos, maxRange) {
     let solidBlockPosY = pos.y - 1
-    for(let i = 1; i < maxRange && solidBlockPosY >= -64; i++) {
+    for (let i = 1; i < maxRange && solidBlockPosY >= -64; i++) {
         let block = level.getBlock(pos.x, solidBlockPosY, pos.z)
         if (block.blockState.isAir()) {
             solidBlockPosY -= 1

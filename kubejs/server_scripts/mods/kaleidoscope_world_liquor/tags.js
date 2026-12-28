@@ -23,24 +23,20 @@ ServerEvents.tags("item", event => {
         "kaleidoscope_world_liquor:cola",
         "kaleidoscope_world_liquor:tonic_water"
     ])
-    event.add("createdelight:tavern_shaker_mixers", [
-        "ends_delight:dragon_breath_soda",
-        "iceandfire:pixie_dust"
-    ])
+    event.add("createdelight:tavern_shaker_mixers", ["ends_delight:dragon_breath_soda", "iceandfire:pixie_dust"])
 })
 
 ServerEvents.tags("block", event => {
-    event.add("quality_food:quality_blocks", global.CDWorldLiquorDrinks.filter(drink => !drink.barrel).map(drink => drink.item))
+    event.add(
+        "quality_food:quality_blocks",
+        global.CDWorldLiquorDrinks.filter(drink => !drink.barrel).map(drink => drink.item)
+    )
 })
 
 ServerEvents.tags("entity_type", event => {
     if (!global.CDWorldLiquorDrinks.length) return
 
-    event.add("kaleidoscope_world_liquor:bosses", [
-        "#forge:bosses",
-        "#c:bosses",
-        "#more_mod_tetra:bosses"
-    ])
+    event.add("kaleidoscope_world_liquor:bosses", ["#forge:bosses", "#c:bosses", "#more_mod_tetra:bosses"])
 })
 
 ServerEvents.tags("fluid", event => {

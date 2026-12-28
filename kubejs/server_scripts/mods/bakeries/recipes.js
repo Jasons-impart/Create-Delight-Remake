@@ -79,36 +79,25 @@ ServerEvents.recipes(e => {
         "bakeries:coffee_bean"
     ])
 
-
     //展示框
     e.replaceInput({ id: "bakeries:menu_blcok" }, "minecraft:gray_wool", "minecraft:item_frame")
 
     e.replaceInput({}, "bakeries:bottle_cream", "bakeries:foamed_cream")
     e.replaceInput({}, "bakeries:cake_paste_bucket", "createdelight:cake_batter_bucket")
-    e.replaceInput({id: "bakeries:compat/raw_yuntui_mooncake"}, "bakeries:crispy_dough", "createdelight:oil_dough")
-    create.mixing("4x bakeries:honey_butter", [FluidIngredients("forge:honey", 250), "2x createdelight:butter"])
+    e.replaceInput({ id: "bakeries:compat/raw_yuntui_mooncake" }, "bakeries:crispy_dough", "createdelight:oil_dough")
+    create
+        .mixing("4x bakeries:honey_butter", [FluidIngredients("forge:honey", 250), "2x createdelight:butter"])
         .id("createdelight:mixing/honey_butter")
     // 模具
-    vintageimprovements.curving(
-        'bakeries:mould',
-        'createdeco:industrial_iron_sheet'
-    ).mode(4).id("createdelight:mould")
+    vintageimprovements.curving("bakeries:mould", "createdeco:industrial_iron_sheet").mode(4).id("createdelight:mould")
     // 粗盐块
-    kubejs.shapeless(
-        "vintagedelight:salt_dust",
-        "bakeries:raw_salt_block"
-    ).id("createdelight:shapeless/salt_dust")
+    kubejs.shapeless("vintagedelight:salt_dust", "bakeries:raw_salt_block").id("createdelight:shapeless/salt_dust")
     registerBakeriesDough(e)
     registerBakeriesBreadAssembly(e)
     registerBakeriesBakingAndFocaccia(e)
     //其他
-    vintageimprovements.vacuumizing(
-        [
-            Fluid.water(25),
-            "bakeries:brown_sugar_cube"
-        ],
-        Fluid.of("cosmopolitan:molasses", 50)
-    )
+    vintageimprovements
+        .vacuumizing([Fluid.water(25), "bakeries:brown_sugar_cube"], Fluid.of("cosmopolitan:molasses", 50))
         .secondaryFluidOutput(0)
         .heated()
         .id("createdelight:vacuumizing/brown_sugar_cube")

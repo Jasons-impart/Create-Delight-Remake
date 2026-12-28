@@ -13,10 +13,7 @@
 function applyIdasLoot(event) {
     IDAS_CHEST_TABLES.forEach(id => {
         const tier = tierForTable(id)
-        addLootPools(event, id, combinePools(
-            buildTechPools(id, tier),
-            buildCurrencyPools(id, tier)
-        ))
+        addLootPools(event, id, combinePools(buildTechPools(id, tier), buildCurrencyPools(id, tier)))
     })
 }
 
@@ -27,10 +24,7 @@ function applyIntegratedVillageLoot(event) {
         const crops = INTEGRATED_VILLAGE_THEMES[theme].crops
         INTEGRATED_VILLAGE_TABLES_BY_THEME[theme].forEach(id => {
             const tier = tierForTable(id)
-            addLootPools(event, id, combinePools(
-                buildVillageCropPools(id, crops),
-                buildCurrencyPools(id, tier)
-            ))
+            addLootPools(event, id, combinePools(buildVillageCropPools(id, crops), buildCurrencyPools(id, tier)))
             integratedCropTableCount += 1
         })
     })
@@ -45,11 +39,11 @@ function applyIntegratedVillageLoot(event) {
 function applyNorthstarLoot(event) {
     NORTHSTAR_CHEST_TABLES.forEach(id => {
         const tier = Math.max(2, tierForTable(id))
-        addLootPools(event, id, combinePools(
-            buildTechPools(id, tier),
-            buildNorthstarSpacePools(id),
-            buildCurrencyPools(id, tier)
-        ))
+        addLootPools(
+            event,
+            id,
+            combinePools(buildTechPools(id, tier), buildNorthstarSpacePools(id), buildCurrencyPools(id, tier))
+        )
     })
 
     IDAS_SPACE_TABLES.forEach(id => {
@@ -61,32 +55,31 @@ function applyLegacyDungeonLoot(event) {
     // Existing extra targets kept to preserve prior unified-loot behavior.
     INTEGRATED_STRONGHOLD_TABLES.forEach(id => {
         const tier = Math.max(2, tierForTable(id))
-        addLootPools(event, id, combinePools(
-            buildTechPools(id, tier),
-            buildCurrencyPools(id, tier)
-        ))
+        addLootPools(event, id, combinePools(buildTechPools(id, tier), buildCurrencyPools(id, tier)))
     })
 
-    KAISYN_TABLES
-        .filter(id => id.indexOf("/outpost/") !== -1)
-        .forEach(id => {
-            const tier = Math.max(1, tierForTable(id))
-            addLootPools(event, id, combinePools(
+    KAISYN_TABLES.filter(id => id.indexOf("/outpost/") !== -1).forEach(id => {
+        const tier = Math.max(1, tierForTable(id))
+        addLootPools(
+            event,
+            id,
+            combinePools(
                 [
-                {
-                    name: "outpost_armament",
-                    rolls: [1, 1],
-                    entries: [
-                        ["minecraft:arrow", 30, 8],
-                        ["minecraft:string", 18, 3],
-                        ["minecraft:iron_nugget", 12, 4],
-                        ["minecraft:crossbow", 2],
-                    ],
-                },
+                    {
+                        name: "outpost_armament",
+                        rolls: [1, 1],
+                        entries: [
+                            ["minecraft:arrow", 30, 8],
+                            ["minecraft:string", 18, 3],
+                            ["minecraft:iron_nugget", 12, 4],
+                            ["minecraft:crossbow", 2]
+                        ]
+                    }
                 ],
                 buildCurrencyPools(id, tier)
-            ))
-        })
+            )
+        )
+    })
 }
 
 LootJS.modifiers(event => {

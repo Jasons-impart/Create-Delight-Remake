@@ -4,12 +4,10 @@ let TetraUtil = {}
  * @param {Internal.ItemStack} itemStack
  * @returns {Internal.ModularItem}
  */
-TetraUtil.getItem = function(itemStack) {
-    if (itemStack == null || itemStack.empty)
-        return null
+TetraUtil.getItem = function (itemStack) {
+    if (itemStack == null || itemStack.empty) return null
     let item = itemStack.item
-    if (!(item instanceof global.CDServerJavaClasses.$IModularItem))
-        return null
+    if (!(item instanceof global.CDServerJavaClasses.$IModularItem)) return null
     return item
 }
 
@@ -18,10 +16,9 @@ TetraUtil.getItem = function(itemStack) {
  * @param {Internal.ItemStack} item
  * @returns {Internal.Collection<Internal.ItemEffect>}
  */
-TetraUtil.getItemEffects = function(item) {
+TetraUtil.getItemEffects = function (item) {
     let itemClass = TetraUtil.getItem(item)
-    if (itemClass == null)
-        return Utils.newList()
+    if (itemClass == null) return Utils.newList()
     return itemClass.getEffects(item)
 }
 /**
@@ -30,10 +27,9 @@ TetraUtil.getItemEffects = function(item) {
  * @param {string} effectKey
  * @returns {boolean}
  */
-TetraUtil.itemHasEffect = function(item, effectKey) {
+TetraUtil.itemHasEffect = function (item, effectKey) {
     let itemClass = TetraUtil.getItem(item)
-    if (itemClass == null)
-        return false
+    if (itemClass == null) return false
     return itemClass.getEffects(item).contains(global.CDServerJavaClasses.$ItemEffect.get(effectKey))
 }
 /**
@@ -41,7 +37,7 @@ TetraUtil.itemHasEffect = function(item, effectKey) {
  * @param {string} key
  * @returns {Internal.ItemEffect}
  */
-TetraUtil.getEffectFromKey = function(key) {
+TetraUtil.getEffectFromKey = function (key) {
     return global.CDServerJavaClasses.$ItemEffect.get(key)
 }
 /**
@@ -50,10 +46,9 @@ TetraUtil.getEffectFromKey = function(key) {
  * @param {string} effect
  * @returns {number}
  */
-TetraUtil.getEffectEfficiency = function(item, effect) {
+TetraUtil.getEffectEfficiency = function (item, effect) {
     let itemClass = TetraUtil.getItem(item)
-    if (itemClass == null)
-        return 0
+    if (itemClass == null) return 0
     return itemClass.getEffectEfficiency(item, global.CDServerJavaClasses.$ItemEffect.get(effect))
 }
 /**
@@ -62,10 +57,9 @@ TetraUtil.getEffectEfficiency = function(item, effect) {
  * @param {string} effect
  * @returns {number}
  */
-TetraUtil.getEffectLevel = function(item, effect) {
+TetraUtil.getEffectLevel = function (item, effect) {
     let itemClass = TetraUtil.getItem(item)
-    if (itemClass == null)
-        return 0
+    if (itemClass == null) return 0
     return itemClass.getEffectLevel(item, global.CDServerJavaClasses.$ItemEffect.get(effect))
 }
 
@@ -76,9 +70,8 @@ TetraUtil.getEffectLevel = function(item, effect) {
  * @param {string} effect
  * @returns {number}
  */
-TetraUtil.getArmorEffectLevel = function(entity, effect) {
-    if (entity == null)
-        return 0
+TetraUtil.getArmorEffectLevel = function (entity, effect) {
+    if (entity == null) return 0
     return global.CDServerJavaClasses.$TetrawearArmorHelper
         .getArmorEffects(entity)
         .getLevel(global.CDServerJavaClasses.$ItemEffect.get(effect))
@@ -91,9 +84,8 @@ TetraUtil.getArmorEffectLevel = function(entity, effect) {
  * @param {string} effect
  * @returns {number}
  */
-TetraUtil.getHeldEffectLevel = function(entity, effect) {
-    if (entity == null)
-        return 0
+TetraUtil.getHeldEffectLevel = function (entity, effect) {
+    if (entity == null) return 0
     return Math.max(
         TetraUtil.getEffectLevel(entity.mainHandItem, effect),
         TetraUtil.getEffectLevel(entity.offHandItem, effect)

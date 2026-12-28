@@ -1,7 +1,5 @@
 ServerEvents.recipes(e => {
-    remove_recipes_type(e, [
-        "lightmanscurrency:coin_mint"
-    ])
+    remove_recipes_type(e, ["lightmanscurrency:coin_mint"])
     remove_recipes_output(e, [
         "lightmanscurrency:wallet_copper",
         "lightmanscurrency:wallet_iron",
@@ -47,10 +45,14 @@ ServerEvents.recipes(e => {
         "lightmanscurrency:wallet/wallet_nether_star",
         "lightmanscurrency:wallet/upgrade_wallet_copper_to_wallet_nether_star"
     ])
-    e.replaceInput([
-        {id: "lightmanscurrency:item_trader_interface"},
-        {id: "lctech:fluid_trader_interface"},
-        {id: "lctech:energy_trader_interface"}
-    ], "minecraft:iron_ingot", "createutilities:void_steel_ingot")
+    e.replaceInput(
+        [
+            { id: "lightmanscurrency:item_trader_interface" },
+            { id: "lctech:fluid_trader_interface" },
+            { id: "lctech:energy_trader_interface" }
+        ],
+        "minecraft:iron_ingot",
+        "createutilities:void_steel_ingot"
+    )
     e.replaceInput({}, "lctech:battery", "createaddition:modular_accumulator")
 })

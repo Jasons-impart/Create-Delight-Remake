@@ -48,18 +48,9 @@ ServerEvents.recipes(e => {
         "create:weighted_ejector",
         "railways:portable_fuel_interface"
     ])
-    create.milling(
-        [
-            'createdelight:carbon_dust'
-        ],
-        'createmetallurgy:graphite',
-    ).id("createdelight:milling/carbon_dust")
-    vintageimprovements.pressurizing(
-        "createdelight:carbon_plate",
-        [
-            "createdelight:carbon_dust"
-        ], 200
-    )
+    create.milling(["createdelight:carbon_dust"], "createmetallurgy:graphite").id("createdelight:milling/carbon_dust")
+    vintageimprovements
+        .pressurizing("createdelight:carbon_plate", ["createdelight:carbon_dust"], 200)
         .heated()
         .id("createdelight:pressurizing/carbon_plate")
     registerCreateLogistics(e)
@@ -68,97 +59,83 @@ ServerEvents.recipes(e => {
     registerCreateComponents(e)
     // 墨囊配方
     let iner_3 = "ratatouille:sausage_casing"
-    create.sequenced_assembly('minecraft:ink_sac', 'ratatouille:sausage_casing',
-        [
+    create
+        .sequenced_assembly("minecraft:ink_sac", "ratatouille:sausage_casing", [
             create.filling(iner_3, [iner_3, Fluid.of("create_dragons_plus:black_dye", 500)]),
-            create.deploying(iner_3, [iner_3, "#forge:slimeballs"]),
-        ]
-    )
+            create.deploying(iner_3, [iner_3, "#forge:slimeballs"])
+        ])
         .transitionalItem(iner_3)
         .loops(1)
         .id("createdelight:sequenced_assembly/milk_sac")
     // TNT
     let iner_4 = "minecraft:sand"
-    create.sequenced_assembly('minecraft:tnt', "#forge:sand",
-        [
-            create.filling(iner_4, [iner_4, Fluid.of("supplementaries:lumisene", 100)]),
-        ]
-    )
+    create
+        .sequenced_assembly("minecraft:tnt", "#forge:sand", [
+            create.filling(iner_4, [iner_4, Fluid.of("supplementaries:lumisene", 100)])
+        ])
         .transitionalItem(iner_4)
         .loops(4)
         .id("createdelight:sequenced_assembly/tnt")
     // tinyTNT
     let iner_5 = "ae2:certus_quartz_dust"
-    create.sequenced_assembly('ae2:tiny_tnt', "ae2:certus_quartz_dust",
-        [
-            create.filling(iner_5, [iner_5, Fluid.of("supplementaries:lumisene", 100)]),
-        ]
-    )
+    create
+        .sequenced_assembly("ae2:tiny_tnt", "ae2:certus_quartz_dust", [
+            create.filling(iner_5, [iner_5, Fluid.of("supplementaries:lumisene", 100)])
+        ])
         .transitionalItem(iner_5)
         .loops(2)
         .id("createdelight:sequenced_assembly/tiny_tnt")
 
-    kubejs.shaped("create:empty_blaze_burner", [
-        " A ",
-        "ABA",
-        " A "
-    ], {
-        A: "createaddition:iron_rod",
-        B: "minecraft:netherrack"
-    }).id("createdelight:empty_blaze_burner_from_iron_rods")
+    kubejs
+        .shaped("create:empty_blaze_burner", [" A ", "ABA", " A "], {
+            A: "createaddition:iron_rod",
+            B: "minecraft:netherrack"
+        })
+        .id("createdelight:empty_blaze_burner_from_iron_rods")
 
-    minecraft.stonecutting("6x create:industrial_iron_block", "createmetallurgy:steel_ingot")
+    minecraft
+        .stonecutting("6x create:industrial_iron_block", "createmetallurgy:steel_ingot")
         .id("createdelight:industrial_iron_block_from_steel_ingot")
-    minecraft.stonecutting("6x create:weathered_iron_block", "createmetallurgy:steel_ingot")
+    minecraft
+        .stonecutting("6x create:weathered_iron_block", "createmetallurgy:steel_ingot")
         .id("createdelight:weathered_iron_block_from_steel_ingot")
     // 甜甜圈
-    create.filling(
-        "create:sweet_roll",
-        [
-            "create_deepfried:donut",
-            FluidIngredients("forge:milk", 250)
-        ]
-    ).id("createdelight:filling/sweet_roll")
-    create.filling(
-        "3x create:sweet_roll",
-        [
-            "alexscaves:gingerbread_crumbs",
-            FluidIngredients("forge:milk", 250)
-        ]
-    ).id("createdelight:filling/gingerbread_sweet_roll")
+    create
+        .filling("create:sweet_roll", ["create_deepfried:donut", FluidIngredients("forge:milk", 250)])
+        .id("createdelight:filling/sweet_roll")
+    create
+        .filling("3x create:sweet_roll", ["alexscaves:gingerbread_crumbs", FluidIngredients("forge:milk", 250)])
+        .id("createdelight:filling/gingerbread_sweet_roll")
     // 移动燃料接口
-    kubejs.shapeless(
-        'railways:portable_fuel_interface',
-        [
+    kubejs
+        .shapeless("railways:portable_fuel_interface", [
             "#forge:spring/between_500_2_1000",
             "create:railway_casing",
             "create:chute"
-        ]
-    ).id("createdelight:crafting/portable_fuel_interface")
+        ])
+        .id("createdelight:crafting/portable_fuel_interface")
     // 精密构件
-    create.deploying(
-        "2x create:precision_mechanism",
-        [
-            "create:brass_sheet",
-            "alexscaves:telecore"
-        ]
-    ).id("createdelight:deploying/precision_mechanism_from_telecore")
-    kubejs.shaped("create:blaze_burner", [
-        "AAA",
-        "BCB",
-        "BDB"
-    ], {
-        A: "minecraft:blaze_powder",
-        B: "minecraft:blaze_rod",
-        C: "create:empty_blaze_burner",
-        D: "#mynethersdelight:bullet_pepper"
-    }).id("createdelight:shaped/blaze_burner")
+    create
+        .deploying("2x create:precision_mechanism", ["create:brass_sheet", "alexscaves:telecore"])
+        .id("createdelight:deploying/precision_mechanism_from_telecore")
+    kubejs
+        .shaped("create:blaze_burner", ["AAA", "BCB", "BDB"], {
+            A: "minecraft:blaze_powder",
+            B: "minecraft:blaze_rod",
+            C: "create:empty_blaze_burner",
+            D: "#mynethersdelight:bullet_pepper"
+        })
+        .id("createdelight:shaped/blaze_burner")
     // 铁活板门可熔融回收铁
-    createmetallurgy.melting(Fluid.of("createmetallurgy:molten_iron", 360), "minecraft:iron_trapdoor")
-        .heatRequirement("heated").processingTime(180)
+    createmetallurgy
+        .melting(Fluid.of("createmetallurgy:molten_iron", 360), "minecraft:iron_trapdoor")
+        .heatRequirement("heated")
+        .processingTime(180)
     // 下界合金活板门可熔融回收下界合金
-    createmetallurgy.melting(Fluid.of("createmetallurgy:molten_netherite", 360), "supplementaries:netherite_trapdoor")
-        .heatRequirement("superheated").processingTime(240)
+    createmetallurgy
+        .melting(Fluid.of("createmetallurgy:molten_netherite", 360), "supplementaries:netherite_trapdoor")
+        .heatRequirement("superheated")
+        .processingTime(240)
     registerCreateMachineDuplication(e)
     registerCreatePulpStoneAndSponge(e)
 })

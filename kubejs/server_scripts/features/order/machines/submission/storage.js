@@ -4,7 +4,13 @@ function getOrderSubmissionTraitStorage(machine, name) {
 }
 
 function isOrderSubmissionStackEmpty(stack) {
-    return stack == null || stack.empty || stack.isEmpty && stack.isEmpty() || stack.is && stack.is("air") || stack.count <= 0
+    return (
+        stack == null ||
+        stack.empty ||
+        (stack.isEmpty && stack.isEmpty()) ||
+        (stack.is && stack.is("air")) ||
+        stack.count <= 0
+    )
 }
 
 function isOrderSubmissionOrderStack(stack) {
@@ -13,8 +19,7 @@ function isOrderSubmissionOrderStack(stack) {
 
 function getOrderSubmissionOrderInfo(stack) {
     let orderStack = findOrderInSubmissionStack(stack)
-    if (orderStack == null || orderStack.nbt == null)
-        return null
+    if (orderStack == null || orderStack.nbt == null) return null
     return orderStack.nbt.createdelightOrderInfo
 }
 
@@ -25,31 +30,30 @@ function isOrderSubmissionValidOrder(stack) {
 function setOrderSubmissionStorageFilters(machine) {
     let locked = isOrderSubmissionProcessing(machine) || isOrderSubmissionReturningPackages(machine)
     let orderInput = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.orderInput)
-    if (orderInput != null)
-        orderInput.setFilter(item => !locked && isOrderSubmissionOrderStack(item))
+    if (orderInput != null) orderInput.setFilter(item => !locked && isOrderSubmissionOrderStack(item))
 
     let packageInput = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.packageInput)
     if (packageInput != null)
-        packageInput.setFilter(item => !locked
-            && getOrderSubmissionBufferedPackageCount(machine) < ORDER_SUBMISSION_PACKAGE_BUFFER_CAPACITY
-            && isOrderSubmissionPlainPackage(item))
+        packageInput.setFilter(
+            item =>
+                !locked &&
+                getOrderSubmissionBufferedPackageCount(machine) < ORDER_SUBMISSION_PACKAGE_BUFFER_CAPACITY &&
+                isOrderSubmissionPlainPackage(item)
+        )
 
     let orderReturn = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.orderReturn)
     if (orderReturn != null)
         orderReturn.setFilter(item => !isOrderSubmissionStackEmpty(item) && item.is("createdelight:order"))
 
     let packageReturn = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.packageReturn)
-    if (packageReturn != null)
-        packageReturn.setFilter(item => isOrderSubmissionPackage(item))
+    if (packageReturn != null) packageReturn.setFilter(item => isOrderSubmissionPackage(item))
 
     let rewardOutput = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.rewardOutput)
-    if (rewardOutput != null)
-        rewardOutput.setFilter(item => isOrderSubmissionPackage(item))
+    if (rewardOutput != null) rewardOutput.setFilter(item => isOrderSubmissionPackage(item))
 }
 
 function getFirstOrderSubmissionStack(storage, predicate) {
-    if (storage == null)
-        return null
+    if (storage == null) return null
     for (let slot = 0; slot < storage.slots; slot++) {
         let stack = storage.getStackInSlot(slot)
         if (!isOrderSubmissionStackEmpty(stack) && (predicate == null || predicate(stack)))
@@ -61,8 +65,7 @@ function getFirstOrderSubmissionStack(storage, predicate) {
 function createOrderSubmissionTransferFromStorage(storage, predicate) {
     let transfer = new ItemStackTransfer()
     transfer.setSize(storage == null ? 0 : storage.slots)
-    if (storage == null)
-        return transfer
+    if (storage == null) return transfer
 
     for (let slot = 0; slot < storage.slots; slot++) {
         let stack = storage.getStackInSlot(slot)
@@ -81,8 +84,7 @@ function createOrderSubmissionPackageTransfer(packages) {
 
 function getOrderSubmissionStacks(storage, predicate) {
     let stacks = []
-    if (storage == null)
-        return stacks
+    if (storage == null) return stacks
 
     for (let slot = 0; slot < storage.slots; slot++) {
         let stack = storage.getStackInSlot(slot)
@@ -93,16 +95,14 @@ function getOrderSubmissionStacks(storage, predicate) {
 }
 
 function getOrderSubmissionStackFingerprint(stack) {
-    if (isOrderSubmissionStackEmpty(stack))
-        return "empty"
+    if (isOrderSubmissionStackEmpty(stack)) return "empty"
     let nbt = stack.nbt == null ? "" : stack.nbt.toString()
     return `${stack.id}|${stack.count}|${nbt}`
 }
 
 function createOrderSubmissionInputFingerprint(orderRef, packages) {
     let parts = []
-    if (orderRef != null)
-        parts.push(`order:${orderRef.slot}:${getOrderSubmissionStackFingerprint(orderRef.stack)}`)
+    if (orderRef != null) parts.push(`order:${orderRef.slot}:${getOrderSubmissionStackFingerprint(orderRef.stack)}`)
     packages.forEach((stack, index) => {
         parts.push(`package:${index}:${getOrderSubmissionStackFingerprint(stack)}`)
     })
@@ -117,12 +117,10 @@ function createCurrentOrderSubmissionInputFingerprint(machine) {
 
 function toOrderSubmissionStackList(stacks) {
     let list = new global.CDServerJavaClasses.$ArrayList()
-    if (stacks == null)
-        return list
+    if (stacks == null) return list
     for (let i = 0; i < stacks.length; i++) {
         let stack = stacks[i]
-        if (!isOrderSubmissionStackEmpty(stack))
-            list.add(stack.copy())
+        if (!isOrderSubmissionStackEmpty(stack)) list.add(stack.copy())
     }
     return list
 }
@@ -138,8 +136,7 @@ function canOrderSubmissionInsertAll(storage, stacks) {
 function insertOrderSubmissionStacks(storage, stacks, machine) {
     let transfer = global.CDServerJavaClasses.$CDItemTransfer
     let remainders = transfer.insertAll(storage, toOrderSubmissionStackList(stacks))
-    if (remainders.isEmpty())
-        return true
+    if (remainders.isEmpty()) return true
     if (machine != null && machine.level != null) {
         for (let i = 0; i < remainders.size(); i++) {
             transfer.dropRemainder(machine.level, machine.pos, remainders.get(i))
@@ -150,15 +147,12 @@ function insertOrderSubmissionStacks(storage, stacks, machine) {
 
 function extractOrderSubmissionStacks(storage, stacks) {
     let extractedStacks = []
-    if (storage == null || stacks == null)
-        return extractedStacks
+    if (storage == null || stacks == null) return extractedStacks
     for (let i = 0; i < stacks.length; i++) {
         let ref = stacks[i]
-        if (ref == null || isOrderSubmissionStackEmpty(ref.stack))
-            continue
+        if (ref == null || isOrderSubmissionStackEmpty(ref.stack)) continue
         let extracted = storage.extractItem(ref.slot, ref.stack.count, false, true)
-        if (!isOrderSubmissionStackEmpty(extracted))
-            extractedStacks.push(extracted.copy())
+        if (!isOrderSubmissionStackEmpty(extracted)) extractedStacks.push(extracted.copy())
     }
     return extractedStacks
 }

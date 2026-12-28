@@ -11,7 +11,7 @@ function replaceSatelliteUIText(root, id, fallbackX, fallbackY, textSupplier) {
     label.setId(id)
     label.setSelfPosition(x, y)
     label.setTextProvider(textSupplier)
-    label.setTextColor(0xFFFFFF)
+    label.setTextColor(0xffffff)
     root.addWidget(label)
     return label
 }
@@ -19,8 +19,7 @@ function replaceSatelliteUIText(root, id, fallbackX, fallbackY, textSupplier) {
 function findMissingSatelliteUIWidgets(widgets) {
     let missing = []
     Object.keys(widgets).forEach(id => {
-        if (widgets[id] == null)
-            missing.push(id)
+        if (widgets[id] == null) missing.push(id)
     })
     return missing
 }
@@ -47,12 +46,10 @@ function replaceSatelliteDimensionSelector(root, serializedSelector, candidateNa
 }
 
 function createSatelliteNavigationUI(event) {
-    if (SATELLITE_NAVIGATION_UI_CREATOR == null)
-        return null
+    if (SATELLITE_NAVIGATION_UI_CREATOR == null) return null
 
     let root = SATELLITE_NAVIGATION_UI_CREATOR.get()
-    if (root == null)
-        return null
+    if (root == null) return null
     let player = event.player
     let item = event.held
     let data = readSatelliteData(player)
@@ -65,11 +62,12 @@ function createSatelliteNavigationUI(event) {
         savedDimension = availableDimensions.length > 0 ? availableDimensions[0] : "minecraft:overworld"
 
     let state = {
-        status: availableDimensions.length == 0
-            ? "没有可用的虚拟卫星，或导航能源已经耗尽。"
-            : findSpaceAtlas(player) == null
-                ? "背包中需要携带一份星图。"
-                : "请输入坐标并扫描着陆点。",
+        status:
+            availableDimensions.length == 0
+                ? "没有可用的虚拟卫星，或导航能源已经耗尽。"
+                : findSpaceAtlas(player) == null
+                  ? "背包中需要携带一份星图。"
+                  : "请输入坐标并扫描着陆点。",
         result: "尚未扫描。",
         pending: null
     }
@@ -90,7 +88,11 @@ function createSatelliteNavigationUI(event) {
         return null
     }
 
-    let dimensionSelector = replaceSatelliteDimensionSelector(root, widgets.target_dimension_selecter, selectableDimensionNames)
+    let dimensionSelector = replaceSatelliteDimensionSelector(
+        root,
+        widgets.target_dimension_selecter,
+        selectableDimensionNames
+    )
     let nameField = widgets.waypoint_name_textfield
     let xField = widgets.x_pos_textfield
     let zField = widgets.z_pos_textfield
@@ -117,8 +119,7 @@ function createSatelliteNavigationUI(event) {
     replaceSatelliteUIText(root, "landing_result_text", 17, 144, () => state.result)
 
     scanButton.setOnPressCallback(click => {
-        if (click.isRemote)
-            return
+        if (click.isRemote) return
         try {
             let dimension = dimensionFromName(dimensionSelector.getValue())
             let x = parseSatelliteCoordinate(xField.getCurrentString())
@@ -157,8 +158,7 @@ function createSatelliteNavigationUI(event) {
     })
 
     confirmButton.setOnPressCallback(click => {
-        if (click.isRemote)
-            return
+        if (click.isRemote) return
         try {
             if (state.pending == null) {
                 state.status = "请先扫描着陆点。"
@@ -168,8 +168,14 @@ function createSatelliteNavigationUI(event) {
             let selectedDimension = dimensionFromName(dimensionSelector.getValue())
             let currentX = parseSatelliteCoordinate(xField.getCurrentString())
             let currentZ = parseSatelliteCoordinate(zField.getCurrentString())
-            let currentLabel = `${nameField.getCurrentString()}`.trim() || `${dimensionName(state.pending.dimension)}卫星着陆点`
-            if (selectedDimension != state.pending.dimension || currentX != state.pending.request.x || currentZ != state.pending.request.z || currentLabel != state.pending.request.label) {
+            let currentLabel =
+                `${nameField.getCurrentString()}`.trim() || `${dimensionName(state.pending.dimension)}卫星着陆点`
+            if (
+                selectedDimension != state.pending.dimension ||
+                currentX != state.pending.request.x ||
+                currentZ != state.pending.request.z ||
+                currentLabel != state.pending.request.label
+            ) {
                 state.pending = null
                 state.status = "输入内容已经变化，请重新扫描。"
                 state.result = "预览已失效。"

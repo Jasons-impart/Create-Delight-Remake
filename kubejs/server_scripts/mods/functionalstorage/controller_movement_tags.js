@@ -5,8 +5,5 @@ ServerEvents.recipes(e => {
     // ])
 })
 ServerEvents.tags("block", e => {
-    e.add('create:non_movable', [
-        "functionalstorage:storage_controller",
-        "functionalstorage:framed_storage_controller"
-    ])
+    e.add("create:non_movable", ["functionalstorage:storage_controller", "functionalstorage:framed_storage_controller"])
 })

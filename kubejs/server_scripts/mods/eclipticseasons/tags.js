@@ -1,5 +1,6 @@
 ServerEvents.tags("minecraft:item", e => {
-    e.add("eclipticseasons:crops/average_moist", 
+    e.add(
+        "eclipticseasons:crops/average_moist",
         "frycooks_delight:canola_seeds",
         "collectorsreap:pomegranate_seeds",
         "culturaldelights:corn_kernels",
@@ -34,7 +35,8 @@ ServerEvents.tags("minecraft:item", e => {
         "fruitsdelight:blueberry_bush",
         "vintagedelight:peanut"
     )
-    e.add("eclipticseasons:crops/moist_humid", 
+    e.add(
+        "eclipticseasons:crops/moist_humid",
         "collectorsreap:lime_seeds",
         "fruitsdelight:persimmon_leaves",
         "fruitsdelight:persimmon_sapling",
@@ -53,13 +55,11 @@ ServerEvents.tags("minecraft:item", e => {
         "oceanic_delight:sea_grape",
         "createcafe:coffee_beans",
         "miners_delight:cave_carrot",
-        'alexscaves:fiddlehead'
-    )    
-    e.add("eclipticseasons:crops/average_humid",
-        "farmersrespite:tea_seeds",
-        "youkaishomecoming:tea_seeds"
+        "alexscaves:fiddlehead"
     )
-    e.add("eclipticseasons:crops/dry_moist",
+    e.add("eclipticseasons:crops/average_humid", "farmersrespite:tea_seeds", "youkaishomecoming:tea_seeds")
+    e.add(
+        "eclipticseasons:crops/dry_moist",
         "neapolitan:vanilla_pods",
         "vintagedelight:ghost_pepper_seeds",
         "createcafe:cassava_seeds",
@@ -69,12 +69,14 @@ ServerEvents.tags("minecraft:item", e => {
         "youkaishomecoming:soybean",
         "createdelight:graycotton_seed"
     )
-    e.add("eclipticseasons:crops/dry_humid",
+    e.add(
+        "eclipticseasons:crops/dry_humid",
         "fruitsdelight:mango_leaves",
         "fruitsdelight:mango_sapling",
         "youkaishomecoming:mandrake_root"
     )
-    e.add("eclipticseasons:crops/arid_average",
+    e.add(
+        "eclipticseasons:crops/arid_average",
         "minecraft:crimson_fungus",
         "minecraft:warped_fungus",
         "mynethersdelight:crimson_fungus_colony",

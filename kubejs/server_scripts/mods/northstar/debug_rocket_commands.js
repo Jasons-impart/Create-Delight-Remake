@@ -18,19 +18,14 @@ const DEBUG_ROCKET_BLOCKS = {
 }
 
 function debugRocketPosition(origin, rightX, rightZ, forwardX, forwardZ, right, up, forward) {
-    return origin.offset(
-        rightX * right + forwardX * forward,
-        up,
-        rightZ * right + forwardZ * forward
-    )
+    return origin.offset(rightX * right + forwardX * forward, up, rightZ * right + forwardZ * forward)
 }
 
 function debugRocketBlockState(blockId, facing, half) {
     let block = global.CDServerJavaClasses.$ForgeRegistries.BLOCKS.getValue(
         new global.CDServerJavaClasses.$ResourceLocation(blockId)
     )
-    if (block == null)
-        return null
+    if (block == null) return null
 
     let state = block.defaultBlockState()
     let properties = global.CDServerJavaClasses.$BlockStateProperties
@@ -54,29 +49,29 @@ function createDebugRocket(player) {
     let rearInteriorFacing = global.CDServerJavaClasses.$Direction.WEST
 
     let placements = []
-    let add = (right, up, forward, id, facing, half) => placements.push({
-        right: right,
-        up: up,
-        forward: forward,
-        id: id,
-        facing: facing,
-        half: half
-    })
+    let add = (right, up, forward, id, facing, half) =>
+        placements.push({
+            right: right,
+            up: up,
+            forward: forward,
+            id: id,
+            facing: facing,
+            half: half
+        })
 
     // 5x5 engine deck with eight visible thrusters. The creative components
     // remain inside the deck and provide unlimited debug-flight resources.
     for (let right = -2; right <= 2; right++) {
         for (let forward = -2; forward <= 2; forward++) {
             let id = DEBUG_ROCKET_BLOCKS.plating
-            if (right == 0 && forward == 0)
-                id = DEBUG_ROCKET_BLOCKS.creativeMotor
-            else if (right == -1 && forward == 0)
-                id = DEBUG_ROCKET_BLOCKS.creativeTank
-            else if (right == 1 && forward == 0)
-                id = DEBUG_ROCKET_BLOCKS.creativeCrate
-            else if ((Math.abs(right) == 2 && Math.abs(forward) == 2) ||
+            if (right == 0 && forward == 0) id = DEBUG_ROCKET_BLOCKS.creativeMotor
+            else if (right == -1 && forward == 0) id = DEBUG_ROCKET_BLOCKS.creativeTank
+            else if (right == 1 && forward == 0) id = DEBUG_ROCKET_BLOCKS.creativeCrate
+            else if (
+                (Math.abs(right) == 2 && Math.abs(forward) == 2) ||
                 (right == 0 && Math.abs(forward) == 2) ||
-                (Math.abs(right) == 2 && forward == 0))
+                (Math.abs(right) == 2 && forward == 0)
+            )
                 id = DEBUG_ROCKET_BLOCKS.thruster
             add(right, 0, forward, id)
         }
@@ -84,8 +79,7 @@ function createDebugRocket(player) {
 
     // Full cabin floor and four broad stabilizer fins.
     for (let right = -2; right <= 2; right++)
-        for (let forward = -2; forward <= 2; forward++)
-            add(right, 1, forward, DEBUG_ROCKET_BLOCKS.plating)
+        for (let forward = -2; forward <= 2; forward++) add(right, 1, forward, DEBUG_ROCKET_BLOCKS.plating)
     for (let offset = -1; offset <= 1; offset++) {
         add(-3, 1, offset, DEBUG_ROCKET_BLOCKS.sheetmetal)
         add(3, 1, offset, DEBUG_ROCKET_BLOCKS.sheetmetal)
@@ -98,12 +92,15 @@ function createDebugRocket(player) {
     for (let up = 2; up <= 4; up++) {
         for (let right = -2; right <= 2; right++) {
             for (let forward = -2; forward <= 2; forward++) {
-                if (Math.abs(right) != 2 && Math.abs(forward) != 2)
-                    continue
+                if (Math.abs(right) != 2 && Math.abs(forward) != 2) continue
 
                 if (right == 0 && forward == 2 && (up == 2 || up == 3)) {
                     add(
-                        right, up, forward, DEBUG_ROCKET_BLOCKS.door, rearInteriorFacing,
+                        right,
+                        up,
+                        forward,
+                        DEBUG_ROCKET_BLOCKS.door,
+                        rearInteriorFacing,
                         up == 2
                             ? global.CDServerJavaClasses.$DoubleBlockHalf.LOWER
                             : global.CDServerJavaClasses.$DoubleBlockHalf.UPPER
@@ -112,9 +109,7 @@ function createDebugRocket(player) {
                 }
 
                 let nonCornerWall = Math.abs(right) != 2 || Math.abs(forward) != 2
-                let id = up >= 3 && nonCornerWall
-                    ? DEBUG_ROCKET_BLOCKS.framedGlass
-                    : DEBUG_ROCKET_BLOCKS.sheetmetal
+                let id = up >= 3 && nonCornerWall ? DEBUG_ROCKET_BLOCKS.framedGlass : DEBUG_ROCKET_BLOCKS.sheetmetal
                 add(right, up, forward, id)
             }
         }
@@ -125,22 +120,14 @@ function createDebugRocket(player) {
     add(1, 2, -1, DEBUG_ROCKET_BLOCKS.station, frontInteriorFacing)
     add(0, 2, 0, DEBUG_ROCKET_BLOCKS.seat)
     add(-1, 2, 1, DEBUG_ROCKET_BLOCKS.autoLander)
-    add(
-        1, 2, 1, DEBUG_ROCKET_BLOCKS.navigator, rearInteriorFacing,
-        global.CDServerJavaClasses.$DoubleBlockHalf.LOWER
-    )
-    add(
-        1, 3, 1, DEBUG_ROCKET_BLOCKS.navigator, rearInteriorFacing,
-        global.CDServerJavaClasses.$DoubleBlockHalf.UPPER
-    )
+    add(1, 2, 1, DEBUG_ROCKET_BLOCKS.navigator, rearInteriorFacing, global.CDServerJavaClasses.$DoubleBlockHalf.LOWER)
+    add(1, 3, 1, DEBUG_ROCKET_BLOCKS.navigator, rearInteriorFacing, global.CDServerJavaClasses.$DoubleBlockHalf.UPPER)
 
     // Full roof and a three-stage tapered nose cone.
     for (let right = -2; right <= 2; right++)
-        for (let forward = -2; forward <= 2; forward++)
-            add(right, 5, forward, DEBUG_ROCKET_BLOCKS.plating)
+        for (let forward = -2; forward <= 2; forward++) add(right, 5, forward, DEBUG_ROCKET_BLOCKS.plating)
     for (let right = -1; right <= 1; right++)
-        for (let forward = -1; forward <= 1; forward++)
-            add(right, 6, forward, DEBUG_ROCKET_BLOCKS.sheetmetal)
+        for (let forward = -1; forward <= 1; forward++) add(right, 6, forward, DEBUG_ROCKET_BLOCKS.sheetmetal)
     add(0, 7, 0, DEBUG_ROCKET_BLOCKS.sheetmetal)
     add(-1, 7, 0, DEBUG_ROCKET_BLOCKS.sheetmetal)
     add(1, 7, 0, DEBUG_ROCKET_BLOCKS.sheetmetal)
@@ -164,12 +151,14 @@ function createDebugRocket(player) {
             placement.forward
         )
         placement.state = debugRocketBlockState(placement.id, placement.facing, placement.half)
-        if (placement.state == null)
-            return { ok: false, message: `缺少调试火箭方块：${placement.id}` }
+        if (placement.state == null) return { ok: false, message: `缺少调试火箭方块：${placement.id}` }
         if (!level.worldBorder.isWithinBounds(placement.pos.x + 0.5, placement.pos.z + 0.5))
             return { ok: false, message: "生成位置超出了世界边界。" }
         if (!level.getBlockState(placement.pos).isAir())
-            return { ok: false, message: `前方生成区域被方块占用：${placement.pos.x}, ${placement.pos.y}, ${placement.pos.z}` }
+            return {
+                ok: false,
+                message: `前方生成区域被方块占用：${placement.pos.x}, ${placement.pos.y}, ${placement.pos.z}`
+            }
     }
 
     let placed = []
@@ -205,13 +194,11 @@ function createDebugRocket(player) {
         glue = new global.CDServerJavaClasses.$SuperGlueEntity(level, glueBounds)
         glueAdded = level.addFreshEntity(glue)
     } catch (error) {
-        if (glue != null)
-            glue.discard()
+        if (glue != null) glue.discard()
         console.error(`[CD-DEBUG-ROCKET] 生成强力胶实体失败：${error}\n${error.stack || ""}`)
     }
     if (!glueAdded) {
-        if (glue != null)
-            glue.discard()
+        if (glue != null) glue.discard()
         let air = global.CDServerJavaClasses.$ForgeRegistries.BLOCKS.getValue(
             new global.CDServerJavaClasses.$ResourceLocation("minecraft:air")
         ).defaultBlockState()
@@ -229,8 +216,8 @@ ServerEvents.commandRegistry(event => {
     event.register(
         Commands.literal("cd_rocket")
             .requires(source => source.hasPermission(2))
-            .then(Commands.literal("spawn_debug")
-                .executes(context => {
+            .then(
+                Commands.literal("spawn_debug").executes(context => {
                     let player = context.source.getPlayerOrException()
                     try {
                         let result = createDebugRocket(player)
@@ -242,7 +229,9 @@ ServerEvents.commandRegistry(event => {
                         player.tell(
                             `已在东侧生成大型调试火箭。火箭站坐标：${result.station.x}, ${result.station.y}, ${result.station.z}`
                         )
-                        player.tell("驾驶舱内配有控制器、火箭站、座椅、自动着陆器、导航器和太空门；整艘火箭已自动涂覆强力胶。")
+                        player.tell(
+                            "驾驶舱内配有控制器、火箭站、座椅、自动着陆器、导航器和太空门；整艘火箭已自动涂覆强力胶。"
+                        )
                         player.tell("创造组件提供无限燃料、推力与隔热，向火箭站放入星图后即可组装。")
                         return 1
                     } catch (error) {
