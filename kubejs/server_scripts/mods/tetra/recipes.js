@@ -1,99 +1,57 @@
 ServerEvents.recipes(e => {
-    //无暇宝石制作
-    const {vintageimprovements, kubejs, create, createaddition, createmetallurgy} = e.recipes
-    create.sequenced_assembly([Item.of("tetra:pristine_lapis").withChance(0.11), "minecraft:air"], "minecraft:lapis_lazuli", [
-        vintageimprovements.laser_cutting("minecraft:lapis_lazuli", "minecraft:lapis_lazuli", 10000, 1000),
-        // vintageimprovements.polishing("minecraft:lapis_lazuli", "minecraft:lapis_lazuli")
-        createmetallurgy.grinding("minecraft:lapis_lazuli", "minecraft:lapis_lazuli")
-    ])
-    .loops(1)
-    .transitionalItem("minecraft:lapis_lazuli")
-    .id("createdelight:sequenced_assembly/pristine_lapis")
+    // 无暇宝石制作
+    let vintageimprovements = e.recipes.vintageimprovements
+    let kubejs = e.recipes.kubejs
+    let create = e.recipes.create
+    let createaddition = e.recipes.createaddition
+    let createmetallurgy = e.recipes.createmetallurgy
 
-    create.sequenced_assembly([Item.of("tetra:pristine_emerald").withChance(0.11), "minecraft:air"], "minecraft:emerald", [
-        vintageimprovements.laser_cutting("minecraft:emerald", "minecraft:emerald", 10000, 1000),
-        // vintageimprovements.polishing("minecraft:emerald", "minecraft:emerald")
-        createmetallurgy.grinding("minecraft:emerald", "minecraft:emerald")
+    let LASER_ENERGY = 10000
+    let LASER_MAX_CHARGE_RATE = 1000
+    let pristineGemAssemblyRecipes = [
+        { input: "minecraft:lapis_lazuli", output: "tetra:pristine_lapis", chance: 0.11, id: "createdelight:sequenced_assembly/pristine_lapis" },
+        { input: "minecraft:emerald", output: "tetra:pristine_emerald", chance: 0.11, id: "createdelight:sequenced_assembly/pristine_emerald" },
+        { input: "createoreexcavation:raw_emerald", output: "tetra:pristine_emerald", chance: null, id: "createdelight:sequenced_assembly/pristine_emerald_2" },
+        { input: "minecraft:diamond", output: "tetra:pristine_diamond", chance: 0.11, id: "createdelight:sequenced_assembly/pristine_diamond" },
+        { input: "createoreexcavation:raw_diamond", output: "tetra:pristine_diamond", chance: null, id: "createdelight:sequenced_assembly/pristine_diamond_2" },
+        { input: "minecraft:amethyst_shard", output: "tetra:pristine_amethyst", chance: 0.11, id: "createdelight:sequenced_assembly/pristine_amethyst" },
+        // 晶洞制作
+        { input: "minecraft:deepslate", output: "tetra:geode", chance: 0.011, id: "createdelight:sequenced_assembly/geode" }
+    ]
 
-    ])
-    .loops(1)
-    .transitionalItem("minecraft:emerald")
-    .id("createdelight:sequenced_assembly/pristine_emerald")
+    pristineGemAssemblyRecipes.forEach(entry => {
+        let primaryOutput = entry.chance != null ? Item.of(entry.output).withChance(entry.chance) : entry.output
+        create.sequenced_assembly([primaryOutput, "minecraft:air"], entry.input, [
+            vintageimprovements.laser_cutting(entry.input, entry.input, entry.energy != null ? entry.energy : LASER_ENERGY, entry.maxChargeRate != null ? entry.maxChargeRate : LASER_MAX_CHARGE_RATE),
+            createmetallurgy.grinding(entry.input, entry.input)
+        ])
+        .loops(entry.loops != null ? entry.loops : 1)
+        .transitionalItem(entry.input)
+        .id(entry.id)
+    })
 
-    create.sequenced_assembly(["tetra:pristine_emerald", "minecraft:air"], "createoreexcavation:raw_emerald", [
-        vintageimprovements.laser_cutting("createoreexcavation:raw_emerald", "createoreexcavation:raw_emerald", 10000, 1000),
-        // vintageimprovements.polishing("createoreexcavation:raw_emerald", "createoreexcavation:raw_emerald")
-        createmetallurgy.grinding("createoreexcavation:raw_emerald", "createoreexcavation:raw_emerald")
-    ])
-    .loops(1)
-    .transitionalItem("createoreexcavation:raw_emerald")
-    .id("createdelight:sequenced_assembly/pristine_emerald_2")
+    // 无暇宝石产普通宝石
+    let pristineGemCuttingRecipes = [
+        { input: "tetra:pristine_diamond", gem: "minecraft:diamond", guaranteed: 3, quarterChance: 2, halfChance: 1, id: "createdelight:cutting/pristine_diamond" },
+        { input: "tetra:pristine_emerald", gem: "minecraft:emerald", guaranteed: 3, quarterChance: 2, halfChance: 1, id: "createdelight:cutting/pristine_emerald" },
+        { input: "tetra:pristine_amethyst", gem: "minecraft:amethyst_shard", guaranteed: 4, quarterChance: 3, halfChance: 2, id: "createdelight:cutting/pristine_amethyst" },
+        { input: "tetra:pristine_lapis", gem: "minecraft:lapis_lazuli", guaranteed: 4, quarterChance: 3, halfChance: 2, id: "createdelight:cutting/pristine_lapis" }
+    ]
 
-    create.sequenced_assembly([Item.of("tetra:pristine_diamond").withChance(0.11), "minecraft:air"], "minecraft:diamond", [
-        vintageimprovements.laser_cutting("minecraft:diamond", "minecraft:diamond", 10000, 1000),
-        // vintageimprovements.polishing("minecraft:diamond", "minecraft:diamond")
-        createmetallurgy.grinding("minecraft:diamond", "minecraft:diamond")
-    ])
-    .loops(1)
-    .transitionalItem("minecraft:diamond")
-    .id("createdelight:sequenced_assembly/pristine_diamond")
+    function gemStack(gem, count) {
+        return count === 1 ? gem : count + "x " + gem
+    }
 
-    create.sequenced_assembly(["tetra:pristine_diamond", "minecraft:air"], "createoreexcavation:raw_diamond", [
-        vintageimprovements.laser_cutting("createoreexcavation:raw_diamond", "createoreexcavation:raw_diamond", 10000, 1000),
-        // vintageimprovements.polishing("createoreexcavation:raw_diamond", "createoreexcavation:raw_diamond")
-        createmetallurgy.grinding("createoreexcavation:raw_diamond", "createoreexcavation:raw_diamond")
-    ])
-    .loops(1)
-    .transitionalItem("createoreexcavation:raw_diamond")
-    .id("createdelight:sequenced_assembly/pristine_diamond_2")
-
-    create.sequenced_assembly([Item.of("tetra:pristine_amethyst").withChance(0.11), "minecraft:air"], "minecraft:amethyst_shard", [
-        vintageimprovements.laser_cutting("minecraft:amethyst_shard", "minecraft:amethyst_shard", 10000, 1000),
-        // vintageimprovements.polishing("minecraft:amethyst_shard", "minecraft:amethyst_shard")
-        createmetallurgy.grinding("minecraft:amethyst_shard", "minecraft:amethyst_shard")
-    ])
-    .loops(1)
-    .transitionalItem("minecraft:amethyst_shard")
-    .id("createdelight:sequenced_assembly/pristine_amethyst")
-
-    //晶洞制作
-    create.sequenced_assembly([Item.of("tetra:geode").withChance(0.011), "minecraft:air"], "minecraft:deepslate", [
-        vintageimprovements.laser_cutting("minecraft:deepslate", "minecraft:deepslate", 10000, 1000),
-        // vintageimprovements.polishing("minecraft:deepslate", "minecraft:deepslate")
-        createmetallurgy.grinding("minecraft:deepslate", "minecraft:deepslate")
-    ])
-    .loops(1)
-    .transitionalItem("minecraft:deepslate")
-    .id("createdelight:sequenced_assembly/geode")
-
-    //无暇宝石产普通宝石
-    create.cutting(
-        ["3x minecraft:diamond",
-        Item.of("2x minecraft:diamond").withChance(0.25),
-        Item.of("minecraft:diamond").withChance(0.5)],
-        "tetra:pristine_diamond")
-        .id("createdelight:cutting/pristine_diamond")
-
-    create.cutting(
-        ["3x minecraft:emerald",
-        Item.of("2x minecraft:emerald").withChance(0.25),
-        Item.of("minecraft:emerald").withChance(0.5)],
-        "tetra:pristine_emerald")
-        .id("createdelight:cutting/pristine_emerald")
-
-    create.cutting(
-        ["4x minecraft:amethyst_shard",
-        Item.of("3x minecraft:amethyst_shard").withChance(0.25),
-        Item.of("2x minecraft:amethyst_shard").withChance(0.5)],
-        "tetra:pristine_amethyst")
-        .id("createdelight:cutting/pristine_amethyst")
-        
-    create.cutting(
-        ["4x minecraft:lapis_lazuli",
-        Item.of("3x minecraft:lapis_lazuli").withChance(0.25),
-        Item.of("2x minecraft:lapis_lazuli").withChance(0.5)],
-        "tetra:pristine_lapis")
-        .id("createdelight:cutting/pristine_lapis")
+    pristineGemCuttingRecipes.forEach(entry => {
+        create.cutting(
+            [
+                gemStack(entry.gem, entry.guaranteed),
+                Item.of(gemStack(entry.gem, entry.quarterChance)).withChance(0.25),
+                Item.of(gemStack(entry.gem, entry.halfChance)).withChance(0.5)
+            ],
+            entry.input
+        ).id(entry.id)
+    })
 
     // 锻造网属于纯金属加工，不再绑定深渊探索物品
     vintageimprovements.hammering("tetra:forged_mesh", "createdelight:forged_steel_sheet")
