@@ -76,4 +76,8 @@ config/             # KubeJS config files
 ```bash
 /kubejs reload server_scripts   # 重载服务端脚本
 /reload                         # 重新注册配方并刷新标签、战利品等数据
+
+# KubeJS 脚本格式检查与格式化
+npx --yes prettier --config scripts/format/kubejs.prettierrc.json --check "kubejs/{startup_scripts,client_scripts,server_scripts}/**/*.js"
+npx --yes prettier --config scripts/format/kubejs.prettierrc.json --write "kubejs/{startup_scripts,client_scripts,server_scripts}/**/*.js"
 ```
