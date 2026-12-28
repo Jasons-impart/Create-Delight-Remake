@@ -5,6 +5,8 @@ let TetraUtil = {}
  * @returns {Internal.ModularItem}
  */
 TetraUtil.getItem = function(itemStack) {
+    if (itemStack == null || itemStack.empty)
+        return null
     let item = itemStack.item
     if (!(item instanceof global.CDStartupJavaClasses.$ModularItem))
         return null
@@ -18,6 +20,8 @@ TetraUtil.getItem = function(itemStack) {
  */
 TetraUtil.getItemEffects = function(item) {
     let itemClass = TetraUtil.getItem(item)
+    if (itemClass == null)
+        return Utils.newList()
     return itemClass.getEffects(item)
 }
 /**
@@ -28,6 +32,8 @@ TetraUtil.getItemEffects = function(item) {
  */
 TetraUtil.itemHasEffect = function(item, effectKey) {
     let itemClass = TetraUtil.getItem(item)
+    if (itemClass == null)
+        return false
     return itemClass.getEffects(item).contains(global.CDStartupJavaClasses.$ItemEffect.get(effectKey))
 }
 /**
@@ -36,7 +42,7 @@ TetraUtil.itemHasEffect = function(item, effectKey) {
  * @returns {Internal.ItemEffect}
  */
 TetraUtil.getEffectFromKey = function(key) {
-    return global.CDStartupJavaClasses.$ItemEffect.get(effect)
+    return global.CDStartupJavaClasses.$ItemEffect.get(key)
 }
 /**
  * 
@@ -46,6 +52,8 @@ TetraUtil.getEffectFromKey = function(key) {
  */
 TetraUtil.getEffectEfficiency = function(item, effect) {
     let itemClass = TetraUtil.getItem(item)
+    if (itemClass == null)
+        return 0
     return itemClass.getEffectEfficiency(item, global.CDStartupJavaClasses.$ItemEffect.get(effect))
 }
 /**
@@ -56,5 +64,7 @@ TetraUtil.getEffectEfficiency = function(item, effect) {
  */
 TetraUtil.getEffectLevel = function(item, effect) {
     let itemClass = TetraUtil.getItem(item)
+    if (itemClass == null)
+        return 0
     return itemClass.getEffectLevel(item, global.CDStartupJavaClasses.$ItemEffect.get(effect))
 }

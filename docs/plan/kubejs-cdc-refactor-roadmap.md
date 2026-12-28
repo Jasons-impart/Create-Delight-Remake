@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步先做 [6.6 P2 装备效果查询与机器资源管理](#66-p2-装备效果查询与机器资源管理)**（6.5 两项已完成全部实机与 Tooltip/JEI 验收）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步先做 [6.6.2 机器资源管理（MBD2、装配线与反应堆）](#66-p2-装备效果查询与机器资源管理)**（6.6.1 三端 Tetra 装备效果安全查询已收官）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -18,7 +18,7 @@
 | 6.3 | 已完成 | 6.3.1 现状对照（`4e597932`）与 6.3.2 CDC 安全转移原语（Core #224 @ `94a58214` / `f23cf10e`）+ 机械砂轮（`47fce900`）与订单提交口（`c0d333de`）迁移均已完成并实机验收 |
 | 6.4 | 已完成 | 6.4.1（Core #226 @ `2bb3c08f` / `e32812b8` / `6420cad1`）与 6.4.2 价值核算实机复核均已完成并验收 |
 | 6.5 | 已完成 | 6.5.1 `AlcoholDrinks` 核查与 6.5.2 `fire_ale`/`cola`/无 JEED 专服与实机 Tooltip/JEI 对照均已验收 |
-| 6.6 | 待评估 | 评估装备效果查询与机器资源管理 |
+| 6.6 | 进行中 | 6.6.1 三端 Tetra 装备效果安全查询已完成并收官；6.6.2 机器资源管理待评估 |
 | 7 | 待评估 | 原第六阶段，配方及玩法数据化 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
 
@@ -210,7 +210,10 @@
 
 ### 6.6 P2 装备效果查询与机器资源管理
 
-- [ ] 对比三端 `TetraUtil` 和加载依赖，先核查下方键名差异。只共享安全查询，分别测试空装备、未知效果、有效装备及客户端显示，保留战斗公式和各端入口。
+- [x] **6.6.1 三端 Tetra 装备效果安全查询**。
+  - **2026-12-28 验收并收官**：启动端 `startup_scripts/util/tetra.js` 和客户端 `client_scripts/util/tetra.js` 修复 `getEffectFromKey(key)` 误引 `effect` 的参数错误，并在 `getItem` / `getItemEffects` / `itemHasEffect` / `getEffectEfficiency` / `getEffectLevel` 补齐 `null`、空物品及非 Tetra 物品安全默认值（服务端 `server_scripts/mods/tetra/effect/util.js` 保持原样）。
+  - **验证结果**：`node --check` 两端、`tmp-opencode/layout2659-661-tetra/verify.cjs`（Node `vm` 回放覆盖空/非 Tetra/未知键/有效装备）与 `git diff --check` 全部通过；2026-12-26 20:12–22:26 实机日志（晚于文件修改时间 `09:30:20`）核对冷启动与客户端重载：`startup.log` `144/144`（含 `item_capabilities.js`、`util/tetra.js`）、`server.log` `386/386`、`client.log`（含冷启动及 9 次重载，最晚 `22:17:40`）`47/47` 均 `0 errors and 0 warnings`，`logs/latest.log` 无相关报错/异常。详见本地报告 `tmp-opencode/layout2659-661-tetra/report.md`。
+  - **验证边界**：客户端 `util/tetra.js` 当前 0 活跃调用，启动端唯一活跃调用为 `startup_scripts/events/item_capabilities.js:3`；本次未单独进存档手测带 `createdelight:charge` 效果的 Tetra 物品能量条交互。
 - [ ] 分别记录 MBD2、装配线和反应堆的资源检查、消耗、暂停及恢复。仅提取共享步骤，按资源不足、中断和恢复测试实际扣除量，核对反应堆热量等专用公式不变。
 
 ## 7 配方及玩法数据化（原第六阶段）
@@ -234,7 +237,7 @@
 
 - [ ] **冶金**。锻钢调用方的 `superheated` 与工具中的 `superheat` 不同，5.3.3 实机快照中批量熔炼最低热量为 6，待核对预期。*(5.4 源码核查：`metallurgy.js` 共 5 处函数全判 `"superheat"`，全仓调用方无一传 `"superheat"`，详见 [5.4 清单](kubejs-phase-5-4-capabilities-audit.md#51-既有三项差异源码已坐实待另批修复与验收)。)*
 - [x] **扣款**。JS `extractPlayerMoney` 使用 `containsValue(coinValue)`，CDC 使用 `remainder.isEmpty()`。暂未见 JS 业务直调，核对间接消费者以及未扣金额的返回语义。*(6.4.1 已修复并实机验收：JS 委派至 CDC `MoneyUtil`，回退分支修复反转 Bug 并补齐模拟校验与部分失败自动回滚，Core #226 @ `2bb3c08f` / `6420cad1`。)*
-- [ ] **装备**。[启动端](../../kubejs/startup_scripts/util/tetra.js#L38)和[客户端](../../kubejs/client_scripts/util/tetra.js#L38)的 `getEffectFromKey(key)` 使用 `effect`，[服务端](../../kubejs/server_scripts/mods/tetra/effect/util.js#L44)使用 `key`，核对三端可达路径和返回值。*(5.4 源码核查：全仓 `getEffectFromKey` 0 调用，启动/客户端另缺空值防护。)*
+- [x] **装备**。[启动端](../../kubejs/startup_scripts/util/tetra.js#L38)和[客户端](../../kubejs/client_scripts/util/tetra.js#L38)的 `getEffectFromKey(key)` 使用 `effect`，[服务端](../../kubejs/server_scripts/mods/tetra/effect/util.js#L44)使用 `key`，核对三端可达路径和返回值。*(6.6.1 已修复启动/客户端 `getEffectFromKey(key)` 参数错误并补齐空值与非 Tetra 物品安全默认值，服务端保持原样，静态校验与 2026-12-26 实机加载日志均通过。)*
 
 ## 每批验收与回退
 
