@@ -258,7 +258,8 @@ ServerEvents.recipes(e => {
             input: "butchercraft:" + color + "_rabbit_carcass",
             duration: 120,
             outputs: rabbitCarcassCommonOutputs.concat([
-                "butchercraft:rabbit_" + color + "_head_item"
+                "butchercraft:rabbit_" + color + "_head_item",
+                "minecraft:rabbit_hide"
             ]),
             fluid: Fluid.of("butchercraft:blood_fluid", 500),
             id: "createdelight:butcher/" + color + "_rabbit"
