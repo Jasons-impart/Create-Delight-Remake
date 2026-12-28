@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步先做 [7.3 其余候选（金属、AE2 元件、食品包装等）](#7-配方及玩法数据化原第六阶段)**（7.1 屠宰机与 7.2 Tetra 宝石均已完成离线等价校验）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**下一步先做 [8.1 清理（原第七阶段）](#8-清理与交付原第七阶段)**（第 7 阶段 7.1–7.3 已全部收官）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
 
 ## 进度与编号
 
@@ -19,7 +19,7 @@
 | 6.4 | 已完成 | 6.4.1（Core #226 @ `2bb3c08f` / `e32812b8` / `6420cad1`）与 6.4.2 价值核算实机复核均已完成并验收 |
 | 6.5 | 已完成 | 6.5.1 `AlcoholDrinks` 核查与 6.5.2 `fire_ale`/`cola`/无 JEED 专服与实机 Tooltip/JEI 对照均已验收 |
 | 6.6 | 已完成 | 6.6.1（`28da6888`）与 6.6.2 机器资源管理核查均已完成并收官（维持各机器原位、不抽取跨机器框架） |
-| 7 | 进行中 | 7.1 屠宰机（`a5ac0d92`）与 7.2 Tetra 宝石数据化已完成离线等价校验；7.3 其余候选待评估 |
+| 7 | 已完成 | 7.1 屠宰机（`a5ac0d92`）、7.2 Tetra 宝石（`b1fdf99e`）与 7.3 AE2 元件数据化及金属/食品/其他候选评估均已完成离线等价校验 |
 | 8 | 待开始 | 原第七阶段，清理、独立格式化、自动检查、文档和全量回归 |
 
 **分工原则**
@@ -230,7 +230,11 @@
   - **2026-12-28 重构并完成离线等价校验**：[recipes.js](../../kubejs/server_scripts/mods/tetra/recipes.js)（230 行 → 188 行，纯 LF）将 7 条激光切割+研磨序列组装与 4 条无暇宝石切割重构为局部显式数据表（`pristineGemAssemblyRecipes`、`pristineGemCuttingRecipes`），保留原注册顺序、`minecraft:air` 占位、`raw_emerald`/`raw_diamond` 纯字符串产物形态、激光参数 `(10000, 1000)` 与 `loops = 1`；其余锻造方块、`remove_recipes_id` 与灾变核心保持原样。
   - **验证结果**：`node --check`、`git diff --check` 与 `node tmp-opencode/layout2659-72-tetra-gems/verify.cjs`（Node `vm` 对照 `HEAD` 全部两个 `ServerEvents.recipes` 回调）全部通过，**25/25** 条调用记录零差异。详见本地报告 `tmp-opencode/layout2659-72-tetra-gems/report.md`。
   - **验证边界**：当前未运行游戏客户端，待下一次实机 `/reload` 顺带确认加载。
-- [ ] **7.3 其余候选**。按金属、AE2 元件、食品包装和其他玩法分别评估。只将规则一致且差异能明确列出的参数制表，复用 6.2 的已确认映射。验证不会因其他模组新增配方自动扩展范围。
+- [x] **7.3 其余候选**。
+  - **2026-12-28 重构与评估并收官第 7 阶段**：
+    - **AE2 元件（已数据化）**：[component.js](../../kubejs/server_scripts/mods/ae2/component.js)（311 行 → 229 行，纯 LF）将 10 档存储组件（`1k` → `256m`）收敛为显式 `cellTiers` 数据表并严格按原 4 轮顺序注册（保留 `1k` 动力合成特例、`_a/_b/_c` 后缀及开头 `event.remove` 循环，不动态扫描外部配方）；清理已注释的 `generateRandomStringWithNumbers` 死代码。`node --check`、`git diff --check` 与 `node tmp-opencode/layout2659-73-remaining/verify.cjs`（Node `vm` 对照 `HEAD`）**88/88** 条调用记录零差异。
+    - **金属 / 食品包装 / 其他玩法（保留原位）**：`metallurgy.js` 变体存在独立时长与合成差异，保留原位（零调用 `_2`/`_4` 及全注释 `melting_block.js` 移交 **8.1**，`superheat` 差异留单独核查）；食品装排液已复用 5.3.3/6.2 映射；其余大脚本以异构单条魔改为主，不做过度制表。详见本地报告 `tmp-opencode/layout2659-73-remaining/report.md`。
+  - **验证边界**：当前未运行游戏客户端，待下一次实机 `/reload` 顺带确认加载。
 
 ## 8 清理与交付（原第七阶段）
 
