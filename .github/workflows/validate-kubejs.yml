@@ -1,0 +1,33 @@
+name: Validate KubeJS
+on:
+  pull_request:
+    paths:
+      - 'kubejs/startup_scripts/**/*.js'
+      - 'kubejs/client_scripts/**/*.js'
+      - 'kubejs/server_scripts/**/*.js'
+      - 'scripts/validate-kubejs.cjs'
+      - 'scripts/test-validate-kubejs.cjs'
+      - '.github/workflows/validate-kubejs.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'kubejs/startup_scripts/**/*.js'
+      - 'kubejs/client_scripts/**/*.js'
+      - 'kubejs/server_scripts/**/*.js'
+      - 'scripts/validate-kubejs.cjs'
+      - 'scripts/test-validate-kubejs.cjs'
+      - '.github/workflows/validate-kubejs.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run validate-kubejs self-tests
+        run: node scripts/test-validate-kubejs.cjs
+      - name: Validate KubeJS scripts
+        run: node scripts/validate-kubejs.cjs
