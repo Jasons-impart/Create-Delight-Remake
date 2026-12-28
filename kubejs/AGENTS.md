@@ -80,4 +80,8 @@ config/             # KubeJS config files
 # KubeJS 脚本格式检查与格式化
 npx --yes prettier --config scripts/format/kubejs.prettierrc.json --check "kubejs/{startup_scripts,client_scripts,server_scripts}/**/*.js"
 npx --yes prettier --config scripts/format/kubejs.prettierrc.json --write "kubejs/{startup_scripts,client_scripts,server_scripts}/**/*.js"
+
+# KubeJS 静态自动检查与自测
+node scripts/test-validate-kubejs.cjs
+node scripts/validate-kubejs.cjs
 ```
