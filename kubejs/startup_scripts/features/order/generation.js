@@ -2,8 +2,7 @@
 
 Order.getCustomerWeightMultiplier = function (customerKey, spec) {
     this.ensureDataLoaded()
-    if (spec == null)
-        return 1
+    if (spec == null) return 1
 
     let multiplier = 1
     let groups = this.toArray(spec.customerGroups)
@@ -16,16 +15,14 @@ Order.getCustomerWeightMultiplier = function (customerKey, spec) {
     }
 
     let directBonus = spec.customerWeightBonus != null ? spec.customerWeightBonus[customerKey] : null
-    if (directBonus != null)
-        multiplier *= directBonus
+    if (directBonus != null) multiplier *= directBonus
 
     return multiplier
 }
 
 Order.getEntryWeightMultiplier = function (entryKey, spec) {
     this.ensureDataLoaded()
-    if (spec == null)
-        return 1
+    if (spec == null) return 1
 
     let multiplier = 1
     let groups = this.toArray(spec.categoryGroups)
@@ -40,8 +37,7 @@ Order.getEntryWeightMultiplier = function (entryKey, spec) {
     }
 
     let directBonus = spec.categoryWeightBonus != null ? spec.categoryWeightBonus[entryKey] : null
-    if (directBonus != null)
-        multiplier *= directBonus
+    if (directBonus != null) multiplier *= directBonus
 
     return multiplier
 }
@@ -54,17 +50,15 @@ Order.chooseGrade = function (reputationLevel, spec, rng) {
 
     let weights = this.gradeWeightsByReputation[reputationLevel] || this.gradeWeightsByReputation[1]
     let filtered = weights.filter(value => value[0] >= minGrade && value[0] <= maxGrade)
-    if (filtered.length == 0)
-        return Math.max(minGrade, Math.min(maxGrade, reputationLevel))
+    if (filtered.length == 0) return Math.max(minGrade, Math.min(maxGrade, reputationLevel))
 
     let total = 0
-    filtered.forEach(value => total += value[1])
+    filtered.forEach(value => (total += value[1]))
     let randomSource = rng == null ? Utils.random : rng
     let random = randomSource.nextFloat() * total
     for (let i = 0; i < filtered.length; i++) {
         random -= filtered[i][1]
-        if (random <= 0)
-            return filtered[i][0]
+        if (random <= 0) return filtered[i][0]
     }
     return filtered[filtered.length - 1][0]
 }
@@ -77,7 +71,7 @@ Order.chooseGrade = function (reputationLevel, spec, rng) {
 Order.create = function (player, spec, rng) {
     this.ensureDataLoaded()
     let random = rng == null ? Utils.random : rng
-    let level = this.reputation.getLevel(player);
+    let level = this.reputation.getLevel(player)
     let grade = this.chooseGrade(level, spec, random)
     let gradeProfile = this.gradeProfiles[grade]
     let order = {
@@ -88,10 +82,12 @@ Order.create = function (player, spec, rng) {
         acceptedGameTime: this.getTimeRewardGameTime(player),
         ownerName: `${player.username}`,
         ownerUUID: `${player.uuid}`
-    };
-    let selected;
-    let requiredCategories = spec == null ? [] : this.toArray(spec.requiredCategories)
-        .filter((value, index, values) => values.indexOf(value) == index)
+    }
+    let selected
+    let requiredCategories =
+        spec == null
+            ? []
+            : this.toArray(spec.requiredCategories).filter((value, index, values) => values.indexOf(value) == index)
     let marketGapCategory = null
     if (spec != null && spec.marketGapSelection === true) {
         marketGapCategory = this.marketSaturation.pickUnderSuppliedCategory(
@@ -104,68 +100,68 @@ Order.create = function (player, spec, rng) {
         if (marketGapCategory != null && requiredCategories.indexOf(marketGapCategory) < 0)
             requiredCategories.push(marketGapCategory)
     }
-    if (requiredCategories.some(value => this.orderProperties[value] == null))
-        return order
+    if (requiredCategories.some(value => this.orderProperties[value] == null)) return order
 
     // --- 根据 chance 加权随机选择客户类型 ---
-    let weightedList = [];
-    let totalWeight = 0;
+    let weightedList = []
+    let totalWeight = 0
 
     for (let key in Order.customerProperties) {
-        if (!Object.prototype.hasOwnProperty.call(Order.customerProperties, key)) continue;
-        let element = Order.customerProperties[key];
-        if (element.max_count < requiredCategories.length) continue;
-        if (requiredCategories.some(category => element.entries[category] == null)) continue;
-        let unlockLevel = Order.getCustomerUnlockLevel(element);
-        if (level < unlockLevel) continue;
-        let rarityRank = Order.customerRarityRanks[element.rarity] == null ? 0 : Order.customerRarityRanks[element.rarity]
-        if (rarityRank > gradeProfile.maxCustomerRarity) continue;
-        let weight = element.chance * (1 + Math.max(0, level - unlockLevel) * 0.15);
-        weight *= Order.getCustomerWeightMultiplier(key, spec);
+        if (!Object.prototype.hasOwnProperty.call(Order.customerProperties, key)) continue
+        let element = Order.customerProperties[key]
+        if (element.max_count < requiredCategories.length) continue
+        if (requiredCategories.some(category => element.entries[category] == null)) continue
+        let unlockLevel = Order.getCustomerUnlockLevel(element)
+        if (level < unlockLevel) continue
+        let rarityRank =
+            Order.customerRarityRanks[element.rarity] == null ? 0 : Order.customerRarityRanks[element.rarity]
+        if (rarityRank > gradeProfile.maxCustomerRarity) continue
+        let weight = element.chance * (1 + Math.max(0, level - unlockLevel) * 0.15)
+        weight *= Order.getCustomerWeightMultiplier(key, spec)
         if (weight > 0) {
-            let entry = { key: key, element: element, weight: weight };
-            weightedList.push(entry);
-            totalWeight += weight;
+            let entry = { key: key, element: element, weight: weight }
+            weightedList.push(entry)
+            totalWeight += weight
         }
     }
 
     if (weightedList.length > 0) {
-        let r = random.nextFloat() * totalWeight;
+        let r = random.nextFloat() * totalWeight
         for (let i = 0; i < weightedList.length; i++) {
-            r -= weightedList[i].weight;
+            r -= weightedList[i].weight
             if (r <= 0) {
-                selected = weightedList[i].element;
-                order.type = weightedList[i].key;
-                break;
+                selected = weightedList[i].element
+                order.type = weightedList[i].key
+                break
             }
         }
     }
 
-    if (!selected) return order;
+    if (!selected) return order
 
     // --- 准备条目权重列表 ---
-    const entriesList = [];
-    let totalEntryWeight = 0;
+    const entriesList = []
+    let totalEntryWeight = 0
     for (const key in selected.entries) {
-        if (!Object.prototype.hasOwnProperty.call(selected.entries, key)) continue;
-        let entryVal = selected.entries[key];
-        let weight, minQuality;
+        if (!Object.prototype.hasOwnProperty.call(selected.entries, key)) continue
+        let entryVal = selected.entries[key]
+        let weight, minQuality
         if (Array.isArray(entryVal)) {
-            [weight, minQuality] = entryVal;
+            ;[weight, minQuality] = entryVal
         } else {
-            weight = entryVal;
-            minQuality = 0;
+            weight = entryVal
+            minQuality = 0
         }
-        weight *= Order.getEntryWeightMultiplier(key, spec);
-        let entry = { key: key, weight: weight, minQuality: minQuality };
-        entriesList.push(entry);
-        totalEntryWeight += weight;
+        weight *= Order.getEntryWeightMultiplier(key, spec)
+        let entry = { key: key, weight: weight, minQuality: minQuality }
+        entriesList.push(entry)
+        totalEntryWeight += weight
     }
 
     // --- 由订单等级决定条目数和总货量，条目按权重无重复抽取 ---
-    let countMultiplier = spec != null && spec.countMultiplier != null ? spec.countMultiplier : 1;
-    let minQualityBonus = spec != null && spec.minQualityBonus != null ? spec.minQualityBonus : 0;
-    let entryCountMultiplier = spec != null && spec.entryCountMultiplier != null ? spec.entryCountMultiplier : 1;
+    let countMultiplier = spec != null && spec.countMultiplier != null ? spec.countMultiplier : 1
+    let minQualityBonus = spec != null && spec.minQualityBonus != null ? spec.minQualityBonus : 0
+    let entryCountMultiplier = spec != null && spec.entryCountMultiplier != null ? spec.entryCountMultiplier : 1
     let profileMinEntries = gradeProfile.minEntries
     let profileMaxEntries = Math.min(gradeProfile.maxEntries, selected.max_count, entriesList.length)
     let targetEntryCount
@@ -185,34 +181,29 @@ Order.create = function (player, spec, rng) {
     let missingRequiredCategory = false
     requiredCategories.forEach(category => {
         let requiredEntry = entriesList.find(entry => entry.key == category)
-        if (requiredEntry != null)
-            selectedEntries.push(requiredEntry)
-        else
-            missingRequiredCategory = true
+        if (requiredEntry != null) selectedEntries.push(requiredEntry)
+        else missingRequiredCategory = true
     })
-    if (missingRequiredCategory)
-        return order
+    if (missingRequiredCategory) return order
     let availableEntries = entriesList.filter(entry => requiredCategories.indexOf(entry.key) < 0)
     targetEntryCount = Math.max(targetEntryCount, selectedEntries.length)
     targetEntryCount = Math.min(targetEntryCount, selected.max_count, entriesList.length)
     while (selectedEntries.length < targetEntryCount && availableEntries.length > 0) {
         let availableWeight = 0
-        availableEntries.forEach(value => availableWeight += Math.max(0, value.weight))
-        if (availableWeight <= 0)
-            break
-        let r = random.nextFloat() * availableWeight;
-        let chosenEntry;
+        availableEntries.forEach(value => (availableWeight += Math.max(0, value.weight)))
+        if (availableWeight <= 0) break
+        let r = random.nextFloat() * availableWeight
+        let chosenEntry
         let chosenIndex = -1
         for (let i = 0; i < availableEntries.length; i++) {
-            r -= availableEntries[i].weight;
+            r -= availableEntries[i].weight
             if (r <= 0) {
-                chosenEntry = availableEntries[i];
+                chosenEntry = availableEntries[i]
                 chosenIndex = i
-                break;
+                break
             }
         }
-        if (!chosenEntry)
-            break
+        if (!chosenEntry) break
         selectedEntries.push(chosenEntry)
         availableEntries.splice(chosenIndex, 1)
     }
@@ -233,7 +224,7 @@ Order.create = function (player, spec, rng) {
         let remainingEntries = selectedEntries.length - index - 1
         let units = remainingUnits
         if (remainingEntries > 0) {
-            units = Math.max(1, Math.round(targetUnits * allocationWeights[index] / allocationWeightTotal))
+            units = Math.max(1, Math.round((targetUnits * allocationWeights[index]) / allocationWeightTotal))
             units = Math.min(units, remainingUnits - remainingEntries)
         }
         remainingUnits -= units
@@ -241,7 +232,7 @@ Order.create = function (player, spec, rng) {
             id: chosenEntry.key,
             count: units * 4,
             minQuality: Math.min(3, Math.max(chosenEntry.minQuality + gradeProfile.qualityBonus + minQualityBonus, 1))
-        });
+        })
     })
 
     let moneyMultiplier = spec != null && spec.moneyMultiplier != null ? spec.moneyMultiplier : 1
@@ -276,5 +267,5 @@ Order.create = function (player, spec, rng) {
         }
     }
 
-    return order;
-};
+    return order
+}

@@ -20,10 +20,18 @@ global.CDAlcoholDrinks.forEach(drink => {
         container: drink.container,
         fixedCapability: !drink.cgt,
         filling: !drink.cgt
-            ? { id: drink.fillingId || "createdelight:alcohol/filling/" + itemPath, missingOnly: true, order: "container_first" }
+            ? {
+                  id: drink.fillingId || "createdelight:alcohol/filling/" + itemPath,
+                  missingOnly: true,
+                  order: "container_first"
+              }
             : false,
         emptying: !drink.cgt
-            ? { id: drink.emptyingId || "createdelight:alcohol/emptying/" + itemPath, missingOnly: true, order: "container_first" }
+            ? {
+                  id: drink.emptyingId || "createdelight:alcohol/emptying/" + itemPath,
+                  missingOnly: true,
+                  order: "container_first"
+              }
             : false,
         pouring: { kettle: true, keg: true, path: "alcohol/" + itemPath, missingOnly: true },
         qff: true,

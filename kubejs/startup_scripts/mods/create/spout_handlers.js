@@ -1,27 +1,22 @@
 /**
- * 
+ *
  * @param {Internal.FluidStackJS} fluid 流体
  */
 function getFuelMultipler(fluid) {
     let fluidMultipler = 1
-    if (fluid.id == "minecraft:lava" || fluid.id == "minecraft:water")
-        fluidMultipler = 1
+    if (fluid.id == "minecraft:lava" || fluid.id == "minecraft:water") fluidMultipler = 1
     else if (fluid.id == "createdieselgenerators:diesel" || fluid.id == "createdieselgenerators:biodiesel")
         fluidMultipler = 0.5
-    else if (fluid.id == "createdieselgenerators:gasoline")
-        fluidMultipler = 0.4
-    else if (fluid.id == "createdelight:fuel_mixtures")
-        fluidMultipler = 0.25
-    else
-        fluidMultipler = 0
+    else if (fluid.id == "createdieselgenerators:gasoline") fluidMultipler = 0.4
+    else if (fluid.id == "createdelight:fuel_mixtures") fluidMultipler = 0.25
+    else fluidMultipler = 0
     return fluidMultipler
-
 }
 
 /**
- * 
- * @param {Internal.FluidStackJS} fluid 
- * @param {boolean} simulate 
+ *
+ * @param {Internal.FluidStackJS} fluid
+ * @param {boolean} simulate
  * @param {Internal.ItemStack} item
  */
 function fillWater(fluid, simulate, item) {
@@ -38,9 +33,9 @@ function fillWater(fluid, simulate, item) {
     return 0
 }
 /**
- * 
- * @param {Internal.FluidStackJS} fluid 
- * @param {boolean} simulate 
+ *
+ * @param {Internal.FluidStackJS} fluid
+ * @param {boolean} simulate
  * @param {Internal.ItemStack} item
  */
 function fillFuel(fluid, simulate, item) {
@@ -58,7 +53,6 @@ function fillFuel(fluid, simulate, item) {
     return 0
 }
 CreateEvents.spoutHandler(e => {
-
     // e.add(
     //     "createdelight:depot_filling_tank_spout_interaction",
     //     ["create:depot", "create:weighted_ejector"],
@@ -77,8 +71,14 @@ CreateEvents.spoutHandler(e => {
     //         return 0
     //     }
     // )
-    e.add("createdelight:budding_certus_grow_spout_interaction",
-        ["ae2:flawless_budding_quartz", "ae2:flawed_budding_quartz", "ae2:chipped_budding_quartz", "ae2:damaged_budding_quartz"],
+    e.add(
+        "createdelight:budding_certus_grow_spout_interaction",
+        [
+            "ae2:flawless_budding_quartz",
+            "ae2:flawed_budding_quartz",
+            "ae2:chipped_budding_quartz",
+            "ae2:damaged_budding_quartz"
+        ],
         (block, fluid, simulate) => {
             if (fluid.id == "createdelight:spent_liquor" && fluid.amount >= 50) {
                 if (!simulate) {
@@ -115,22 +115,34 @@ CreateEvents.spoutHandler(e => {
             let level = block.level
             let upPos = block.pos.above()
             let upBlock = level.getBlock(upPos)
-            if (fluid.id === "alexscaves:acid" && fluid.amount >= 10 && upBlock.getId() !== "alexscaves:sulfur_cluster") {
+            if (
+                fluid.id === "alexscaves:acid" &&
+                fluid.amount >= 10 &&
+                upBlock.getId() !== "alexscaves:sulfur_cluster"
+            ) {
                 if (!simulate) {
                     if (level.getRandom().nextInt(3) == 0) {
                         if (upBlock.getId() === "minecraft:air")
-                            level.server.runCommandSilent(`/execute in ${level.dimension} run setblock ${upPos.x} ${upPos.y} ${upPos.z} alexscaves:sulfur_bud_small`)
+                            level.server.runCommandSilent(
+                                `/execute in ${level.dimension} run setblock ${upPos.x} ${upPos.y} ${upPos.z} alexscaves:sulfur_bud_small`
+                            )
                         else if (upBlock.getId() === "alexscaves:sulfur_bud_small")
-                            level.server.runCommandSilent(`/execute in ${level.dimension} run setblock ${upPos.x} ${upPos.y} ${upPos.z} alexscaves:sulfur_bud_medium`)
+                            level.server.runCommandSilent(
+                                `/execute in ${level.dimension} run setblock ${upPos.x} ${upPos.y} ${upPos.z} alexscaves:sulfur_bud_medium`
+                            )
                         else if (upBlock.getId() === "alexscaves:sulfur_bud_medium")
-                            level.server.runCommandSilent(`/execute in ${level.dimension} run setblock ${upPos.x} ${upPos.y} ${upPos.z} alexscaves:sulfur_bud_large`)
+                            level.server.runCommandSilent(
+                                `/execute in ${level.dimension} run setblock ${upPos.x} ${upPos.y} ${upPos.z} alexscaves:sulfur_bud_large`
+                            )
                         else if (upBlock.getId() === "alexscaves:sulfur_bud_large")
-                            level.server.runCommandSilent(`/execute in ${level.dimension} run setblock ${upPos.x} ${upPos.y} ${upPos.z} alexscaves:sulfur_cluster`)
+                            level.server.runCommandSilent(
+                                `/execute in ${level.dimension} run setblock ${upPos.x} ${upPos.y} ${upPos.z} alexscaves:sulfur_cluster`
+                            )
                     }
                 }
-                return 10;
+                return 10
             }
-            return 0;
+            return 0
         }
     )
 })

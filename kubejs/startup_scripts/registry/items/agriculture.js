@@ -21,8 +21,7 @@ function registerCDQualityAndSeedItems(e) {
     //基因种子
     let seed_quality = ["inferior", "normal", "refined", "pure", "flawless"]
     seed_quality.forEach(q => {
-        e.create(`createdelight:${q}_genetic_seed`)
-            .translationKey(`item.createdelight.${q}_genetic_seed`)
+        e.create(`createdelight:${q}_genetic_seed`).translationKey(`item.createdelight.${q}_genetic_seed`)
     })
 
     e.create("createdelight:unactivated_crystalline_flower")

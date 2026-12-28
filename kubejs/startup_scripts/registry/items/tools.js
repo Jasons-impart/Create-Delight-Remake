@@ -1,8 +1,6 @@
 function registerCDOtherworldNote(e) {
     // 异界笔记
-    e.create("createdelight:otherworld_note")
-        .translationKey("item.createdelight.otherworld_note")
-        .rarity("rare")
+    e.create("createdelight:otherworld_note").translationKey("item.createdelight.otherworld_note").rarity("rare")
 }
 
 function registerCDDebugTools(e) {
@@ -19,9 +17,7 @@ function registerCDDebugTools(e) {
 
 function registerCDBloodCollectionTools(e) {
     //采血器
-    e.create("createdelight:blood_collection_device")
-        .translationKey("item.createdelight.blood_collection_device")
+    e.create("createdelight:blood_collection_device").translationKey("item.createdelight.blood_collection_device")
     //针
-    e.create("createdelight:needle")
-        .translationKey("item.createdelight.needle")
+    e.create("createdelight:needle").translationKey("item.createdelight.needle")
 }

@@ -31,47 +31,37 @@ function registerCDMinerals(e) {
         ["mars", "epic"],
         ["mercury", "common"],
         ["venus", "epic"],
-        ["glacio", "epic"],
+        ["glacio", "epic"]
     ]
     clusters.forEach(cluster => {
         e.create(`createdelight:${cluster[0]}_ore_cluster`)
             .rarity(cluster[1])
             .translationKey(`item.createdelight.${cluster[0]}_ore_cluster`)
-    });
+    })
     // 特例矿石
     e.create("createdelight:mars_gemstone_cluster")
         .rarity("uncommon")
         .translationKey("item.createdelight.mars_gemstone_cluster")
     // 探矿仪
-    e.create("createdelight:prospector")
-        .unstackable()
-        .translationKey("item.createdelight.prospector")
-    e.create("createdelight:prospector_core")
-        .translationKey("item.createdelight.prospector_core")
+    e.create("createdelight:prospector").unstackable().translationKey("item.createdelight.prospector")
+    e.create("createdelight:prospector_core").translationKey("item.createdelight.prospector_core")
     // β-正交晶系六方铁
-    e.create("createdelight:phase_transition_iron")
-        .translationKey("item.createdelight.phase_transition_iron")
+    e.create("createdelight:phase_transition_iron").translationKey("item.createdelight.phase_transition_iron")
     // 人造钻石
-    e.create("createdelight:mmd_diamond")
-        .translationKey("item.createdelight.mmd_diamond")
-        .tag("forge:gems/diamond")
+    e.create("createdelight:mmd_diamond").translationKey("item.createdelight.mmd_diamond").tag("forge:gems/diamond")
 }
 
 function registerCDProcessingMaterials(e) {
     //未完成的纸
-    e.create("createdelight:incomplete_paper")
-        .translationKey("item.createdelight.incomplete_paper")
+    e.create("createdelight:incomplete_paper").translationKey("item.createdelight.incomplete_paper")
     //废纸
-    e.create("createdelight:waste_paper")
-        .translationKey("item.createdelight.waste_paper")
+    e.create("createdelight:waste_paper").translationKey("item.createdelight.waste_paper")
 
     //未完成的皮革
-    e.create("createdelight:unfinished_leather")
-        .translationKey("item.createdelight.unfinished_leather")
+    e.create("createdelight:unfinished_leather").translationKey("item.createdelight.unfinished_leather")
 
     //干酵母
-    e.create("createdelight:dry_yeast")
-        .translationKey("item.createdelight.dry_yeast")
+    e.create("createdelight:dry_yeast").translationKey("item.createdelight.dry_yeast")
 }
 
 function registerCDSteelSheet(e) {

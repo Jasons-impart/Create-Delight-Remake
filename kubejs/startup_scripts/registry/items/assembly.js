@@ -3,40 +3,51 @@ function registerCDMachineIntermediates(e) {
     // 未成形子弹：序列组装产物，再用动力锯切成不同种类子弹
     //（普通物品类型即可：组装进度靠 NBT 存储且可正常参与序列组装；
     //  不用 create:sequenced_assembly 类型可避免物品栏常驻的黑色进度条）
-    e.create("createdelight:incomplete_bullet")
-        .translationKey("item.createdelight.incomplete_bullet")
-    e.create("createdelight:incomplete_layered_magnet", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_layered_magnet")
-    e.create("createdelight:incomplete_alternator", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_alternator")
-    e.create("createdelight:incomplete_diesel_engine", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_diesel_engine")
-    e.create("createdelight:incomplete_huge_diesel_engine", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_huge_diesel_engine")
-    e.create("createdelight:incomplete_large_diesel_engine", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_large_diesel_engine")
-    e.create("createdelight:incomplete_basic_motor", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_basic_motor")
-    e.create("createdelight:incomplete_advanced_motor", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_advanced_motor")
-    e.create("createdelight:incomplete_reinforced_motor", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_reinforced_motor")
-    e.create("createdelight:incomplete_carbon_brushes", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_carbon_brushes")
-    e.create("createdelight:incomplete_electric_motor", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_electric_motor")
-    e.create("createdelight:incompleted_modular_accumulator", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incompleted_modular_accumulator")
-    e.create("createdelight:incomplete_electron_tube", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_electron_tube")
-    e.create("createdelight:bleak_electron_tube")
-        .translationKey("item.createdelight.bleak_electron_tube")
-    e.create("createdelight:incomplete_fs_upgrade", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_fs_upgrade")
-    e.create("createdelight:incomplete_graviton_tube", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_graviton_tube")
-    e.create("createdelight:guncotton")
-        .translationKey("item.createdelight.guncotton")
+    e.create("createdelight:incomplete_bullet").translationKey("item.createdelight.incomplete_bullet")
+    e.create("createdelight:incomplete_layered_magnet", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_layered_magnet"
+    )
+    e.create("createdelight:incomplete_alternator", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_alternator"
+    )
+    e.create("createdelight:incomplete_diesel_engine", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_diesel_engine"
+    )
+    e.create("createdelight:incomplete_huge_diesel_engine", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_huge_diesel_engine"
+    )
+    e.create("createdelight:incomplete_large_diesel_engine", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_large_diesel_engine"
+    )
+    e.create("createdelight:incomplete_basic_motor", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_basic_motor"
+    )
+    e.create("createdelight:incomplete_advanced_motor", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_advanced_motor"
+    )
+    e.create("createdelight:incomplete_reinforced_motor", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_reinforced_motor"
+    )
+    e.create("createdelight:incomplete_carbon_brushes", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_carbon_brushes"
+    )
+    e.create("createdelight:incomplete_electric_motor", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_electric_motor"
+    )
+    e.create("createdelight:incompleted_modular_accumulator", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incompleted_modular_accumulator"
+    )
+    e.create("createdelight:incomplete_electron_tube", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_electron_tube"
+    )
+    e.create("createdelight:bleak_electron_tube").translationKey("item.createdelight.bleak_electron_tube")
+    e.create("createdelight:incomplete_fs_upgrade", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_fs_upgrade"
+    )
+    e.create("createdelight:incomplete_graviton_tube", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_graviton_tube"
+    )
+    e.create("createdelight:guncotton").translationKey("item.createdelight.guncotton")
 }
 
 function registerCDMagneticMechanisms(e) {
@@ -44,8 +55,9 @@ function registerCDMagneticMechanisms(e) {
     e.create("createdelight:magnetic_mechanism")
         .rarity("uncommon")
         .translationKey("item.createdelight.magnetic_mechanism")
-    e.create("createdelight:incomplete_magnetic_mechanism", "create:sequenced_assembly")
-        .translationKey("item.createdelight.incomplete_magnetic_mechanism")
+    e.create("createdelight:incomplete_magnetic_mechanism", "create:sequenced_assembly").translationKey(
+        "item.createdelight.incomplete_magnetic_mechanism"
+    )
 }
 
 function registerCDAssemblyItems(e) {
@@ -96,7 +108,8 @@ function registerCDAssemblyItems(e) {
         "createdelight:lightning_dragonsteel_armorplate"
     ]
     incomplete_item.forEach(item => {
-        e.create(`createdelight:incomplete_${item.split(":")[1]}`, "create:sequenced_assembly")
-            .translationKey(`item.createdelight.incomplete_${item}`)
+        e.create(`createdelight:incomplete_${item.split(":")[1]}`, "create:sequenced_assembly").translationKey(
+            `item.createdelight.incomplete_${item}`
+        )
     })
 }

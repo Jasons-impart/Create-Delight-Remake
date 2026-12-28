@@ -4,13 +4,10 @@ var CDOrderDataTarget = global.Order || {}
 global.Order = CDOrderDataTarget
 
 function cdOrderDataToJs(value) {
-    if (value == null)
-        return value
-    if (value.getClass != null && `${value.getClass().getName()}`.startsWith("java.lang.")
-        && isFinite(Number(value)))
+    if (value == null) return value
+    if (value.getClass != null && `${value.getClass().getName()}`.startsWith("java.lang.") && isFinite(Number(value)))
         return Number(value)
-    if (Array.isArray(value))
-        return value.map(cdOrderDataToJs)
+    if (Array.isArray(value)) return value.map(cdOrderDataToJs)
     if (value.entrySet != null) {
         let result = {}
         value.entrySet().forEach(entry => {
@@ -43,8 +40,7 @@ function cdOrderDataReadJson(name) {
 
 function cdOrderDataLocalSpec(spec) {
     let result = {}
-    if (spec == null)
-        return result
+    if (spec == null) return result
     if (spec.customer_groups != null) result.customerGroups = spec.customer_groups
     if (spec.category_groups != null) result.categoryGroups = spec.category_groups
     if (spec.required_categories != null) result.requiredCategories = spec.required_categories
@@ -60,13 +56,11 @@ function cdOrderDataLocalSpec(spec) {
 
 function cdOrderDataLocalSnapshot() {
     let orderTypes = cdOrderDataReadJson("order_types.json")
-    if (orderTypes == null)
-        return null
+    if (orderTypes == null) return null
 
     let categoryGroups = {}
     let rawGroups = cdOrderDataReadJson("category_groups.json") || {}
-    for (let key in rawGroups)
-        categoryGroups[key] = rawGroups[key].entries || {}
+    for (let key in rawGroups) categoryGroups[key] = rawGroups[key].entries || {}
 
     let draftSeals = {}
     let rawSeals = cdOrderDataReadJson("draft_seals.json") || {}
@@ -110,9 +104,15 @@ function cdOrderDataLocalSnapshot() {
         decayPerDay: rawMarket.decay_per_day == null ? 0.72 : rawMarket.decay_per_day,
         categoryPenalty: rawMarket.category_penalty == null ? 0.08 : rawMarket.category_penalty,
         customerPenalty: rawMarket.customer_penalty == null ? 0.05 : rawMarket.customer_penalty,
-        maxBonus: rawMarket.max_bonus == null ? (rawMarket.max_penalty == null ? 0.35 : rawMarket.max_penalty) : rawMarket.max_bonus,
+        maxBonus:
+            rawMarket.max_bonus == null
+                ? rawMarket.max_penalty == null
+                    ? 0.35
+                    : rawMarket.max_penalty
+                : rawMarket.max_bonus,
         categoryCompletionGain: rawMarket.category_completion_gain == null ? 0.35 : rawMarket.category_completion_gain,
-        categoryCompletionScaleMax: rawMarket.category_completion_scale_max == null ? 2.0 : rawMarket.category_completion_scale_max,
+        categoryCompletionScaleMax:
+            rawMarket.category_completion_scale_max == null ? 2.0 : rawMarket.category_completion_scale_max,
         customerCompletionGain: rawMarket.customer_completion_gain == null ? 0.4 : rawMarket.customer_completion_gain,
         categoryCrossRecovery: rawMarket.category_cross_recovery == null ? 0.94 : rawMarket.category_cross_recovery,
         customerCrossRecovery: rawMarket.customer_cross_recovery == null ? 0.94 : rawMarket.customer_cross_recovery
@@ -135,8 +135,7 @@ CDOrderDataTarget.reloadData = function () {
     let snapshot = cdOrderDataToJs(bridge.all())
     if (snapshot.orderProperties == null || Object.keys(snapshot.orderProperties).length == 0) {
         let local = cdOrderDataLocalSnapshot()
-        if (local != null)
-            snapshot = local
+        if (local != null) snapshot = local
     }
     this.dataVersion = Number(snapshot.version)
     this.orderProperties = snapshot.orderProperties
@@ -151,8 +150,7 @@ CDOrderDataTarget.reloadData = function () {
 
 CDOrderDataTarget.ensureDataLoaded = function () {
     let currentVersion = Number(global.CDStartupJavaClasses.$OrderDataKubeBridge.version())
-    if (this.dataVersion != currentVersion)
-        this.reloadData()
+    if (this.dataVersion != currentVersion) this.reloadData()
     return this
 }
 
