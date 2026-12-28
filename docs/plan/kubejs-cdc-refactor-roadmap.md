@@ -1,6 +1,6 @@
 # PR #2659 后续计划 · KubeJS 重构与 CDC 公共能力
 
-**下一步先做 [8.4 文档与全量回归](#8-清理与交付原第七阶段)**（8.3 自动检查已完成：13/13 自测与 568/568 全仓校验通过）。一次只处理一个勾选项，验收后在该项补上提交或报告、验证结果和剩余风险，再更新这里的下一步。
+**路线图 1–8 阶段已全部收官**（2026-12-28 完成 8.2 全量格式化后的冷启动、连续两次 `/reload` 与客户端重载全量实机回归，可进入 PR #2659 同步与审查；文末「单独核查的差异 → 冶金」留作独立评估项）。
 
 ## 进度与编号
 
@@ -20,7 +20,7 @@
 | 6.5 | 已完成 | 6.5.1 `AlcoholDrinks` 核查与 6.5.2 `fire_ale`/`cola`/无 JEED 专服与实机 Tooltip/JEI 对照均已验收 |
 | 6.6 | 已完成 | 6.6.1（`28da6888`）与 6.6.2 机器资源管理核查均已完成并收官（维持各机器原位、不抽取跨机器框架） |
 | 7 | 已完成 | 7.1 屠宰机（`a5ac0d92` + `#2708` `67910876`）、7.2 Tetra 宝石（`b1fdf99e`）与 7.3 AE2 元件（`b58c9834`）及外壳（`492cb1e9`）均已完成离线等价校验与实机配方探针验收 |
-| 8 | 进行中 | 8.1 清理（`0ed922cb`）、8.2 全量格式化（`5e5cdc09`–`2e3e9500`，568/568 AST 通过）与 8.3 自动检查（CI + 568/568 PASS）已完成；8.4 文档与全量回归待开始 |
+| 8 | 已完成 | 8.1 清理（`0ed922cb`）、8.2 全量格式化（`5e5cdc09`–`2e3e9500`）、8.3 自动检查（`ec02014e`）与 8.4 文档和冷启动/连续重载全量回归均已验收 |
 
 **分工原则**
 
@@ -245,13 +245,13 @@
 - [x] **8.2 格式化**。
   - **2026-12-28 完成全量格式化**：引入原 PR #2659 配置 [kubejs.prettierrc.json](../../scripts/format/kubejs.prettierrc.json)（`5e5cdc09`，同步更新 `kubejs/AGENTS.md`），按三端分批独立格式化并提交：`startup_scripts`（`330267e0`，144 文件 / 变动 128）、`client_scripts`（`a6e0225f`，46 文件 / 变动 44）、`server_scripts`（`2e3e9500`，378 文件 / 变动 361），合计 **568** 个文件 / 变动 **533** 个（`+24967/-22936`）。
   - **验证结果**：`verify-ast.cjs` 三端合计 `Directives=568/568`、`AST=568/568`、`Syntax=568/568`、`Failures=0`（忽略 `semi: false` 自动插入的防 ASI `EmptyStatement`）；全仓 `prettier --check` 幂等性与 `git diff --check` 全部通过。详见本地报告 `tmp-opencode/layout2659-82-format/report.md`。
-  - **验证边界**：待 **8.4** 全量回归时完成实机冷启动与 `/reload` 复核真实 Rhino 加载。
+  - **实机复核（2026-12-28）**：已由 **8.4** 完成冷启动、连续两次 `/reload` 与 `/kubejs reload client_scripts` 全量回归（`startup 144/144`、`server 378/378`、`client 46/46` 均 `0 errors and 0 warnings`）。
 - [x] **8.3 自动检查**。
   - **2026-12-28 完成并接入 CI**：新增零依赖 [validate-kubejs.cjs](../../scripts/validate-kubejs.cjs)（语法与 Rhino 箭头解构、路径与 `snake_case`/禁 `tmp_*.js`、按加载域隔离的重复顶层全局声明、配方 ID 格式/合法覆盖/禁 `.removeById(`）、正反例测试 [test-validate-kubejs.cjs](../../scripts/test-validate-kubejs.cjs) 及 CI 工作流 [validate-kubejs.yml](../../.github/workflows/validate-kubejs.yml)，同步更新 `kubejs/AGENTS.md`。
   - **验证结果**：`node scripts/test-validate-kubejs.cjs` **13/13 PASS**；`node scripts/validate-kubejs.cjs` 扫描 **568** 个脚本（`startup=144, client=46, server=378`）、`staticRecipeIds=1438`、**`errors=0`（PASS）**。详见本地报告 `tmp-opencode/layout2659-83-checks/report.md`（另记 4 条既有无命名空间静态配方 ID 与若干无 `.js` 的历史空目录）。
-- [ ] **8.4 文档与全量回归**。更新 KubeJS 开发约定、技术索引及实际落地的 CDC 接口文档。按下方基线完成冷启动、连续重载及相关交互测试，整理各批提交、差异与回退说明供 PR 审查。
-  - **2026-12-28 文档与全量离线校验已完成**：精简 `kubejs/AGENTS.md` 修复 `validate-knowledge-base.py` 80 行上限，并在 `docs/dev-knowledge/how-to-index.md` 补录 KubeJS 自动检查/Prettier 与 CDC `CDItemTransfer`/`MoneyUtil` 索引；`validate-knowledge-base.py`、`test-validate-kubejs.cjs`（13/13）、`validate-kubejs.cjs`（568/568）、全仓 `prettier --check` 全部通过；完整各批提交与回退说明见 `tmp-opencode/layout2659-84-delivery/report.md`。
-  - **待完成收官项**：**8.2** 全量格式化后的实机冷启动 + 连续两次 `/reload`（及 `/kubejs reload client_scripts`）回归验收。
+- [x] **8.4 文档与全量回归**。更新 KubeJS 开发约定、技术索引及实际落地的 CDC 接口文档。按下方基线完成冷启动、连续重载及相关交互测试，整理各批提交、差异与回退说明供 PR 审查。
+  - **2026-12-28 文档与全量离线校验已完成**：精简 `kubejs/AGENTS.md`（87 → 55 行）修复 `validate-knowledge-base.py` 80 行上限，并在 `docs/dev-knowledge/how-to-index.md` 补录 KubeJS 自动检查/Prettier 与 CDC `CDItemTransfer`/`MoneyUtil` 索引；`validate-knowledge-base.py`、`test-validate-kubejs.cjs`（13/13）、`validate-kubejs.cjs`（568/568）、全仓 `prettier --check` 与 `check-cdc-submodule.sh` 全部通过；完整各批提交与回退说明见 `tmp-opencode/layout2659-84-delivery/report.md`。
+  - **实机冷启动与连续重载验收（2026-12-28）**：冷启动 `startup 144/144`（`2.402 s`）、`client 46/46`（`0.213 s`）、`server 378/378`（`0.454 s`）均 `0 errors and 0 warnings`，`Added 4344 / removed 2580 / modified 393 / 14 failed`（与 8.2 格式化前逐数一致）；连续两次 `/reload`（`16:19:03`、`16:19:35`）均 `Loaded 378/378`、`0 errors and 0 warnings`、`Added 4348 / removed 2579 / modified 393 / 14 failed`、`Reloaded with no KubeJS errors!`；`/kubejs reload client_scripts`（`16:20:15`）`Loaded 46/46`（`0.016 s`，`0 errors and 0 warnings`）。
 
 ## 单独核查的差异
 
