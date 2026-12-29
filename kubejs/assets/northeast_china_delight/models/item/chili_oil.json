@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "particle": "northeast_china_delight:item/chili_oil",
+    "layer0": "createdelight:item/transparent",
+    "layer1": "northeast_china_delight:item/chili_oil"
+  }
+}
